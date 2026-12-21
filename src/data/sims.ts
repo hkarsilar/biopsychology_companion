@@ -310,6 +310,36 @@ export const sims: SimInfo[] = [
       'Let the computer try every setting for the task that no single neuron can do.',
     ],
   },
+  {
+    slug: 'xor',
+    title: 'A hidden layer',
+    blurb: 'Add two hidden neurons and solve what one neuron cannot. Watch the hidden layer move the points until one straight line is enough.',
+    lessons: ['3.3'],
+    chapter: 'networks',
+    status: 'ready',
+    params: ['preset', 'task', 'net'],
+    youCan: [
+      'Set nine numbers and solve “one, but not both” yourself.',
+      'Compare three different networks that all give the right answer.',
+      'See the same four situations before and after the hidden layer.',
+      'Try the opposite task: both the same.',
+    ],
+  },
+  {
+    slug: 'net-practice',
+    title: 'Practice: work it out',
+    blurb: 'An endless supply of small networks to calculate by hand, with checking and worked solutions.',
+    lessons: ['3.3'],
+    chapter: 'networks',
+    status: 'ready',
+    params: ['preset', 'level', 'seed'],
+    youCan: [
+      'Practise with one neuron, three inputs or a hidden layer.',
+      'Get a hint that fits your mistake.',
+      'See the full calculation when you are stuck.',
+      'Share a problem with a friend through its link.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

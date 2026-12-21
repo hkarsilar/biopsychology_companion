@@ -233,6 +233,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.2'],
   },
   {
+    id: 'hidden-layer',
+    term: 'Hidden layer',
+    definition: 'A group of neurons between input and output. They listen only to other neurons and talk only to other neurons, and they describe the input in a new way for the next layer.',
+    lessons: ['3.3'],
+  },
+  {
     id: 'hyperpolarisation',
     term: 'hyperpolarisation',
     definition: 'A change in membrane voltage that makes the inside more negative than at rest.',

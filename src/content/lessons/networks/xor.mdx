@@ -1,0 +1,215 @@
+---
+title: Hidden layers and XOR
+number: '3.3'
+chapter: networks
+slug: xor
+summary: One neuron cannot compute “one, but not both”. Put a layer of neurons in between and it becomes easy, because the hidden layer describes the problem in a better way.
+objectives: [2]
+minutes: 35
+sims: [xor, net-practice]
+readings:
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Neural Networks”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-21
+---
+
+import Xor from '../../../components/sims/Xor.astro';
+import NetPractice from '../../../components/sims/NetPractice.astro';
+
+<Hook title="The lamp on the stairs">
+Many staircases have one lamp and two switches: one downstairs and one upstairs. Flip either of them and the light changes. If both switches are up, or both are down, it is dark. If exactly one of them is up, there is light. You have used this machine since you were a child, and it computes something that no single neuron from lesson 3.2 can do.
+</Hook>
+
+## The problem again
+
+The lamp on the stairs computes "one, but not both", or <Term id="xor">XOR</Term>:
+
+| Switch A | Switch B | Light |
+| :---: | :---: | :---: |
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+A single neuron draws one straight border, and here the two situations with light lie in opposite corners. Whatever you do with the weights and the threshold, at least one situation ends up on the wrong side.
+
+There is a way out, and it does not need a smarter neuron. It needs a layer in between.
+
+## A layer in between
+
+The neurons in this layer listen to the inputs, and the output neuron listens only to them. They do not touch the outside world: no light falls on them, and no muscle follows them. That is why they are called <Term id="hidden-layer">**hidden**</Term>. There is nothing secret about them.
+
+What should they do? Say it in words first. "One, but not both" is the same as "at least one, *but not* both together". Now you have two simple questions, and each of them is one neuron from lesson 3.2:
+
+- H1 asks: is at least one of them on? That is OR.
+- H2 asks: are both of them on? That is AND.
+- The output fires if H1 says yes, *unless* H2 says yes too.
+
+<Predict
+  question="Both switches are on. In this network, which neurons fire?"
+  options={['H1 and H2, but not the output', 'Only H2', 'All three']}
+  answer={0}
+  explain="Both inputs are on, so “at least one” is true and “both” is true as well. H1 excites the output and H2 inhibits it. Together they cancel out, and the light stays off."
+  sim="xor-sim"
+/>
+
+## Try it: build the lamp on the stairs
+
+There are nine sliders now, three for each neuron. You see two maps. The left one shows the four situations as they come in. The right one shows the same four situations as the output neuron sees them, *after* the hidden layer.
+
+<Xor id="xor-sim" preset="start" />
+
+<TryIt sim="xor-sim" preset="almost" title="1. One slider to go">
+H1 computes OR and H2 computes AND, but nobody listens to H2 yet. Three of the four situations are right. Which weight has to change?
+</TryIt>
+
+<TryIt sim="xor-sim" preset="veto" title="2. Watch the points move">
+This is a solution. Look at the right map while the points move. The two situations with light land in the *same* place. Now one straight line is enough.
+</TryIt>
+
+<TryIt sim="xor-sim" preset="specialists" title="3. The same answer in a different way">
+Here H1 only fires for "A without B", and H2 only for "B without A". The behaviour is identical. Could you find out from the outside which of the two networks you have?
+</TryIt>
+
+<TryIt sim="xor-sim" preset="nand" title="4. A third way">
+"At least one" and "not both". The output needs both of them to say yes.
+</TryIt>
+
+<TryIt sim="xor-sim" preset="same" title="5. Your turn">
+Now the light should be on if both switches are in the *same* position. Start by saying the rule in words, with "both" and "neither".
+</TryIt>
+
+<Notice>
+
+1. **The hidden layer does not solve the problem. It re-describes it.** After the hidden layer, the four situations lie somewhere else, and the output neuron has an easy job.
+2. **Some differences disappear, and that is good.** The network no longer knows *which* switch was on. For the lamp, that does not matter.
+3. **There is more than one solution.** Different networks can behave in exactly the same way. If you only see what goes in and what comes out, you cannot tell them apart.
+4. **If the hidden layer throws away too much, nothing can repair it.** When two situations that need different answers land in the same place, the output neuron is helpless.
+
+</Notice>
+
+## From input to output, step by step
+
+To work out what a network does, go through it layer by layer. First calculate all hidden neurons. Then forget the inputs, and use what the hidden neurons do as the input of the next layer. Here is one example:
+
+- **Inputs:** A = 1 and B = 1.
+- **H1** has weights 0.7 and −0.3 and threshold 0.2. The sum is 0.7 − 0.3 = 0.4. That is at least 0.2, so H1 fires.
+- **H2** has weights 0.4 and 0.5 and threshold 1.1. The sum is 0.4 + 0.5 = 0.9. That is less than 1.1, so H2 is silent.
+- **Output** has weights 0.6 (from H1) and 0.9 (from H2) and threshold 0.5. Only H1 is active, so the sum is 0.6. That is at least 0.5: the output fires.
+
+The most common mistake is in the last step. The output neuron does not get the *sum* of H1 (0.4), but only the news that H1 fired: a 1. And a silent neuron contributes nothing, however large its weight is.
+
+<NetPractice id="net-practice-sim" preset="hidden" />
+
+<TryIt sim="net-practice-sim" preset="one" title="Warm up with one neuron">
+Two inputs, one sum, one decision.
+</TryIt>
+
+<TryIt sim="net-practice-sim" preset="hidden" title="A whole network">
+Three neurons, in the right order. If you can do three of these in a row without help, you have understood it.
+</TryIt>
+
+## Hidden layers in your head
+
+Almost all of your brain is hidden layer. Receptors in the eye, the ear and the skin are the input, motor neurons are the output, and everything in between listens to other neurons and talks to other neurons.
+
+And what we saw in the lab is a good description of what these neurons do. Think of recognising your grandmother. The light from her face is different every time: closer, darker, from the side. In the 100 million receptors of your eye, "grandmother from the left" looks more like "stranger from the left" than like "grandmother from the right". One border through *that* space would never separate her from everybody else. But the retina, the thalamus and several areas of the visual cortex describe the image again and again, first as contrasts, then as edges, then as corners and shapes, until all pictures of her lie close together. Lesson 3.5 shows this with a network that reads letters.
+
+<UnderTheHood title="Under the hood: how rare is an easy problem?">
+
+With two inputs there are four situations, so there are 2⁴ = 16 possible truth tables. One neuron can do 14 of them. Only XOR and its opposite ("both the same") are out of reach. That sounds quite good. But look what happens with more inputs:
+
+| Inputs | Possible truth tables | One neuron can do | Share |
+| :---: | :---: | :---: | :---: |
+| 2 | 16 | 14 | 88% |
+| 3 | 256 | 104 | 41% |
+| 4 | 65,536 | 1,882 | 3% |
+| 5 | 4,294,967,296 | 94,572 | 0.002% |
+
+For a neuron with thousands of inputs, almost every task is impossible to do alone.
+
+With one hidden layer, *every* truth table can be done. The recipe is simple: use one hidden neuron for each situation in which the output should fire, let it detect exactly that situation, and let the output compute OR. That is what the "two specialists" do. The trouble is the number of hidden neurons this can take: with 20 inputs there are already more than a million situations. Several layers on top of each other can often do the same job with far fewer neurons, because later layers can reuse what earlier layers have found.
+
+</UnderTheHood>
+
+## Why it took twenty years
+
+In the 1960s, researchers knew perfectly well that a layer in between would solve XOR. The question was how a network could *learn* it. If the output is wrong, it is easy to see which way the output neuron should change. But what should the hidden neurons have done? Nobody tells them.
+
+An answer that worked well became famous in 1986, when David Rumelhart, Geoffrey Hinton and Ronald Williams showed how to send the error backwards through the network and give each hidden neuron its share of the blame. The method is called **backpropagation**, and it is still behind nearly all artificial intelligence today. Others had found the idea before them, but this was the moment when psychologists and computer scientists started to use it.
+
+Lesson 3.4 shows the simpler case: how a single neuron learns from its mistakes.
+
+<FinePrint>
+
+- **Does the brain use backpropagation?** Probably not in this form. Synapses pass signals in one direction, and there is no known way for a precise error to travel back along the same connections. How the brain solves the problem of blame is an active field of research.
+- **Real layers are not that tidy.** In the cortex, connections go forwards, backwards and sideways. Often there are more connections going back than coming in.
+- **Some animals and some dendrites may cheat.** As lesson 3.2 mentioned, a single dendrite can sometimes do more than a single threshold unit.
+- **“Hidden” does not mean that nobody can look.** In an artificial network you can read every hidden neuron. In a brain you need an electrode, and that is what the methods of chapter 5 are about.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why does a hidden layer make XOR possible?',
+      options: [
+        'It gives the output neuron more inputs, so that the sum gets larger.',
+        'It places the four situations differently, so that one straight border can separate them.',
+        'It allows the output neuron to draw a curved border.',
+      ],
+      answer: 1,
+      explain: 'The output neuron is still an ordinary one with a straight border. What changed is what it is looking at.',
+      objective: 2,
+    },
+    {
+      q: 'H1 computes OR and H2 computes AND. With which weights and threshold does the output compute “one, but not both”?',
+      options: ['+1 from H1, −1 from H2, threshold 0.5', '+1 from H1, +1 from H2, threshold 1.5', '−1 from H1, +1 from H2, threshold 0.5'],
+      answer: 0,
+      explain: 'The output should follow H1 (at least one is on), except when H2 (both are on) cancels it.',
+      objective: 2,
+    },
+    {
+      q: 'H1 has a sum of 0.8 and a threshold of 0.5. Its connection to the output has a weight of 0.4. What does H1 add to the sum of the output?',
+      options: ['0.8 × 0.4 = 0.32', '0.4', '0.8 − 0.5 = 0.3'],
+      answer: 1,
+      explain: 'H1 fires, and that counts as 1. So it adds 1 × 0.4. How far it was above its threshold does not matter.',
+      objective: 2,
+    },
+    {
+      q: 'Inputs A = 1 and B = 0. H1: weights −0.5 and 0.9, threshold 0.3. H2: weights 0.6 and −0.8, threshold 0.4. Output: weights 0.7 (H1) and 0.3 (H2), threshold 0.5. What does the output do?',
+      options: ['It fires, because 0.7 + 0.3 is at least 0.5.', 'It is silent: only H2 fires, and 0.3 is less than 0.5.', 'It fires: only H1 is active, and 0.7 is at least 0.5.'],
+      answer: 1,
+      explain: 'H1 gets −0.5 and is silent. H2 gets 0.6 and fires. The output receives only the 0.3 from H2.',
+      objective: 2,
+    },
+    {
+      q: 'Two networks give the same output for every possible input. What can you conclude about their hidden neurons?',
+      options: ['They must have the same weights.', 'They must do the same thing, but may be in a different order.', 'Nothing certain: they can work in completely different ways.'],
+      answer: 2,
+      explain: 'You saw three different solutions for the same task. This is one reason why behaviour alone cannot tell us how a brain does something.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Do the hidden neurons have to be OR and AND?">
+No. That is one solution among many. What matters is only that situations with different answers do not end up in the same place, and that one line can then separate them.
+</Faq>
+
+<Faq q="How many hidden neurons and layers does a network need?">
+For XOR, two hidden neurons are enough. In general there is no simple formula. Too few, and the network cannot do the task. Too many, and it can learn its examples by heart instead of finding the rule.
+</Faq>
+
+<Faq q="Is the lamp on the stairs really wired like this?">
+No, it uses two special switches and an extra wire between them. But it gives the same answers, and that is the point: the same computation can be built from very different material. Lesson 3.6 is about exactly this idea.
+</Faq>
+
+<Faq q="Is “deep learning” just this?">
+In essence, yes. "Deep" means that there are many hidden layers. The networks that recognise faces or write text have units that are only a little more complicated than ours, but they have billions of weights, and all of them were learned.
+</Faq>
