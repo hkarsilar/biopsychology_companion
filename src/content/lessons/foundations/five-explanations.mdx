@@ -1,0 +1,236 @@
+---
+title: Five kinds of explanation
+number: '1.1'
+chapter: foundations
+slug: five-explanations
+summary: A frog catches a fly. Why? There are five good answers, from the molecules in its tongue to the history of its species, and all five can be true at once.
+objectives: [2]
+minutes: 25
+sims: [frog]
+readings:
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Introduction to biological psychology”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Greater than the Sum of its Parts”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-21
+---
+
+import Frog from '../../../components/sims/Frog.astro';
+
+<Hook title="Five biologists walk to a pond">
+A frog sits on a leaf. A fly comes past. In less than a tenth of a second, the fly is gone. "Why did it do that?" asks a child. "Because its tongue muscles contracted," says the first biologist. "Because it was hungry," says the second. The other three shake their heads: they each have a different answer. Who is right?
+</Hook>
+
+## Watch first
+
+Press **Play** if the frog is not moving yet, and watch one catch. Then ask yourself the child's question. What is the first answer that comes to your mind?
+
+<Frog id="frog-sim" preset="watch" />
+
+Now choose the five kinds of answer, one after the other. Each opens its own view of the same catch.
+
+<Notice>
+
+1. **All five answers begin with "because", and all five are true.** The frog catches the fly because of calcium *and* because it is hungry *and* because of its ancestors.
+2. **They look at different spans of time.** The bar under the picture shows it. The molecular answer covers thousandths of a second, the evolutionary one millions of years.
+3. **Each answer leaves something open.** Read the last line in each view. What one answer leaves open, another one explains.
+
+</Notice>
+
+## The five kinds
+
+<Term id="molecular-explanation">**Molecular**</Term>. What are the parts made of, and what do those parts do? In the tongue muscle, calcium lets a protein called myosin pull on another protein called actin.
+
+<Term id="physiological-explanation">**Physiological**</Term>. What happened in the body just before? Cells in the eye fired, then cells in the brain, then motor neurons.
+
+<Term id="functional-explanation">**Functional**</Term>. What is it good for, here and now? The frog needs energy, and a fly contains some.
+
+<Term id="ontogeny">**Developmental**</Term>, or *ontogenetic*. How did this individual come to be able to do it? It grew from an egg, lost its tail, grew a tongue, and its nerves found their targets.
+
+<Term id="phylogeny">**Evolutionary**</Term>, or *phylogenetic*. How did the species come to do it? Over many generations, frogs that snapped at small moving things left more offspring.
+
+## Try it: break the catch
+
+If each of these explanations is true, then you should be able to stop the catch in five different ways. Try to predict what you will see before you press each button.
+
+<TryIt sim="frog-sim" preset="no-calcium" title="1. Take away the calcium">
+The frog sees the fly, and its brain gives the command. Does the tongue move?
+</TryIt>
+
+<Predict
+  question="The fly lands on a leaf, right in front of a hungry frog, and sits completely still. What does the frog do?"
+  options={[
+    'It catches the fly at once, because a still fly is an easy target.',
+    'Nothing. It behaves as if there were no fly.',
+    'It waits for a while and then catches it anyway.',
+  ]}
+  answer={1}
+  explain="The cells in the frog's eye that report prey respond to small things that move. A fly that sits still does not make them fire. A frog can starve while it is surrounded by fresh, dead flies."
+  sim="frog-sim"
+/>
+
+<TryIt sim="frog-sim" preset="still-fly" title="2. Keep the fly still">
+Compare the spikes in the eye with those for a moving fly.
+</TryIt>
+
+<TryIt sim="frog-sim" preset="full" title="3. Feed the frog">
+The eye still reports every fly. Keep watching until the energy in the body has dropped far enough.
+</TryIt>
+
+<TryIt sim="frog-sim" preset="tadpole" title="4. Go back in time, a little">
+Five weeks old. Now move the slider and find the week in which the catch becomes possible.
+</TryIt>
+
+<TryIt sim="frog-sim" preset="stinging" title="5. Go back in time, a lot">
+In another world, small moving things sting. After forty generations there, most frogs are born without any wish to snap.
+</TryIt>
+
+## The mistake to avoid
+
+People often argue as if one kind of answer could knock out another:
+
+- "It's not that the frog wants food. It's *just* a reflex in its nervous system."
+- "She isn't really sad about the divorce. It's *just* her brain chemistry."
+- "People aren't in love. It's *just* evolution."
+
+Look out for the word *just*. Each of these sentences gives one true kind of answer and uses it to deny another. But the frog's reflex is how its hunger gets satisfied. Sadness about a divorce *is* something that happens in a brain, and changes in brain chemistry do not make the divorce unimportant. Two answers only compete if they are answers of the **same kind**. "The signal went through the tectum" and "the signal did not go through the tectum" cannot both be true. "It was hungry" and "its tectum was active" can.
+
+Here is the same set of five for something closer to home: why do people like sweet things?
+
+| Kind of answer | Because… |
+| --- | --- |
+| Molecular | sugar fits into a receptor protein on taste cells. |
+| Physiological | signals from the tongue reach parts of the brain that make you want more. |
+| Functional | sugar is a quick source of energy. |
+| Developmental | babies like sweet things from birth, and you then learned which sweets belong to a birthday. |
+| Evolutionary | ancestors who liked ripe fruit were better fed than those who did not. |
+
+If you wanted people to eat less sugar, at which of these could you do something? Your answer will probably not be "evolution". Different kinds of explanation are useful for different things, and that is a good reason to know all of them.
+
+<Sorter
+  id="blackbird-sorter"
+  mode="categories"
+  title="Why does the blackbird sing?"
+  prompt="It is five in the morning in April, and a male blackbird is singing on a roof. Sort the answers by kind."
+  bins={[
+    { id: 'molecular', label: 'Molecular' },
+    { id: 'physio', label: 'Physiological' },
+    { id: 'function', label: 'Functional' },
+    { id: 'growth', label: 'Developmental' },
+    { id: 'evolution', label: 'Evolutionary' },
+  ]}
+  items={[
+    { text: 'Testosterone fits into receptors in cells of its song areas', bin: 'molecular', explain: 'One molecule and its receptor.' },
+    { text: 'Channels in the muscle membranes of its voice organ open and close', bin: 'molecular', explain: 'About the molecules in a membrane, at the scale of thousandths of a second.' },
+    { text: 'Longer days have made the song areas in its brain active', bin: 'physio', explain: 'What happens in the body and what sets it off.' },
+    { text: 'Motor neurons drive the muscles of its voice organ in a precise order', bin: 'physio', explain: 'The chain of events in the nervous system just before each note.' },
+    { text: 'It keeps other males away from its nest', bin: 'function', explain: 'What the singing achieves here and now.' },
+    { text: 'It attracts a female', bin: 'function', explain: 'Again: what it is good for, for this bird, this spring.' },
+    { text: 'It heard and copied its father and its neighbours when it was young', bin: 'growth', explain: 'The history of this individual.' },
+    { text: 'It practised for months before the song sounded right', bin: 'growth', explain: 'Learning is part of development.' },
+    { text: 'Males that sang more had more offspring, generation after generation', bin: 'evolution', explain: 'The history of the species, not of this bird.' },
+    { text: 'Its distant ancestors already had a voice organ that could make two sounds at once', bin: 'evolution', explain: 'What this species inherited from earlier ones.' },
+  ]}
+/>
+
+## What biopsychology does with this
+
+Biopsychology asks how behaviour and experience are related to the body, and above all to the brain. You will meet each of the five kinds of explanation in this course. Chapter 2 is mostly molecular and physiological. The chapters about the senses are physiological and functional. Emotion and disorders need all five at once.
+
+When a text, a lecture or a newspaper tells you *why* people do something, get into the habit of asking two questions. Which kind of answer is this? And what do the other four look like?
+
+<UnderTheHood title="Under the hood: how the frogs in the lab evolve">
+
+There are eighty frogs in every generation. Each has a number between 0 and 1, its tendency *x* to snap at small moving things. Where flies are food, the chance that a frog becomes a parent grows with this number:
+
+<Math display label="Fitness of a frog" tex="f_{\text{food}}(x) = 0.35 + x \qquad f_{\text{sting}}(x) = 1.35 - x" />
+
+To make the next generation, the lab draws eighty parents, each with a probability that is proportional to its *f*. A child gets the number of its parent plus a small random change. That is all: variation, inheritance and a difference in success. Nobody tells the frogs what to do, and no frog changes during its life.
+
+The other views use simple rules as well. The spikes appear at typical delays between eye, brain and muscle, and the energy falls at a constant rate and rises with every fly.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **Where the five come from.** The neurobiologist Steven Rose tells a similar story about five biologists and a frog. Niko Tinbergen, who studied animals in the wild, asked four questions in 1963: about mechanism, survival value, development and evolution. If you split "mechanism" into physiological and molecular, you have five.
+- **"In order to" is a shortcut.** A functional answer sounds as if the frog had a plan. Usually it does not. What we mean is that catching flies has this effect, and that this effect is the reason why frogs that do it are still around.
+- **Not every trait is an adaptation.** Some features are side effects, some are leftovers, and some spread by chance. A good evolutionary story still needs evidence.
+- **The lab simplifies the frog.** Real frogs also have cells that respond to large shapes, to edges and to sudden darkness, and they turn, jump and aim before they strike. The weeks on the slider are typical for a common frog in a mild climate; cold ponds take longer.
+- **Frogs in real evolution** differ in thousands of genes, not in one number, and no gene is "for snapping at flies". The lab shows the logic, not the details.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: '“Rats avoid this food because it made them sick last week.” What kind of explanation is this?',
+      options: ['Evolutionary', 'Developmental', 'Molecular'],
+      answer: 1,
+      explain: 'It is about the history of these individuals: something they learned. An evolutionary answer would say why rats are so good at learning this.',
+      objective: 2,
+    },
+    {
+      q: 'A frog’s tongue muscles, its hunger and its ancestors all explain the same catch. How is that possible?',
+      options: [
+        'Only one of them is the real cause; the others are side effects.',
+        'They answer different questions about the same event, on different time scales.',
+        'Each explains a third of the catch.',
+      ],
+      answer: 1,
+      explain: 'They do not divide the catch among them. Each gives a complete answer to its own kind of question.',
+      objective: 2,
+    },
+    {
+      q: 'Which two statements really compete with each other?',
+      options: [
+        '“She blushed because blood vessels in her face widened” and “She blushed because she was embarrassed”.',
+        '“Birds sing to attract females” and “Birds sing because of testosterone”.',
+        '“Migraine starts in the blood vessels” and “Migraine starts in the nerve cells”.',
+      ],
+      answer: 2,
+      explain: 'Both are physiological answers to the same question, so they compete, and research has to decide. The other pairs combine two different kinds of answer.',
+      objective: 2,
+    },
+    {
+      q: 'In the lab, the frog is full. Which part of the chain still works as before?',
+      options: ['The eye reports the fly, but the brain does not give the command.', 'The brain gives the command, but the tongue does not move.', 'Nothing: the eye stops responding.'],
+      answer: 0,
+      explain: 'Hunger changes what the brain does with the signal. Compare this with missing calcium, where the command is given but the muscle cannot obey.',
+      objective: 2,
+    },
+    {
+      q: '“Depression is not a psychological problem, it is a chemical imbalance.” What is wrong with this sentence?',
+      options: [
+        'Nothing. Biological answers replace psychological ones.',
+        'It uses one kind of answer to deny another, although both can be true.',
+        'Chemicals have nothing to do with depression.',
+      ],
+      answer: 1,
+      explain: 'Changes in the brain and experiences in a life can both be part of the explanation. (And “chemical imbalance” is itself too simple, as chapter 9 will show.)',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Which of the five is the most important?">
+It depends on your question. To design a drug you need the molecular answer. To help a child who is falling behind, the developmental one. To understand why almost everybody is afraid of heights, the evolutionary one will help.
+</Faq>
+
+<Faq q="Are functional and evolutionary explanations not the same?">
+They are close, because useful traits tend to spread. But the first is about the present and the second about the past. Feathers are useful for flying now. They first evolved in dinosaurs that could not fly, probably for warmth or display.
+</Faq>
+
+<Faq q="Can culture be an explanation too?">
+Yes. Whether you greet with a wave, a kiss or a bow is learned, so it fits under development. But the custom itself has a history that is longer than one life and is not written in genes. Some authors count culture as a kind of its own.
+</Faq>
+
+<Faq q="Do frogs really use their eyes to swallow?">
+Yes. The eyes sink into the head and press on the food from above, which helps to push it down the throat. Look closely at the frog after a catch.
+</Faq>

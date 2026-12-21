@@ -250,6 +250,21 @@ export const sims: SimInfo[] = [
       'Steer a hawk through the flock with your pointer.',
     ],
   },
+  {
+    slug: 'frog',
+    title: 'The frog and the fly',
+    blurb: 'A frog catches a fly. Ask why in five different ways, from the molecules of its tongue to millions of years of evolution, and find out how each answer can break the catch.',
+    lessons: ['1.1'],
+    chapter: 'foundations',
+    status: 'ready',
+    params: ['preset', 'lens'],
+    youCan: [
+      'Watch a strike in slow motion and see the spikes that cause it.',
+      'Take away the calcium, the movement, the hunger or the tongue.',
+      'Feed the frog until it lets flies pass.',
+      'Let frogs evolve in a world where small moving things sting.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

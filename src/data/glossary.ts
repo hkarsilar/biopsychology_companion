@@ -194,6 +194,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5'],
   },
   {
+    id: 'functional-explanation',
+    term: 'functional explanation',
+    definition: 'An answer to “why” that points to what a behaviour is good for here and now, such as getting food.',
+    lessons: ['1.1'],
+  },
+  {
     id: 'glia',
     term: 'glia',
     definition:
@@ -316,6 +322,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'molecular-explanation',
+    term: 'molecular explanation',
+    definition: 'An answer to “why” that points to molecules and what they do, such as actin and myosin in a muscle.',
+    lessons: ['1.1'],
+  },
+  {
     id: 'motor-neuron',
     term: 'motor neuron',
     definition: 'A neuron that carries commands from the brain and spinal cord to muscles or glands.',
@@ -391,6 +403,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.4'],
   },
   {
+    id: 'ontogeny',
+    term: 'ontogeny',
+    definition: 'The development of one individual, from egg to adult. A developmental, or ontogenetic, explanation points to growth and learning during a life.',
+    roots: 'Greek on, being, and genesis, origin',
+    lessons: ['1.1'],
+  },
+  {
     id: 'peripheral-nervous-system',
     term: 'peripheral nervous system (PNS)',
     definition:
@@ -402,6 +421,19 @@ export const glossary: GlossaryEntry[] = [
     term: 'permeability',
     definition: 'How easily an ion can cross a membrane. It depends on how many open channels there are for that ion.',
     lessons: ['2.2'],
+  },
+  {
+    id: 'phylogeny',
+    term: 'phylogeny',
+    definition: 'The evolutionary history of a species. An evolutionary, or phylogenetic, explanation points to what happened to its ancestors.',
+    roots: 'Greek phylon, tribe, and genesis, origin',
+    lessons: ['1.1'],
+  },
+  {
+    id: 'physiological-explanation',
+    term: 'physiological explanation',
+    definition: 'An answer to “why” that points to what happened in the body just before, such as spikes that travel from the eye to the brain to a muscle.',
+    lessons: ['1.1'],
   },
   {
     id: 'postsynaptic',
