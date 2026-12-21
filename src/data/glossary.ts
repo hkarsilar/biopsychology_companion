@@ -301,6 +301,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.2'],
   },
   {
+    id: 'linearly-separable',
+    term: 'linearly separable',
+    definition: 'Said of two groups of points that can be kept apart by one straight line, or by one flat surface if there are more than two inputs. A single threshold unit can only solve problems of this kind.',
+    lessons: ['3.2', '3.3', '3.4'],
+  },
+  {
     id: 'long-range-inhibition',
     term: 'long-range inhibition',
     definition: 'When active cells hold back cells at some distance, while helping the ones close by. Together, the two make regular spots and stripes.',
@@ -616,6 +622,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.6'],
   },
   {
+    id: 'truth-table',
+    term: 'truth table',
+    definition: 'A list of all combinations of yes-or-no inputs, with the right output for each.',
+    lessons: ['3.2', '3.3'],
+  },
+  {
     id: 'undershoot',
     term: 'undershoot',
     definition:
@@ -640,6 +652,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'weight',
     definition: 'A number that says how strongly one unit affects another. Positive weights excite, negative weights inhibit. In the brain, the strength of a synapse plays this role.',
     lessons: ['3.1', '3.2', '3.4'],
+  },
+  {
+    id: 'xor',
+    term: 'XOR',
+    definition: 'Exclusive or: true if exactly one of two inputs is true. It is not linearly separable, so one threshold unit cannot compute it.',
+    roots: 'short for exclusive OR',
+    lessons: ['3.2', '3.3'],
   },
 ];
 

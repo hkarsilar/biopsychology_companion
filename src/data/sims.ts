@@ -295,6 +295,21 @@ export const sims: SimInfo[] = [
       'Get a new cell as often as you like.',
     ],
   },
+  {
+    slug: 'logic-neuron',
+    title: 'Logic with one neuron',
+    blurb: 'Two inputs, two weights and a threshold. Turn one neuron into AND, OR, NOT and more, and find the one task it cannot do.',
+    lessons: ['3.2'],
+    chapter: 'networks',
+    status: 'ready',
+    params: ['preset', 'task', 'wa', 'wb', 'threshold'],
+    youCan: [
+      'Solve six logic tasks by setting two weights and a threshold.',
+      'See each decision as a straight line on a map of the inputs.',
+      'Make a neuron that fires when its input is silent.',
+      'Let the computer try every setting for the task that no single neuron can do.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */
