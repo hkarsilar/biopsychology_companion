@@ -1,0 +1,221 @@
+---
+title: The perceptron
+number: '3.4'
+chapter: networks
+slug: perceptron
+summary: Nobody sets the weights in your brain by hand. A single neuron can find them by itself, with one simple rule and a lot of mistakes.
+objectives: [2]
+minutes: 35
+sims: [perceptron, teacher]
+readings:
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Neural Networks”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-21
+---
+
+import Perceptron from '../../../components/sims/Perceptron.astro';
+import Teacher from '../../../components/sims/Teacher.astro';
+
+<Hook title="A machine that would walk, talk and reproduce itself">
+In July 1958, the New York Times wrote about a new machine of the American navy. It would soon "walk, talk, see, write, reproduce itself and be conscious of its existence". What journalists had seen was a computer that learned to tell whether a square was printed on the left or on the right side of a card. The inventor was a psychologist, Frank Rosenblatt. He called it the <Term id="perceptron">**perceptron**</Term>, and it was one neuron.
+</Hook>
+
+## Who sets the weights?
+
+In lesson 3.2 you were the one who moved the sliders. For a neuron with two inputs, that is fine. A real neuron in your cortex has thousands of synapses, and nobody is sitting there with sliders. The weights have to be *learned*.
+
+Rosenblatt's idea was very simple. Let the neuron try. If the answer is right, leave it alone. If it is wrong, change the weights a little so that it will do better next time. There are only two ways to be wrong:
+
+- The neuron **fired, but it should have been silent**. It was too eager. Make the weights of the active inputs *smaller*, and the threshold *higher*.
+- The neuron **was silent, but it should have fired**. It was too careful. Make the weights of the active inputs *larger*, and the threshold *lower*.
+
+That is the whole rule. Note what it needs: somebody who knows the right answer. We call this <Term id="supervised-learning">**supervised learning**</Term>, learning with a teacher.
+
+## One mistake, step by step
+
+A young capybara has to find out which berries it can eat. One neuron looks at two things: how red the berry is and how large it is, both on a scale from 0 to 1. If the neuron fires, the capybara eats.
+
+At the moment the weights are 0.3 for redness and 0.5 for size, and the threshold is 0.4. Here comes a large, pale berry: redness 0.2, size 0.8. It is poisonous.
+
+1. **Try.** The sum is 0.3 × 0.2 + 0.5 × 0.8 = 0.06 + 0.40 = 0.46. That is above 0.4. The neuron fires and the capybara eats. Oh dear.
+2. **Compare.** It should have been 0, and it was 1. The error is 0 − 1 = −1.
+3. **Correct.** Each weight changes by *learning rate × error × input*. With a learning rate of 0.1, the weight of redness goes down by 0.1 × 0.2 = 0.02, to 0.28. The weight of size goes down by 0.1 × 0.8 = 0.08, to 0.42. The threshold goes up by 0.1, to 0.5.
+
+Now the same berry gives 0.28 × 0.2 + 0.42 × 0.8 = 0.39, and the capybara leaves it alone. Look at which weight changed most: size, because this berry was large. The input that had the most influence on the mistake gets the largest correction.
+
+<Predict
+  question="The neuron eats a poisonous berry that is very large, but not red at all: its redness is 0. What happens to the weight of redness?"
+  options={['It goes down, because the answer was wrong.', 'It does not change.', 'It goes up, to make redness more important.']}
+  answer={1}
+  explain="The change is learning rate × error × input, and the input is 0. Redness did not contribute to this mistake, so it is not blamed for it."
+  sim="perceptron-sim"
+/>
+
+## Try it: berry school
+
+Every berry is one point on the map. The neuron eats everything on the coloured side of its border. Press "Next berry" a few times and watch what a mistake does to the numbers and to the border.
+
+<Perceptron id="perceptron-sim" preset="start" />
+
+<TryIt sim="perceptron-sim" preset="start" title="1. From knowing nothing to knowing everything">
+Go slowly at first, then press "One whole round" a few times. When does it stop changing? Then take another untrained neuron. Does it end up with the same border?
+</TryIt>
+
+<TryIt sim="perceptron-sim" preset="close" title="2. Almost the same">
+Some good and poisonous berries lie close together now. The neuron still gets there, but the last mistakes take longer.
+</TryIt>
+
+<TryIt sim="perceptron-sim" preset="misfit" title="3. One odd berry">
+One poisonous berry looks exactly like the good ones. Press "50 rounds" and look at the chart. Then try a very small and a very large learning rate. What is the difference?
+</TryIt>
+
+<TryIt sim="perceptron-sim" preset="crossed" title="4. The old enemy">
+Small red berries are good and large pale ones too. You have met this pattern in lesson 3.2, under the name XOR.
+</TryIt>
+
+<TryIt sim="perceptron-sim" preset="own" title="5. Be the teacher">
+Put your own berries on the map. Can you find an arrangement that looks easy to you and that this neuron can never learn?
+</TryIt>
+
+<Notice>
+
+1. **It learns only from mistakes.** A right answer changes nothing. After a round without mistakes, the neuron is finished.
+2. **There is no single right answer.** Different neurons end up with different borders. All of them are fine for the berries they have seen, but they will disagree about new berries between the two groups.
+3. **If one straight line can do it, the rule will find one.** That has been proved.
+4. **If one straight line cannot do it, the rule never stops.** It repairs one mistake and makes another, for ever.
+
+</Notice>
+
+## Forty-nine inputs
+
+Rosenblatt's machine did not look at berries. It had a camera of 400 light sensors, and its weights were small dials turned by electric motors. While it learned, you could hear it.
+
+Our next neuron looks at 49 points of light. The rule is exactly the same, and now you can see something beautiful: the weights turn into a *picture* of what the neuron has learned.
+
+<Teacher id="teacher-sim" preset="start" />
+
+<TryIt sim="teacher-sim" preset="start" title="1. T or L">
+Train it until it is done and look at the weights. Which points matter most, and which do not matter at all? Then give it the exam.
+</TryIt>
+
+<TryIt sim="teacher-sim" preset="photos" title="2. The neuron that cheats">
+Is there a capybara in the photo? Training goes perfectly. But look at the exam, and at the lower right corner of the weights.
+</TryIt>
+
+<TryIt sim="teacher-sim" preset="cut" title="3. The honest neuron">
+The same photos without the mark. Learning takes longer, and the neuron makes some mistakes in the exam. But now it knows something about capybaras.
+</TryIt>
+
+<TryIt sim="teacher-sim" preset="anywhere" title="4. Wherever it is">
+A standing bar or a lying one: a child sees it immediately. Train the neuron for as long as you like.
+</TryIt>
+
+## Clever Hans
+
+Around 1900, a horse in Berlin could count. If you asked Hans what three plus two was, he tapped five times with his hoof. The psychologist Oskar Pfungst found out how he did it. Hans could not count at all. He watched the faces of the people around him, and stopped tapping when they relaxed.
+
+Hans had learned something real, just not what his teacher thought. The neuron with the photos did the same: the mark in the corner was a more reliable sign than the capybara, so it learned the mark. This happens to serious systems too. In 2019, researchers found that a well-known program recognised photos of horses because many of them had the same copyright text in the corner.
+
+The lesson is not only about computers. If an animal, a child or a brain area does what you expect in your experiment, ask what else it could have learned. And never test with the examples that were used for training.
+
+## Is there a teacher in the brain?
+
+The perceptron needs somebody who says "wrong". For most of what a brain learns, it is not obvious who that is. There is one place where the picture fits surprisingly well: the **cerebellum**. Its large Purkinje cells get up to 200,000 thin inputs with information about what the body is doing, and *one* thick input, the climbing fibre, that wraps around the whole cell. Around 1970, David Marr and James Albus proposed that the climbing fibre is the teacher: when a movement goes wrong, it signals the error, and the synapses that were active at that moment become weaker. Later experiments found this weakening. How complete the story is, is still being discussed.
+
+In other places, learning works without a teacher. Many synapses simply become stronger when the two cells are active together, whether that is right or wrong. And with rewards, the brain gets a signal that only says "better than expected" or "worse than expected", not which answer would have been right.
+
+<UnderTheHood title="Under the hood: the rule, and two proofs without tears">
+
+In symbols, with input *x*, wanted answer *t*, given answer *y* and learning rate η:
+
+<Math display label="The perceptron learning rule" tex="w_i \leftarrow w_i + \eta\,(t - y)\,x_i \qquad \theta \leftarrow \theta - \eta\,(t - y)" />
+
+**Why the correction always helps.** After a miss, the sum for the same input grows by η times the sum of all squared inputs. That is never negative, and the threshold drops at the same time. So for this one example, the neuron always moves in the right direction. It may do harm to other examples, and that is why it needs several rounds.
+
+**Why it cannot learn "a bar anywhere".** Suppose that it could. Then each of the seven standing bars reaches the threshold θ. Add up those seven sums: every point of the picture is counted exactly once, so the total of all weights is at least 7θ. Now the seven lying bars. Each of them must stay below θ, and together they also cover every point exactly once. So the same total is less than 7θ. A number cannot be both. The only way out is a layer in between, with neurons that each look at one bar.
+
+**What the learning rate does.** For a perceptron that starts with all weights at zero, it does not matter at all: twice the rate gives twice the weights and twice the threshold, and so the same decisions. If the neuron starts with other weights, a high rate means that it forgets them quickly. In networks with smooth neurons and hidden layers, the rate matters a lot.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **Please do not use this lesson in the forest.** In real life, red and large berries can be deadly.
+- **Rosenblatt's machine had more than one unit**, and he already experimented with several layers. What he did not have was a good rule for the hidden ones.
+- **Children are not perceptrons.** They can learn a new word from one or two examples. Our neuron needs dozens of examples for two letters.
+- **A real capybara gets sick only once.** Rats avoid a new food after one bad experience, even if the sickness comes hours later. That kind of learning follows its own rules.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'A perceptron stays silent, but it should have fired. What does the learning rule do?',
+      options: [
+        'It raises the weights of the active inputs and lowers the threshold.',
+        'It lowers the weights of the active inputs and raises the threshold.',
+        'It raises all weights by the same amount, active or not.',
+      ],
+      answer: 0,
+      explain: 'The neuron was too careful, so next time the same input should give a higher sum and meet a lower threshold.',
+      objective: 2,
+    },
+    {
+      q: 'Weight 0.4, input 0.5, learning rate 0.2. The neuron fired and should not have. What is the new weight?',
+      options: ['0.5', '0.3', '0.2'],
+      answer: 1,
+      explain: 'The change is 0.2 × (0 − 1) × 0.5 = −0.1. So 0.4 becomes 0.3.',
+      objective: 2,
+    },
+    {
+      q: 'After many rounds, a perceptron still makes mistakes on its training examples, and the number does not go down. What is the most likely reason?',
+      options: [
+        'The learning rate is too low.',
+        'The examples cannot be separated by one straight border.',
+        'It has seen the examples too often.',
+      ],
+      answer: 1,
+      explain: 'If a border exists, the rule finds one after a limited number of mistakes, whatever the learning rate. If not, it keeps correcting for ever.',
+      objective: 2,
+    },
+    {
+      q: 'A neuron gets 100% on its training photos and 55% on new ones. What do you conclude?',
+      options: [
+        'It learned something about the training photos that is not true for photos in general.',
+        'It needs more rounds with the same training photos.',
+        'The new photos are too difficult for any system.',
+      ],
+      answer: 0,
+      explain: 'With two possible answers, 55% is little better than guessing. More rounds change nothing, because there are no mistakes left to learn from.',
+      objective: 2,
+    },
+    {
+      q: 'Which part of the brain has cells with a very large number of weak inputs and one strong input that may signal errors?',
+      options: ['The cerebellum', 'The retina', 'The spinal cord'],
+      answer: 0,
+      explain: 'The Purkinje cells of the cerebellum. The strong input is the climbing fibre.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is the perceptron the same as the threshold unit of lesson 3.2?">
+The neuron is the same. What is new is the rule that changes its weights. Many books use "perceptron" for both.
+</Faq>
+
+<Faq q="Which weights should I start with?">
+Any will do, including zero. For a single neuron, the start only decides which of the possible borders it ends up with. For networks with a hidden layer it must not be zero: then all hidden neurons would get the same corrections and stay identical for ever.
+</Faq>
+
+<Faq q="How can a network with a hidden layer learn?">
+With the same idea, but the error has to be divided among the hidden neurons first. That is backpropagation from lesson 3.3. It needs neurons with a smooth output instead of yes or no, so that you can ask: if this weight were a little higher, would the answer be a little better?
+</Faq>
+
+<Faq q="Some exercises have a bias instead of a threshold. What changes?">
+A bias is a weight for an extra input that is always 1. It follows the same rule as the other weights. It is the same number as our threshold with the opposite sign.
+</Faq>

@@ -434,6 +434,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.1'],
   },
   {
+    id: 'perceptron',
+    term: 'Perceptron',
+    definition: 'A single model neuron that learns its weights from its own mistakes. It can learn every task that one straight border can solve, and no other.',
+    lessons: ['3.4'],
+  },
+  {
     id: 'peripheral-nervous-system',
     term: 'peripheral nervous system (PNS)',
     definition:
@@ -566,6 +572,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'spatial summation',
     definition: 'Adding up postsynaptic potentials from different synapses that are active at about the same time.',
     lessons: ['2.6'],
+  },
+  {
+    id: 'supervised-learning',
+    term: 'Supervised learning',
+    definition: 'Learning with a teacher: after every example, the learner is told what the right answer would have been and corrects itself.',
+    lessons: ['3.4'],
   },
   {
     id: 'synapse',

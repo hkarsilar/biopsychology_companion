@@ -1,5 +1,6 @@
 import { SimElement } from '../shared/sim-element';
 import { fitCanvas, readPalette, withAlpha } from '../shared/canvas';
+import { wireGrid } from '../shared/grid';
 import { clamp, footer, head, slider } from '../shared/kit';
 import { CELLS, GOALS, N, PATTERNS, decode, encode, fires, judge, sum, weightsFor, type Goal, type Weight } from './model';
 
@@ -164,13 +165,21 @@ export class DetectorElement extends SimElement {
 
   // ---------- Controls ----------
 
+  private paintGrid(sel: string, act: (i: number, start: boolean) => void) {
+    wireGrid(this.root, sel, N, (i, start) => {
+      act(i, start);
+      this.sync();
+      this.render();
+    });
+  }
+
   private wire() {
     this.wireTransport();
-    this.wireGrid('.light', (i, start) => {
+    this.paintGrid('.light', (i, start) => {
       if (start) this.brush = !this.light[i];
       this.light[i] = this.brush as boolean;
     });
-    this.wireGrid('.weights', (i, start) => {
+    this.paintGrid('.weights', (i, start) => {
       if (start) this.brush = this.weights[i] === 0 ? 1 : this.weights[i] === 1 ? -1 : 0;
       this.weights[i] = this.brush as Weight;
     });
@@ -203,54 +212,6 @@ export class DetectorElement extends SimElement {
     );
     this.on('.png', 'click', () => this.savePng([this.canvas], `A neuron for: ${this.goal.name.toLowerCase()}`, 'detector.png'));
     this.on('.link', 'click', () => void this.copyLinkWith({ weights: encode(this.weights), threshold: String(this.threshold), goal: this.goal.id }));
-  }
-
-  /** Painting with the pointer, and arrow keys with one tab stop per grid. */
-  private wireGrid(sel: string, paint: (i: number, start: boolean) => void) {
-    const grid = this.$(sel);
-    const cells = [...grid.querySelectorAll<HTMLButtonElement>('button')];
-    const act = (i: number, start: boolean) => {
-      paint(i, start);
-      this.sync();
-      this.render();
-    };
-    let painting = false;
-    let last = -1;
-    grid.addEventListener('pointerdown', (e) => {
-      const b = (e.target as Element).closest<HTMLButtonElement>('button');
-      if (!b) return;
-      painting = true;
-      last = Number(b.dataset.i);
-      act(last, true);
-    });
-    grid.addEventListener('pointermove', (e) => {
-      if (!painting) return;
-      const b = this.root.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLButtonElement>(`${sel} button`);
-      const i = b ? Number(b.dataset.i) : -1;
-      if (i < 0 || i === last) return;
-      last = i;
-      act(i, false);
-    });
-    const stop = () => (painting = false);
-    window.addEventListener('pointerup', stop);
-    window.addEventListener('pointercancel', stop);
-    grid.addEventListener('click', (e) => {
-      // Pointer clicks were handled on pointerdown; this is for the keyboard.
-      if ((e as MouseEvent).detail !== 0) return;
-      const b = (e.target as Element).closest<HTMLButtonElement>('button');
-      if (b) act(Number(b.dataset.i), true);
-    });
-    grid.addEventListener('keydown', (e) => {
-      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N }[(e as KeyboardEvent).key];
-      if (!step) return;
-      e.preventDefault();
-      const i = cells.indexOf(this.root.activeElement as HTMLButtonElement);
-      const j = i + step;
-      if (j < 0 || j >= CELLS || (Math.abs(step) === 1 && Math.floor(i / N) !== Math.floor(j / N))) return;
-      cells[i].tabIndex = -1;
-      cells[j].tabIndex = 0;
-      cells[j].focus();
-    });
   }
 
   private sync() {
