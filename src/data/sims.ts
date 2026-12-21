@@ -360,6 +360,34 @@ export const sims: SimInfo[] = [
       'Draw your own picture and see whether the neuron fires.',
     ],
   },
+  {
+    slug: 'letter-net',
+    title: 'The letter reader',
+    blurb: 'Draw a letter and look inside a small network that learned to read, next to a machine that only compares.',
+    lessons: ['3.5'],
+    chapter: 'networks',
+    status: 'ready',
+    params: ['preset', 'letter', 'seed', 'dx', 'dy', 'turn', 'size', 'lost'],
+    youCan: [
+      'Draw a letter and see what 24 hidden neurons make of it.',
+      'Move, turn or shrink the drawing until one of the two machines gives up.',
+      'Destroy neurons and compare how the two machines lose their ability to read.',
+    ],
+  },
+  {
+    slug: 'pandemonium',
+    title: 'Pandemonium',
+    blurb: 'A crowd of demons reads a letter: some count lines and corners, others shout, and the loudest wins.',
+    lessons: ['3.5'],
+    chapter: 'networks',
+    status: 'ready',
+    params: ['preset', 'lines', 'context'],
+    youCan: [
+      'Build a figure line by line and hear which letter demon shouts loudest.',
+      'Find figures that fool the demons, because all the numbers are right.',
+      'Put an unclear letter in front of a word and watch the word decide.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

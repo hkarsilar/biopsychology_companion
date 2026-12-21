@@ -164,6 +164,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.2'],
   },
   {
+    id: 'distributed-code',
+    term: 'Distributed code',
+    definition: 'A way to store things as patterns across many neurons, in which every neuron takes part in many patterns. The opposite is a local code, with one cell for one thing.',
+    lessons: ['3.5'],
+  },
+  {
     id: 'electrostatic-pressure',
     term: 'electrostatic pressure',
     definition:
@@ -231,6 +237,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'The formula for the resting potential when several ions can cross at once. Each ion counts in proportion to its permeability and concentrations. Also called the Goldman–Hodgkin–Katz (GHK) equation.',
     lessons: ['2.2'],
+  },
+  {
+    id: 'graceful-degradation',
+    term: 'Graceful degradation',
+    definition: 'When a system loses parts of itself, it gets slightly worse at everything instead of failing completely at something. Typical of networks that share information across many cells.',
+    lessons: ['3.5'],
   },
   {
     id: 'hidden-layer',
