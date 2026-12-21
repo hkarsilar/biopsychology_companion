@@ -189,6 +189,37 @@ export const sims: SimInfo[] = [
       'Release gliders, build oscillators and rewrite the laws of the Game of Life.',
     ],
   },
+  {
+    slug: 'coat-patterns',
+    title: 'Coat pattern lab',
+    blurb: 'Leopard spots, zebra stripes and a fish that grows new stripes, all from skin cells that only know their neighbours.',
+    lessons: ['1.4'],
+    chapter: 'foundations',
+    status: 'ready',
+    params: ['preset', 'surface', 'k', 'near', 'far', 'stripes', 'coat'],
+    youCan: [
+      'Turn one slider and move from plain fur to stripes to spots.',
+      'Point at the skin and see what a single cell feels from near and from far.',
+      'Wipe a hole in a finished pattern and watch it heal.',
+      'Grow a fish and watch new stripes squeeze in between the old ones.',
+      'Compare the body and the tail of a big cat.',
+    ],
+  },
+  {
+    slug: 'ocular-dominance',
+    title: 'Ocular dominance lab',
+    blurb: 'Cover one eye of a growing kitten and watch the other eye take over its visual cortex, but only at the right age.',
+    lessons: ['1.4'],
+    chapter: 'foundations',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Watch the connections of two eyes sort themselves into stripes.',
+      'Cover one eye early or late and compare the damage.',
+      'Swap the patch to the other eye while the critical period is open.',
+      'Give the kitten a squint and see what happens to cells that listen to both eyes.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

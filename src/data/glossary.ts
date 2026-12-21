@@ -35,6 +35,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.3'],
   },
   {
+    id: 'amblyopia',
+    term: 'amblyopia',
+    definition: 'Poor vision in one eye that comes from the brain, not from the eye, usually because the eyes did not get equal or matching input in childhood. Also called a lazy eye.',
+    roots: 'Greek amblys, dull + ops, eye.',
+    lessons: ['1.4'],
+  },
+  {
     id: 'antagonist',
     term: 'antagonist',
     definition:
@@ -109,6 +116,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'How fast an action potential travels along an axon, from under 1 m/s in thin bare axons to over 100 m/s in thick myelinated ones.',
     lessons: ['2.4'],
+  },
+  {
+    id: 'critical-period',
+    term: 'critical period',
+    definition: 'A stretch of early life in which experience can easily and lastingly change certain connections in the brain.',
+    lessons: ['1.4'],
   },
   {
     id: 'dendrite',
@@ -264,6 +277,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.4', '2.6'],
   },
   {
+    id: 'long-range-inhibition',
+    term: 'long-range inhibition',
+    definition: 'When active cells hold back cells at some distance, while helping the ones close by. Together, the two make regular spots and stripes.',
+    lessons: ['1.4'],
+  },
+  {
     id: 'mach-bands',
     term: 'Mach bands',
     definition:
@@ -352,6 +371,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.4'],
   },
   {
+    id: 'ocular-dominance',
+    term: 'ocular dominance',
+    definition: 'The preference of a cell in the visual cortex for signals from one eye. Cells with the same preference form stripes or columns.',
+    roots: 'Latin oculus, eye.',
+    lessons: ['1.4'],
+  },
+  {
     id: 'oligodendrocyte',
     term: 'oligodendrocyte',
     definition: 'A glial cell of the brain and spinal cord that makes myelin. One oligodendrocyte wraps segments of many different axons.',
@@ -384,6 +410,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'On the sending side of a synapse.',
     roots: 'pre- (before) + synapse',
     lessons: ['2.5'],
+  },
+  {
+    id: 'primary-visual-cortex',
+    term: 'primary visual cortex',
+    definition: 'The first part of the cortex to receive signals from the eyes, at the back of the occipital lobe. Also called V1 or striate cortex.',
+    lessons: ['1.4'],
   },
   {
     id: 'receptive-field',

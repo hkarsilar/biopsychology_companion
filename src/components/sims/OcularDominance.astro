@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'ocular-dominance-sim', preset = 'normal', present = false } = Astro.props;
+---
+
+<nc-ocular-dominance id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/ocular-dominance/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-ocular-dominance>
+
+<script>
+  import '../../sims/ocular-dominance/element';
+</script>

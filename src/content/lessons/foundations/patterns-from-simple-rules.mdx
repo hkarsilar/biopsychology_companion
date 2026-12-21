@@ -1,0 +1,231 @@
+---
+title: Patterns from simple rules
+number: '1.4'
+chapter: foundations
+slug: patterns-from-simple-rules
+summary: One rule, help your neighbours and hold back the ones further away, makes leopard spots, zebra stripes and the stripes in your visual cortex.
+objectives: [2, 4]
+minutes: 35
+sims: [coat-patterns, ocular-dominance]
+readings:
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Greater than the Sum of its Parts”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-21
+---
+
+import CoatPatterns from '../../../components/sims/CoatPatterns.astro';
+import OcularDominance from '../../../components/sims/OcularDominance.astro';
+
+<Hook title="Why does a leopard have a striped tail?">
+Look closely at a leopard or a cheetah. The body has spots, but near the end of the tail the spots turn into bands. Did evolution write two instructions, one for bodies and one for tails? Alan Turing, who had just helped to invent the computer, proposed a much simpler answer in 1952. It turns out that the same idea helps to explain the stripes on a fish, the ridges of your fingerprints and a striped map in the visual part of your brain.
+</Hook>
+
+## One rule, two distances
+
+In lesson 1.3, each cell only looked at the cells right next to it. Now give it a slightly wider view. Each skin cell can make pigment or not, and it decides by looking at two zones:
+
+- **Near:** pigmented cells close by *help*. They encourage the cell to make pigment too.
+- **Far:** pigmented cells in the ring beyond that *hold it back*.
+
+The cell adds up the help, subtracts the inhibition, and makes pigment if the total is above zero. That is the whole rule. It has a technical name: short-range activation with <Term id="long-range-inhibition">long-range inhibition</Term>.
+
+<Predict
+  question="All skin cells follow this same rule, starting from pigment sprinkled at random. What will a finished skin look like?"
+  options={['Random freckles, because the start was random.', 'One even colour, because all cells follow the same rule.', 'Regular spots or stripes, evenly spaced.']}
+  answer={2}
+  explain="Where pigment happens to be a bit denser, it helps itself and grows. But it also suppresses the ring around it, so the next patch can only start some distance away. The result is evenly spaced spots or stripes, whatever the random start was."
+  sim="coat-patterns-sim"
+/>
+
+## Try it: paint a coat
+
+Press **Play** and watch random pigment turn into a pattern. Then move the first slider, the strength of the far inhibition. Point at the skin to see both zones of one cell and the sum it makes.
+
+<CoatPatterns id="coat-patterns-sim" preset="random" />
+
+<Notice>
+
+1. **The pattern is not in the rule.** The rule never mentions spots or stripes. It only mentions near and far.
+2. **One number changes the animal.** Turn inhibition up: small spots, further apart. Turn it down: stripes, then dark skin with light holes, then one plain colour.
+3. **The spacing is set by distance.** The start is random, but the distance between spots is not. It follows from how far help and inhibition reach.
+4. **Inhibition makes the pattern.** Without it, help spreads everywhere and the skin becomes plain. Structure needs something that says no.
+
+</Notice>
+
+<TryIt sim="coat-patterns-sim" preset="leopard" title="1. The big cat's tail">
+Every cell of this cat follows one rule. On the wide body there is room for spots. On the thin tail a spot reaches all the way round, so it becomes a band. One rule is enough for both.
+</TryIt>
+
+<TryIt sim="coat-patterns-sim" preset="zebra" title="2. From spots to stripes">
+Weaker inhibition, reaching further sideways than up and down. Then switch to *Equal reach*: the stripes stay, but lose their direction.
+</TryIt>
+
+<TryIt sim="coat-patterns-sim" preset="giraffe" title="3. Dark skin with light gaps">
+Turn inhibition down even more, until pigment almost wins everywhere.
+</TryIt>
+
+<TryIt sim="coat-patterns-sim" preset="heal" title="4. A wound that heals itself">
+A hole was wiped in a finished pattern. The new stripes join up with the old ones, although nobody stored what was there before.
+</TryIt>
+
+<TryIt sim="coat-patterns-sim" preset="grow" title="5. A growing fish">
+Predict first. When the fish becomes three times as long, will its stripes become three times as wide?
+</TryIt>
+
+The last two experiments have been done with real fish. As a young marine angelfish grows, its stripes do not stretch: new stripes appear between the old ones, and the spacing stays the same. And when researchers removed stripes from zebrafish, new stripes grew back in a slightly different arrangement. A painted picture cannot do that. A pattern that is constantly being made by its cells can.
+
+## From skin to brain
+
+Now for the reason why this lesson belongs in a biopsychology course. Information from your two eyes arrives in the <Term id="primary-visual-cortex">primary visual cortex</Term>, at the back of the brain. If you could colour every cell there by the eye it listens to most, you would see this: stripes. They are called <Term id="ocular-dominance">ocular dominance</Term> stripes, and in people they are about a millimetre wide.
+
+Early in life, connections from both eyes overlap. Then they start to compete, and the rule has a familiar shape. Neighbouring cells tend to end up with the same eye, because the signals of neighbouring points in one eye resemble each other and support each other. Over longer distances, space is limited, and what one eye wins the other loses. Near: help. Far: hold back. The result: stripes.
+
+<Predict
+  question="A kitten's left eye is covered during its second month of life. The eye itself stays healthy. After the cover comes off, what happens in the visual cortex?"
+  options={[
+    'Nothing special. As soon as the eye is open, everything is normal again.',
+    'The covered eye gets extra space, to catch up.',
+    'The other eye has taken over most of the cortex, and it stays that way.',
+  ]}
+  answer={2}
+  explain="The covered eye lost the competition, so its connections shrank and those of the open eye spread. After the critical period the borders hardly move any more. The kitten sees very poorly with an eye that is itself fine."
+  sim="ocular-dominance-sim"
+/>
+
+## Try it: two eyes, one cortex
+
+The picture shows a patch of visual cortex from above, in a kitten between weeks 2 and 20. The green hill on the timeline shows the <Term id="critical-period">critical period</Term>: the time when connections change easily. Press **Play**, and cover or open the eyes with the buttons.
+
+<OcularDominance id="ocular-dominance-sim" preset="normal" />
+
+<TryIt sim="ocular-dominance-sim" preset="early" title="6. An eye covered early">
+Four weeks of darkness in one eye, then twelve weeks of light. Compare the bars with the dashed line of a normal kitten.
+</TryIt>
+
+<TryIt sim="ocular-dominance-sim" preset="late" title="7. An eye covered late">
+A longer period of darkness, but after the critical period.
+</TryIt>
+
+<TryIt sim="ocular-dominance-sim" preset="swap" title="8. Swap the patch in time">
+If the patch moves to the other eye early enough, the damage can be undone.
+</TryIt>
+
+<TryIt sim="ocular-dominance-sim" preset="squint" title="9. Eyes that never agree">
+Both eyes work, but they never see the same thing at the same time. Look at the middle bars.
+</TryIt>
+
+Now cover *both* eyes for a few weeks yourself, starting at week 4. Losing all light sounds worse than losing half of it. For the borders between the eyes it is not: neither eye has an advantage, so neither loses its territory. What matters is competition, not just use.
+
+David Hubel and Torsten Wiesel did these experiments with real kittens in the 1960s, and shared a Nobel Prize in 1981. Their results changed medicine. Children born with a cloudy lens (a cataract) in one eye are now operated on in the first months of life, because the visual cortex will not wait. And when one eye of a child is falling behind (<Term id="amblyopia">amblyopia</Term>, or a "lazy eye"), a doctor may cover the *better* eye for part of the day, to give the weaker one a chance in the competition. You have just seen in experiment 8 why that is done early.
+
+## The same rule, again and again
+
+Help nearby, hold back further away. Once you know this pattern, you will meet it all over the course:
+
+- **In the retina and other senses,** cells inhibit their neighbours, which sharpens edges. That is <Term id="lateral-inhibition">lateral inhibition</Term>, the topic of lesson 6.4.
+- **In the cortex,** cells with a similar job sit together and compete with other groups.
+- **On your fingertips,** the ridges of your fingerprints spread out in waves before birth, from molecules that activate and inhibit ridge growth.
+
+None of these patterns needs a master plan. That does not make genes unimportant: they set the strength and the reach of help and inhibition. But a gene for "a short reach of inhibition" is a very different thing from a blueprint that says where each spot must go.
+
+<UnderTheHood title="Under the hood: Turing's chemistry and this lab's shortcut">
+
+Turing imagined two chemicals. An *activator* makes more of itself and also makes an *inhibitor*. The inhibitor spreads faster, so it blocks the activator at a distance. With *u* for the activator and *v* for the inhibitor:
+
+<Math display label="A reaction-diffusion system" tex="\frac{\partial u}{\partial t} = f(u, v) + D_u \nabla^2 u \qquad \frac{\partial v}{\partial t} = g(u, v) + D_v \nabla^2 v \qquad D_v \gg D_u" />
+
+The lab uses a shortcut that keeps the logic and drops the chemistry. For each cell, take the average pigment in the near disc and in the far ring:
+
+<Math display label="The rule for one cell" tex="\text{total} = \overline{u}_{\text{near}} - k \, \overline{u}_{\text{far}}" />
+
+If the total is above zero, the cell drifts towards full pigment; below zero, towards none. The slider sets *k*.
+
+The cortex lab uses the same sum, with a value from −1 (left eye) to +1 (right eye) instead of pigment, multiplied by how easily connections change at that age. When one eye is covered, the other gains an advantage that grows during the critical period and does not disappear by itself.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **Similar patterns do not prove the same cause.** The rule can make a zebra's stripes, but showing how zebras really do it takes experiments. The evidence is strong for some fish, for hair follicles and for fingerprints.
+- **It is not always chemicals.** In zebrafish, black and yellow pigment cells influence each other mostly by touching with long, thin extensions. The logic is Turing's; the messengers are cells.
+- **The stripes in the cortex are not made by vision alone.** In cats, ferrets and monkeys, they begin to form before the eyes have seen much, guided by molecules and by spontaneous activity. Experience then keeps, sharpens or shifts them. The lab lets both happen in one go.
+- **Not every animal has them.** Mice have no ocular dominance stripes, and even among squirrel monkeys some individuals hardly show any, yet they see well. What the stripes are *for* is still debated.
+- **Critical periods do not slam shut.** They fade, and adults can still improve with training. But the easy, large changes belong to early life.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Which rule produces regular spots or stripes from a random start?',
+      options: [
+        'Pigment cells help near neighbours and inhibit cells further away.',
+        'Pigment cells inhibit near neighbours and help nobody.',
+        'Each cell decides on its own, with a fixed chance.',
+      ],
+      answer: 0,
+      explain: 'Help makes small clusters grow. Inhibition around each cluster sets the distance to the next one.',
+      objective: 2,
+    },
+    {
+      q: 'In the lab, you turn the far inhibition almost off. What happens to the skin?',
+      options: ['It gets many tiny spots.', 'It becomes one plain dark colour.', 'It stays random.'],
+      answer: 1,
+      explain: 'Without inhibition nothing stops the help between neighbours, so pigment spreads everywhere. Inhibition creates the structure.',
+      objective: 2,
+    },
+    {
+      q: 'A striped fish grows to twice its length. Its cells follow this rule. What do you expect?',
+      options: ['The same number of stripes, twice as wide.', 'About twice as many stripes, equally wide.', 'The stripes disappear.'],
+      answer: 1,
+      explain: 'The spacing depends on how far help and inhibition reach, not on the size of the fish. When there is room, new stripes appear.',
+      objective: 2,
+    },
+    {
+      q: 'Why does covering one eye early in life do more damage to its cortical territory than covering both eyes?',
+      options: [
+        'Because one covered eye becomes blind by itself.',
+        'Because the eyes compete: with one covered, the other has an advantage and takes over.',
+        'Because covering both eyes keeps the critical period from starting.',
+      ],
+      answer: 1,
+      explain: 'Territory is lost to a competitor. If neither eye is active, neither has an advantage.',
+      objective: 4,
+    },
+    {
+      q: 'A four-year-old has a lazy eye. Why might a doctor cover the better eye for a few hours a day?',
+      options: [
+        'To let the better eye rest.',
+        'To give the connections of the weaker eye an advantage while the visual cortex can still change.',
+        'To make the lens of the weaker eye clearer.',
+      ],
+      answer: 1,
+      explain: 'The problem is in the cortex, not in the eye. Covering the stronger eye shifts the competition, and that works best early.',
+      objective: 4,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="What does it mean that one eye 'takes over' cortex?">
+The nerve fibres that bring in signals from the open eye grow more branches and make more synapses, while those of the covered eye lose branches. Cells that used to respond to both eyes now respond only to the open one.
+</Faq>
+
+<Faq q="Can I see my own ocular dominance stripes?">
+Not by looking inwards. They have been photographed in people with very detailed brain scans, and they show up in brain tissue of people who had lost one eye.
+</Faq>
+
+<Faq q="Is adult amblyopia untreatable?">
+Not entirely. Adults can improve with training that makes both eyes work together. But the effects are smaller and slower than in young children.
+</Faq>
+
+<Faq q="Was Turing right about leopards?">
+He gave a mechanism that could work. For leopards nobody has shown the exact molecules yet. In domestic cats, researchers found that the pattern is laid down in the skin before birth, with at least one inhibitor molecule involved, which fits the idea well.
+</Faq>
