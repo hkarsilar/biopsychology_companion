@@ -277,6 +277,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.4', '2.6'],
   },
   {
+    id: 'level-of-analysis',
+    term: 'level of analysis',
+    definition: 'The scale at which something is described and explained, for example molecule, neuron, circuit, brain, person or society. One event can be described correctly at several levels.',
+    lessons: ['1.2'],
+  },
+  {
     id: 'long-range-inhibition',
     term: 'long-range inhibition',
     definition: 'When active cells hold back cells at some distance, while helping the ones close by. Together, the two make regular spots and stripes.',
@@ -422,6 +428,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'receptive field',
     definition: 'The region of the sensory surface (for example, a patch of retina) where a stimulus changes a neuron’s firing.',
     lessons: ['6.4'],
+  },
+  {
+    id: 'reductionism',
+    term: 'reductionism',
+    definition: 'The strategy of explaining a whole by its parts, such as explaining an action potential by the ion channels in the membrane.',
+    roots: 'Latin reducere, to lead back',
+    lessons: ['1.2'],
   },
   {
     id: 'refractory-period',

@@ -220,6 +220,36 @@ export const sims: SimInfo[] = [
       'Give the kitten a squint and see what happens to cells that listen to both eyes.',
     ],
   },
+  {
+    slug: 'level-zoom',
+    title: 'Zoom through the levels',
+    blurb: 'One wave to a friend, seen at eight levels: from a whole society down to a single molecule, and back.',
+    lessons: ['1.2'],
+    chapter: 'foundations',
+    status: 'ready',
+    params: ['preset', 'level', 'ripple'],
+    youCan: [
+      'Zoom from a town to an ion channel without a cut.',
+      'Read what each level adds that its parts do not have.',
+      'Follow a cup of coffee from the molecule up to society.',
+      'Follow a new law from society down to the synapse.',
+    ],
+  },
+  {
+    slug: 'flocking',
+    title: 'Flocking lab',
+    blurb: 'Two hundred birds follow three habits and nobody leads. Take a habit away, or release a hawk, and see what happens to the flock.',
+    lessons: ['1.2'],
+    chapter: 'foundations',
+    status: 'ready',
+    params: ['preset', 'sight', 'separate', 'align', 'cohere', 'view'],
+    youCan: [
+      'Switch off one habit at a time and see which one makes the flock.',
+      'Follow one bird and see how little it knows.',
+      'Switch your view from the birds to the flock as a whole.',
+      'Steer a hawk through the flock with your pointer.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

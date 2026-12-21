@@ -1,0 +1,256 @@
+---
+title: Levels and emergence
+number: '1.2'
+chapter: foundations
+slug: levels-and-emergence
+summary: The same moment can be described as a friendship, a spike or a molecule. How the levels fit together, and how new things appear on the way up.
+objectives: [2]
+minutes: 30
+sims: [level-zoom, flocking]
+readings:
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Greater than the Sum of its Parts”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Introduction to biological psychology”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-21
+---
+
+import LevelZoom from '../../../components/sims/LevelZoom.astro';
+import Flocking from '../../../components/sims/Flocking.astro';
+
+<Hook title="Where in the brain is the memory of your first day at school?">
+No single neuron in your head has ever been to school. A neuron cannot remember a teacher, and it does not know what a school is. It only receives signals and passes them on. Yet you, who are made of such cells, remember. So where does the remembering come from?
+</Hook>
+
+## One moment, eight stories
+
+You are crossing a square. You see a friend and you wave. What just happened?
+
+A psychologist would say that you recognised a face. A physiologist would say that motor neurons made the muscles of your shoulder contract. A chemist would say that glutamate opened millions of tiny channels. They are all describing the same second, at a different <Term id="level-of-analysis">level of analysis</Term>, and they are all right.
+
+Start at yourself and zoom in, or zoom out. Click a level to travel there, or click the dashed ring in the picture to enter it.
+
+<LevelZoom id="level-zoom-sim" preset="start" />
+
+<Notice>
+
+1. **Every level is made of the one below it.** A circuit is made of neurons, a neuron is full of synapses, a synapse is full of molecules. Nothing is added on the way up except arrangement.
+2. **Every level has its own words.** "Friendship" means nothing to a molecule. "Ion channel" does not help you to understand a party.
+3. **Every level has something new.** Read the line *New at this level*. A single neuron can fire, but it cannot compare two faces. A circuit can.
+
+</Notice>
+
+<TryIt sim="level-zoom-sim" preset="dive" title="1. All the way down">
+Travel from a city to a single molecule. Each step makes the picture roughly ten to a thousand times smaller. In total you shrink a trillion times.
+</TryIt>
+
+<TryIt sim="level-zoom-sim" preset="rise" title="2. And back up">
+The same journey in the other direction. At which level would you say that somebody is *greeting* a friend? At which level does that word stop making sense?
+</TryIt>
+
+## Causes travel in both directions
+
+It is tempting to think that the small things cause the big things, and never the other way round. Test that idea.
+
+<Predict
+  question="A person practises the piano for an hour every day. Is there a change in the molecules of this person's brain?"
+  options={[
+    'No. Practising is behaviour, and behaviour cannot change molecules.',
+    'Yes. What a person does changes synapses, down to the number of receptor molecules in them.',
+    'Only if the person also takes a drug.',
+  ]}
+  answer={1}
+  explain="Practice makes certain neurons fire together again and again. Synapses that are used that way get stronger, partly because the cell builds in more receptors. A decision made by a person ends up as a change in molecules."
+  sim="level-zoom-sim"
+/>
+
+<TryIt sim="level-zoom-sim" preset="coffee" title="3. From the bottom up">
+Caffeine blocks one kind of receptor. Follow what that does to synapses, to you and to the conversation at your table.
+</TryIt>
+
+<TryIt sim="level-zoom-sim" preset="piano" title="4. From the middle, both ways">
+A person decides to practise. The effects go up, to the band, and down, to the receptors.
+</TryIt>
+
+<TryIt sim="level-zoom-sim" preset="school" title="5. From the top down">
+A country changes a law. A few weeks later, there is less of a certain molecule in the brains of its teenagers.
+</TryIt>
+
+So "Is it biological or is it psychological?" is usually a bad question. Drinking coffee is both, practising is both, and so is every mental disorder that you will meet in chapter 9. A better question is: *at which level can I explain this best, and at which level can I change it?*
+
+## Try it: the whole that no part knows
+
+Now to the most surprising thing about levels. On winter evenings, thousands of starlings turn in the sky as if they were one animal. No bird is in charge. No bird even knows the shape of the flock.
+
+In the lab below, each bird has only three habits, and applies them only to the birds it can see:
+
+- **Do not bump into neighbours.**
+- **Fly in the same direction as neighbours.**
+- **Stay close to neighbours.**
+
+<Flocking id="flocking-sim" preset="flock" />
+
+<TryIt sim="flocking-sim" preset="strangers" title="6. Birds without habits">
+All three habits are off. The birds are the same, and there are just as many of them. Is this a flock?
+</TryIt>
+
+<TryIt sim="flocking-sim" preset="no-align" title="7. Take one habit away">
+The birds still seek company, but no longer copy each other's direction. Watch the first readout.
+</TryIt>
+
+<TryIt sim="flocking-sim" preset="one" title="8. What one bird knows">
+One bird and the neighbours it can see. Try to find the flock in this picture.
+</TryIt>
+
+<TryIt sim="flocking-sim" preset="whole" title="9. What the flock is">
+Same birds, one level up. The flock has a shape, a direction and a size. None of its birds has any of these.
+</TryIt>
+
+<TryIt sim="flocking-sim" preset="hawk" title="10. A hawk attacks">
+Move your pointer over the sky to steer the hawk. The flock splits and closes again. No bird has a habit called "split the flock".
+</TryIt>
+
+The word for this is <Term id="emergence">emergence</Term>. A property is **emergent** when the whole has it, the parts do not have it, and it depends on *how the parts affect each other*, not just on how many there are. If you replaced a starling by another starling, the flock would stay the same. If you took away the interactions, the flock would be gone, although every bird would still be there.
+
+You already met emergence if you did lesson 1.3 or lesson 1.4: gliders that crawl over a grid of cells that never move, and stripes made by a rule that does not mention stripes.
+
+## Emergent, or does it just add up?
+
+Not everything about a whole is emergent. The weight of a bag of marbles is simply the weights of the marbles added together. How you arrange them does not matter. Use that as a test:
+
+> **Would the property survive if you shuffled the parts, or if the parts stopped affecting each other?** If yes, it just adds up. If no, it is emergent.
+
+<Sorter
+  id="emergence-sorter"
+  mode="categories"
+  title="Emergence or not?"
+  prompt="Shuffle the parts in your mind. Is the property still there?"
+  bins={[
+    { id: 'adds', label: 'It just adds up' },
+    { id: 'emergent', label: 'It is emergent' },
+  ]}
+  items={[
+    { text: 'The weight of a bag of marbles', bin: 'adds', explain: 'Add the weights of the marbles. The order does not matter.' },
+    { text: 'A traffic jam that moves backwards while every car moves forwards', bin: 'emergent', explain: 'The jam comes from drivers reacting to the car in front. It even has its own direction, opposite to that of the cars.' },
+    { text: 'The number of neurons in a brain', bin: 'adds', explain: 'Count the parts and you are done. Connections play no role.' },
+    { text: 'The melody of a song', bin: 'emergent', explain: 'Play the same notes in another order and the melody is gone. Play it in another key, with all notes different, and it is still there.' },
+    { text: 'A Mexican wave in a stadium', bin: 'emergent', explain: 'The wave travels around the stadium, while each person only stands up and sits down when a neighbour does.' },
+    { text: 'The price of a shopping basket', bin: 'adds', explain: 'The sum of the prices, in whatever order you pack them.' },
+    { text: 'A memory stored in the connections between thousands of neurons', bin: 'emergent', explain: 'It is in the pattern of connections. The same cells, connected at random, would not hold it.' },
+    { text: 'The amount of oxygen used by all the cells in your brain', bin: 'adds', explain: 'Total use is the sum of what each cell uses. (How much each cell uses does depend on its activity.)' },
+    { text: 'A slow brain rhythm during deep sleep', bin: 'emergent', explain: 'It appears because millions of neurons fall silent and fire together. Without their connections, the rhythm would disappear into noise.' },
+    { text: 'The length of a freight train', bin: 'adds', explain: 'The lengths of the wagons added up. You may change their order.' },
+    { text: 'The path that ants use between their nest and food', bin: 'emergent', explain: 'Each ant follows the scent of others and adds its own. No ant planned the route.' },
+    { text: 'The average age of the students in a lecture hall', bin: 'adds', explain: 'Add the ages and divide by the number of students. It does not matter who sits where, or who talks to whom.' },
+  ]}
+/>
+
+## What this means for brain and mind
+
+Most neuroscientists think of the mind in this way. Seeing, remembering and wanting are things that a whole, connected, living brain does. They are not things that a single neuron does on a small scale.
+
+This has two practical consequences for the rest of this course.
+
+**Do not expect to find a little person inside.** When you read "the amygdala is afraid" or "the brain decides", ask who is doing the work in that sentence. Brains do not decide; people do, using their brains. The amygdala is a part that makes a difference when a person is afraid. In the same way, a flock turns, but no bird is a small flock.
+
+**Do not throw away a level.** <Term id="reductionism">Reductionism</Term> is the strategy of explaining a whole by its parts. It has been extremely successful: you cannot understand an action potential without sodium channels. But a complete list of the molecules in your brain would not tell anybody why you waved. For that, we need to know what the molecules do *together*, and that there was a friend.
+
+<UnderTheHood title="Under the hood: a flock in three lines">
+
+This kind of simulation goes back to 1987, when Craig Reynolds needed birds for computer animation and called them "boids". At every step, bird *i* changes its velocity by adding three small pushes, computed only from the neighbours *j* within sight:
+
+<Math display label="The change in velocity of one bird" tex="\Delta \mathbf{v}_i = s \sum_{j\,\text{very near}} (\mathbf{x}_i - \mathbf{x}_j) + a \, (\overline{\mathbf{v}}_j - \mathbf{v}_i) + c \, (\overline{\mathbf{x}}_j - \mathbf{x}_i)" />
+
+The first term pushes away from neighbours that are too close, the second turns towards their average direction, and the third pulls towards their average position. The sliders set *s*, *a* and *c*. Speed is kept within limits, because birds cannot stop in the air.
+
+*Flying the same way* is the length of the average of all directions: 0% when the birds fly every which way and 100% when they are perfectly parallel. This number describes the flock. It cannot be calculated from one bird.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **"Emergence" describes; it does not explain.** Saying that consciousness is emergent does not tell us how it arises. For the flock we can do better: we know the habits, and we can show that they are enough.
+- **Weak and strong emergence.** The flock is *weakly* emergent: surprising, but if you know the rules you can simulate it. Some philosophers think that consciousness is *strongly* emergent, which means that it could not be derived from the parts even in principle. That claim is debated.
+- **Eight levels is a choice.** Other books use five, or twelve, and levels overlap. The sizes in the lab are typical values: a synapse is closer to half a micrometre, and a human neuron can be more than a metre long because of its axon.
+- **Real starlings are a bit different.** Observations in Rome in 2008 suggest that each starling keeps track of about seven nearest neighbours, however far away they are, rather than of all birds within a certain distance.
+- **The ripples in the zoom lab are simplified stories.** Each step has support from research, but real effects are smaller, slower and more mixed than one sentence can say. For example, how sleep changes the strength of synapses is still being studied.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Which statement about levels of analysis is correct?',
+      options: [
+        'The lowest level gives the only true explanation.',
+        'The same event can be described at several levels, and each description can be right.',
+        'Psychological and biological explanations exclude each other.',
+      ],
+      answer: 1,
+      explain: 'Recognising a friend and neurons firing are the same event, described at two levels.',
+      objective: 2,
+    },
+    {
+      q: 'What makes a property of a whole emergent?',
+      options: [
+        'The whole consists of very many parts.',
+        'Nobody has been able to explain it yet.',
+        'The parts do not have it, and it depends on how they affect each other.',
+      ],
+      answer: 2,
+      explain: 'Many parts are not enough, as the bag of marbles shows. And an emergent property can be fully understood, like the flock.',
+      objective: 2,
+    },
+    {
+      q: 'In the flocking lab, all three habits are set to zero. What is lost?',
+      options: ['Some of the birds.', 'The flock, although all the birds are still there.', 'The ability of the birds to fly.'],
+      answer: 1,
+      explain: 'The flock was never in the birds. It was in how they respond to each other.',
+      objective: 2,
+    },
+    {
+      q: 'Someone starts a course of talking therapy, and months later a brain scan shows changed activity. What does this show?',
+      options: [
+        'That the problem was biological all along and not psychological.',
+        'That something done at the level of the person can change the level of the brain.',
+        'That the therapy must have included medication.',
+      ],
+      answer: 1,
+      explain: 'Causes also travel downwards. Everything that changes a person changes the brain in some way, so a change in the brain does not make a problem less psychological.',
+      objective: 2,
+    },
+    {
+      q: 'Which sentence makes the mistake of giving a part a property of the whole?',
+      options: [
+        '“This neuron remembers your grandmother’s birthday.”',
+        '“This neuron fires when an edge appears in its receptive field.”',
+        '“People with damage to this area have trouble forming new memories.”',
+      ],
+      answer: 0,
+      explain: 'Remembering a birthday is something a person does. A neuron may take part in it, by firing at the right time.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="If the mind is emergent, is it real?">
+Yes. A flock is real: you can photograph it, measure its speed and predict where it goes. Being made of something else does not make a thing less real. A melody is not an illusion because it is made of notes.
+</Faq>
+
+<Faq q="Could a computer that copies all the interactions have a mind?">
+Nobody knows. If the pattern of interactions is all that matters, then perhaps yes. If something about living cells matters as well, then no. It is a good question to argue about, and chapter 3 gives you some of the tools.
+</Faq>
+
+<Faq q="Isn't everything physics in the end?">
+Everything is made of physical stuff, and nothing at a higher level breaks the laws of physics. But an explanation has to answer a question. "Why did the chess player sacrifice the queen?" has a good answer, and it does not mention atoms.
+</Faq>
+
+<Faq q="Which level does biopsychology belong to?">
+It lives between them. Biopsychologists connect behaviour and experience to brains, circuits, cells and molecules. That is why this course has chapters about channels as well as chapters about emotion.
+</Faq>
