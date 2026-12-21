@@ -131,7 +131,7 @@ const society: Scene = {
 
 // ---------- Group: a square with capybaras ----------
 const group: Scene = {
-  portal: { x: -0.42, y: 0.1, r: 0.27 },
+  portal: { x: 0.52, y: 0.09, r: 0.26 },
   draw(ctx, t, p) {
     ctx.fillStyle = p.surface;
     ctx.fillRect(-1.6, -0.02, 3.2, 1.6);
@@ -149,15 +149,20 @@ const group: Scene = {
 
 // ---------- Individual ----------
 const individual: Scene = {
-  portal: { x: 0.37, y: -0.17, r: 0.15 },
+  portal: { x: -0.15, y: -0.105, r: 0.115 },
   draw(ctx, t, p) {
     ctx.fillStyle = p.surface;
     ctx.fillRect(-1.6, 0.4, 3.2, 1.2);
-    capybara(ctx, -0.05, 0.47, 1.25, true, wave(t, 0.8, 2.8));
+    capybara(ctx, 0.05, 0.47, 1.25, false, wave(t, 0.8, 2.8));
     // The brain, seen through the head
     ctx.fillStyle = withAlpha('#f3c6bd', 0.95);
     ctx.beginPath();
-    ctx.ellipse(0.37, -0.17, 0.115, 0.075, 0.12, 0, TAU);
+    ctx.ellipse(-0.15, -0.115, 0.09, 0.055, 0.05, 0, TAU);
+    ctx.fill();
+    // The eye again, in front of the brain
+    ctx.fillStyle = '#2a1c14';
+    ctx.beginPath();
+    ctx.arc(-0.17, -0.083, 0.024, 0, TAU);
     ctx.fill();
   },
 };

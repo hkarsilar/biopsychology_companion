@@ -38,7 +38,7 @@ const TICKS: [number, string][] = [
   [0, '1 s'],
   [3.556, '1 hour'],
   [7.5, '1 year'],
-  [13.5, '1 million years'],
+  [13.5, '1M years'],
 ];
 const RIB = [-3.7, 15];
 const rib = (log: number) => `${(((log - RIB[0]) / (RIB[1] - RIB[0])) * 100).toFixed(1)}%`;
