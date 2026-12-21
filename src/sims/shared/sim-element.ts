@@ -138,8 +138,16 @@ export abstract class SimElement extends HTMLElement {
     else this.play();
   }
 
-  /** Update play/pause buttons. */
-  protected onPlayState(): void {}
+  /** Update the play/pause button, if there is one. */
+  protected onPlayState(): void {
+    const b = this.root.querySelector('.play');
+    if (!b) return;
+    b.setAttribute('aria-label', this.playing ? 'Pause' : 'Play');
+    const icon = b.querySelector('span[aria-hidden]');
+    const label = b.querySelector('.lbl');
+    if (icon) icon.textContent = this.playing ? '❚❚' : '▶';
+    if (label) label.textContent = this.playing ? 'Pause' : 'Play';
+  }
 
   private syncLoop(): void {
     const shouldRun = this.playing && this.visible && !document.hidden;
@@ -259,6 +267,103 @@ export abstract class SimElement extends HTMLElement {
     const tpl = document.createElement('template');
     tpl.innerHTML = markup;
     this.root.append(tpl.content);
+  }
+
+  /** Add a listener to an element inside the shadow root. */
+  protected on(sel: string, ev: string, fn: (e: Event) => void): void {
+    this.$(sel).addEventListener(ev, fn);
+  }
+
+  /** Listen to a range input and hand its number to `fn`. */
+  protected onRange(cls: string, fn: (v: number) => void): void {
+    this.on(`.${cls}`, 'input', (e) => fn(Number((e.target as HTMLInputElement).value)));
+  }
+
+  /** Listen to a group of radio buttons made with kit.seg(). */
+  protected onRadio(name: string, fn: (value: string) => void): void {
+    this.root.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach((r) =>
+      r.addEventListener('change', () => {
+        if (r.checked) fn(r.value);
+      }),
+    );
+  }
+
+  /** Check one radio button of a group without firing a change event. */
+  protected setRadio(name: string, value: string): void {
+    this.root.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach((r) => (r.checked = r.value === value));
+  }
+
+  /** Set a range input and its output text together. */
+  protected setRange(cls: string, value: number, text: string): void {
+    (this.$(`.${cls}`) as HTMLInputElement).value = String(value);
+    this.$(`.o-${cls}`).textContent = text;
+  }
+
+  protected setChecked(cls: string, value: boolean): void {
+    (this.$(`.${cls}`) as HTMLInputElement).checked = value;
+  }
+
+  /** Set text only when it changed, so screen readers and layout are left alone. */
+  protected text(sel: string, value: string): void {
+    const el = this.$(sel);
+    if (el.textContent !== value) el.textContent = value;
+  }
+
+  /**
+   * Wire the play, step and reset buttons and the keys that go with them.
+   * `keys` maps single letters to extra actions, e.g. { f: () => this.fire() }.
+   */
+  protected wireTransport(keys: Record<string, () => void> = {}): void {
+    const has = (sel: string) => this.root.querySelector(sel) !== null;
+    const step = () => {
+      this.pause();
+      this.stepOnce();
+      this.render();
+    };
+    const reset = () => {
+      this.reset();
+      this.render();
+    };
+    if (has('.play')) this.on('.play', 'click', () => this.toggle());
+    if (has('.step')) this.on('.step', 'click', step);
+    if (has('.reset')) this.on('.reset', 'click', reset);
+    this.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const target = e.composedPath()[0] as HTMLElement;
+      const tag = target?.tagName;
+      const typing = tag === 'SELECT' || tag === 'TEXTAREA' || (tag === 'INPUT' && /^(text|number|search)$/.test((target as HTMLInputElement).type));
+      if (typing) return;
+      const key = e.key.toLowerCase();
+      if (key === ' ' && has('.play') && tag !== 'BUTTON' && tag !== 'INPUT' && target?.getAttribute('role') !== 'button') {
+        e.preventDefault();
+        this.toggle();
+      } else if (key === 's' && has('.step')) step();
+      else if (key === 'r' && has('.reset')) reset();
+      else if (keys[key]) keys[key]();
+    });
+    if (!this.hasAttribute('tabindex')) this.tabIndex = -1;
+  }
+
+  /** Copy a link to this simulation's lab page with the given settings. */
+  protected async copyLinkWith(params: Record<string, string | number | boolean | null | undefined>): Promise<void> {
+    const u = new URL(this.getAttribute('lab-href') ?? location.pathname, location.href);
+    u.search = '';
+    for (const [k, v] of Object.entries(params)) if (v !== null && v !== undefined && v !== false && v !== '') u.searchParams.set(k, String(v === true ? 1 : v));
+    const btn = this.$('.link');
+    try {
+      await navigator.clipboard.writeText(u.toString());
+      btn.textContent = 'Link copied';
+    } catch {
+      prompt('Copy this link:', u.toString());
+    }
+    setTimeout(() => (btn.textContent = 'Copy link'), 2000);
+  }
+
+  /** A number from an attribute, clamped, or the fallback. */
+  protected numAttr(name: string, lo: number, hi: number, fallback: number): number {
+    const raw = this.getAttribute(name);
+    const v = Number(raw);
+    return raw !== null && raw !== '' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
   }
 
   protected $(sel: string): HTMLElement {

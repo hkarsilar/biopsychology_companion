@@ -78,6 +78,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'cellular-automaton',
+    term: 'cellular automaton',
+    definition: 'A set of cells that all follow the same simple rule: at every step, each cell looks at its neighbours and decides its next state. The plural is cellular automata.',
+    roots: 'Greek automatos, acting by itself.',
+    lessons: ['1.3'],
+  },
+  {
     id: 'central-nervous-system',
     term: 'central nervous system (CNS)',
     definition: 'The brain and the spinal cord: the parts of the nervous system enclosed by the skull and the spine.',
@@ -126,6 +133,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.2', '2.3'],
   },
   {
+    id: 'deterministic',
+    term: 'deterministic',
+    definition: 'Fully fixed by the rules and the starting state, with no chance involved. A deterministic system can still be impossible to predict in practice.',
+    lessons: ['1.3'],
+  },
+  {
     id: 'diffusion',
     term: 'diffusion',
     definition: 'The spreading of particles from where they are crowded to where they are scarce, driven by their random jiggling.',
@@ -137,6 +150,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'The pull between opposite charges and the push between like charges. A negative inside attracts positive ions and repels negative ones.',
     lessons: ['2.2'],
+  },
+  {
+    id: 'emergence',
+    term: 'emergence',
+    definition: 'When a whole shows patterns or abilities that none of its parts has alone, because of how the parts interact.',
+    roots: 'Latin emergere, to rise up out of.',
+    lessons: ['1.2', '1.3', '1.4'],
   },
   {
     id: 'epsp',
@@ -167,6 +187,12 @@ export const glossary: GlossaryEntry[] = [
       'The non-neuronal cells of the nervous system. They make myelin, look after the fluid around neurons, defend against infection and help synapses work. There are roughly as many glia as neurons.',
     roots: 'Greek glia, glue: they were once thought to simply hold neurons together.',
     lessons: ['2.1'],
+  },
+  {
+    id: 'glider',
+    term: 'glider',
+    definition: 'A pattern of five living cells in the Game of Life that rebuilds itself one cell further along a diagonal every four steps, so it appears to move.',
+    lessons: ['1.3'],
   },
   {
     id: 'goldman-equation',
@@ -289,6 +315,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'Layers of fatty membrane wrapped around an axon by glial cells. It insulates the axon so that action potentials travel much faster.',
     lessons: ['2.1', '2.4'],
+  },
+  {
+    id: 'neighbourhood',
+    term: 'neighbourhood',
+    definition: 'The cells that one cell can “see” when it decides its next state. In a one-dimensional cellular automaton that is usually its left neighbour, itself and its right neighbour.',
+    lessons: ['1.3'],
   },
   {
     id: 'nernst-equation',

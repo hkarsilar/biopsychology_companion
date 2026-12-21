@@ -173,6 +173,22 @@ export const sims: SimInfo[] = [
     chapter: 'touch',
     status: 'coming',
   },
+  {
+    slug: 'cellular-automaton',
+    title: 'Cellular automaton lab',
+    blurb: 'Give a row of cells one tiny rule and watch triangles, traffic jams or chaos appear. Then switch to the Game of Life.',
+    lessons: ['1.3'],
+    chapter: 'foundations',
+    status: 'ready',
+    params: ['preset', 'mode', 'rule', 'start', 'density', 'width', 'twin', 'law', 'pattern', 'speed'],
+    youCan: [
+      'Point at any cell and see exactly why it is on or off.',
+      'Flip one of the eight rule cards and watch the whole picture change.',
+      'Browse all 256 rules and find the few that stay interesting.',
+      'Change one single cell and see how far the difference spreads.',
+      'Release gliders, build oscillators and rewrite the laws of the Game of Life.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

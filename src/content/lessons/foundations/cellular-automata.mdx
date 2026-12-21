@@ -1,0 +1,231 @@
+---
+title: Cellular automata
+number: '1.3'
+chapter: foundations
+slug: cellular-automata
+summary: Rows of cells that follow one tiny rule. A hands-on way to see how simple parts, talking only to their neighbours, build patterns nobody designed.
+objectives: [2]
+minutes: 30
+sims: [cellular-automaton]
+readings:
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Greater than the Sum of its Parts”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-21
+---
+
+import CellularAutomaton from '../../../components/sims/CellularAutomaton.astro';
+
+<Hook title="A shell with a pattern nobody drew">
+The textile cone snail builds its shell one thin line at a time, along the growing edge. As it grows, a pattern of nested triangles appears, line under line, as intricate as embroidery. The snail cannot see it, and has no plan of it. Pigment cells along the edge simply switch on or off, influenced by the cells right next to them. How can so little information make so much pattern?
+</Hook>
+
+## The recipe
+
+A <Term id="cellular-automaton">cellular automaton</Term> needs three things:
+
+1. **Cells** that can be in a few states. Here there are just two: on or off.
+2. **Neighbours.** Each cell can see only the cells next to it. That is its <Term id="neighbourhood">neighbourhood</Term>.
+3. **One rule**, the same for every cell. It says what a cell does next, given what it sees now.
+
+Then time starts. At each step, all cells look at their neighbours at the same moment, and all change together. Nobody is in charge, and no cell knows what the whole picture looks like.
+
+On a single line of cells, each cell sees three things: its left neighbour, itself and its right neighbour. Three cells that are each on or off can be arranged in 2 × 2 × 2 = 8 ways. So a rule is nothing more than eight answers: for each arrangement, on or off next?
+
+<Predict
+  question="You start with one lit cell in the middle and a rule with eight fixed answers. No chance is involved. What will the picture look like after 100 steps?"
+  options={['Always simple: a rule with eight answers can only make stripes or triangles.', 'It depends on the rule. Some pictures are simple, and some look random.', 'Always random, because so many cells are interacting.']}
+  answer={1}
+  explain="Most rules make something dull: all off, all on, stripes. But a few make pictures that look random even though nothing random went in. Try rule 30 in the lab below."
+  sim="cellular-automaton-sim"
+/>
+
+## Try it: one line of cells
+
+The top row is the start. Press **Step** to make the next row, which is drawn underneath, so time runs downwards. Then point at any cell in a lower row. The three cells that decided it light up, and so does the card with the matching answer.
+
+<CellularAutomaton id="cellular-automaton-sim" preset="step" />
+
+<Notice>
+
+1. **Every cell can be explained.** Pick any cell and you can say exactly why it is on: three parents, one card. There is no mystery anywhere in the picture.
+2. **The picture still surprises you.** Knowing all eight answers does not tell you what row 100 looks like. You have to run it.
+3. **The rule is about neighbours; the pattern is about the whole.** No card mentions triangles, yet triangles appear.
+4. **Small changes to the rule can change everything.** Click one card and compare.
+
+</Notice>
+
+## How a rule gets its number
+
+Eight answers, each on or off, can be chosen in 2<sup>8</sup> = 256 ways. So there are exactly 256 rules of this kind. To name them, line up the cards from "all three on" to "all three off", write 1 for on and 0 for off, and read the result as a binary number.
+
+For rule 30 the eight answers are 0 0 0 1 1 1 1 0, and in binary 00011110 is 16 + 8 + 4 + 2 = 30.
+
+## Four kinds of behaviour
+
+In the 1980s, Stephen Wolfram looked at all of these rules and noticed that their behaviour falls into four rough groups:
+
+- **Class 1** dies out or fills up. Wherever you start, you end with the same plain line.
+- **Class 2** settles into stripes or small repeating patterns. What happens in one place stays in that place.
+- **Class 3** looks random. Patterns never settle, and a tiny change spreads everywhere.
+- **Class 4** sits in between. Small structures travel, collide and change each other for a long time.
+
+Open the map of all 256 rules and look for yourself. Most are dull. Only a handful are class 4, and those are the ones that behave most like something alive.
+
+<TryIt sim="cellular-automaton-sim" preset="atlas" title="1. The map of all 256 rules">
+Use the filter to find the rules that stay complex. Pick one and press **Open this rule**.
+</TryIt>
+
+<TryIt sim="cellular-automaton-sim" preset="dies" title="2. A rule that forgets">
+Rule 160 loses every trace of its first row. Then compare it with the next card.
+</TryIt>
+
+<TryIt sim="cellular-automaton-sim" preset="settles" title="3. A rule that remembers">
+Rule 108 keeps local stripes and blinkers. The first row still shows, but nothing travels.
+</TryIt>
+
+<TryIt sim="cellular-automaton-sim" preset="butterfly" title="4. One cell different">
+Rule 30, twice, with one single cell changed at the start. Yellow marks the differences. Then switch to rule 108 and compare how far the difference gets.
+</TryIt>
+
+The butterfly experiment holds an important lesson. Rule 30 is completely <Term id="deterministic">deterministic</Term>: the same start always gives the same picture. But if you make the smallest error about the start, your prediction soon goes wrong. *Determined* and *predictable* are not the same thing. Keep that in mind when somebody says that if the brain follows physical laws, behaviour must be easy to predict.
+
+## Traffic jams that walk backwards
+
+Rules like these are not only pretty. Read "on" as a car and "off" as an empty piece of road, and rule 184 becomes a small traffic model: a car moves one place to the right if the place in front of it is free, and otherwise waits.
+
+<TryIt sim="cellular-automaton-sim" preset="traffic" title="5. A quiet road">
+At 35% full, the queues dissolve and every car moves at every step.
+</TryIt>
+
+<TryIt sim="cellular-automaton-sim" preset="jam" title="6. A busy road">
+At 65% full, jams stay. Watch which way the jams move, and which way the cars move.
+</TryIt>
+
+The cars only ever move right, but the jams travel left. A jam is made of cars, yet it moves in the opposite direction from every car in it, and keeps existing while its cars come and go. It is something new, at a higher level: an <Term id="emergence">emergent</Term> pattern. Lesson 1.2 looks at this idea more closely.
+
+## The Game of Life
+
+Put the cells on a grid instead of a line and give each one eight neighbours. In 1970 the mathematician John Conway chose a rule for such a grid that has fascinated people ever since:
+
+- A **dead** cell with exactly **three** living neighbours comes alive.
+- A **living** cell with **two or three** living neighbours survives.
+- Every other cell dies or stays dead, from loneliness or from overcrowding.
+
+<TryIt sim="cellular-automaton-sim" preset="still" title="7. Still lifes">
+Three shapes that never change. Point at their cells and count neighbours. Then erase one cell and press **Play**.
+</TryIt>
+
+<TryIt sim="cellular-automaton-sim" preset="oscillators" title="8. Oscillators">
+Shapes with a rhythm. The big one repeats every three steps; the small ones every two.
+</TryIt>
+
+<TryIt sim="cellular-automaton-sim" preset="glider" title="9. A glider">
+Step through four steps by hand. Which cells are born and which die, so that the shape ends up one place further?
+</TryIt>
+
+<TryIt sim="cellular-automaton-sim" preset="gun" title="10. A glider gun">
+Conway offered 50 dollars to whoever could settle whether a pattern can grow for ever. Bill Gosper's team found this one within months and won the prize.
+</TryIt>
+
+<TryIt sim="cellular-automaton-sim" preset="soup" title="11. Order from a random soup">
+Start with noise. After a few hundred steps, familiar shapes have appeared by themselves. Then change the law of this world and see what is left.
+</TryIt>
+
+Look again at the <Term id="glider">glider</Term>. We say that it moves. But no cell in this world ever moves: cells only switch on and off where they are. "The glider moves" is true, useful, and only makes sense at the level of the whole shape. Something similar is true when we say that a thought crosses your mind.
+
+## What this has to do with brains
+
+A neuron, too, is a cell that responds to the cells it is connected to, by a fairly simple rule: add up the inputs, and fire if they pass a threshold (lesson 2.6). A brain has some 86 billion of them, and none of them knows what the brain is thinking.
+
+Brains are richer than cellular automata in two ways. Neurons connect to far-away partners, not only to their neighbours. And their rules change with experience, which is called learning. Chapter 3 adds exactly those two things and builds networks that recognise pictures. The central idea stays the same: complicated behaviour does not need a complicated part, or a boss.
+
+<UnderTheHood title="Under the hood: only 88 different rules, and one computer">
+
+**Mirrors and negatives.** Swap left and right in a rule and you get its mirror image, with another number: rule 110 becomes 124. Swap on and off and you get its negative: 110 becomes 137. The picture is essentially the same. If you count such families as one, the 256 rules shrink to 88 that are really different. The **Mirror** and **Swap colours** buttons in the lab do this.
+
+**Rule 110 can compute.** Matthew Cook proved that with the right (and long enough) first row, rule 110 can carry out any calculation that any computer can. The Game of Life can too: people have built working calculators inside it out of glider guns. That also means there cannot be a general shortcut for predicting them. In general, the only way to find out what such a system does is to let it run.
+
+**Edges.** The lab joins the two ends of the line, so the last cell is a neighbour of the first. With a small number of cells, patterns meet themselves at the back after a while.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **The four classes are a rough sorting, not a law.** Wolfram grouped the rules by eye, and some rules are hard to place. The lab uses a published table of the 88 different rules.
+- **Real cells do not update in step.** In these worlds everybody changes at the same instant. Neurons do not share a clock, and that can change which patterns appear.
+- **Shells are only similar.** The pigment cells of a cone snail do influence their neighbours, but through chemistry that is graded and noisy, not through an exact table of eight answers.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'In a cellular automaton on a line, what decides whether a cell is on in the next step?',
+      options: ['The whole row above it.', 'Its own state and the states of its two neighbours.', 'Chance.'],
+      answer: 1,
+      explain: 'A cell sees only its neighbourhood: left neighbour, itself, right neighbour. The rule gives a fixed answer for each of the eight possibilities.',
+      objective: 2,
+    },
+    {
+      q: 'Why are there exactly 256 rules of this kind?',
+      options: [
+        'There are eight arrangements of three cells, and each can be answered with on or off: 2 to the power 8.',
+        'Because a computer screen has 256 columns.',
+        'There are 256 cells in a row.',
+      ],
+      answer: 0,
+      explain: 'Three cells give 2 × 2 × 2 = 8 arrangements. Choosing on or off for each gives 2 × 2 × … (eight times) = 256.',
+      objective: 2,
+    },
+    {
+      q: 'Under one rule, all cells end up off, whatever the first row was. Which class is that?',
+      options: ['Class 1', 'Class 3', 'Class 4'],
+      answer: 0,
+      explain: 'Class 1 rules lose all information about the start and end in the same plain state.',
+      objective: 2,
+    },
+    {
+      q: 'Rule 30 involves no chance, yet a tiny error in the first row ruins a long-term prediction. What does this show?',
+      options: [
+        'That rule 30 is secretly random.',
+        'That a system can be deterministic and still be unpredictable in practice.',
+        'That the simulation contains a mistake.',
+      ],
+      answer: 1,
+      explain: 'The same start always gives the same result, so it is deterministic. But small differences grow, so you would need to know the start perfectly.',
+      objective: 2,
+    },
+    {
+      q: 'Why is a traffic jam under rule 184 called emergent?',
+      options: [
+        'It is caused by one bad driver.',
+        'It is a pattern of the whole road that moves differently from any car in it, and no car’s rule mentions it.',
+        'It appears suddenly.',
+      ],
+      answer: 1,
+      explain: 'The rule for a car is only “move if the place in front is free”. The backward-moving jam exists only at the level of the whole.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is a cellular automaton a model of anything real?">
+Some are. Automata like these are used to model traffic, forest fires, the spread of diseases, the patterns on shells and waves of activity in heart muscle and brain tissue. But their main use in this course is as a way of thinking: they are the simplest system in which you can watch emergence happen and check every step.
+</Faq>
+
+<Faq q="Are the cells biological cells?">
+No. "Cell" here just means a box in a row or on a grid. The name is a happy coincidence for a biopsychology course: thinking of each box as a very simple neuron is a good start.
+</Faq>
+
+<Faq q="Is the Game of Life a game?">
+Not in the usual sense, because it has no players. You choose the first picture, and after that you watch. The name is Conway's joke about what grows out of it.
+</Faq>
+
+<Faq q="Does the Game of Life show that life is just rules?">
+It shows that lifelike behaviour can come from simple rules. It does not show that real life or real minds work this way. That needs evidence about real organisms, which is what the rest of this course is about.
+</Faq>

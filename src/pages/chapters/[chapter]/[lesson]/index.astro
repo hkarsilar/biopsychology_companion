@@ -1,6 +1,21 @@
 ---
 import { getCollection, render } from 'astro:content';
 import LessonLayout from '../../../../layouts/LessonLayout.astro';
+import CheckYourself from '../../../../components/lesson/CheckYourself.astro';
+import Faq from '../../../../components/lesson/Faq.astro';
+import FinePrint from '../../../../components/lesson/FinePrint.astro';
+import Hook from '../../../../components/lesson/Hook.astro';
+import Math from '../../../../components/lesson/Math.astro';
+import Notice from '../../../../components/lesson/Notice.astro';
+import Predict from '../../../../components/lesson/Predict.astro';
+import Sorter from '../../../../components/lesson/Sorter.astro';
+import Term from '../../../../components/lesson/Term.astro';
+import TryIt from '../../../../components/lesson/TryIt.astro';
+import UnderTheHood from '../../../../components/lesson/UnderTheHood.astro';
+
+// Lessons can use these without importing them. Simulations are still imported by each lesson,
+// so a page only loads the simulations it shows.
+const components = { CheckYourself, Faq, FinePrint, Hook, Math, Notice, Predict, Sorter, Term, TryIt, UnderTheHood };
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons');
@@ -15,5 +30,5 @@ const { Content, headings } = await render(entry);
 ---
 
 <LessonLayout entry={entry} headings={headings}>
-  <Content />
+  <Content components={components} />
 </LessonLayout>

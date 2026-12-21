@@ -159,6 +159,14 @@ input[type='range'] { width: 100%; accent-color: var(--accent, #b69cff); min-hei
 }
 .toggle input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; accent-color: var(--accent, #b69cff); flex: none; }
 .toggle span small { display: block; color: var(--text-muted, #a9b3c7); font-size: 0.85em; }
+.seg { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+.seg label { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.7rem; border: 1px solid var(--border-strong); border-radius: 999px; cursor: pointer; font-size: 0.92em; background: var(--surface-2); }
+.seg input { accent-color: var(--accent); margin: 0; }
+.seg label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.seg label:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+.note.tight { margin: 0.4rem 0 0; }
+[hidden] { display: none !important; }
 .keys { font-size: 0.78em; color: var(--text-faint, #7d889f); margin-top: 0.75rem; }
 kbd {
   font-family: var(--font-mono, monospace);
@@ -203,6 +211,7 @@ kbd {
 .feedback { margin-top: 0.75rem; }
 .feedback p { margin: 0 0 0.75rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.8em; color: var(--text-muted, #a9b3c7); margin-top: 0.4rem; }
+figcaption .legend { font-size: 1em; }
 .legend i { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.35em; vertical-align: -0.05em; }
 .legend i.round { border-radius: 50%; }
 .legend i.line { height: 3px; width: 1.2em; vertical-align: 0.25em; }
