@@ -98,6 +98,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'complex-cell',
+    term: 'complex cell',
+    definition: 'A cell in the visual cortex that responds to a bar or edge with a certain angle anywhere within an area, often best when it moves.',
+    lessons: ['3.1'],
+  },
+  {
     id: 'concentration-gradient',
     term: 'concentration gradient',
     definition:
@@ -192,6 +198,12 @@ export const glossary: GlossaryEntry[] = [
       'Release of a vesicle’s contents by fusing the vesicle with the cell membrane, so that its contents spill outside the cell.',
     roots: 'exo- (outside) + cyto- (cell)',
     lessons: ['2.5'],
+  },
+  {
+    id: 'feature-detector',
+    term: 'feature detector',
+    definition: 'A neuron that responds best to one feature of the outside world, such as an edge with a certain angle or movement in a certain direction.',
+    lessons: ['3.1', '3.5'],
   },
   {
     id: 'functional-explanation',
@@ -517,6 +529,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'simple-cell',
+    term: 'simple cell',
+    definition: 'A cell in the primary visual cortex that responds best to a bar or edge with a certain angle at one exact place.',
+    lessons: ['3.1'],
+  },
+  {
     id: 'sodium-potassium-pump',
     term: 'sodium-potassium pump',
     definition:
@@ -616,6 +634,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'voltage-gated channel',
     definition: 'A protein pore in the membrane that opens or closes when the voltage across the membrane changes.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'weight',
+    term: 'weight',
+    definition: 'A number that says how strongly one unit affects another. Positive weights excite, negative weights inhibit. In the brain, the strength of a synapse plays this role.',
+    lessons: ['3.1', '3.2', '3.4'],
   },
 ];
 

@@ -265,6 +265,36 @@ export const sims: SimInfo[] = [
       'Let frogs evolve in a world where small moving things sting.',
     ],
   },
+  {
+    slug: 'detector',
+    title: 'Build a detector',
+    blurb: 'Paint the weights of one neuron, set its threshold, and see which of ten pictures make it fire.',
+    lessons: ['3.1'],
+    chapter: 'networks',
+    status: 'ready',
+    params: ['preset', 'weights', 'threshold', 'goal', 'picture'],
+    youCan: [
+      'Build a neuron that fires for an upright bar and for nothing else.',
+      'See why a detector needs inhibition as well as excitation.',
+      'Raise or lower the threshold and make the neuron picky or careless.',
+      'Draw your own pictures with light.',
+    ],
+  },
+  {
+    slug: 'mystery-cell',
+    title: 'Mystery cell',
+    blurb: 'Record from a cell in the visual cortex. Move and turn a bar of light, listen to the spikes, and find out what the cell is looking for.',
+    lessons: ['3.1'],
+    chapter: 'networks',
+    status: 'ready',
+    params: ['preset', 'seed', 'kind'],
+    youCan: [
+      'Search for the angle that a cell likes best.',
+      'Tell simple, complex and direction-selective cells apart.',
+      'Turn on the sound and work as Hubel and Wiesel did.',
+      'Get a new cell as often as you like.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */
