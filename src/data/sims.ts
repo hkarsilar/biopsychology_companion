@@ -388,6 +388,20 @@ export const sims: SimInfo[] = [
       'Put an unclear letter in front of a word and watch the word decide.',
     ],
   },
+  {
+    slug: 'black-boxes',
+    title: 'Three closed boxes',
+    blurb: 'Three machines give the same answers in different ways. Find out how, with a stopwatch.',
+    lessons: ['3.6'],
+    chapter: 'networks',
+    status: 'ready',
+    params: ['preset', 'seed', 'material', 'hurry', 'open'],
+    youCan: [
+      'Ask three machines sums, measure how long they need, and guess what they do inside.',
+      'Put them under time pressure and learn from their mistakes.',
+      'Rebuild them from marbles or a computer chip and see what stays the same.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

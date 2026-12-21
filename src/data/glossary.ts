@@ -28,6 +28,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.7'],
   },
   {
+    id: 'algorithmic-level',
+    term: 'Algorithmic level',
+    definition: 'Marr’s second level: the steps by which a system solves its problem, and the form in which it stores the information.',
+    lessons: ['3.6'],
+  },
+  {
     id: 'all-or-none',
     term: 'all-or-none',
     definition:
@@ -104,6 +110,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.1'],
   },
   {
+    id: 'computational-level',
+    term: 'Computational level',
+    definition: 'Marr’s first level: what a system calculates and what this is good for, without saying how.',
+    lessons: ['3.6'],
+  },
+  {
     id: 'concentration-gradient',
     term: 'concentration gradient',
     definition:
@@ -122,6 +134,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'How fast an action potential travels along an axon, from under 1 m/s in thin bare axons to over 100 m/s in thick myelinated ones.',
     lessons: ['2.4'],
+  },
+  {
+    id: 'connectionism',
+    term: 'Connectionism',
+    definition: 'The view that thinking is the work of many simple, connected units that act at the same time, and that knowledge lies in the strength of their connections.',
+    lessons: ['3.6'],
   },
   {
     id: 'critical-period',
@@ -256,6 +274,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A change in membrane voltage that makes the inside more negative than at rest.',
     roots: 'hyper- (beyond) + polarisation.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'implementational-level',
+    term: 'Implementational level',
+    definition: 'Marr’s third level: the physical parts that carry out the steps, such as neurons, a computer chip or fingers.',
+    lessons: ['3.6'],
   },
   {
     id: 'inactivation',

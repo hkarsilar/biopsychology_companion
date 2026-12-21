@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'black-boxes-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-black-boxes id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/black-boxes/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-black-boxes>
+
+<script>
+  import '../../sims/black-boxes/element';
+</script>

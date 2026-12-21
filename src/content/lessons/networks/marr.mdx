@@ -1,0 +1,239 @@
+---
+title: Marr's levels and connectionism
+number: '3.6'
+chapter: networks
+slug: marr
+summary: What does a system do, how does it do it, and what is it made of? Three questions that belong to every brain and every model of a brain.
+objectives: [2, 3]
+minutes: 35
+sims: [black-boxes]
+readings:
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “On Methods and Models”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Neural Networks”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-21
+---
+
+import BlackBoxes from '../../../components/sims/BlackBoxes.astro';
+
+<Hook title="Feathers do not explain flight">
+A bird has feathers. You can put one under a microscope, measure every hair of it and describe every molecule. After ten years you know everything about feathers. Do you know why a bird can fly? David Marr thought that the science of the brain was in danger of making exactly this mistake: trying to understand seeing by studying only neurons.
+</Hook>
+
+## Three questions
+
+David Marr was a British mathematician who turned to the brain. You met him in lesson 3.4, with his theory of the cerebellum. In his book about vision, published in 1982, two years after his early death, he wrote that every system that handles information has to be understood at three levels. Each of them has its own question.
+
+Take something simple: adding two numbers.
+
+| Level | The question | For adding |
+| :--- | :--- | :--- |
+| <Term id="computational-level">**Computational**</Term> | *What* is calculated, and why? | Two numbers go in, their sum comes out. In a shop, this makes sure that buying two things costs as much as buying them one after the other. |
+| <Term id="algorithmic-level">**Algorithmic**</Term> | *How* is it done? Which steps, and in which form are the numbers written? | Counting on your fingers. Or column by column, with a carry. |
+| <Term id="implementational-level">**Implementational**</Term> | What is it *made of*? | Fingers, a pencil, neurons, a chip. |
+
+The levels are loosely connected. The same calculation can be done with different steps, and the same steps can be carried out by different material. A child with ten fingers and a phone may both answer "eight". At the first level they are the same, and at the other two they have nothing in common.
+
+So how do you find out what somebody else does inside? You cannot see the steps. But you can measure two things: how long it takes and what goes wrong.
+
+<Predict
+  question="Three machines always give the right answer. Machine A counts upwards one by one, B works column by column with a carry, C has learned all answers by heart. Which sum will tell A and C apart most clearly?"
+  options={['2 + 3', '48 + 45', '90 + 1']}
+  answer={1}
+  explain="A has to count 45 steps, and C looks up the answer as fast as always. For 90 + 1, A starts at 90 and needs only one step."
+  sim="black-boxes-sim"
+/>
+
+## Try it: three closed boxes
+
+These machines give the same answers. Each of them uses a different method. Find out which, before you open the lids.
+
+<BlackBoxes id="black-boxes-sim" preset="start" />
+
+<TryIt sim="black-boxes-sim" preset="small" title="1. Look for the slope">
+Twenty-five sums, sorted by the smaller number. One machine gets slower and slower. Why the *smaller* number, and not the second one?
+</TryIt>
+
+<TryIt sim="black-boxes-sim" preset="carries" title="2. Look for the stairs">
+The same measurements, sorted by how often there is something to carry. One machine climbs a stair with every carry.
+</TryIt>
+
+<TryIt sim="black-boxes-sim" preset="hurry" title="3. Look for the mistakes">
+Under time pressure, each machine goes wrong in its own way. One is off by 1, one forgets to carry, and one gives the right answer to a different question.
+</TryIt>
+
+<TryIt sim="black-boxes-sim" preset="marbles" title="4. The same steps in marble">
+The boxes are open, and the machines are built from marbles. Everything takes much longer. What has *not* changed? Try the computer chip too.
+</TryIt>
+
+<Notice>
+
+1. **The answers tell you about the first level only.** All three machines add. If you look only at what comes out, they are identical.
+2. **Time and mistakes tell you about the second level.** The *pattern* of the times shows the steps.
+3. **Neurons, marbles or silicon: the pattern stays.** The material changes the scale of the clock. To learn something about the third level, you have to open the box.
+
+</Notice>
+
+## The psychologist with the stopwatch
+
+This is not only a game. It is one of the oldest methods of psychology. In 1868, the Dutch doctor Franciscus Donders measured how long people needed for a simple and for a more difficult task. He subtracted one from the other, and said: this is how long the extra step takes. A thought has a duration, and it can be measured. You will meet his subtraction again in chapter 5, when we look at pictures of the working brain.
+
+A century later, psychologists measured how fast children solve little sums. Their times fitted machine A: for 3 + 5, first-graders needed about as long as for 5 + 3, and the time grew with the *smaller* number. They count, and they have found the clever trick to start with the larger number, often without being taught. Adults show almost no slope for small sums. They have become machine C.
+
+## Which level is it?
+
+<Sorter
+  id="marr-sort"
+  mode="categories"
+  title="What, how, or made of what?"
+  prompt="Every sentence says something about a brain or a model. Which of Marr's levels does it belong to?"
+  bins={[
+    { id: 'comp', label: 'Computational: what and why' },
+    { id: 'alg', label: 'Algorithmic: which steps' },
+    { id: 'imp', label: 'Implementational: made of what' },
+  ]}
+  items={[
+    { text: 'The auditory system has to find out where a sound comes from, because danger has a direction.', bin: 'comp' },
+    { text: 'It compares the moments at which the sound reaches the two ears.', bin: 'alg', explain: 'This is a procedure. A robot with two microphones could follow it too.' },
+    { text: 'Cells in the brainstem fire most when spikes from both ears arrive together.', bin: 'imp' },
+    { text: 'To recognise a letter, look for its lines first and then compare the list with every letter.', bin: 'alg', explain: 'Selfridge’s demons are an algorithm. Nobody said what they are made of.' },
+    { text: 'We must recognise a face although the light, the distance and the angle change all the time.', bin: 'comp', explain: 'It describes the problem and says nothing about a solution.' },
+    { text: 'Synapses in the hippocampus have special receptors that let calcium in.', bin: 'imp' },
+    { text: 'When you look for your keys, you check one place after the other and do not go back.', bin: 'alg' },
+    { text: 'Memory is there to make better decisions in the future, not to keep a record of the past.', bin: 'comp' },
+    { text: 'The weights of the first perceptron were dials turned by electric motors.', bin: 'imp' },
+  ]}
+/>
+
+## Neurons do limit the steps
+
+If the levels are so independent, why should a psychologist learn about neurons at all? Because the material excludes some algorithms.
+
+You recognise a cat in a photo in less than half a second. A neuron needs a few milliseconds to add up its inputs and to fire. So there is time for about a hundred steps, one after the other. No computer program recognises a cat in a hundred steps. If the brain can do it, it must do an enormous number of things *at the same time*.
+
+This is the starting point of <Term id="connectionism">**connectionism**</Term>: the idea that thinking is the work of many simple units that are connected with each other and all work in parallel. In 1986, David Rumelhart, James McClelland and their colleagues published two thick books about it, under the name *parallel distributed processing*. You already know their main ideas from this chapter:
+
+- **Knowledge is in the connections.** There is no list of rules and no place where the letter A is stored. There are only weights.
+- **Learning means changing weights**, a little with every example.
+- **Representations are distributed**: a thing is a pattern across many units, and similar things have similar patterns.
+- **Damage is graceful.** The system becomes worse, but it does not stop.
+
+At which of Marr's levels are these models? Most connectionists would say: at the level of algorithms, but with an eye on the neurons. Their units are not real nerve cells. But they describe steps that nerve cells could carry out.
+
+## Is the brain a computer?
+
+It handles information, so in that sense it is. But if you compare it with the machine on your desk, almost everything is different.
+
+| | Your computer | Your brain |
+| :--- | :--- | :--- |
+| **Speed of one part** | Billions of steps per second | At most a few hundred spikes per second |
+| **Working at the same time** | A few to a few thousand processors | 86 billion neurons |
+| **Memory** | In a separate place | In the same synapses that do the work |
+| **New task** | Somebody writes or installs a program | Learns by practice |
+| **One part breaks** | Often everything stops | You do not even notice |
+| **Power** | 50 to 500 watts | About 20 watts |
+| **Good at** | Long calculations without a mistake | Faces, language, walking on ice |
+
+## What a model is good for
+
+In this chapter you have seen a neuron as an adding machine, a network as three layers, and learning as one line of arithmetic. All of these are wrong, in the sense that no real neuron is like this. A map of Groningen is also wrong: it is flat, made of paper, and it does not rain in it. That is why it is useful. It leaves out almost everything, and keeps what you need to find your way.
+
+A good model does three things. It is **clear**: you cannot build a model of something that you have only vaguely understood. It makes **predictions** that can turn out to be false. And it shows that something is **possible**, for example that a crowd of simple units can learn to read. What it can never show is that the brain really does it that way. For this, you need the methods of chapter 5.
+
+<UnderTheHood title="Under the hood: the times in the boxes">
+
+Every machine needs 300 milliseconds to read the question and to say the answer. In between:
+
+- **Counting on:** 55 milliseconds for each step, and the number of steps is the smaller of the two numbers.
+- **Column by column:** 380 milliseconds for every column and 420 more for every carry.
+- **Memory:** 550 milliseconds, always.
+
+Then a little chance is added, because no measurement of a living being is exact. For marbles, all times are multiplied by 12, and for the chip they are divided by a million. These numbers are invented, but the differences between the patterns are the ones that psychologists look for in real data. Counting children are far slower than 55 milliseconds per step: about 400.
+
+**How big is the memory?** For numbers up to 99, machine C needs a list with 100 × 100 = 10,000 answers. For numbers up to 999, it already needs a million. Counting needs no list at all, and the column method needs only the 100 sums of single digits, whatever the length of the numbers. Fast or small: this choice comes back everywhere in the brain.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **Three levels are a simplification.** Between a single ion channel and a whole behaviour, there are more than three. Compare this with the levels of lesson 1.2: those were about size, Marr's are about questions.
+- **Marr wanted to begin at the top.** First ask what the problem is, then look for the cells. Many neuroscientists work in the opposite direction, and both ways have led to discoveries.
+- **People change their method.** The same person may count for 7 + 5, remember 5 + 5 and work in columns for 47 + 38. The average time of a whole class can hide this.
+- **There are other views.** Some researchers think that mental activity cannot be understood without the body and the world around it, and that "calculating" is the wrong word from the start.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Two calculators always give the same answers, but one of them needs longer for sums with a carry. At which level do they certainly differ?',
+      options: ['Computational', 'Algorithmic', 'At no level'],
+      answer: 1,
+      explain: 'They do the same thing in different steps. They may also be made of different material, but the times alone do not tell you that.',
+      objective: 2,
+    },
+    {
+      q: '“The purpose of colour vision is to find ripe fruit among green leaves.” Which level is this?',
+      options: ['Computational', 'Algorithmic', 'Implementational'],
+      answer: 0,
+      explain: 'It says what the system is for. It does not say how colours are compared or by which cells.',
+      objective: 2,
+    },
+    {
+      q: 'You build machine B once from marbles and once from neurons. What will the two have in common?',
+      options: [
+        'The time that they need for each sum.',
+        'The pattern: every carry takes extra time.',
+        'Nothing: different material means a different algorithm.',
+      ],
+      answer: 1,
+      explain: 'The steps are the same, so the same sums are relatively hard. Only the scale is different.',
+      objective: 2,
+    },
+    {
+      q: 'Why does the speed of neurons suggest that the brain works in parallel?',
+      options: [
+        'Because neurons are faster than computer chips.',
+        'Because in half a second there is only time for about a hundred steps in a row, and that is far too few for tasks such as recognising a cat.',
+        'Because every neuron fires at a different speed.',
+      ],
+      answer: 1,
+      explain: 'What cannot be done by one after the other must be done by many together.',
+      objective: 2,
+    },
+    {
+      q: 'A connectionist network learns to read words aloud and makes the same mistakes as children. What does this show?',
+      options: [
+        'That children learn with backpropagation.',
+        'That such a network could be the way in which children do it.',
+        'That children’s brains contain three layers of neurons.',
+      ],
+      answer: 1,
+      explain: 'A model can show that an explanation is possible, and the shared mistakes make it more interesting. But a different system could make the same mistakes.',
+      objective: 3,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="How are Marr's levels different from the five explanations of lesson 1.1?">
+The five explanations answer the question "why does this animal behave this way?" and include its development and its evolution. Marr's levels are about a system that handles information, and they ignore history. The "why" in Marr's first level comes closest to the functional explanation.
+</Faq>
+
+<Faq q="Is one level more important than the others?">
+No. A complete explanation needs all three. But it is a good habit to say at which level you are talking. Many arguments in psychology are between people who answer different questions.
+</Faq>
+
+<Faq q="Is artificial intelligence connectionism?">
+Today's large networks are direct descendants of it: simple units, weights, and learning from examples. The people who built them mostly want them to work, though. A connectionist model of the mind has to work *like us*, including our mistakes and our reaction times.
+</Faq>
+
+<Faq q="What is the opposite of connectionism?">
+The classical view: thinking is like a computer program that handles symbols step by step, with rules such as "if this, then that". It is good at explaining logic and grammar. Networks are good at explaining recognition and learning. How they fit together is an old question, and it is still open.
+</Faq>
