@@ -1201,6 +1201,48 @@ export const sims: SimInfo[] = [
       'Choose the place of the damage and find out what caused it.',
     ],
   },
+  {
+    slug: 'cortex-map',
+    title: 'The picture on your cortex',
+    blurb: 'Look at something and see how it lies on V1, stretched and upside down. Then touch the cortex and make lights in somebody’s view, and watch a migraine cross it.',
+    lessons: ['6.7'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Move your gaze and see how much room each thing gets.',
+      'Write a letter into the view of a person with nine touches.',
+      'Follow a slow wave on the cortex and the zigzag that it makes in the view.',
+    ],
+  },
+  {
+    slug: 'tilt',
+    title: 'Tired of tilting',
+    blurb: 'Put a line upright, look at tilted stripes for 40 seconds, and do it again. The line has moved, and you can see which cells did it.',
+    lessons: ['6.7'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Measure your own tilt aftereffect in degrees.',
+      'Tilt the stripes to the other side, or much further.',
+      'Watch 18 groups of cells vote on what is upright.',
+    ],
+  },
+  {
+    slug: 'pinwheels',
+    title: 'A walk through the cortex',
+    blurb: 'Push an electrode through a block of visual cortex and ask every cell on the way for its favourite line. Straight down, nothing changes. Along the surface, everything does.',
+    lessons: ['6.7'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset', 'x', 'lean'],
+    youCan: [
+      'Aim the electrode and listen to each cell.',
+      'Find columns, and see how the favourite line turns.',
+      'Show which eye the cells listen to.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

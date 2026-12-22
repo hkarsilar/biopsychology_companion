@@ -336,7 +336,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'complex-cell',
     term: 'Complex cell',
     definition: 'A cell in the visual cortex that responds to a bar or edge with a certain angle anywhere within an area, often best when it moves.',
-    lessons: ['3.1'],
+    lessons: ['3.1', '6.7'],
   },
   {
     id: 'computational-level',
@@ -416,6 +416,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The thick band of about 200 million axons that connects the two hemispheres. When it is cut, each half knows only what reaches it directly.',
     roots: 'Latin corpus callosum, tough body',
     lessons: ['4.9', '5.3'],
+  },
+  {
+    id: 'cortical-magnification',
+    term: 'Cortical magnification',
+    definition: 'In the maps of the brain, important parts get more room than others. In V1, the centre of the view gets most of it.',
+    lessons: ['6.7'],
   },
   {
     id: 'corticospinal-tract',
@@ -1175,7 +1181,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Ocular dominance',
     definition: 'The preference of a cell in the visual cortex for signals from one eye. Cells with the same preference form stripes or columns.',
     roots: 'Latin oculus, eye.',
-    lessons: ['1.4'],
+    lessons: ['1.4', '6.7'],
   },
   {
     id: 'oligodendrocyte',
@@ -1221,6 +1227,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Optic tract',
     definition: 'The fibres from the eyes after the chiasm. Each tract carries one half of the visual field, from both eyes.',
     lessons: ['6.6'],
+  },
+  {
+    id: 'orientation-column',
+    term: 'Orientation column',
+    definition: 'Cells of V1 that lie below each other and prefer lines at the same angle.',
+    lessons: ['6.7'],
   },
   {
     id: 'p300',
@@ -1278,7 +1290,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Phosphene',
     definition: 'A flash or spot of light that you see although no light falls into the eye, for example after pressure on the eye or a pulse on the visual cortex.',
     roots: 'Greek phos, light, and phainein, to show',
-    lessons: ['5.5'],
+    lessons: ['5.5', '6.7'],
   },
   {
     id: 'phototransduction',
@@ -1371,7 +1383,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'primary-visual-cortex',
     term: 'Primary visual cortex',
     definition: 'The first part of the cortex to receive signals from the eyes, at the back of the occipital lobe. Also called V1 or striate cortex.',
-    lessons: ['1.4', '4.6'],
+    lessons: ['1.4', '4.6', '6.7'],
   },
   {
     id: 'procedural-memory',
@@ -1403,7 +1415,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'receptive-field',
     term: 'Receptive field',
     definition: 'The region of the sensory surface (for example, a patch of retina) where a stimulus changes a neuron’s firing.',
-    lessons: ['6.4'],
+    lessons: ['6.4', '6.7'],
   },
   {
     id: 'receptor-potential',
@@ -1556,7 +1568,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'simple-cell',
     term: 'Simple cell',
     definition: 'A cell in the primary visual cortex that responds best to a bar or edge with a certain angle at one exact place.',
-    lessons: ['3.1'],
+    lessons: ['3.1', '6.7'],
   },
   {
     id: 'simultaneous-contrast',
@@ -1740,6 +1752,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'The membrane voltage at which enough voltage-gated sodium channels open for the depolarisation to feed itself and an action potential to follow.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'tilt-aftereffect',
+    term: 'Tilt aftereffect',
+    definition: 'After somebody has looked at tilted stripes for some time, an upright line looks tilted the other way.',
+    lessons: ['6.7'],
   },
   {
     id: 'time-constant',

@@ -261,3 +261,47 @@ test('field test: from the lights to the place of the damage', async ({ page }) 
   await page.keyboard.press('Enter');
   await expect(el.locator('.said')).toContainText('Yes!');
 });
+
+test('cortex map: look, touch, and a slow wave', async ({ page }) => {
+  await page.goto('lab/cortex-map/');
+  const el = page.locator('nc-cortex-map');
+  await expect(el.locator('.say')).toContainText('rings have become stripes');
+  await el.locator('.c-field').focus();
+  for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight');
+  await expect(el.locator('.say')).toContainText('something else is in the centre');
+  await el.getByText('Touch the cortex').click();
+  const sheet = el.locator('.c-sheet');
+  await sheet.focus();
+  await page.keyboard.press('Enter');
+  await expect(el.locator('.say')).toContainText('left half of the brain');
+  await el.getByText('A migraine', { exact: true }).click();
+  await el.locator('.minute').fill('12');
+  await expect(el.locator('.say')).toContainText('12 minutes');
+});
+
+test('walk through the cortex: down and along', async ({ page }) => {
+  await page.goto('lab/pinwheels/');
+  const el = page.locator('nc-pinwheels');
+  await el.getByRole('button', { name: 'Play' }).click();
+  await expect(el.locator('.say')).toContainText('all of them like the same line', { timeout: 15000 });
+  await el.locator('input.lean').fill('60');
+  await el.locator('input.x').fill('0.3');
+  await el.getByRole('button', { name: 'Play' }).click();
+  await expect(el.locator('.say')).toContainText('times through all directions', { timeout: 20000 });
+});
+
+test('tilt: measure, stare, measure again', async ({ page }) => {
+  await page.goto('lab/tilt/');
+  const el = page.locator('nc-tilt');
+  await el.getByRole('button', { name: 'Start', exact: true }).click();
+  const eye = el.locator('.c-eye');
+  await eye.focus();
+  for (const n of [14, 12, 10, 16].map((v, i) => [v, i % 2 ? 'ArrowLeft' : 'ArrowRight'] as const)) {
+    for (let i = 0; i < n[0]; i++) await page.keyboard.press(n[1]);
+    await page.keyboard.press('Enter');
+  }
+  await expect(el.locator('.r1')).toHaveText('0.0°');
+  await expect(el.locator('.say')).toContainText('Let your eyes wander');
+  await eye.press('Enter');
+  await expect(el.locator('.say')).toContainText('line 1 of 4');
+});

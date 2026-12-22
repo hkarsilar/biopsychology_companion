@@ -1,0 +1,280 @@
+---
+title: Primary visual cortex
+number: '6.7'
+chapter: vision
+slug: v1
+summary: Find out what a cell in V1 wants to see, push an electrode through its neighbours, look at the picture that lies on your cortex, and tire out your own cells for upright lines.
+objectives: [1, 2, 4]
+minutes: 65
+sims: [receptive-fields, pinwheels, cortex-map, tilt]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter on central visual processing, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import ReceptiveFields from '../../../components/sims/ReceptiveFields.astro';
+import Pinwheels from '../../../components/sims/Pinwheels.astro';
+import CortexMap from '../../../components/sims/CortexMap.astro';
+import Tilt from '../../../components/sims/Tilt.astro';
+
+<Hook title="How to measure a brain with a pencil">
+Now and then, the psychologist Karl Lashley saw a small bright spot beside the middle of his view. It became a zigzag, the zigzag became an arc, and the arc grew until it left his view at the side, twenty minutes later. Others would have gone to bed, because this is how a migraine begins. Lashley took a sheet of paper, looked at a cross in the middle of it, and drew the arc again and again with the time beside it. In 1941, he published the result: something is creeping over my visual cortex, at three millimetres per minute. He was right. At the end of this lesson, you will know how he could know this.
+</Hook>
+
+## Cells that want a line
+
+You already know the story of the crack in the glass slide (lesson 3.1): David Hubel and Torsten Wiesel showed a cell in the cortex of a cat one spot after the other, and it stayed silent, until by accident the edge of the slide moved over the screen. They listened to this cell for nine hours, and to others for the next twenty-five years.
+
+Now it is your turn. You have an electrode in one cell of the <Term id="primary-visual-cortex">primary visual cortex</Term>, or **V1**, and a screen in front of the animal. Somewhere on this screen is the <Term id="receptive-field">receptive field</Term> of the cell. What does it want to see?
+
+<Predict
+  question="A cell in V1 answers strongly to a thin bright bar. You turn the bar by 90 degrees and leave it at the same place. What does the cell do?"
+  options={['The same, because there is just as much light in its field', 'It is nearly silent', 'It fires even faster']}
+  answer={1}
+  explain="The cell does not count light. It wants light along one line and darkness beside it."
+  sim="rf-sim"
+/>
+
+<ReceptiveFields id="rf-sim" preset="simple" />
+
+<TryIt sim="rf-sim" preset="simple" title="1. Find the field">
+Move the bar over the screen until the cell answers. Then turn it, a little at a time.
+</TryIt>
+
+<TryIt sim="rf-sim" preset="angle" title="2. Every angle, one after the other">
+Here, the bar is already in place. The curve shows the answer to every angle. How far can you turn the bar until the cell has lost most of its interest?
+</TryIt>
+
+<TryIt sim="rf-sim" preset="spot" title="3. Why Hubel and Wiesel failed at first">
+Now show it a spot, as they did.
+</TryIt>
+
+<TryIt sim="rf-sim" preset="complex" title="4. A cell that does not mind where">
+This one has a favourite line as well. But look at what happens when you move the bar to the side.
+</TryIt>
+
+<TryIt sim="rf-sim" preset="direction" title="5. A cell that wants movement">
+Try both directions.
+</TryIt>
+
+<TryIt sim="rf-sim" preset="mystery" title="6. One more, without a label">
+Use what you have learned.
+</TryIt>
+
+<Notice>
+
+1. <Term id="simple-cell">**Simple cells**</Term> want a line or an edge at one angle *and* at one exact place. You can draw their field with plus and minus zones, just as in the retina. But the zones are now long and lie side by side.
+2. <Term id="complex-cell">**Complex cells**</Term> want a line at one angle, anywhere in a larger field. Many of them want it to move.
+3. **The cells of the retina and the thalamus do not care about angles.** So this is new. It is made in the cortex.
+
+</Notice>
+
+How do you make a cell that wants a line out of cells that want spots? Hubel and Wiesel had a simple idea. Take several ON cells whose fields lie in a row, and connect them all to one cell in V1. Only a bar along this row makes all of them active at once. Take several such simple cells with the same angle and neighbouring places, connect them to the next cell, and you have a complex cell. It is not the whole truth, but it is still the first thing that one should know. And you have built the same trick yourself in lesson 3.1.
+
+<Yourself title="A film with one frame missing">
+Look at a finger that you wave quickly in front of a bright window, and then in front of a screen. In front of the screen, you see several fingers, because the screen flickers. Cells that want movement do not wait for a perfect film. For them, a jump from here to there in the right time is movement enough. This is why films with only 24 pictures per second work.
+</Yourself>
+
+## Neighbours like the same things
+
+Hubel and Wiesel did not stop at single cells. They pushed the electrode further and asked the next one, and the next one. You can do the same.
+
+<Pinwheels id="pin-sim" preset="down" />
+
+<TryIt sim="pin-sim" preset="down" title="1. Straight down">
+Press play. What do the cells on the way have in common?
+</TryIt>
+
+<TryIt sim="pin-sim" preset="along" title="2. Along the surface">
+Now the electrode leans. Look at the graph: how does the favourite line change from cell to cell?
+</TryIt>
+
+<TryIt sim="pin-sim" preset="eyes" title="3. And which eye?">
+Compare the two kinds of bands. Do they follow each other, or does each have its own plan?
+</TryIt>
+
+<Notice>
+
+1. **Cells below each other like the same line.** They form an <Term id="orientation-column">**orientation column**</Term>, about two millimetres deep and very thin.
+2. **Beside it is a column with nearly the same taste**, and after about a millimetre, all directions have had their turn.
+3. **The eyes have their own bands**, <Term id="ocular-dominance">ocular dominance</Term> columns. You know them from lesson 1.4, where you grew them yourself.
+4. Seen from above, the colours run around certain points like a **pinwheel**.
+
+</Notice>
+
+A piece of about one by one millimetre contains all angles for both eyes. It has everything that is needed to describe one small spot in the view. The piece beside it does the same for the next spot. V1 is a few thousand such pieces side by side, like the eyes of a fly.
+
+## The picture on your cortex
+
+So there is a map: neighbouring places in the view lie on neighbouring places in V1. Is there a small picture of the world at the back of your head? Yes, in a way. But look at what has happened to it.
+
+<Predict
+  question="You look at the middle of a target with rings. How large is the inner part (as wide as two fingers at arm’s length) on V1?"
+  options={['Tiny, as in the view', 'About a tenth of the map', 'About a quarter of the map']}
+  answer={2}
+  explain="The centre is stretched enormously, and the edge has to share the rest."
+  sim="map-sim"
+/>
+
+<CortexMap id="map-sim" preset="start" />
+
+<TryIt sim="map-sim" preset="start" title="1. Rings">
+Point at things in the upper picture and find them below. Where is left? Where is up?
+</TryIt>
+
+<TryIt sim="map-sim" preset="page" title="2. Reading">
+Press play. This is how a page looks from the point of view of V1.
+</TryIt>
+
+<TryIt sim="map-sim" preset="letters" title="3. The fair letters">
+Look at the dot in the middle of the picture. Can you read the outer letters? Now look at one of the outer letters. Can you still read the inner ones?
+</TryIt>
+
+<Notice>
+
+1. The map is **turned**: left goes to right, up goes to down.
+2. The map is **stretched**: the centre gets far more room than the edge. This is called <Term id="cortical-magnification">**cortical magnification**</Term>. In the fovea, one cone has its own ganglion cell, and one ganglion cell has many cells in V1.
+3. The map moves with your eyes. **Every time you look somewhere else, your whole V1 is painted anew**, three times per second.
+
+</Notice>
+
+### Turn it around
+
+If a place on V1 stands for a place in the view, you should be able to go in the other direction. What happens when somebody touches V1?
+
+<TryIt sim="map-sim" preset="touch" title="4. Touch it">
+Click on several places in the lower picture. The person’s eyes are closed.
+</TryIt>
+
+<TryIt sim="map-sim" preset="write" title="5. Write a letter">
+Touch the nine circles. Would you have guessed that this is a T?
+</TryIt>
+
+<TryIt sim="map-sim" preset="migraine" title="6. When the cortex does it by itself">
+In about a third of people with migraine, a wave of overactive cells creeps over the cortex before the headache. Press play and watch both pictures.
+</TryIt>
+
+The lights that people see when V1 is touched are called <Term id="phosphene">**phosphenes**</Term>. Surgeons found them first, during operations on awake people. You can make them without opening the head too, with a magnetic coil at the back of it (lesson 5.5). Today, researchers put small plates with electrodes into the visual cortex of blind volunteers. After some months of training, they can recognise a few letters and large shapes. It is a long way from there to seeing a face, and now you can say why: a face is not a pattern of points.
+
+## Tire out your own cells
+
+You cannot put an electrode into your own head. But you can still find out that you have cells for angles. You only have to exhaust some of them.
+
+<Tilt id="tilt-sim" preset="start" />
+
+<TryIt sim="tilt-sim" preset="start" title="1. Measure yourself">
+It takes about two minutes. Which way will your “upright” move?
+</TryIt>
+
+<TryIt sim="tilt-sim" preset="cells" title="2. What the cells did">
+The cells for the tilted stripes are tired. Look at which cells are left to vote on an upright line.
+</TryIt>
+
+<TryIt sim="tilt-sim" preset="far" title="3. Stripes tilted a lot">
+First predict: a larger effect, the same, or none?
+</TryIt>
+
+This is the <Term id="tilt-aftereffect">**tilt aftereffect**</Term>. It shows two things. First, some part of your visual system has different cells for different angles, because only then can some of them be tired and others not. Second, no cell says “this is upright” alone. What you see is a **vote of many cells**. When a few voters stay at home, the result moves.
+
+<Yourself title="Which eye was tired?">
+Do the experiment again, but cover your left eye while you look at the stripes. For the test, open the left eye and cover the right one. The eye that is now looking has never seen the stripes. Is there still an effect? Most people find one, a little weaker. So the tired cells must listen to both eyes. There are no such cells in the retina or in the thalamus. The first ones are in V1.
+</Yourself>
+
+## What V1 is not
+
+V1 is sometimes called the place where we see. It is better to say: it is the place that sees *everything, in small pieces*. One cell knows that there is a line at this angle at this place. It does not know whether the line belongs to a chair or to a cat. No cell in V1 knows what a cat is.
+
+V1 also does not simply wait for what comes from the eyes. Its cells are influenced by what lies far outside of their field, by attention, and by what the animal is doing. More fibres come down to it from higher areas than up to it from the thalamus. And the pieces that it finds have to go somewhere. There are two ways on, and they are the topic of the next lesson.
+
+<UnderTheHood title="The formula behind the map">
+
+Measure how many millimetres of V1 stand for one degree of the view, at the distance *E* (in degrees) from the centre. In people, it is roughly
+
+<Math tex="M(E) = \frac{17.3}{E + 0.75}\ \text{mm per degree}" />
+
+In the centre, this is 23 mm for one degree. At 20 degrees, it is less than 1 mm. If you add up *M* from the centre to *E*, you get a place on the cortex:
+
+<Math tex="x(E) = 17.3 \cdot \ln\left(1 + \frac{E}{0.75}\right)\ \text{mm}" />
+
+It is a logarithm. Every time you double the distance from the centre, you move by about the same number of millimetres. This is why the rings in the lab become stripes of nearly equal width: 2, 5, 10, 20 degrees.
+
+Lashley used this in the other direction. He drew the zigzag of his own migraine every few minutes. On the paper it grew faster and faster. On the cortex, with a map like this one, it moved at a constant 3 mm per minute. Waves that crawl over the cortex of animals at this speed were discovered three years later.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+The block of cortex in the lab is tidier than a real one. In a monkey, the bands for the eyes are about half a millimetre wide, in people about twice as wide. Mice and rats have cells for angles too, but they are mixed like pepper and salt, without any columns. They see quite well with this. So nobody is sure what the columns are good *for*. Perhaps they only keep the wires short.
+
+Not all cells in V1 want lines. Some, in small patches that can be stained, care more about colour.
+
+The electrode in the lab makes one small light for every touch. In reality, several lights can melt into one, and some touches give nothing at all. The letters that blind volunteers recognised were mostly “drawn” by one electrode after the other, like a finger that writes on your hand.
+
+Hubel and Wiesel worked with anaesthetised cats and monkeys. Without this work, we would know very little about the cortex, and children who squint would still be treated too late. Whether this justifies it is a question that you should think about. It is not a question that a simulation can answer.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What can a simple cell in V1 do that no cell in the retina can?',
+      options: ['Answer to light', 'Tell the angle of a line', 'Answer to the difference between centre and surround', 'Fire impulses'],
+      answer: 1,
+      explain: 'Fields in the retina are round. If you turn a bar on them, nothing changes.',
+      objective: 4,
+    },
+    {
+      q: 'A cell answers to a flat line anywhere in its field, but not to an upright one. What is it?',
+      options: ['An ON cell', 'A simple cell', 'A complex cell'],
+      answer: 2,
+      explain: 'A favourite angle, but no favourite place: a complex cell.',
+      objective: 4,
+    },
+    {
+      q: 'You push an electrode straight down through V1. What do you expect?',
+      options: ['Cells that all like nearly the same angle', 'Cells whose favourite angle turns step by step', 'Cells for the left eye above and for the right eye below'],
+      answer: 0,
+      explain: 'This is an orientation column.',
+      objective: 1,
+    },
+    {
+      q: 'Why does the fovea get so much room in V1?',
+      options: ['It is the largest part of the retina', 'It has more ganglion cells for each degree, and each of them gets more cells in V1', 'It is closer to the brain'],
+      answer: 1,
+      explain: 'The share of the cortex follows the details that come in, and not the size of the place.',
+      objective: 1,
+    },
+    {
+      q: 'After some minutes of stripes tilted to the right, an upright line looks tilted to the left. Why?',
+      options: ['The eyes have turned in the head', 'The cells for lines tilted to the right answer less, so the vote moves to the left', 'The cells for lines tilted to the left are tired'],
+      answer: 1,
+      explain: 'What you see is the vote of all cells.',
+      objective: 4,
+    },
+    {
+      q: 'Somebody has a small injury in the left V1, right where the map for the centre lies. What is the result?',
+      options: ['A hole near the centre, just to the right of it, in both eyes', 'A hole in the left eye', 'A hole far out on the left'],
+      answer: 0,
+      explain: 'The left V1 gets the right half of the view, from both eyes.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is there somebody in my head who looks at the picture on V1?">
+No, and this is an important point. If there were a small person who looks at it, this person would need eyes and a brain too, and we would be no further. Nobody looks at the map. It is there because neighbouring places have much to tell each other (you need the neighbours to find an edge), and this is cheaper when they lie side by side.
+</Faq>
+
+<Faq q="Can one train V1?">
+A little. If you practise for days to tell apart two angles that are nearly the same, you get better. Often, you are better only at the angle and at the place that you have practised. This suggests that something changed early on the way, where the cells still care about the place. How much of it really happens in V1 is still being discussed.
+</Faq>
+
+<Faq q="What does V1 do in blind people?">
+It does not sit idle. In people who were born blind, V1 becomes active when they read Braille, listen, or think about words. If one disturbs it with a magnetic coil, they make mistakes in Braille. You will meet this again in lesson 7.6.
+</Faq>
