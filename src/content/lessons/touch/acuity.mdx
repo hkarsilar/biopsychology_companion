@@ -1,0 +1,205 @@
+---
+title: Acuity
+number: '7.3'
+chapter: touch
+slug: acuity
+summary: Find the smallest distance that your skin can see, and read a hidden word through a single nerve fibre.
+objectives: [5, 2]
+minutes: 35
+sims: [two-point, read-with-a-finger]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Feeling the world: our sense of touch”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on touch, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import TwoPoint from '../../../components/sims/TwoPoint.astro';
+import ReadWithAFinger from '../../../components/sims/ReadWithAFinger.astro';
+
+<Hook title="A code for soldiers">
+Around 1820, a French officer invented a writing for the night. Soldiers should read orders in the dark, without a lamp that gives them away. Each sound had up to twelve raised dots, in two columns of six. It did not work very well. A few years later, a blind boy in Paris found out why: the signs were higher than a fingertip. One had to move the finger up and down to feel a single one. He cut them in half. Six dots, and one touch is enough. The boy was fifteen, and his name was Louis Braille.
+</Hook>
+
+## One or two?
+
+How do you measure how fine a sense is? With the eyes, one uses smaller and smaller letters. For the skin, there is a method that is nearly two hundred years old: touch it with two needles, and ask whether it was one or two. The smallest distance that is felt as two is the <Term id="two-point-threshold">**two-point threshold**</Term>.
+
+<Predict
+  question="At the tip of your finger, it is two or three millimetres. And on your lower leg?"
+  options={['About the same', 'About 1 cm', 'More than 4 cm']}
+  answer={2}
+  explain="Two needles with a matchbox between them, and your leg says: one. Try it in the lab, and then on yourself."
+  sim="point-sim"
+/>
+
+<TwoPoint id="point-sim" preset="start" />
+
+<TryIt sim="point-sim" preset="start" title="1. The fingertip">
+Go closer, step by step, until “two” becomes “one”. Touch several times at the same distance. Near the limit, the answers change.
+</TryIt>
+
+<TryIt sim="point-sim" preset="leg" title="2. The lower leg">
+The same again. Look at the scale on the skin. What is different here?
+</TryIt>
+
+<TryIt sim="point-sim" preset="one" title="3. Only one needle">
+Why should one mix in such trials?
+</TryIt>
+
+<TryIt sim="point-sim" preset="sharper" title="4. Quiet neighbours">
+Switch the inhibition off and on. Which picture would you like to have in your brain?
+</TryIt>
+
+<Notice>
+
+- **Two needles are two only if there is a valley between them.** Each needle wakes up all fibres whose <Term id="receptive-field">receptive field</Term> it touches. If both needles are in the same fields, there is one hill, and nobody upstream can know that it had two reasons.
+- **Small fields and many of them make a place sharp.** On the fingertip, the fields are a few millimetres wide. On the leg, they are as large as a coin or larger.
+- **Lateral inhibition helps.** You know it from the retina (lesson 6.4): active cells silence their neighbours. The hills get narrower, and the valley gets deeper. For touch, this begins at the first synapse, on the way to the cortex.
+
+</Notice>
+
+So your skin is like your eye. There is a small place where everything is sharp, and a large rest that says only that something is there. The fingertips and the lips are the foveas of touch. And just as you turn your eyes to what interests you, you put your fingers on it.
+
+<Sorter
+  id="fine-order"
+  mode="order"
+  title="From fine to coarse"
+  prompt="Put these places in order. The finest one comes first."
+  items={[
+    { text: 'Fingertip', explain: 'About 2.5 mm.' },
+    { text: 'Upper lip', explain: 'About 5 mm.' },
+    { text: 'Palm of the hand', explain: 'About 11 mm.' },
+    { text: 'Forehead', explain: 'About 16 mm.' },
+    { text: 'Forearm', explain: 'About 38 mm.' },
+    { text: 'Lower leg', explain: 'About 46 mm.' },
+  ]}
+/>
+
+## What can a single fibre read?
+
+Two needles are a simple test. A letter is a better one. In the 1980s, Kenneth Johnson and his colleagues had an idea. They put raised letters on a drum and let it turn under the fingertip of a monkey, while they recorded from one single fibre. Each time the fibre fired, they drew a dot at the place of the letter that was just below it. After each turn, the drum moved up by a fifth of a millimetre. In this way, one fibre could show what a whole patch of such fibres would report in one moment.
+
+You get the same data. The word is hidden.
+
+<ReadWithAFinger id="read-sim" preset="start" />
+
+<TryIt sim="read-sim" preset="start" title="1. A Merkel fibre">
+Can you read the word before the picture is complete?
+</TryIt>
+
+<TryIt sim="read-sim" preset="meissner" title="2. A Meissner fibre">
+Letters of the same size. Guess first, then compare with the paper.
+</TryIt>
+
+<TryIt sim="read-sim" preset="pacini" title="3. A Pacinian fibre">
+What does this fibre know about the word?
+</TryIt>
+
+<TryIt sim="read-sim" preset="small" title="4. Small print">
+Merkel again, but now the letters are only 3 mm high. How high must they be for you?
+</TryIt>
+
+<TryIt sim="read-sim" preset="braille" title="5. Braille">
+Read a word with the alphabet below the picture. Then try the same height with raised letters. Which one is easier?
+</TryIt>
+
+<Notice>
+
+- **You read with your Merkel fibres.** Their fields are small, and they go on firing as long as an edge is there. The other fibres are good for other things: slips, movement, vibration.
+- **The Pacinian corpuscle is the most sensitive receptor of all, and it cannot read.** Being sensitive and being sharp are two different things. You met the same in the eye, with rods and cones.
+- **Braille fits the fingertip.** The dots are 2.5 mm apart, just above the limit of what one can separate. With raised letters, there is much more to feel, and much more to mix up. People tried them for fifty years, and blind children hardly learned to read.
+
+</Notice>
+
+<UnderTheHood title="Why 2.5 millimetres?">
+
+One square centimetre of fingertip contains about 70 Merkel endings. If they sit in a regular pattern, the distance between two neighbours is
+
+<Math tex="d = \frac{10 \text{ mm}}{\sqrt{70}} \approx 1.2 \text{ mm.}" display />
+
+To see that there is a gap between two dots, at least one receptor in the middle must be quiet while its two neighbours are active. So you need three receptors in a row, and the dots have to be at least
+
+<Math tex="2d \approx 2.4 \text{ mm}" display />
+
+apart. This rule is true for every sensor made of single points, also for the camera of your phone. Louis Braille knew nothing about Merkel endings. He tried until it worked, and arrived at 2.5 mm.
+
+</UnderTheHood>
+
+## Do not keep still
+
+Put a finger on a piece of cloth without moving it. What is it? Now move the finger. The difference is enormous. When you touch something actively, each receptor passes over many places, one after the other, and the edges get fresh signals from the quick fibres as well. So the brain gets much more than one picture. A person who reads Braille never presses on a letter. The finger slides over the line, evenly and lightly, and a good reader gets about 100 words per minute from it, some twice as many.
+
+<Yourself title="Your own body map">
+
+You need a paper clip and another person with closed eyes. Bend the clip open, so that you have two ends. Set them 1 cm apart, and touch the fingertip, the palm, the forearm and the back of the neck, always both ends at the same moment. Sometimes, use only one end. Then change the distance.
+
+After that, ask for a surprise: set the ends 2 cm apart, and move them slowly from the elbow down to the fingertips, without lifting them. To most people, it feels as if the two ends moved apart. Nothing has moved apart. Only the map has become finer.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The two-point test is popular, but not a very good one.** Two needles also feel a little different from one needle, broader or longer, and a clever person can use this without feeling two. Modern studies use a fine grating and ask in which direction it runs. The numbers for the fingertip then come down to about 1 mm. The order of the body parts stays the same.
+
+**In the lab,** the fields all have the same size at one place, and the person never gets tired. The published thresholds are averages from a study of 1968. You may differ from them.
+
+**Not only the skin counts.** Whether you feel one or two depends also on how much space the place has in your cortex. This is the topic of lesson 7.5.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Two needles are 1 cm apart on the back, and the person feels one. Why?',
+      options: ['The back has no receptors', 'Both needles lie in the same large receptive fields', 'The needles are too light', 'The nerve is too slow'],
+      answer: 1,
+      explain: 'One hill of activity. Nothing in it says that there were two needles.',
+      objective: 5,
+    },
+    {
+      q: 'What does lateral inhibition do to the picture of two needles?',
+      options: ['It makes both hills higher', 'It makes the valley between them deeper', 'It moves them together', 'It makes the skin more sensitive'],
+      answer: 1,
+      explain: 'Active cells keep their neighbours quiet, and the contrast gets stronger.',
+      objective: 2,
+    },
+    {
+      q: 'Which fibres does a person use to read Braille?',
+      options: ['Pacinian', 'Ruffini', 'Merkel', 'Muscle spindles'],
+      answer: 2,
+      explain: 'Small fields, a steady answer, and clear edges.',
+      objective: 5,
+    },
+    {
+      q: 'The Pacinian corpuscle notices a movement of less than a thousandth of a millimetre. Why can it not tell letters apart?',
+      options: ['Because it is too deep and has a huge receptive field', 'Because it adapts slowly', 'Because it is not connected to the cortex', 'Because letters are too small to be felt'],
+      answer: 0,
+      explain: 'Sensitivity says how little is needed. Acuity says how well one knows where.',
+      objective: 5,
+    },
+    {
+      q: 'Why were six dots better than twelve?',
+      options: ['Six dots are easier to print', 'A letter fits under one fingertip', 'There are only 64 letters', 'Six dots can be read with the palm'],
+      answer: 1,
+      explain: 'One touch gives the whole letter at once, without searching.',
+      objective: 5,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Do blind people have finer fingers?">
+A little, on average. The skin itself seems to be the same. The difference comes from practice, and from the brain: one gets better with exactly those fingers that one uses. Sighted people who spend some days with a blindfold improve as well. There is more about this in lesson 7.6.
+</Faq>
+
+<Faq q="Do small hands feel better than large ones?">
+Yes, really. Everybody has about the same number of receptors in a fingertip. In a small finger, they sit closer together. In one study, this explained completely why women had slightly finer fingers than men: people with equally large fingers were equally good, whether they were men or women.
+</Faq>
+
+<Faq q="Is Braille still needed when computers can read aloud?">
+Listening is not reading. If you only listen, you do not learn how words are spelled or where a comma belongs. Among blind people who work, those who read Braille are the large majority. There are small devices with pins that go up and down and show a screen line by line.
+</Faq>

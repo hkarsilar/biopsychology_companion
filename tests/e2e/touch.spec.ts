@@ -56,3 +56,29 @@ test('peel the onion: press and let go, then a fast wave', async ({ page }) => {
   await expect(el.locator('.say')).toContainText('One spike for each wave', { timeout: 20000 });
   await expect(el.locator('tbody tr').first()).toContainText('1');
 });
+
+test('two-point touch: measure a threshold', async ({ page }) => {
+  await page.goto('lab/two-point/');
+  const el = page.locator('nc-two-point');
+  await el.locator('.where').selectOption('forearm');
+  const touch = el.getByRole('button', { name: 'Touch', exact: true });
+  // From far apart to close together, with small steps
+  for (let v = 0.98; v > 0.6; v -= 0.02) {
+    await el.locator('input.d').fill(String(Number(v.toFixed(2))));
+    await touch.click();
+  }
+  await expect(el.locator('.say')).toContainText('The threshold of the forearm is about');
+  await expect(el.locator('.say')).toContainText('38 mm on average');
+});
+
+test('read with one fibre: a word, then in Braille', async ({ page }) => {
+  await page.goto('lab/read-with-a-finger/');
+  const el = page.locator('nc-read-with-a-finger');
+  await el.getByRole('button', { name: 'Play' }).click();
+  await expect(el.locator('.say')).toContainText('Which word was it?', { timeout: 20000 });
+  await el.locator('.words button').first().click();
+  await expect(el.locator('.say')).toContainText('it was');
+  await expect(el.locator('.score')).toContainText('Letters, Merkel');
+  await el.getByText('Braille', { exact: true }).click();
+  await expect(el.locator('.abc')).toBeVisible();
+});

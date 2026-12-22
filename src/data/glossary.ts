@@ -1571,7 +1571,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'receptive-field',
     term: 'Receptive field',
     definition: 'The region of the sensory surface (for example, a patch of retina) where a stimulus changes a neuron’s firing.',
-    lessons: ['6.4', '6.7'],
+    lessons: ['6.4', '6.7', '7.3'],
   },
   {
     id: 'receptor-potential',
@@ -1995,6 +1995,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Truth table',
     definition: 'A list of all combinations of yes-or-no inputs, with the right output for each.',
     lessons: ['3.2', '3.3'],
+  },
+  {
+    id: 'two-point-threshold',
+    term: 'Two-point threshold',
+    definition: 'The smallest distance between two needles on the skin that is still felt as two. It is about 2 to 3 mm on a fingertip and more than 4 cm on the leg.',
+    lessons: ['7.3'],
   },
   {
     id: 'undershoot',
