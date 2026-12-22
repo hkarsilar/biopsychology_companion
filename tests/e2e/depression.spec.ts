@@ -86,3 +86,55 @@ test('a loop with a brake: the tablet does not work when the brain is hard of he
   for (let i = 0; i < 5; i++) await el.locator('.step').click();
   await expect(el.locator('.say')).toContainText('in spite of the tablet');
 });
+
+test('hours and weeks: the cell brakes on the first day, the mood follows later', async ({ page }) => {
+  await page.goto('lab/hours-and-weeks/?preset=day');
+  const el = page.locator('nc-hours-and-weeks');
+  for (let i = 0; i < 8; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('The autoreceptors notice it');
+  await el.getByText('ten weeks', { exact: true }).click();
+  await expect(el.locator('.say')).toContainText('First your guess');
+  await el.locator('.c-plot').focus();
+  for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowUp');
+  for (let k = 0; k < 4; k++) {
+    await page.keyboard.press('ArrowRight');
+    for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowUp');
+  }
+  for (let i = 0; i < 10; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('Ten weeks later');
+  await expect(el.locator('.say')).toContainText('first two weeks. That is what many people expect');
+  await el.getByText('stops after two weeks', { exact: true }).click();
+  for (let i = 0; i < 10; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('hardly any of the benefit');
+});
+
+test('a nursery for neurons: tablets need new neurons, and new neurons need weeks', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('lab/cell-nursery/?preset=early');
+  const el = page.locator('nc-cell-nursery');
+  await el.getByRole('button', { name: 'Test the mice today' }).click();
+  await expect(el.locator('.say')).toContainText('still there is nothing to see');
+  for (let i = 0; i < 4; i++) await el.locator('.step').click();
+  await el.getByRole('button', { name: 'Test the mice today' }).click();
+  await expect(el.locator('.say')).toContainText('Day 28');
+  await expect(el.locator('.say')).toContainText('This is more than chance');
+  for (const b of [0, 1]) await el.locator(`input[data-b="${b}"][data-k="xray"]`).check();
+  await el.getByRole('button', { name: 'Test the mice today' }).click();
+  await expect(el.locator('.say')).toContainText('here the tablets do nothing');
+  await el.locator('input[data-b="0"][data-k="wheel"]').check();
+  await el.getByRole('button', { name: 'Test the mice today' }).click();
+  await expect(el.locator('.say')).toContainText('Change only one');
+});
+
+test('a day without tryptophan: healthy people and people who recovered with an SSRI', async ({ page }) => {
+  await page.goto('lab/without-tryptophan/');
+  const el = page.locator('nc-without-tryptophan');
+  for (let i = 0; i < 6; i++) await el.locator('.step').click();
+  await expect(el.locator('tr[data-g="healthy"] td').first()).toHaveText('0');
+  await el.getByRole('button', { name: /^Some people need it/ }).click();
+  await expect(el.locator('.why')).toContainText('do not believe it yet');
+  await el.getByText('Well again with an SSRI', { exact: true }).first().click();
+  for (let i = 0; i < 6; i++) await el.locator('.step').click();
+  await expect(el.locator('tr[data-g="ssri"] td').first()).toHaveText('6');
+  await expect(el.locator('.why')).toContainText('This fits all five rows');
+});

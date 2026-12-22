@@ -1783,6 +1783,48 @@ export const sims: SimInfo[] = [
       'Name the smallest set of studies that is enough.',
     ],
   },
+  {
+    slug: 'hours-and-weeks',
+    title: 'Hours and weeks',
+    blurb: 'An SSRI blocks its transporters within hours. Follow one serotonin cell and one mood through ten weeks, and see what takes so long.',
+    lessons: ['9.3'],
+    chapter: 'depression',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Draw how you think the mood will change, and compare it with the model.',
+      'Watch a cell put on its own brake on the first day, and take it off again over weeks.',
+      'See why the unwanted effects come before the wanted ones.',
+    ],
+  },
+  {
+    slug: 'cell-nursery',
+    title: 'A nursery for neurons',
+    blurb: 'Neurons are born in the hippocampus of a grown-up mouse. Give two boxes of mice tablets, a wheel, stress or X-rays, and test who dares to eat in the light.',
+    lessons: ['9.3'],
+    chapter: 'depression',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Follow new cells from their birth until they are connected, weeks later.',
+      'Repeat a famous experiment: do antidepressants still work without new neurons?',
+      'Learn why only one thing may be different between two boxes.',
+    ],
+  },
+  {
+    slug: 'without-tryptophan',
+    title: 'A day without tryptophan',
+    blurb: 'One drink lowers the serotonin in the brain for a day. Give it to five groups of volunteers and find out who becomes sad, and what that says about the cause of depression.',
+    lessons: ['9.3'],
+    chapter: 'depression',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Predict who will feel worse when the brain runs out of tryptophan.',
+      'Fill a table with five groups and two drinks.',
+      'Choose the one conclusion that fits every row.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

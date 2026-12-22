@@ -246,9 +246,9 @@ export const glossary: GlossaryEntry[] = [
     id: 'autoreceptor',
     term: 'Autoreceptor',
     definition:
-      'A receptor on a neuron’s own terminal that detects the transmitter it has just released and usually turns further release down.',
+      'A receptor on a neuron itself, at its ending or its cell body, that detects the neuron’s own transmitter and usually turns firing or release down.',
     roots: 'auto- (self) + receptor',
-    lessons: ['2.5', '2.7'],
+    lessons: ['2.5', '2.7', '9.3'],
   },
   {
     id: 'axon',
@@ -658,6 +658,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A tiny knob on a dendrite where a synapse is made. In the brain most excitatory synapses land on spines, which change shape and number with learning.',
     lessons: ['2.1'],
+  },
+  {
+    id: 'dentate-gyrus',
+    term: 'Dentate gyrus',
+    definition: 'The part of the hippocampus where most signals arrive, and where new neurons are born in adult mice and rats.',
+    roots: 'Latin dentatus (with teeth) + gyrus (ridge)',
+    lessons: ['9.3'],
   },
   {
     id: 'depolarisation',
@@ -1315,6 +1322,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'locus-coeruleus',
+    term: 'Locus coeruleus',
+    definition: 'A small, bluish group of cells in the pons that makes most of the noradrenaline in the brain.',
+    roots: 'Latin locus (place) + coeruleus (blue)',
+    lessons: ['9.3'],
+  },
+  {
     id: 'long-range-inhibition',
     term: 'Long-range inhibition',
     definition: 'When active cells hold back cells at some distance, while helping the ones close by. Together, the two make regular spots and stripes.',
@@ -1446,6 +1460,19 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.1'],
   },
   {
+    id: 'monoamine',
+    term: 'Monoamine',
+    definition: 'One of a family of transmitters with a similar structure: serotonin, noradrenaline, dopamine and adrenaline.',
+    roots: 'mono- (one) + amine (a group with nitrogen)',
+    lessons: ['9.3'],
+  },
+  {
+    id: 'monoamine-hypothesis',
+    term: 'Monoamine hypothesis',
+    definition: 'The idea that depression is caused by too little serotonin or noradrenaline. In this simple form it does not fit the evidence.',
+    lessons: ['9.3'],
+  },
+  {
     id: 'mood-disorder',
     term: 'Mood disorder',
     definition: 'A disorder in which the mood is far too low, or far too high, for weeks or longer. Also called affective disorder. Depression and bipolar disorder are the best known ones.',
@@ -1551,6 +1578,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Neuraxis',
     definition: 'The line through the middle of the nervous system, from the front of the brain to the end of the spinal cord. It is straight in a fish and bent by about 90 degrees in a standing person.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'neurogenesis',
+    term: 'Neurogenesis',
+    definition: 'The birth of new neurons. In adults, it has been shown clearly in the hippocampus of rodents, and is still debated in humans.',
+    roots: 'neuro- (nerve) + genesis (birth)',
+    lessons: ['9.3'],
   },
   {
     id: 'neuron',
@@ -1919,6 +1953,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.6'],
   },
   {
+    id: 'raphe-nuclei',
+    term: 'Raphe nuclei',
+    definition: 'Groups of cells along the midline of the brainstem that make almost all of the serotonin in the brain.',
+    roots: 'Greek rhaphe (seam)',
+    lessons: ['9.3'],
+  },
+  {
     id: 'receptive-field',
     term: 'Receptive field',
     definition: 'The region of the sensory surface (for example, a patch of retina) where a stimulus changes a neuron’s firing.',
@@ -2002,7 +2043,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Reuptake',
     definition:
       'Clearing a neurotransmitter from the synaptic cleft by carrying it back into the terminal, or into a glial cell, through transporter proteins.',
-    lessons: ['2.5', '2.7'],
+    lessons: ['2.5', '2.7', '9.3'],
   },
   {
     id: 'rhodopsin',
@@ -2180,6 +2221,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Spinothalamic tract',
     definition: 'The cable for pain and temperature. Its fibres cross to the other side of the spinal cord soon after they enter it.',
     lessons: ['4.8', '7.4'],
+  },
+  {
+    id: 'ssri',
+    term: 'SSRI',
+    definition: 'Selective serotonin reuptake inhibitor: a medicine that blocks the transporters for serotonin, so that it stays in the synapse for longer.',
+    lessons: ['2.7', '9.3'],
   },
   {
     id: 'stereopsis',
@@ -2404,6 +2451,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Truth table',
     definition: 'A list of all combinations of yes-or-no inputs, with the right output for each.',
     lessons: ['3.2', '3.3'],
+  },
+  {
+    id: 'tryptophan',
+    term: 'Tryptophan',
+    definition: 'An amino acid from food from which the body makes serotonin.',
+    lessons: ['9.3'],
   },
   {
     id: 'two-factor-theory',
