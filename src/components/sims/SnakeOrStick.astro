@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'snake-or-stick-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-snake-or-stick id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/snake-or-stick/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-snake-or-stick>
+
+<script>
+  import '../../sims/snake-or-stick/element';
+</script>

@@ -1,0 +1,237 @@
+---
+title: The amygdala and fear
+number: '8.4'
+chapter: emotion
+slug: amygdala-and-fear
+summary: How the brain learns what is dangerous, why a fear is never really deleted, and why a good alarm is wrong most of the time.
+objectives: [1, 2, 3, 6]
+minutes: 55
+sims: [teach-a-fear, snake-or-stick]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on emotions and fear, in the part “Behavior”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Motivated behaviour”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+import TeachAFear from '../../../components/sims/TeachAFear.astro';
+import SnakeOrStick from '../../../components/sims/SnakeOrStick.astro';
+
+<Hook title="The sound of a drill">
+You sit in the waiting room of a dentist. Behind the door, a drill begins to sing. Nobody has touched you, and nothing hurts. But your hands are wet, and your stomach has become small. When you were born, this sound meant nothing to you. Somewhere in your head, a sound and a pain have been tied together, and the knot is still there after all these years. Where is it?
+</Hook>
+
+Deep in each temporal lobe, just in front of the hippocampus, lies a group of nuclei with the shape and size of an almond: the <Term id="amygdala">**amygdala**</Term>. Monkeys that lose both of them walk up to snakes and to strangers as if nothing could happen to them. For a long time, this was all that people knew. The knot was found with a very simple experiment.
+
+## How to learn a fear
+
+Take a signal that means nothing, for example a blue square. This is the <Term id="conditioned-stimulus">**conditioned stimulus**</Term>, or CS. Take something that everybody dislikes without any lesson, for example a terribly loud horn. This is the <Term id="unconditioned-stimulus">**unconditioned stimulus**</Term>, or US. Show the blue square, and then sound the horn. After a few times, the square alone makes the hands sweat. This is <Term id="fear-conditioning">**fear conditioning**</Term>.
+
+Joseph LeDoux and others followed the messages through the brain, station by station:
+
+1. The picture and the horn reach the <Term id="lateral-nucleus">**lateral nucleus**</Term> of the amygdala on different ways. Only here do they meet, on the same neurons.
+2. If they arrive together, the synapses of the picture become stronger. The rule is famous: what fires together, wires together. You have seen it make new maps in lesson 7.6.
+3. The message goes on to the <Term id="central-nucleus">**central nucleus**</Term>, the exit. From there it reaches the hypothalamus and the brainstem: a racing heart, sweat, freezing, and the HPA axis of lesson 8.3.
+
+Now plan your own experiment. Before each run, guess how it ends.
+
+<Predict
+  question="Blue is followed by the horn five times. Then you show blue seven times without a horn, and the volunteer calms down completely. One night later, you show blue once more. What do the hands do?"
+  options={['Nothing: the fear has been unlearned', 'They sweat a little: a part of the fear is back', 'They sweat more than ever before']}
+  answer={1}
+  explain="Nobody has sounded the horn again, and still a part of the fear is back. So it cannot have been deleted. Look at the two bars in the lab."
+  sim="fear-sim"
+/>
+
+<TeachAFear id="fear-sim" preset="start" />
+
+<TryIt sim="fear-sim" preset="start" title="1. Learn it">
+Five times blue and horn. Which step teaches the most?
+</TryIt>
+
+<TryIt sim="fear-sim" preset="over" title="2. It is over">
+Seven quiet pictures. The hands are dry at the end. Now look at the bar of the amygdala.
+</TryIt>
+
+<TryIt sim="fear-sim" preset="night" title="3. The next morning">
+The same plan, plus one night. How could you make this last picture calmer? Add more days of practice and try.
+</TryIt>
+
+<TryIt sim="fear-sim" preset="room" title="4. Another room">
+The fear is learned in the warm room, and calmed in the cold one. Then you go back.
+</TryIt>
+
+<TryIt sim="fear-sim" preset="block" title="5. The yellow circle">
+Yellow comes with the horn six times. Guess what the volunteer thinks of yellow.
+</TryIt>
+
+<TryIt sim="fear-sim" preset="vmpfc" title="6. A brake that forgets">
+The plan of number 3, with a volunteer whose <Term id="vmpfc">vmPFC</Term> is damaged. When does the difference show?
+</TryIt>
+
+<Notice>
+
+- **The brain learns from surprise.** The first horn teaches the most. A horn that you expect teaches nothing, and so the yellow circle stays harmless.
+- **Calming down is a second memory.** It is called <Term id="extinction-learning">**extinction**</Term>, but nothing is wiped out. The vmPFC learns "it is over" and holds the amygdala down.
+- **The two memories are not equal.** The fear is valid everywhere and lasts for years. "It is over" belongs to one room, and it fades.
+
+</Notice>
+
+This is unfair, but it makes sense. If you forget a real danger once, you may be dead. If you are careful once too often, you have lost a minute.
+
+It also tells you what a therapist does. In **exposure therapy**, a person with a fear of spiders meets spiders, step by step, and nothing bad happens. The old knot is not cut. A new memory is built next to it, and so it should be practised on many days, and in many different places, not only in the room of the therapist.
+
+## Two roads to a fright
+
+There is one more finding from LeDoux. A sound reaches the amygdala of a rat on two roads:
+
+- the **slow road**, from the <Term id="thalamus">thalamus</Term> to the cortex, and from there to the amygdala. The message is sharp, but it is late.
+- the **fast road**, from the thalamus directly to the amygdala. It saves several stations, but the message is rough.
+
+What use is a rough message? Something long lies on the path. It could be a snake, or a stick. First, you are the fast road yourself.
+
+<SnakeOrStick id="snake-sim" preset="start" />
+
+<TryIt sim="snake-sim" preset="start" title="1. Twelve steps">
+Jump, or walk on? Do not try to be right. Try to stay alive.
+</TryIt>
+
+<TryIt sim="snake-sim" preset="alarm" title="2. A thousand walks">
+Now you set the alarm. Move the slider until it costs as little as possible, and only then press "Show the best setting".
+</TryIt>
+
+<TryIt sim="snake-sim" preset="cheap" title="3. Harmless snakes">
+The same forest, but a bite is hardly worse than a mosquito. Where is the best setting now?
+</TryIt>
+
+<TryIt sim="snake-sim" preset="slow" title="4. Without the fast road">
+No jump is for nothing any more. Is this animal better off?
+</TryIt>
+
+<Notice>
+
+- **The best alarm is nearly always wrong.** With 10 snakes among 1000 shapes, 98 of 100 alarms are for nothing, and this is still the cheapest setting.
+- **How nervous an alarm should be depends on the price of a miss.** A smoke detector works in the same way. You would not buy one that is silent until it is completely sure.
+- **The slow road is there to say sorry.** It does not start the jump. It ends it.
+
+</Notice>
+
+So when your heart jumps at a garden hose, nothing is broken. An alarm that never jumps for nothing would be too slow for the one time that counts. In an anxiety disorder, the same alarm is set far too nervous for the world in which the person lives.
+
+## A woman without fear
+
+There is a rare disease, called Urbach–Wiethe, that can fill both amygdalas with calcium until nothing is left of them. The most famous patient is a woman known by her initials, S.M. The rest of her brain is nearly healthy, and so is her intelligence. Researchers have followed her for more than thirty years. They took her to a shop with snakes and spiders, and to a haunted house on Halloween, and they asked her about her life.
+
+What do you expect? Sort before you check.
+
+<Sorter
+  id="sm-sorter"
+  mode="categories"
+  title="S.M., with and without"
+  prompt="What still works in S.M., and what does not?"
+  bins={[{ id: 'kept', label: 'Still works' }, { id: 'lost', label: 'Lost or very weak' }]}
+  items={[
+    { text: 'She keeps away from the large snakes in the shop', bin: 'lost', explain: 'She had always said that she hates snakes. In the shop, she held one, and asked again and again to touch the dangerous ones.' },
+    { text: 'She is happy when a friend visits, and sad when somebody dies', bin: 'kept', explain: 'Joy, sadness and anger are there. So the amygdala is not “the centre of emotion”.' },
+    { text: 'She can explain what fear is', bin: 'kept', explain: 'The knowledge about fear is stored somewhere else.' },
+    { text: 'Her fingers sweat at a light that announces a horn', bin: 'lost', explain: 'She knows that the horn will come. Her body does not prepare for it.' },
+    { text: 'She sees fear in the face of another person', bin: 'lost', explain: 'Happy and sad faces are no problem for her. Fear is the one that she misses most often.' },
+    { text: 'She panics when she breathes air with a lot of carbon dioxide', bin: 'kept', explain: 'The researchers were as surprised as she was. A danger from inside the body has another way.' },
+  ]}
+/>
+
+The last card is the most interesting one. If S.M. can panic, then fear cannot *live* in the amygdala. It looks more as if the amygdala connects the world outside with the alarm: *this thing there matters, get ready*. The feeling itself is made by a much larger network, just as lesson 8.2 suggested.
+
+And it is not only about danger. The amygdala also answers to food when you are hungry, to money, and to the face of somebody you love. "Fear centre" is a good headline and a bad description.
+
+<UnderTheHood title="Learning from surprise, in one line">
+
+In 1972, Robert Rescorla and Allan Wagner wrote down how much one trial teaches:
+
+<Math display label="The Rescorla–Wagner rule" tex="\Delta V = \alpha \, (\lambda - \textstyle\sum V)" />
+
+*V* is how strongly a signal predicts the horn. *λ* is what really happens: 1 with a horn, 0 without. *ΣV* is the prediction of everything that is there at the moment. So the bracket is the <Term id="prediction-error">**prediction error**</Term>, the surprise. *α* says how fast this animal learns.
+
+**The curve.** At the first horn, the surprise is 1. With *α* = 0.4, the prediction becomes 0.4. At the next one, the surprise is only 0.6, so 0.24 is added, and so on. The steps get smaller and smaller.
+
+**The yellow circle.** When it appears for the first time, blue already predicts the horn: *ΣV* is nearly 1. The bracket is nearly 0, and so nothing is learned about yellow, no matter how often the two come together. This effect is called *blocking*, and Leon Kamin found it with rats in 1969. A rule that only counts pairs cannot explain it.
+
+You have seen this bracket before. The teacher in lesson 3.4 used it to change the weights of a network. And neurons deep in the brainstem fire in exactly this pattern for good surprises: they release dopamine when a reward is better than expected.
+
+</UnderTheHood>
+
+<Yourself title="Your own fears, sorted">
+
+Write down five things that you are afraid of, or that you do not like at all. Now give each of them two numbers from 0 to 10: how strong is the fear, and how likely is it that this thing will really harm you this year?
+
+Most people find that the two numbers hardly go together. Snakes, spiders, high places and blood score high on fear. Cars, cigarettes and stairs do not. Which of your five did you learn through your own experience? Which did you learn from watching somebody else? Both ways need the amygdala.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The fast road is certain in rats, and for sounds.** For pictures in humans, researchers still disagree. There may be several quick ways through the cortex instead of one shortcut below it. The times in our lab are only meant to show the order.
+
+**Our snake lab counts everything in one currency,** jumps for nothing. The number 1000 for a bite is invented. What is not invented is the shape of the argument: if a miss costs much more than a false alarm, the alarm should go off easily.
+
+**The two bars in the first lab are a model.** Real extinction also changes the amygdala itself. In people with damage to the vmPFC, the results are less clear than in rats.
+
+**S.M. is one person,** and her disease began when she was a child. Other patients with the same disease are sometimes less extreme.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'After a car accident in the rain, a woman’s heart races every time it rains. What is the rain?',
+      options: ['The unconditioned stimulus', 'The conditioned stimulus', 'Extinction', 'A prediction error'],
+      answer: 1,
+      explain: 'Rain was harmless and got its meaning through learning. The crash was the unconditioned stimulus.',
+      objective: 6,
+    },
+    {
+      q: 'Where do the message about the signal and the message about the bad event meet?',
+      options: ['In the central nucleus of the amygdala', 'In the vmPFC', 'In the lateral nucleus of the amygdala', 'In the pituitary gland'],
+      answer: 2,
+      explain: 'The lateral nucleus is the entrance, and the central nucleus is the exit.',
+      objective: 1,
+    },
+    {
+      q: 'What is the best evidence that extinction does not delete a fear?',
+      options: ['It takes many trials', 'The fear returns after a night or in another room, without any new bad event', 'It also works in rats', 'People can talk about it'],
+      answer: 1,
+      explain: 'What has been deleted cannot come back by itself.',
+      objective: 3,
+    },
+    {
+      q: 'Blue predicts the horn perfectly. Now blue and yellow come together, followed by the horn, ten times. What does the volunteer learn about yellow?',
+      options: ['Hardly anything', 'Half as much as about blue', 'As much as about blue', 'More, because it is new'],
+      answer: 0,
+      explain: 'The horn is no surprise, so there is nothing to learn. This is blocking.',
+      objective: 6,
+    },
+    {
+      q: 'A smoke detector goes off when you make toast. Why do engineers accept this?',
+      options: ['They cannot build a better one', 'A false alarm costs much less than a missed fire', 'Toast is dangerous', 'It would be too quiet otherwise'],
+      answer: 1,
+      explain: 'The same reason makes a nervous fast road a good idea in a forest with snakes.',
+      objective: 6,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Are we born with a fear of snakes and spiders?">
+Not with the finished fear, but probably with a head start. Monkeys from a laboratory are not afraid of snakes. If they watch a film of a frightened monkey with a snake, they learn the fear at once. If the film shows a frightened monkey with a flower, they do not. Human babies look longer at snakes than at frogs, but they do not cry. So some fears are simply very easy to learn.
+</Faq>
+
+<Faq q="Can we delete a bad memory with a pill?">
+It has been tried. When you remember something, the memory becomes unstable for some hours and has to be stored again. In rats, one can disturb this moment, and the fear is really gone. In people, a beta blocker at the right time has sometimes made a fear weaker, but several repetitions did not find it. For now, exposure therapy has by far the better evidence.
+</Faq>
+
+<Faq q="Would it be nice to live without fear?">
+S.M. says that she does not miss it. But her life tells another story: she has been threatened with a knife and with a gun, and more than once she walked into situations that most people would have avoided. Fear is unpleasant, and it does its job quietly on all the days on which nothing happens to you.
+</Faq>

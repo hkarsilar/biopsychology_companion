@@ -131,7 +131,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Amygdala',
     definition: 'A small group of nuclei in front of the hippocampus. It notices what is important, above all danger, and learns to fear.',
     roots: 'Greek amygdale, almond',
-    lessons: ['4.7', '8.1', '8.2'],
+    lessons: ['4.7', '8.1', '8.2', '8.4'],
   },
   {
     id: 'antagonist',
@@ -370,6 +370,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '4.3'],
   },
   {
+    id: 'central-nucleus',
+    term: 'Central nucleus (of the amygdala)',
+    definition: 'The exit of the amygdala. From here, the alarm goes to the hypothalamus and the brainstem: heart, sweat, freezing, stress hormones.',
+    lessons: ['8.4'],
+  },
+  {
     id: 'central-sulcus',
     term: 'Central sulcus',
     definition: 'The groove between the frontal and the parietal lobe. In front of it is the primary motor cortex, behind it the primary somatosensory cortex.',
@@ -458,6 +464,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A difference in how crowded a substance is between two places, such as inside and outside a cell. Diffusion pushes particles down the gradient.',
     lessons: ['2.2'],
+  },
+  {
+    id: 'conditioned-stimulus',
+    term: 'Conditioned stimulus (CS)',
+    definition: 'The signal that meant nothing at first and gets a meaning through learning, such as the blue light before the horn.',
+    lessons: ['8.4'],
   },
   {
     id: 'conductance',
@@ -851,10 +863,22 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.9'],
   },
   {
+    id: 'extinction-learning',
+    term: 'Extinction (of fear)',
+    definition: 'Learning that a signal is no longer followed by something bad. The old fear is not deleted. A second memory, “it is over”, holds it down.',
+    lessons: ['8.4'],
+  },
+  {
     id: 'face-inversion-effect',
     term: 'Face inversion effect',
     definition: 'Turning a picture upside down makes it harder to recognise, and for faces much more than for other things.',
     lessons: ['6.9'],
+  },
+  {
+    id: 'fear-conditioning',
+    term: 'Fear conditioning',
+    definition: 'Learning that a harmless signal announces something bad, such as a light before a loud horn. After a few times, the light alone makes the heart race and the hands sweat.',
+    lessons: ['8.4'],
   },
   {
     id: 'feature-detector',
@@ -982,7 +1006,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hippocampus',
     definition: 'A curved structure on the inner side of the temporal lobe. It is needed to make new memories of facts and events, and to find your way.',
     roots: 'Greek hippokampos, sea horse',
-    lessons: ['4.7', '8.3'],
+    lessons: ['4.7', '8.3', '8.4'],
   },
   {
     id: 'homeostasis',
@@ -1161,6 +1185,12 @@ export const glossary: GlossaryEntry[] = [
       'Neighbouring cells suppressing each other’s activity, so differences between neighbours are exaggerated and edges stand out.',
     roots: 'lateral: sideways.',
     lessons: ['6.4'],
+  },
+  {
+    id: 'lateral-nucleus',
+    term: 'Lateral nucleus (of the amygdala)',
+    definition: 'The entrance of the amygdala. Messages about the signal and about the bad event meet here, and their synapses become stronger.',
+    lessons: ['8.4'],
   },
   {
     id: 'lateral-occipital-complex',
@@ -1731,6 +1761,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5'],
   },
   {
+    id: 'prediction-error',
+    term: 'Prediction error',
+    definition: 'The difference between what you expected and what you got. The brain learns most when this difference is large, and nothing when it is zero.',
+    lessons: ['8.4'],
+  },
+  {
     id: 'prefrontal-cortex',
     term: 'Prefrontal cortex',
     definition: 'The part of the frontal lobe in front of the motor areas. It is needed for planning, keeping things in mind, changing from one rule to another, and bringing feelings into decisions.',
@@ -2186,7 +2222,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Thalamus',
     definition: 'A pair of egg-shaped structures in the middle of the brain. Nearly all signals from the senses stop here before they reach the cortex.',
     roots: 'Greek thalamos, inner room',
-    lessons: ['4.7', '6.6'],
+    lessons: ['4.7', '6.6', '8.4'],
   },
   {
     id: 'thermoception',
@@ -2288,6 +2324,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['7.3'],
   },
   {
+    id: 'unconditioned-stimulus',
+    term: 'Unconditioned stimulus (US)',
+    definition: 'The thing that causes a reaction without any learning, such as a terribly loud horn.',
+    lessons: ['8.4'],
+  },
+  {
     id: 'undershoot',
     term: 'Undershoot',
     definition:
@@ -2347,7 +2389,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Ventromedial prefrontal cortex (vmPFC)',
     definition: 'The lower, middle part of the prefrontal cortex. It brings feelings into decisions and can calm down the amygdala. People with damage here have a normal IQ and make bad decisions.',
     roots: 'Latin venter, belly + medius, in the middle',
-    lessons: ['8.1'],
+    lessons: ['8.1', '8.4'],
   },
   {
     id: 'vergence',

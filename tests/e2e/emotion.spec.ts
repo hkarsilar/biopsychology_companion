@@ -142,3 +142,40 @@ test('where is the loop broken: two patients', async ({ page }) => {
   await el.getByRole('button', { name: 'Next person' }).click();
   await expect(el.locator('.story')).toContainText('Mr Okafor');
 });
+
+test('teach a fear: build a plan, run it, and change the volunteer', async ({ page }) => {
+  await page.goto('lab/teach-a-fear/');
+  const el = page.locator('nc-teach-a-fear');
+  await el.getByRole('button', { name: 'blue alone', exact: true }).click();
+  await expect(el.locator('.plan li')).toHaveCount(2);
+  for (let i = 0; i < 6; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('At the last picture');
+  await el.getByText('Without amygdalas', { exact: true }).click();
+  for (let i = 0; i < 6; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('No sweat, not once');
+  await el.locator('.plan button').first().click();
+  await expect(el.locator('.plan button').first()).toContainText('× 4');
+});
+
+test('teach a fear: the fear is back after a night', async ({ page }) => {
+  await page.goto('lab/teach-a-fear/?preset=night');
+  const el = page.locator('nc-teach-a-fear');
+  await el.locator('input.guess').fill('40');
+  for (let i = 0; i < 14; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('come back over night');
+});
+
+test('snake or stick: a few steps, then the alarm', async ({ page }) => {
+  await page.goto('lab/snake-or-stick/');
+  const el = page.locator('nc-snake-or-stick');
+  for (let i = 0; i < 12; i++) {
+    await el.getByRole('button', { name: i % 2 ? 'Jump!' : 'Walk on' }).click();
+    if (i < 11) await el.getByRole('button', { name: 'Next step' }).click();
+  }
+  await expect(el.locator('.w-say')).toContainText('Twelve steps are done');
+  await el.getByText('Set the alarm for 1000 walks', { exact: true }).click();
+  await el.getByRole('button', { name: 'Show the best setting' }).click();
+  await expect(el.locator('.s-say')).toContainText('wrong nearly every time');
+  await el.getByText('Only the slow road', { exact: true }).click();
+  await expect(el.locator('.s-say')).toContainText('4 of 10 snakes bite');
+});

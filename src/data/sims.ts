@@ -1643,6 +1643,34 @@ export const sims: SimInfo[] = [
       'See why a normal morning value does not prove a healthy loop.',
     ],
   },
+  {
+    slug: 'teach-a-fear',
+    title: 'Teach a fear',
+    blurb: 'A picture, and then a terribly loud horn. Plan your own experiment with pictures, nights and rooms, and see what a volunteer learns, keeps and cannot forget.',
+    lessons: ['8.4'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Build an experiment from seven kinds of steps, and guess the last result.',
+      'Watch two memories: the fear, and the brake that holds it down.',
+      'Repeat it with a volunteer without amygdalas, without hippocampi, or with damage to the vmPFC.',
+    ],
+  },
+  {
+    slug: 'snake-or-stick',
+    title: 'Snake or stick?',
+    blurb: 'Your amygdala sees only a blurred picture, but it sees it early. Jump or walk on? Then set the alarm for a thousand walks, and find out why a good alarm is wrong most of the time.',
+    lessons: ['8.4'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Decide on twelve blurred pictures, then see the sharp ones.',
+      'Set how nervous the alarm is, and count bites and jumps for nothing.',
+      'Compare an animal with both roads to an animal with only one.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */
