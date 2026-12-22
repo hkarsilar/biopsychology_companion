@@ -821,7 +821,7 @@ export const sims: SimInfo[] = [
   },
   {
     slug: 'pet-lines',
-    title: 'Where did it come from?',
+    title: 'Two flashes, one line',
     blurb: 'Inject a radioactive tracer, collect lines, and watch a picture grow. Then find out who has which disease.',
     lessons: ['5.4'],
     chapter: 'methods',

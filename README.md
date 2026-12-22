@@ -57,6 +57,18 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
   items={[{ text: 'First step' }, { text: 'Second step', explain: 'Why it comes second' }, { text: 'Third step' }]} />
 ```
 
+### The model brain
+
+Chapters 4 and 5 use one model of a human brain, made for this site from hand-written shapes in `scripts/brain/` (no scan, atlas or textbook figure). The finished files are in `src/sims/shared/brain/data/`, so nobody needs to build them to work on the site. After changing a shape, run:
+
+```sh
+node scripts/brain/build.ts pictures   # six fixed views, with an area number for every pixel
+node scripts/brain/build.ts meshes     # triangles for the 3D atlas
+node scripts/brain/build.ts volume     # a block of tissue that can be cut in any direction
+```
+
+Labs load it through `src/sims/shared/brain/`: `picture.ts` (a view, with every area in the colour you want), `volume.ts` (slices), `atlas.ts` (3D) and `head-slice.ts` (a head with skull, for scanners). Names, jobs and lobes of all areas are in `regions.ts`.
+
 ## Deploying
 
 Every push to `main` builds the site and publishes it to GitHub Pages

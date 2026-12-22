@@ -48,7 +48,7 @@ export class PetLinesElement extends SimElement {
         @container (max-width: 560px) { .main { grid-template-columns: minmax(0, 1fr); } }
       </style>
       <div class="sim" part="sim">
-        ${head('Where did it come from?', 'A radioactive tracer sits somewhere in this head. Every decay leaves one line, and no more.', transport({ step: 'One decay', reset: 'Start again' }))}
+        ${head('Two flashes, one line', 'A radioactive tracer sits somewhere in this head. Every decay leaves one line, and no more.', transport({ step: 'One decay', reset: 'Start again' }))}
         <p class="wait">Loading the brain…</p>
         <div class="all" hidden>
           <div class="bar">

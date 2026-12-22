@@ -92,3 +92,12 @@ test('every internal link on the main pages resolves', async ({ page, request })
     expect(res.status(), href).toBe(200);
   }
 });
+
+test('lab page: search finds a lab by its words', async ({ page }) => {
+  await page.goto('lab/');
+  await page.getByLabel('Find a lab').fill('coil thumb');
+  await expect(page.locator('.sim:visible')).toHaveCount(1);
+  await expect(page.locator('.sim:visible')).toContainText('The magnetic coil');
+  await page.getByLabel('Find a lab').fill('');
+  expect(await page.locator('.sim:visible').count()).toBeGreaterThan(50);
+});
