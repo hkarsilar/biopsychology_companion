@@ -1062,6 +1062,36 @@ export const sims: SimInfo[] = [
       'See why the best amount of sharing depends on the light.',
     ],
   },
+  {
+    slug: 'one-photon',
+    title: 'One photon in a rod',
+    blurb: 'Send single photons into a rod and follow the message from rhodopsin to the synapse.',
+    lessons: ['6.3'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset', 'light', 'what'],
+    youCan: [
+      'Watch channels shut and the voltage fall when light arrives.',
+      'See the ON and the OFF cell change places.',
+      'Turn up the light until the rod has nothing more to say.',
+      'Take away vitamin A, or the brake, or add a little blue pill.',
+    ],
+  },
+  {
+    slug: 'dark-adaptation',
+    title: 'Wait for the stars',
+    blurb: 'Step out of a bright house and watch the night sky fill, while cones and rods get used to the dark.',
+    lessons: ['6.3'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Wait half an hour in half a minute, and count the stars.',
+      'Find the moment at which the rods take over from the cones.',
+      'Look at your phone for ten seconds and see what it costs.',
+      'Try a red lamp, or an eye patch.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

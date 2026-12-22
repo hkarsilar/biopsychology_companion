@@ -100,3 +100,29 @@ test('who is out there: sharing helps by moonlight and hurts by day', async ({ p
   await el.getByText('Daylight').click();
   await expect(el.locator('.say')).toContainText('Coarse');
 });
+
+test('one photon: light silences the rod and wakes the ON cell', async ({ page }) => {
+  await page.goto('lab/one-photon/');
+  const el = page.locator('nc-one-photon');
+  await expect(el.locator('.say')).toContainText('Complete darkness: −40 mV');
+  await el.getByRole('button', { name: '1,000 photons' }).click();
+  await expect(el.locator('.say')).toContainText('All shut', { timeout: 10000 });
+  await el.getByRole('button', { name: 'Back to darkness' }).click();
+  await el.getByText('No vitamin A').click();
+  await expect(el.locator('.say')).toContainText('night blindness');
+});
+
+test('wait for the stars: a phone costs minutes, a red lamp hardly anything', async ({ page }) => {
+  await page.goto('lab/dark-adaptation/?preset=ready');
+  const el = page.locator('nc-dark-adaptation');
+  const stars = async () => Number((await el.locator('.cap').textContent())!.match(/see ([\d,]+) star/)![1].replace(',', ''));
+  const rested = await stars();
+  expect(rested).toBeGreaterThan(800);
+  await el.getByRole('button', { name: 'Read the map with a red lamp' }).click();
+  await expect(el.locator('.say')).toContainText('Hardly any harm');
+  await el.getByRole('button', { name: 'Look at your phone' }).click();
+  await expect(el.locator('.say')).toContainText('the night is black again');
+  expect(await stars()).toBeLessThan(rested / 4);
+  await el.getByText('Keep one eye closed whenever').click();
+  await expect(el.locator('.say')).toContainText('One eye is ready at once');
+});

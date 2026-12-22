@@ -275,6 +275,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'cgmp',
+    term: 'CGMP',
+    definition: 'A small messenger inside rods and cones. It holds the sodium channels open. Light makes the cell break it down.',
+    lessons: ['6.3'],
+  },
+  {
     id: 'choroid-plexus',
     term: 'Choroid plexus',
     definition: 'Tissue in the ventricles, rich in blood vessels, that makes cerebrospinal fluid from blood.',
@@ -417,6 +423,18 @@ export const glossary: GlossaryEntry[] = [
     definition: 'X-ray shadows from many directions, from which a computer calculates slices. Quick, and best for bone and fresh blood.',
     roots: 'Greek tomos, slice, and graphein, to write',
     lessons: ['5.3'],
+  },
+  {
+    id: 'dark-adaptation',
+    term: 'Dark adaptation',
+    definition: 'The eye becomes more and more sensitive in the dark: first the cones, for a few minutes, then the rods, for about half an hour.',
+    lessons: ['6.3'],
+  },
+  {
+    id: 'dark-current',
+    term: 'Dark current',
+    definition: 'The stream of sodium and calcium that flows into a rod or a cone as long as it is dark.',
+    lessons: ['6.3'],
   },
   {
     id: 'declarative-memory',
@@ -745,7 +763,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hyperpolarisation',
     definition: 'A change in membrane voltage that makes the inside more negative than at rest.',
     roots: 'hyper- (beyond) + polarisation.',
-    lessons: ['2.3'],
+    lessons: ['2.3', '6.3'],
   },
   {
     id: 'hypothalamus',
@@ -943,7 +961,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Metabotropic receptor',
     definition:
       'A receptor that is not a channel. It switches on a G protein inside the cell, which then opens or closes channels or changes the cell’s chemistry. Slower than an ionotropic receptor, and longer lasting.',
-    lessons: ['2.5', '2.7'],
+    lessons: ['2.5', '2.7', '6.3'],
   },
   {
     id: 'metencephalon',
@@ -1096,6 +1114,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.4'],
   },
   {
+    id: 'on-off-bipolar',
+    term: 'ON and OFF bipolar cells',
+    definition: 'Two kinds of bipolar cells with different glutamate receptors. ON cells become active when it gets lighter, OFF cells when it gets darker.',
+    lessons: ['6.3'],
+  },
+  {
     id: 'ontogeny',
     term: 'Ontogeny',
     definition: 'The development of one individual, from egg to adult. A developmental, or ontogenetic, explanation points to growth and learning during a life.',
@@ -1159,6 +1183,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A flash or spot of light that you see although no light falls into the eye, for example after pressure on the eye or a pulse on the visual cortex.',
     roots: 'Greek phos, light, and phainein, to show',
     lessons: ['5.5'],
+  },
+  {
+    id: 'phototransduction',
+    term: 'Phototransduction',
+    definition: 'The steps with which a rod or a cone turns light into a change of its membrane potential.',
+    roots: 'Greek phos, light + Latin trans-, across + ducere, to lead',
+    lessons: ['6.3'],
   },
   {
     id: 'phrenology',
@@ -1344,6 +1375,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'Clearing a neurotransmitter from the synaptic cleft by carrying it back into the terminal, or into a glial cell, through transporter proteins.',
     lessons: ['2.5', '2.7'],
+  },
+  {
+    id: 'rhodopsin',
+    term: 'Rhodopsin',
+    definition: 'The pigment of the rods: a protein that holds a piece of vitamin A. The vitamin changes its shape when it catches a photon.',
+    roots: 'Greek rhodon, rose + opsis, sight: it looks pink',
+    lessons: ['6.3'],
   },
   {
     id: 'rod',
@@ -1607,6 +1645,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A coil on the head sends a short, strong magnetic pulse through the skull. The pulse makes an electric field in the cortex below, and cells there fire or are disturbed for a moment.',
     roots: 'Latin trans, through, and cranium, skull',
     lessons: ['5.5'],
+  },
+  {
+    id: 'transducin',
+    term: 'Transducin',
+    definition: 'The G protein that carries the message from rhodopsin to the enzyme PDE.',
+    lessons: ['6.3'],
   },
   {
     id: 'transduction',
