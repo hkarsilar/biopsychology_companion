@@ -13,8 +13,8 @@ const readyTotal = links.filter((l) => l.ready && !l.chapter.extension).length;
   <div class="container page">
     <p class="eyebrow">Learn</p>
     <h1>Chapters</h1>
-    <p class="lede">Nine chapters follow the fifteen classes of the course. Each lesson is short, starts with a question, and lets you test the idea yourself.</p>
-    <p class="progress muted">{readyTotal} of {totalCoreLessons} lessons are ready. New ones appear as the course approaches.</p>
+    <p class="lede">Nine chapters follow the fifteen classes of the course. Each lesson starts with a question and lets you test the idea yourself.</p>
+    <p class="progress muted">{readyTotal < totalCoreLessons ? `${readyTotal} of ${totalCoreLessons} lessons are ready. New ones appear as the course approaches.` : `All ${totalCoreLessons} lessons are ready.`}</p>
 
     <ol class="grid cols-3 chapters">
       {
