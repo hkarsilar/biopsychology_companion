@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'lesion-map-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-lesion-map id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/lesion-map/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-lesion-map>
+
+<script>
+  import '../../sims/lesion-map/element';
+</script>

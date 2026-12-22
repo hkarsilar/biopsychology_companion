@@ -420,6 +420,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'double-dissociation',
+    term: 'Double dissociation',
+    definition: 'One patient fails in test A but not in test B, another one fails in test B but not in test A. One shared system cannot explain this.',
+    lessons: ['5.1', '4.7'],
+  },
+  {
     id: 'dualism',
     term: 'Dualism',
     definition: 'The idea that mind and body are two different kinds of thing.',
@@ -714,6 +720,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.4', '2.6'],
   },
   {
+    id: 'lesion',
+    term: 'Lesion',
+    definition: 'A piece of tissue that is damaged or missing, for example after a stroke. Lesion studies ask which ability is lost with which piece.',
+    roots: 'Latin laesio, injury',
+    lessons: ['5.1'],
+  },
+  {
     id: 'level-of-analysis',
     term: 'Level of analysis',
     definition: 'The scale at which something is described and explained, for example molecule, neuron, circuit, brain, person or society. One event can be described correctly at several levels.',
@@ -724,6 +737,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Linearly separable',
     definition: 'Said of two groups of points that can be kept apart by one straight line, or by one flat surface if there are more than two inputs. A single threshold unit can only solve problems of this kind.',
     lessons: ['3.2', '3.3', '3.4'],
+  },
+  {
+    id: 'localisation-of-function',
+    term: 'Localisation of function',
+    definition: 'The idea that different parts of the brain do different jobs.',
+    lessons: ['5.1'],
   },
   {
     id: 'locked-in-syndrome',
@@ -974,6 +993,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Permeability',
     definition: 'How easily an ion can cross a membrane. It depends on how many open channels there are for that ion.',
     lessons: ['2.2'],
+  },
+  {
+    id: 'phrenology',
+    term: 'Phrenology',
+    definition: 'The old belief that bumps on the skull show the strength of abilities and character. It was wrong, and it was misused to call groups of people inferior.',
+    roots: 'Greek phren, mind, and logos, study',
+    lessons: ['5.1'],
   },
   {
     id: 'phylogeny',

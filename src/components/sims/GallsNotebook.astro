@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'galls-notebook-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-galls-notebook id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/galls-notebook/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-galls-notebook>
+
+<script>
+  import '../../sims/galls-notebook/element';
+</script>

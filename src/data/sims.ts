@@ -679,6 +679,48 @@ export const sims: SimInfo[] = [
       'Turn the faces upside down and try again',
     ],
   },
+  {
+    slug: 'galls-notebook',
+    title: 'Doctor Gall’s notebook',
+    blurb: 'Feel the bumps of twelve visitors and decide who goes into the notebook. See how a science can prove something that is not there.',
+    lessons: ['5.1'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Prove phrenology by leaving out cases',
+      'Sink it by writing down everybody',
+      'Let 200 visitors come at once',
+    ],
+  },
+  {
+    slug: 'lesion-map',
+    title: 'Where does it live?',
+    blurb: 'Every patient brings a stroke and a test score. Collect patients until the map shows a hidden function.',
+    lessons: ['5.1'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'n', 'way', 'place'],
+    youCan: [
+      'Find a hidden place in the cortex from the lesions of others',
+      'See why it is a trap to look only at patients who fail',
+      'Try to do it with fewer patients',
+    ],
+  },
+  {
+    slug: 'two-patients',
+    title: 'One system or two?',
+    blurb: 'Try to build a double dissociation out of one damaged system. It is a puzzle with a lesson.',
+    lessons: ['5.1'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Make a single dissociation with one system',
+      'Find out why a double one is different',
+      'Change which test is harder',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */
