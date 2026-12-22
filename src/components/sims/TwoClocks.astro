@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'two-clocks-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-two-clocks id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/two-clocks/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-two-clocks>
+
+<script>
+  import '../../sims/two-clocks/element';
+</script>

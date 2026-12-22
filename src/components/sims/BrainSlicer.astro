@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'brain-slicer-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-brain-slicer id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/brain-slicer/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-brain-slicer>
+
+<script>
+  import '../../sims/brain-slicer/element';
+</script>

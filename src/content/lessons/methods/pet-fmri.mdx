@@ -1,0 +1,274 @@
+---
+title: PET, fMRI and subtraction
+number: '5.4'
+chapter: methods
+slug: pet-fmri
+summary: Find diseases with radioactive sugar, wait for the slow echo of the blood, subtract one task from another, and stop a dead fish from thinking.
+objectives: [1, 3]
+minutes: 65
+sims: [pet-lines, slow-echo, a-minus-b, dead-salmon]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Imaging the Living Brain”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “On Methods and Models”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-22
+---
+
+import PetLines from '../../../components/sims/PetLines.astro';
+import SlowEcho from '../../../components/sims/SlowEcho.astro';
+import AMinusB from '../../../components/sims/AMinusB.astro';
+import DeadSalmon from '../../../components/sims/DeadSalmon.astro';
+
+<Hook title="A fish with feelings">
+Some American researchers once put a salmon into an fMRI scanner. They showed it photos of people and asked it to say what these people felt. Then they analysed the data in a way that many papers used at the time, and a small spot in the brain of the fish lit up. The salmon came from a fish shop and was quite dead. In 2012 the team got an Ig Nobel Prize for it, the prize for research that first makes you laugh and then makes you think. At the end of this lesson, you will repeat this experiment.
+</Hook>
+
+## From structure to function
+
+Lesson 5.3 was about what is there. A dead brain would have given nearly the same pictures. Now we want to see the brain *at work*. EEG can do this, but it does not tell you well where (lesson 5.2).
+
+Both methods in this lesson use the same trick: **they do not look at the cells, but at their supplies.** Cells that work need sugar and oxygen, and the blood brings them.
+
+| Method | What it follows | Best at |
+| --- | --- | --- |
+| **PET** | a radioactive substance that you inject | sugar, dopamine, deposits: chemistry |
+| **fMRI** | oxygen in the blood | where something happens, to a few millimetres, without radiation |
+
+## PET: follow the sugar
+
+For <Term id="pet">**PET**</Term>, positron emission tomography, a person gets an injection with a <Term id="tracer">**tracer**</Term>. This is a substance that the body knows, or nearly, with a radioactive atom attached. The most common one is a kind of sugar. Hungry cells take it up, but cannot use it, so it stays where it is.
+
+Now and then, one of these atoms falls apart and sends out a *positron*. After a millimetre at most, the positron meets an electron. Both disappear, and two flashes of gamma rays fly away **in exactly opposite directions**. A ring of detectors is waiting. If two of them flash at the same moment, the computer knows: it happened somewhere on the line between them.
+
+<Predict
+  question="One pair of flashes gives you one line through the head. How can that ever become a picture?"
+  options={['It cannot, one also needs an MRI', 'Places with much tracer send many lines, and there the lines cross', 'The computer measures how strong each flash is']}
+  answer={1}
+  explain="No single line says where on it the atom was. But hundreds of thousands of lines cross most often where most of the tracer is. It is the same calculation as in CT."
+  sim="pet-sim"
+/>
+
+<PetLines id="pet-sim" preset="start" />
+
+<TryIt sim="pet-sim" preset="start" title="1. Line by line">
+Press Play. After how many lines do you see a brain? After how many would you trust it?
+</TryIt>
+
+<TryIt sim="pet-sim" preset="hand" title="2. Another question, another tracer">
+This tracer sticks to the ends of dopamine cells. Which two spots should be bright? Compare left and right.
+</TryIt>
+
+<TryIt sim="pet-sim" preset="who" title="3. Three people">
+One is healthy, one has Parkinson’s disease, one has Alzheimer’s disease. Choose your tracers and make your diagnosis.
+</TryIt>
+
+<Notice>
+
+1. **The tracer is the question.** The same scanner shows use of sugar, dopamine, or the amyloid deposits of Alzheimer’s disease. No other method for living people can do this so well.
+2. **PET is slow and coarse.** It needs from one minute to half an hour for a picture, and it blurs everything over about five millimetres. You see no single thought.
+3. **PET uses radiation.** One scan is about as much as you get from nature in two or three years. Nobody can be scanned every week. And the tracers do not last: half of the radioactive sugar is gone after 110 minutes, so it has to be made on the same day.
+
+</Notice>
+
+## fMRI: the slow echo of the blood
+
+<Term id="fmri">**fMRI**</Term>, functional MRI, needs no injection. The scanner is the same as in lesson 5.3. It takes a coarse picture of the whole brain about every two seconds, and it uses something that is in your blood anyway.
+
+Red blood cells carry oxygen on haemoglobin, which contains iron. **With oxygen, it does not disturb the magnet. Without oxygen, it does,** and the signal around it gets a little weaker.
+
+Now some cells become active. They use oxygen. You might expect more blood *without* oxygen, and so a weaker signal. But the vessels open, and fresh blood streams in, much more than the cells need. In the end there is *less* blood without oxygen than before, and the signal **rises**. It is called the <Term id="bold-signal">**BOLD signal**</Term>, for *blood oxygen level dependent*.
+
+<Predict
+  question="You see a picture for less than a second. When is the BOLD signal in your visual cortex at its highest?"
+  options={['At once', 'About half a second later', 'About five seconds later']}
+  answer={2}
+  explain="The cells answer within a tenth of a second. The blood takes its time: it comes after one or two seconds and is at its highest after about five."
+  sim="echo-sim"
+/>
+
+<SlowEcho id="echo-sim" preset="start" />
+
+<TryIt sim="echo-sim" preset="pair" title="1. Two pictures">
+Two pictures, four seconds apart. How many hills are there?
+</TryIt>
+
+<TryIt sim="echo-sim" preset="even" title="2. A rhythm that hides itself">
+One picture every four seconds, always. It looks like a good plan. Why is there hardly anything to see? Repair it.
+</TryIt>
+
+<TryIt sim="echo-sim" preset="blocks" title="3. Blocks">
+Many pictures in a row, then a long rest. Compare how clearly this stands out. What do you no longer know?
+</TryIt>
+
+<TryIt sim="echo-sim" preset="first" title="4. Who was first?">
+Two areas, one of them half a second later. Can you see it in the blood? (Lesson 5.2 has a method that can.)
+</TryIt>
+
+<Notice>
+
+1. **fMRI sees the blood, not the action potentials.** A coloured spot means: here the cells were probably busy, a few seconds ago.
+2. **It does not know what the cells said.** Cells that excite and cells that inhibit both need oxygen.
+3. **The change is tiny.** One or two percent. In one trial it disappears in the noise, so people do the same thing again and again, just as with an ERP.
+
+</Notice>
+
+## Subtraction: one picture says nothing
+
+In a brain at work, all of the brain is at work. Your brain uses a fifth of your energy when you do nothing at all, and a hard task adds less than five percent. So a single picture of a person who looks at faces glows everywhere.
+
+The way out is older than any scanner. In 1868 the Dutch physiologist Franciscus Donders wanted to know how long a decision takes. He measured one task with a decision and one without it, and took the difference. The <Term id="subtraction-method">**subtraction method**</Term> does the same with pictures: **task A minus task B, and B should have everything that A has, except for the one step that you want to know about.**
+
+Nearly every coloured brain that you have ever seen in a newspaper is such a difference. The article often forgets to say what was B.
+
+<AMinusB id="minus-sim" preset="start" />
+
+<TryIt sim="minus-sim" preset="start" title="1. Which area recognises faces?">
+Faces minus a small cross: too much is left. Which B takes away the seeing, but not the faces?
+</TryIt>
+
+<TryIt sim="minus-sim" preset="verb" title="2. Searching for a word">
+You read “cake” and say “eat”. Peel off one step after the other until only the search is left.
+</TryIt>
+
+<TryIt sim="minus-sim" preset="rest" title="3. Nothing to do">
+Put the most boring task on the left. What appears?
+</TryIt>
+
+What you find in the last one is the <Term id="default-mode-network">**default mode network**</Term>. For years, researchers used “rest” as task B and wondered why the same areas always came out with a minus sign. Rest is not nothing. Left alone, people remember, plan and think about others.
+
+<Predict
+  question="In a study, coffee drinkers look at cups of coffee and at an empty screen. “Coffee minus screen” shows the visual cortex and the temporal lobe. The headline: “The coffee centre in your brain”. What is wrong?"
+  options={['Too few people drink coffee', 'The two tasks differ in much more than coffee: one of them has things to look at', 'fMRI cannot see the visual cortex']}
+  answer={1}
+  explain="Any object would give this picture. A better B is a cup that is just as large and as colourful, with tea in it, or a bowl of soup."
+/>
+
+<Sorter
+  id="compare-sorter"
+  mode="categories"
+  title="A fair B?"
+  prompt="Is B a good comparison for the question?"
+  bins={[
+    { id: 'good', label: 'Good: only one step differs' },
+    { id: 'bad', label: 'Bad: too much differs' },
+  ]}
+  items={[
+    { text: 'Which areas process movement? A: moving dots. B: the same dots, but still.', bin: 'good' },
+    { text: 'Which areas process music? A: a song. B: silence.', bin: 'bad', explain: 'Any sound differs from silence. Better: the same notes in a random order.' },
+    { text: 'Which areas process your own name? A: your name. B: another name, the same voice.', bin: 'good' },
+    { text: 'What does fear look like? A: a film with spiders. B: a grey screen.', bin: 'bad', explain: 'The film also has movement, animals and a story. Better: a film with butterflies.' },
+    { text: 'Which areas plan a movement? A: think of pressing a key. B: press the key.', bin: 'bad', explain: 'B has more steps than A, so you get a minus, and people think of it in B too.' },
+    { text: 'Which areas keep a number in mind? A: see 7, wait, say it. B: see 7, say it, wait.', bin: 'good', explain: 'The same things happen, only the keeping in mind is different.' },
+  ]}
+/>
+
+## The dead salmon
+
+There is one trap left, and it caught many people. A scan of the brain has 50,000 voxels or more, and you do one test for each. In statistics, p < .05 means: luck alone gives a result like this in one of twenty tests. With *one* test that is fine. With 50,000 tests, luck alone will colour 2,500 voxels. This is the problem of <Term id="multiple-comparisons">**multiple comparisons**</Term>.
+
+<DeadSalmon id="salmon-sim" preset="start" />
+
+<TryIt sim="salmon-sim" preset="start" title="1. Do you see the emotion?">
+Scan a few fish. Are the coloured spots always in the same place? What does this tell you?
+</TryIt>
+
+<TryIt sim="salmon-sim" preset="famous" title="2. Fifty times stricter">
+Many papers used p < .001 at that time, without any correction. How many of twenty dead fish still have something to show?
+</TryIt>
+
+<TryIt sim="salmon-sim" preset="corrected" title="3. Fair to the fish">
+Find the point where the fish stay empty and the visual cortex of the capybara is still there. Then become much stricter. What do you lose?
+</TryIt>
+
+<Notice>
+
+1. **More tests need more proof.** The simplest correction, from Bonferroni, divides .05 by the number of tests.
+2. **Too strict is also wrong.** A rule that never gives a false alarm also misses what is real. (Lesson 5.2 had the same problem with averages, and every medical test has it.)
+3. **The salmon did not show that fMRI is nonsense.** With a correction, the fish was empty. It showed that the last step, the statistics, is part of the method.
+
+</Notice>
+
+<UnderTheHood title="What the analysis really does">
+
+For each voxel, you have a time series: one number every two seconds, for ten minutes. You know when the pictures came. So you calculate what the BOLD signal *should* look like if this voxel answered to them, by adding up one slow hill for each picture. Then you ask how well this curve fits the measured one:
+
+<Math tex="y(t) = \beta_A \, x_A(t) + \beta_B \, x_B(t) + \text{noise}" />
+
+“A minus B” is then the test whether *β*<sub>A</sub> is larger than *β*<sub>B</sub>. It is linear regression, 50,000 times.
+
+For the correction, few people use Bonferroni today, because neighbouring voxels are not independent. They ask how large a *group* of coloured voxels could become by luck. Or they accept that a fixed share, such as 5 percent, of the coloured voxels is wrong. Both find more than Bonferroni, and both have assumptions that can fail. In 2016 a large check found that some popular settings gave far too many false groups.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+The PET pictures come from our own model brain with typical values for each tracer. In real life, the differences are smaller, and one also needs the person’s story, tests and often an MRI. The healthy person here is as clear as in a textbook.
+
+The hill in the fMRI lab is an average. It has a different height and speed in different people and areas. Adding up hills works well if the pictures are more than about two seconds apart.
+
+In “A minus B”, each task is made of clean steps, and each step uses a fixed set of areas. That is exactly the assumption of the method, and it is called *pure insertion*: you can add a step and nothing else changes. Real brains do not always do us this favour. If you know that you will have to say a word, you may already read in a different way.
+
+In the salmon lab we compare only about 2,400 voxels. The original study had about 8,000 in its fish and found 16 of them active.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why do two detectors have to flash at the same moment in PET?',
+      options: ['To make the picture brighter', 'Because the two gamma rays from one event fly in opposite directions, and so they show the line on which it happened', 'Because one detector could be broken'],
+      answer: 1,
+      explain: 'One flash alone could have come from anywhere.',
+      objective: 3,
+    },
+    {
+      q: 'A doctor wants to know whether the dopamine cells of a patient are dying. Which method?',
+      options: ['PET with a tracer for dopamine', 'fMRI', 'CT'],
+      answer: 0,
+      explain: 'Only PET (and its cousin SPECT) shows a certain kind of molecule in a living brain.',
+      objective: 3,
+    },
+    {
+      q: 'Why does the BOLD signal rise when cells become active?',
+      options: ['Action potentials are magnetic', 'Active cells use no oxygen', 'More fresh blood flows in than the cells need, so there is less blood without oxygen'],
+      answer: 2,
+      explain: 'It is the blood without oxygen that weakens the signal.',
+      objective: 3,
+    },
+    {
+      q: 'You want to find areas for reading. A: read words. What is the best B?',
+      options: ['Close your eyes', 'Look at strings of false letters that have the same shape and size', 'Listen to words'],
+      answer: 1,
+      explain: 'Seeing small dark lines on a screen is then the same in both. Only the reading is different.',
+      objective: 3,
+    },
+    {
+      q: 'A study tests 40,000 voxels at p < .001 without correction. How many will light up by luck alone?',
+      options: ['None', 'About 40', 'About 2,000'],
+      answer: 1,
+      explain: '40,000 divided by 1,000. If there are 40 coloured voxels in the paper, you should start to worry.',
+      objective: 3,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Do we use only ten percent of our brain?">
+No. PET shows that all of the brain uses sugar all the time, even in deep sleep. The coloured spots of an fMRI picture are places with a little *more* than in task B. Perhaps the myth survives because people think that the grey part is asleep.
+</Faq>
+
+<Faq q="Can fMRI read my thoughts?">
+A little, with your help. If a computer has first seen many hours of your brain while you looked at pictures or listened to stories, it can guess roughly what you see or hear next. It does not work with a brain that it does not know, and it stops working if you do not cooperate, or simply count to yourself.
+</Faq>
+
+<Faq q="If an area lights up, do I need it for the task?">
+Not necessarily. It was busy at the same time. Perhaps it does the job, perhaps it only listens. To find out, you would have to switch it off and see what happens. That is lesson 5.5.
+</Faq>
+
+<Faq q="Why use PET at all if fMRI has no radiation?">
+Because fMRI only knows blood. It cannot tell you how much dopamine there is, whether a medicine reaches its receptors, or whether there is amyloid. And PET is silent and has no magnet, which helps in studies of hearing, and for people with metal in the body.
+</Faq>

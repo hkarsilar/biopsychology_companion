@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'half-a-smile-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-half-a-smile id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/half-a-smile/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-half-a-smile>
+
+<script>
+  import '../../sims/half-a-smile/element';
+</script>

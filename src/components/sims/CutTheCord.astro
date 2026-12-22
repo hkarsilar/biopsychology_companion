@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'cut-the-cord-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-cut-the-cord id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/cut-the-cord/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-cut-the-cord>
+
+<script>
+  import '../../sims/cut-the-cord/element';
+</script>

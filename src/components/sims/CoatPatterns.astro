@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'coat-patterns-sim', preset = 'random', present = false } = Astro.props;
+---
+
+<nc-coat-patterns id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/coat-patterns/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-coat-patterns>
+
+<script>
+  import '../../sims/coat-patterns/element';
+</script>

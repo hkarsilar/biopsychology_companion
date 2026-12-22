@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'brain-explorer-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-brain-explorer id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/brain-explorer/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-brain-explorer>
+
+<script>
+  import '../../sims/brain-explorer/element';
+</script>

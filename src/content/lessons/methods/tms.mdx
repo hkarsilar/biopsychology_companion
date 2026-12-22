@@ -1,0 +1,248 @@
+---
+title: TMS
+number: '5.5'
+chapter: methods
+slug: tms
+summary: Move somebody’s thumb with a magnet, find out which bright areas only watch, and hit the visual cortex at exactly the right moment.
+objectives: [1, 3]
+minutes: 60
+sims: [magnet-coil, only-watching, right-moment]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Imaging the Living Brain”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “On Methods and Models”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-22
+---
+import { url as siteUrl } from '../../../lib/url';
+import MagnetCoil from '../../../components/sims/MagnetCoil.astro';
+import OnlyWatching from '../../../components/sims/OnlyWatching.astro';
+import RightMoment from '../../../components/sims/RightMoment.astro';
+
+<Hook title="Somebody else moves your thumb">
+In 1896, the French doctor Arsène d’Arsonval put his head into a coil as large as a bucket and switched on the current. He saw flashes of light. Nobody knew what to do with this. Almost ninety years later, in 1985, Anthony Barker and his colleagues in Sheffield held a small coil against the head of a volunteer. There was a click, and the volunteer’s hand jumped. It did not hurt, nobody had opened the skull, and the volunteer had not wanted to move at all.
+</Hook>
+
+## From watching to doing
+
+All methods since lesson 5.2 have one thing in common: they **watch**. EEG, PET and fMRI tell you that an area is busy while somebody does a task. They cannot tell you whether the task needs this area.
+
+Lesions can tell you (lesson 5.1). But you have to wait for an accident, the damage is never where you want it, and nobody has tested the person before.
+
+What we want is a lesion that we can switch on and off, in a healthy person, at a place that we choose. This is what <Term id="tms">**TMS**</Term> comes close to, *transcranial magnetic stimulation*.
+
+## How a magnet talks to neurons
+
+1. A very strong current runs through the coil, for less than a thousandth of a second.
+2. This makes a magnetic field, as strong as in an MRI scanner. Skin and skull do not stop it.
+3. A magnetic field that **changes** makes an electric field. Michael Faraday found this in 1831, and every bicycle dynamo uses it.
+4. The electric field in the cortex moves charges along the axons. If it is strong enough, they reach their threshold and fire (lesson 2.3).
+
+So the magnet is only the messenger. It carries the electricity through the skull, without pain. In the end, it is electricity that makes the cells fire.
+
+<Predict
+  question="You hold the coil on the left side of the head, above the hand area, and press. What happens?"
+  options={['The left thumb jumps', 'The right thumb jumps', 'She remembers her last holiday', 'She cannot move her hand for an hour']}
+  answer={1}
+  explain="The left motor cortex moves the right side of the body. The signal takes about 20 milliseconds from the head to the thumb."
+  sim="coil-sim"
+/>
+
+<MagnetCoil id="coil-sim" preset="start" />
+
+<TryIt sim="coil-sim" preset="start" title="1. Find the thumb">
+The coil sits too far in front. Move it, press, and look at the hand. Your best place gets a white cross. Every pulse leaves a dot: this is how doctors draw a map of the motor cortex.
+</TryIt>
+
+<TryIt sim="coil-sim" preset="threshold" title="2. Find her threshold">
+Look for the strength at which the thumb jumps in about half of ten pulses. Why is it not always the same with the same pulse?
+</TryIt>
+
+<TryIt sim="coil-sim" preset="flash" title="3. Light and silence">
+Move to the back until she sees a flash. Then find the place where ten pulses in one second stop her counting.
+</TryIt>
+
+<TryIt sim="coil-sim" preset="deep" title="4. How deep can you get?">
+Full power. Look at the cut: does the white line ever reach the hippocampus, deep in the temporal lobe?
+</TryIt>
+
+<TryIt sim="coil-sim" preset="round" title="5. A bigger hammer">
+One large ring instead of two. How many things happen at the same time?
+</TryIt>
+
+<Notice>
+
+1. **TMS works on the surface.** It reaches two or three centimetres. The hippocampus, the amygdala and the basal ganglia are too deep. To reach them, you would have to push everything above them much harder.
+2. **Two rings are better than one.** In the middle, both currents run in the same direction, and there the field is strongest. This makes the push as small as a large coin.
+3. **Most of the cortex stays silent.** A thumb jumps, a flash appears (a <Term id="phosphene">**phosphene**</Term>), and that is nearly all. Nobody has ever triggered a memory or a wish with one pulse.
+
+</Notice>
+
+## The virtual lesion
+
+If an area is silent, you can still use TMS. You ask the person to do a task and press at the same time. For a moment, the cells below the coil fire all at once and then fall silent, like an orchestra in which somebody drops a tray. If the task now goes wrong, the area was needed. This is called a <Term id="virtual-lesion">**virtual lesion**</Term>, and it is gone after a fraction of a second.
+
+<Predict
+  question="During a task, five areas light up in the scanner. How many of them does the task need?"
+  options={['All five', 'At least three', 'You cannot know from the picture']}
+  answer={2}
+  explain="Active only means active. Some areas get the signal because they are connected, but nothing depends on them."
+  sim="watch-sim"
+/>
+
+<OnlyWatching id="watch-sim" preset="start" />
+
+<TryIt sim="watch-sim" preset="start" title="1. Who does the work?">
+Test all six areas, one by one. Then give your verdict. Which bright areas were not needed?
+</TryIt>
+
+<TryIt sim="watch-sim" preset="twins" title="2. Two ways home">
+Here one coil is not enough for everything. Look at the *times*, not only at the percent. When do you need a second coil?
+</TryIt>
+
+<Notice>
+
+1. **Bright is not the same as needed.** fMRI shows a correlation. TMS changes something and looks at what follows. That is an experiment, and only an experiment shows a cause.
+2. **“No effect” is a weak result.** Perhaps the area is not needed. Perhaps another one stands in, or your pulse was too weak or in the wrong place.
+3. **The best studies use both:** fMRI first, to find the candidates, and then TMS, to test them.
+
+</Notice>
+
+<Sorter
+  id="evidence-sorter"
+  mode="categories"
+  title="Busy, or needed?"
+  prompt="What does each finding show?"
+  bins={[
+    { id: 'busy', label: 'The area is busy at the same time' },
+    { id: 'needed', label: 'The area is needed' },
+  ]}
+  items={[
+    { text: 'While people listen to jokes, an area in the temporal lobe uses more oxygen.', bin: 'busy' },
+    { text: 'After a pulse on the parietal lobe, people make mistakes when they compare distances.', bin: 'needed' },
+    { text: 'The better somebody plays the violin, the larger the response of the left-hand area.', bin: 'busy', explain: 'A correlation between two numbers.' },
+    { text: 'After a stroke in this place, patients no longer recognise voices.', bin: 'needed', explain: 'A lesion, not a virtual one. But one should also test other tasks and other places.' },
+    { text: 'An ERP over the forehead is larger when people notice their own mistake.', bin: 'busy' },
+    { text: 'With the coil on the front of the head, people take more risks in a game. With the coil on the top of the head, they do not.', bin: 'needed', explain: 'And there is even a control place.' },
+  ]}
+/>
+
+## At the right moment
+
+A real lesion is there all day. A pulse lasts less than a millisecond, and this is the best thing about TMS: you can ask **when** an area is needed. Show a letter for a very short time, wait a little, press. Then do it again with another wait.
+
+<RightMoment id="moment-sim" preset="start" />
+
+<TryIt sim="moment-sim" preset="start" title="1. A hole in seeing">
+Press Play. At which moment does she miss the letters? Why does a pulse at 200 milliseconds do nothing?
+</TryIt>
+
+<TryIt sim="moment-sim" preset="control" title="2. Perhaps she only blinked">
+The coil clicks and taps. That alone could disturb her. What does the same pulse do on the top of the head?
+</TryIt>
+
+<TryIt sim="moment-sim" preset="motion" title="3. Another area, another task">
+Measure MT with moving dots, then with letters. (You met this kind of proof in lesson 5.1.) Then compare the time of the hole with that of V1.
+</TryIt>
+
+<Notice>
+
+1. **The hole moves.** V1 is needed about 100 milliseconds after the picture, MT a little later. You can watch how the signal travels, area by area.
+2. **You always need a second place.** Otherwise you do not know whether it was the brain or the click. Another way is <Term id="sham">**sham stimulation**</Term>, with a coil that clicks and taps but does not reach the brain.
+3. **A second task is just as important.** Only then can you say that MT is needed *for movement*, and not simply for being awake.
+
+</Notice>
+
+## TMS as a treatment
+
+One pulse is over at once. But many pulses in a row, <Term id="rtms">**repetitive TMS**</Term> or rTMS, can change how easily an area is excited, for half an hour or longer. As a rule, slow series (one pulse per second) make it harder and fast series (ten per second) make it easier. The rule holds for groups, not for every single person.
+
+Doctors use this against **depression** when medicines have not helped. In many people with depression, the prefrontal cortex on the left is less active than usual. So one stimulates it with thousands of pulses a day, for four to six weeks. For a long time, the place was found with a simple rule: look for the thumb, then go five or six centimetres to the front. (The last goal in the coil lab.) Today one often uses the person’s own MRI.
+
+Does it help? In studies with a sham coil as a comparison, real pulses help more often than fake ones, but by no means everybody. And some people get better with the sham coil too. Weeks of care, hope and a daily appointment also do something, and so does time.
+
+**Is it safe?** For most people, yes. The usual problems are a headache and the noise, so everybody wears earplugs. The most serious risk is an epileptic seizure. It is very rare if one keeps to the rules, but it is the reason why people with epilepsy, or with metal in the head, are usually not allowed to take part.
+
+<UnderTheHood title="Why depth is so expensive">
+
+The electric field *E* at a point depends on how quickly the current *I* in the coil changes, and on the distance *r* to each small piece of wire d**l**:
+
+<Math tex="\vec{E} = -\frac{\mu_0}{4\pi}\,\frac{dI}{dt} \oint \frac{d\vec{l}}{r}" />
+
+The two halves of a ring run in opposite directions. Close to the wire, one half wins. From far away, both are equally far, and they cancel each other almost completely. That is why the field fades much faster than the distance grows. The coil lab does this calculation for 56 pieces of wire and 7,000 points on the cortex each time you move the coil.
+
+It also follows that you cannot aim at depth. **The field is always stronger at the surface than below it.** Special coils reach a bit deeper, but then they also push a larger piece of cortex.
+
+And there is a simpler relative, **tDCS**: two wet sponges and a battery. The current is about a hundred times weaker and does not make cells fire. It shifts their membrane potential by less than a millivolt. Whether that does anything useful is still debated.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+Our coil lab calculates the field as if the head were not there. In a real head, charges collect at the borders between bone, fluid and brain and bend the field, and the direction of the axons matters too. That is why real researchers also turn the coil. We only move it.
+
+Her threshold, the size of the areas and the depth of the holes in the last lab are typical values, not data from one study. In real experiments, the hole is less clean, and one needs many people to see it.
+
+In “Needed, or only watching?” everything runs in one direction. In a real brain, nearly all areas also send signals back. And a pulse does not stay where it is: it travels along the axons to other areas within milliseconds.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What makes the neurons fire in TMS?',
+      options: ['The magnetic field pulls at iron in the cells', 'An electric field that the changing magnetic field makes in the tissue', 'Heat from the coil'],
+      answer: 1,
+      explain: 'A constant magnet, as in an MRI scanner, does not make them fire. The change does.',
+      objective: 3,
+    },
+    {
+      q: 'fMRI shows that an area is active when people do sums. TMS on this area changes nothing. What is the best conclusion?',
+      options: ['The fMRI result was wrong', 'The area is probably not necessary for sums, or another area can stand in for it', 'The area does the sums'],
+      answer: 1,
+      explain: 'Both findings can be true. The area is active, but the task works without it.',
+      objective: 3,
+    },
+    {
+      q: 'Why can one not test the amygdala with TMS?',
+      options: ['It has no neurons that can fire', 'It is too deep, and everything above it would be pushed much more', 'It lies in the other hemisphere'],
+      answer: 1,
+      explain: 'The field is always strongest at the surface.',
+      objective: 3,
+    },
+    {
+      q: 'A pulse on V1 at 100 ms after a letter disturbs seeing. The same pulse at 220 ms does not. Why?',
+      options: ['V1 has already passed on the information', 'The coil is too weak the second time', 'She has closed her eyes'],
+      answer: 0,
+      explain: 'V1 is still there, but for this letter its work is done.',
+      objective: 2,
+    },
+    {
+      q: 'Patients with depression feel better after four weeks of rTMS. What is missing before you can say that the pulses did it?',
+      options: ['A picture of the brain', 'A group that got sham stimulation', 'A stronger coil'],
+      answer: 1,
+      explain: 'People also get better with time, with care and with hope.',
+      objective: 3,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Can somebody control me with this?">
+No. A pulse can move your thumb, but it cannot make you play the piano. It pushes millions of cells at once, without any plan. That is like hitting a keyboard with your fist: something happens, but you do not write a letter.
+</Faq>
+
+<Faq q="Does a normal magnet on my head do anything?">
+No. A fridge magnet, a magnetic bracelet or a “healing” helmet has a field that does not change, and it is far too weak. TMS needs a field of about one and a half tesla that comes and goes in less than a thousandth of a second.
+</Faq>
+
+<Faq q="What does it feel like?">
+Like a finger that flicks against your head, and a loud click. Above the forehead or near the ear, it can be unpleasant, because muscles of the face twitch as well. The brain itself feels nothing.
+</Faq>
+
+<Faq q="How is this different from touching the cortex during an operation?">
+In <a href={siteUrl('/lab/touch-the-cortex/')}>that lab</a>, the electrode lies on the open brain. It is much more precise, and it can reach places between the hemispheres. But it needs an operation, so it is only done with people who need one anyway. TMS can be done with healthy volunteers.
+</Faq>

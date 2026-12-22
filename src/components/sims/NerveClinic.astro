@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'nerve-clinic-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-nerve-clinic id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/nerve-clinic/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-nerve-clinic>
+
+<script>
+  import '../../sims/nerve-clinic/element';
+</script>

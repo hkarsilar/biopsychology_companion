@@ -1,0 +1,199 @@
+---
+title: Logic from neurons
+number: '3.2'
+chapter: networks
+slug: logic
+summary: With two weights and a threshold, one neuron can compute AND, OR and NOT. That is enough to build any calculation you can think of.
+objectives: [2]
+minutes: 30
+sims: [logic-neuron]
+readings:
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Neural Networks”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-21
+---
+
+import LogicNeuron from '../../../components/sims/LogicNeuron.astro';
+
+<Hook title="Can a cell think?">
+In 1943, an American doctor called Warren McCulloch and a homeless teenager called Walter Pitts wrote a paper together. Its claim was bold: networks of very simple nerve cells can carry out logic. Not something like logic, but the real thing, the kind that philosophers had written about since Aristotle. A few years later, their drawings of neurons helped to inspire the design of the first modern computers.
+</Hook>
+
+## Three small words
+
+We use logic all day without noticing it. It lives in three small words:
+
+- You take an umbrella if it rains **and** you are going out.
+- You answer your phone if your mother **or** your best friend calls.
+- You cross the street if there is **not** a car coming.
+
+Each of these is a rule that turns yes-or-no facts into a yes-or-no decision. We can write it as a <Term id="truth-table">**truth table**</Term>: a list of all possible situations with the right answer for each. With two facts there are only four situations.
+
+| It rains (A) | You go out (B) | A AND B: umbrella? | A OR B |
+| :---: | :---: | :---: | :---: |
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+
+Here, 1 means yes and 0 means no. For a neuron, 1 means that it fires and 0 that it is silent. Note that the logical OR includes the case where both are true. If your mother and your best friend call at the same moment, you still pick up.
+
+## Do one by hand
+
+A neuron with two inputs has weights of 0.6 for A and 0.5 for B. Its threshold is 1. To find out what it computes, go through the four situations:
+
+- A = 0, B = 0: the sum is 0. Silent.
+- A = 0, B = 1: the sum is 0.5. Silent.
+- A = 1, B = 0: the sum is 0.6. Silent.
+- A = 1, B = 1: the sum is 0.6 + 0.5 = 1.1. That is at least 1, so it fires.
+
+It fires only if both inputs are active. This neuron computes AND.
+
+<Predict
+  question="You keep the weights 0.6 and 0.5, but lower the threshold from 1 to 0.4. What does the neuron compute now?"
+  options={['Still AND', 'OR', 'NOT']}
+  answer={1}
+  explain="Now one active input is enough: 0.5 and 0.6 are both above 0.4. Nobody changed a connection. Only the threshold moved, and AND became OR."
+  sim="logic-neuron-sim"
+/>
+
+## Try it: one neuron, seven tasks
+
+Click on the inputs A and B to switch them on and off. Choose a task at the top, and set the weights and the threshold until all four rows of the truth table are right.
+
+<LogicNeuron id="logic-neuron-sim" preset="start" />
+
+<TryIt sim="logic-neuron-sim" preset="start" title="1. From OR to AND">
+The neuron computes OR. You need to move only one slider to turn it into AND.
+</TryIt>
+
+<TryIt sim="logic-neuron-sim" preset="not" title="2. Saying no">
+NOT is strange: the neuron has to fire when *nothing* comes in. What does that mean for the threshold? And what does input A have to do?
+</TryIt>
+
+<TryIt sim="logic-neuron-sim" preset="but-not" title="3. A veto">
+Fire if A is on, unless B stops it. In the brain this is very common: one input that can cancel another.
+</TryIt>
+
+<TryIt sim="logic-neuron-sim" preset="nand" title="4. Not both">
+Fire always, except when A and B come together.
+</TryIt>
+
+<TryIt sim="logic-neuron-sim" preset="xor" title="5. One, but not both">
+Take your time with this one. If you give up, let the computer try everything.
+</TryIt>
+
+<Notice>
+
+1. **AND and OR are the same neuron with a different threshold.** High: both inputs are needed. Low: one is enough.
+2. **NOT needs inhibition and a neuron that is active by itself.** A threshold below zero means that the neuron fires without any input. Many real neurons do that. Inhibition then switches them off.
+3. **The decision is a straight line.** On the map of the two inputs, weights and threshold draw one border. On one side the neuron fires, on the other side it is silent.
+4. **One task is impossible.** For "one, but not both", you always end up with one mistake.
+
+</Notice>
+
+## Why this is a big deal
+
+AND, OR and NOT look like toys. But logicians have known for more than a hundred years that with these three you can build *every* rule that turns yes-or-no facts into a yes-or-no answer, however complicated it is. You only have to connect the output of one to the input of the next. Adding numbers, playing chess and showing this page are all done by billions of such steps in the chip of your computer.
+
+So McCulloch and Pitts had shown that a network of simple neurons can, in principle, calculate anything a computer can. That does not prove that the brain works like a computer. It shows that nothing magical is needed to get from cells to calculation.
+
+Real neurons do come close to these tasks. A neuron that needs two inputs *at the same moment* is a good AND: cells in your brainstem use this to work out where a sound comes from, by firing when the signals from both ears arrive together. A neuron that any one of many inputs can fire is an OR, like the complex cells of lesson 3.1. And whenever a movement has to be held back, something in your brain is computing NOT.
+
+## The one that got away
+
+Why can one neuron not do "one, but not both"? Look at the map again. The two corners that should fire, (0,1) and (1,0), lie across from each other, and so do the two that should not. There is no way to draw *one* straight line with the first two on one side and the last two on the other side.
+
+Tasks that can be solved with one straight line are called <Term id="linearly-separable">**linearly separable**</Term>. AND, OR and NOT are. "One, but not both", or <Term id="xor">XOR</Term> for short, is not. When Marvin Minsky and Seymour Papert explained in 1969 how much trouble this causes for simple networks, many people lost interest in artificial neurons for more than ten years. The way out is the topic of lesson 3.3.
+
+<UnderTheHood title="Under the hood: the line, and what the threshold really does">
+
+The neuron changes from silent to firing where the sum is exactly equal to the threshold:
+
+<Math display label="The border between firing and silence" tex="w_A A + w_B B = \theta" />
+
+For fixed weights and threshold this is the equation of a straight line. The weights set its direction, and the threshold shifts it without turning it. With three inputs the border becomes a flat plane, and with a thousand inputs it is still flat, only in a space that nobody can picture.
+
+In many books you will find a **bias** instead of a threshold. It is the same thing with the opposite sign: the neuron fires if the sum *plus the bias* is at least zero. A positive bias means a neuron that likes to fire.
+
+The button "Let the computer try everything" really does it: weights from −2 to 2 and thresholds from −3 to 3, in small steps. That no setting works for XOR can also be proved in three lines. Firing for (0,1) and (1,0) means that both weights reach the threshold. Silence for (0,0) means that the threshold is above zero. Then the two weights together are above the threshold as well, so the neuron must fire for (1,1).
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **Neurons are not switches.** They fire at different rates, their inputs arrive at different times, and the same input does not always give the same result. A threshold unit keeps only the yes or no.
+- **One real neuron can do more than one threshold unit.** Its dendrites can carry out small calculations of their own. In 2020, researchers reported that some dendrites in human cortex respond in a way that would allow a single cell to solve XOR.
+- **Pitts and McCulloch assumed** that inhibition is absolute: one active inhibitory input was enough to silence a cell. Weights that can be added and subtracted came later.
+- **"Homeless teenager" is not an exaggeration.** Pitts had run away from home and was living with the McCullochs when they wrote the paper.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'A neuron has weights 0.8 (A) and 0.8 (B) and a threshold of 0.7. What does it compute?',
+      options: ['A AND B', 'A OR B', 'NOT A'],
+      answer: 1,
+      explain: 'One active input gives 0.8, which is already above 0.7. So one is enough: OR.',
+      objective: 2,
+    },
+    {
+      q: 'The same neuron should compute AND. Which threshold works?',
+      options: ['0.5', '1.2', '1.8'],
+      answer: 1,
+      explain: 'It has to be above 0.8 (one input) and not above 1.6 (both inputs). With 1.8, the neuron would never fire.',
+      objective: 2,
+    },
+    {
+      q: 'What does a neuron need in order to compute NOT A?',
+      options: [
+        'A strong positive weight for A.',
+        'A threshold below zero and a negative weight for A.',
+        'A high threshold and a positive weight for A.',
+      ],
+      answer: 1,
+      explain: 'It has to fire on its own when A is silent, and A has to push it below the threshold.',
+      objective: 2,
+    },
+    {
+      q: 'A neuron with weights +1 (A) and −2 (B) and a threshold of 0.5 gets both inputs. What happens?',
+      options: ['It fires, because A is on.', 'It is silent, because the sum is −1.', 'It fires, because the sum is 3.'],
+      answer: 1,
+      explain: '1 − 2 = −1, below the threshold. B works as a veto: this is “A but not B”.',
+      objective: 2,
+    },
+    {
+      q: 'Why can no single threshold unit compute “one, but not both”?',
+      options: [
+        'Because it would need more than two inputs.',
+        'Because no single straight line separates the two cases that should fire from the two that should not.',
+        'Because the weights would have to be larger than the threshold.',
+      ],
+      answer: 1,
+      explain: 'The right answers sit in opposite corners of the map. One line always leaves at least one of them on the wrong side.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Does the neuron fire when the sum is exactly the threshold?">
+On this site, yes: the rule is "at least the threshold". Some books say "more than the threshold". Check which rule your exercise uses, because it can matter for the answer.
+</Faq>
+
+<Faq q="How do I solve a table without guessing?">
+Write down what each row demands. For AND: 0 must be below θ, each single weight must be below θ, and the two weights together must be at least θ. Then choose numbers that satisfy all of them, such as 1, 1 and 1.5.
+</Faq>
+
+<Faq q="Are there neurons that compute NOT without a threshold below zero?">
+A model neuron needs it. A real neuron can also be kept active by other inputs that are always on. The effect is the same: there is firing, and an inhibitory input takes it away.
+</Faq>
+
+<Faq q="Is the brain a digital computer, then?">
+A spike is all-or-none, so it looks digital. But how many spikes there are, when they come, and how strong a synapse is can vary smoothly. The brain mixes both, and it has no central processor and no separate memory.
+</Faq>

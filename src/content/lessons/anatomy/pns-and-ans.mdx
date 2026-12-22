@@ -1,0 +1,186 @@
+---
+title: The PNS and the autonomic system
+number: '4.3'
+chapter: anatomy
+slug: pns-and-ans
+summary: Your brain is locked up in a dark box. Here are the cables that connect it to the world, and the ones that run your body while you read this.
+objectives: [1]
+minutes: 40
+sims: [nerve-clinic, gas-and-brake]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Peripheral Nervous System”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+
+import NerveClinic from '../../../components/sims/NerveClinic.astro';
+import GasAndBrake from '../../../components/sims/GasAndBrake.astro';
+
+<Hook title="Things you did not do today">
+Since you got up, your heart has beaten thousands of times. Your pupils have adjusted to every lamp. Your breakfast has been pushed along, a few centimetres per minute. If you had to do all this on purpose, you would have no time to read, and you would probably be dead by lunch. Who does it?
+</Hook>
+
+## The family tree
+
+The nervous system has two big parts. The <Term id="central-nervous-system">**central nervous system**</Term> (CNS) is what lies inside bone: the brain and the spinal cord. The <Term id="peripheral-nervous-system">**peripheral nervous system**</Term> (PNS) is everything else, all the nerves that connect the CNS with the body.
+
+The PNS again has two parts, and the question is: who is the customer?
+
+- The <Term id="somatic-nervous-system">**somatic nervous system**</Term> deals with the *outside* world. It brings news from the skin, the joints and the senses, and it moves the muscles that you can move on purpose.
+- The <Term id="autonomic-nervous-system">**autonomic nervous system**</Term> (ANS) deals with the *inside*. It talks to the heart, to glands, and to the smooth muscles in the walls of organs and blood vessels. You do not have to ask it, and usually you cannot.
+
+Traffic goes in two directions. <Term id="afferent">**Afferent**</Term> fibres go towards the CNS, and <Term id="efferent">**efferent**</Term> fibres go away from it. Afferent *arrives*, efferent *exits*.
+
+Nerves leave the CNS in two places:
+
+- 31 pairs of <Term id="spinal-nerve">**spinal nerves**</Term> leave the spinal cord between the bones of the spine. Each pair looks after one strip of skin, called a <Term id="dermatome">**dermatome**</Term>, and one group of muscles. When a doctor pricks your little toe, they test one particular pair.
+- 12 pairs of <Term id="cranial-nerve">**cranial nerves**</Term> leave the brain directly. Most of them serve the head and the neck. Some only sense, some only move, and some do both.
+
+## Try it: the nerve clinic
+
+A neurologist can test all twelve cranial nerves in a few minutes, with a torch, some coffee and a finger. Now it is your turn.
+
+<Predict
+  question="You shine a light into the right eye of a patient. The pupils of both eyes stay large. Then you shine into the left eye, and both pupils get small. Which nerve is damaged?"
+  options={['The right optic nerve: the light is not seen', 'The right oculomotor nerve: the pupil cannot get small', 'Both oculomotor nerves']}
+  answer={0}
+  explain="The right pupil can get small, as you see with the light on the left. So the muscle and its nerve are fine. What is missing is the message that there is light."
+  sim="nerve-clinic-sim"
+/>
+
+<NerveClinic id="nerve-clinic-sim" preset="start" />
+
+<TryIt sim="nerve-clinic-sim" preset="light" title="1. Seeing or moving?">
+The right optic nerve is off, and the test is running. Then switch off nerve III instead and repeat it. Which pupil gives it away?
+</TryIt>
+
+<TryIt sim="nerve-clinic-sim" preset="smile" title="2. Half a smile">
+The left facial nerve is off. This happens to many people overnight, after a harmless infection. It is called Bell's palsy, and it usually heals within months. Which other tests are still fine?
+</TryIt>
+
+<TryIt sim="nerve-clinic-sim" preset="outwards" title="3. Three nerves for one eye">
+Nerves III, IV and VI share the six muscles of each eye. Switch them off one after the other and watch the finger test.
+</TryIt>
+
+<TryIt sim="nerve-clinic-sim" preset="clinic" title="4. Open the door">
+Twelve patients are waiting. Try to use as few tests as possible.
+</TryIt>
+
+<Notice>
+
+1. **The number tells you the place.** The nerves are counted from front to back. The nose comes first (I), and the tongue is at the end of the brainstem (XII).
+2. **Each test needs a whole circuit.** For the light test you need an afferent nerve (II), the brainstem, and an efferent nerve (III). A test that goes wrong tells you that the circuit is broken. A second test tells you *where*.
+3. **One nerve leaves the head.** Nerve X, the <Term id="vagus-nerve">**vagus**</Term>, runs down to heart, lungs, stomach and gut. *Vagus* means wandering. It is the main cable of the next section.
+
+</Notice>
+
+## Gas and brake
+
+The autonomic nervous system has two divisions, and most organs are connected to both.
+
+- The <Term id="sympathetic">**sympathetic**</Term> division is the gas pedal. It prepares the body for *fight, flight or freeze*. Its nerves come from the middle part of the spinal cord. Next to the cord they form a chain, which spreads the alarm to all organs together.
+- The <Term id="parasympathetic">**parasympathetic**</Term> division is the brake. Its job is *rest and digest*. Its nerves come from the brainstem, most of them in the vagus, and from the lowest part of the cord.
+
+<GasAndBrake id="gas-and-brake-sim" preset="start" />
+
+<TryIt sim="gas-and-brake-sim" preset="jaguar" title="1. A jaguar">
+Look at one organ after the other. For each change, ask: how does this help an animal that has to run? Which organs have to wait?
+</TryIt>
+
+<TryIt sim="gas-and-brake-sim" preset="gone" title="2. The danger is over">
+The gas is off, but the heart needs time. Look at the adrenaline.
+</TryIt>
+
+<TryIt sim="gas-and-brake-sim" preset="breathe" title="3. The jaguar is still there">
+Breathe six times per minute, together with the capybara. What does the heart do when you breathe in, and what when you breathe out?
+</TryIt>
+
+<TryIt sim="gas-and-brake-sim" preset="bare" title="4. Cut both pedals">
+Two drugs block both nerves at the heart. How fast does it beat now? Compare this with rest, and you know which pedal is pressed when you sit on the sofa.
+</TryIt>
+
+<Notice>
+
+1. **Antagonists.** In most organs the two divisions pull in opposite directions. What counts is the balance.
+2. **There are two ways to calm down.** You can take your foot off the gas, by removing the reason for the stress. Or you can press the brake. Slow breathing, a warm bath and the voice of a friend can do this while the problem is still there.
+3. **The brake is quick.** It lets go a little every time you breathe in. So a relaxed heart is *not* a perfect clock. The <Term id="heart-rate-variability">**heart rate variability**</Term> tells you how active the brake is.
+4. **Some organs have only a gas pedal:** the hair, the sweat glands, and the adrenal glands on top of the kidneys. They send adrenaline into the blood, and the alarm lasts longer than the danger.
+
+</Notice>
+
+<Sorter id="branches" mode="categories" title="Who is at work?"
+  prompt="Which part of the peripheral nervous system does the job?"
+  bins={[{ id: 'som', label: 'Somatic' }, { id: 'sym', label: 'Sympathetic' }, { id: 'para', label: 'Parasympathetic' }]}
+  items={[
+    { text: 'You pick up a pen.', bin: 'som', explain: 'Skeletal muscles, moved on purpose.' },
+    { text: 'You feel that the pen is cold.', bin: 'som', explain: 'News from the skin is somatic too: the afferent part.' },
+    { text: 'A song gives you goose bumps.', bin: 'sym', explain: 'Tiny muscles pull up the hairs. Only the sympathetic division reaches them.' },
+    { text: 'You smell fresh bread, and your mouth waters.', bin: 'para', explain: 'Saliva for digestion.' },
+    { text: 'Your hands sweat before a talk.', bin: 'sym', explain: 'Sweat glands have only a gas pedal.' },
+    { text: 'The pupils get small in bright light.', bin: 'para', explain: 'The muscle that makes the pupil small is reached through nerve III, which carries parasympathetic fibres.' },
+    { text: 'Your heart slows down when you fall asleep.', bin: 'para', explain: 'The vagus nerve presses the brake.' },
+  ]} />
+
+## A brain in your gut
+
+In the wall of your gut there is a network of a hundred million neurons or more, about as many as in the spinal cord. This <Term id="enteric-nervous-system">**enteric nervous system**</Term> mixes and moves your food without any orders. If all nerves to the gut are cut, it goes on. It looks a lot like the nerve net of a hydra from lesson 4.1.
+
+It also sends news upwards. Around 80% of the fibres in the vagus are afferent. Your brain learns more about your gut than it tells it.
+
+## Stress without a jaguar
+
+This system is a masterpiece for emergencies of ten minutes. It becomes a problem when the emergency is an exam in three weeks, a debt, or a bad boss. The gas stays half pressed, digestion and sleep get worse, and the blood pressure goes up. Chapter 8 is about what long stress does to a body and to a brain.
+
+<UnderTheHood title="Under the hood: two neurons and two transmitters">
+
+A motor neuron of the somatic system goes from the CNS to the muscle in one piece. The autonomic system uses **two neurons in a row**. The first starts in the CNS and ends in a ganglion, a small knot of cell bodies. There the second one takes over.
+
+- *Sympathetic:* the ganglia lie next to the spinal cord, far from the organs. The second neuron usually releases **noradrenaline**.
+- *Parasympathetic:* the ganglia lie close to the organ or in its wall. The second neuron releases **acetylcholine**.
+
+Therefore drugs can reach one pedal without the other. Propranolol blocks the receptors for noradrenaline and adrenaline at the heart. Atropine blocks the receptors for acetylcholine that the brake uses. The adrenal gland is a special case: it takes the place of the second neuron, and it pours its messenger into the blood.
+
+In the lab, the heart beats about 100 times per minute by itself. This number was measured in the 1960s, when volunteers received both kinds of drugs at once.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **More than gas and brake.** The two divisions are not always opponents. For sex, for example, both are needed, one after the other.
+- **Not all at once.** The sympathetic division can also work on single organs. When you stand up, it narrows the vessels in your legs, without any fear.
+- **Freeze is not rest.** Animals that freeze in front of a danger often have a slow heart, although they are extremely alert. Then both pedals are pressed at the same time.
+- **A watch is not a psychologist.** Heart rate variability differs a lot between people. It changes with age, fitness, coffee and posture. One number does not tell you how stressed you are.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself questions={[
+  { q: 'Which of these belongs to the central nervous system?', options: ['The vagus nerve', 'The spinal cord', 'The nerve to your thumb'], answer: 1, explain: 'Brain and spinal cord are the CNS. All nerves outside them, cranial nerves included, are counted as PNS.', objective: 1 },
+  { q: 'An afferent fibre …', options: ['brings information to the CNS', 'carries commands to a muscle', 'belongs only to the autonomic system'], answer: 0, explain: 'Afferent arrives, efferent exits. Both divisions have both kinds.', objective: 1 },
+  { q: 'What does the sympathetic nervous system do?', options: ['Narrows the pupils and starts digestion', 'Widens the airways and speeds up the heart', 'Moves your legs when you run away'], answer: 1, explain: 'It prepares the body for effort. The running itself is done by skeletal muscles, and they belong to the somatic system.', objective: 1 },
+  { q: 'A drug blocks the parasympathetic input to the heart of a resting person. What happens?', options: ['The heart stops', 'The heart gets slower', 'The heart gets faster, and more regular'], answer: 2, explain: 'At rest the brake is pressed. Without it, the rate goes up, and the small changes with every breath disappear.', objective: 1 },
+  { q: 'A patient cannot move the left half of the face, but feels a touch there. Which nerve is damaged?', options: ['The trigeminal nerve (V)', 'The facial nerve (VII)', 'The hypoglossal nerve (XII)'], answer: 1, explain: 'Nerve VII moves the face, and nerve V feels it. The two tests together tell them apart.', objective: 1 },
+]} />
+
+## Common questions
+
+<Faq q="Do I have to know all twelve nerves by heart?">
+Know what a cranial nerve is, that there are twelve pairs, and that some are sensory, some motor, and some both. The names come almost by themselves after ten patients in the clinic. Many students also use a sentence in which each word starts with the first letter of a nerve. A silly one that you made up yourself works best.
+</Faq>
+
+<Faq q="Can I control my autonomic nervous system?">
+Not directly. You cannot decide to have a pulse of 60. But breathing is special: it runs by itself, and you can also take over. Slow breathing out is the simplest handle that you have on the vagus. You can also change what you pay attention to, and how you think about the situation.
+</Faq>
+
+<Faq q="Why is it called sympathetic?">
+It has nothing to do with being nice. In ancient medicine, *sympathy* meant that organs suffer together. The sympathetic chain connects them, so they react together.
+</Faq>
+
+<Faq q="Is the optic nerve really a peripheral nerve?">
+Strictly speaking, no. The nose and the eye are special: the olfactory and the optic nerve develop from the brain itself and are wrapped by oligodendrocytes, like the CNS. This is one reason why a damaged optic nerve does not grow back.
+</Faq>

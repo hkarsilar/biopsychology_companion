@@ -1,0 +1,226 @@
+---
+title: From phrenology to lesions
+number: '5.1'
+chapter: methods
+slug: phrenology-to-lesions
+summary: Prove a wrong theory with a notebook, then find a hidden function with two hundred strokes. What can a broken brain tell us about a healthy one?
+objectives: [1, 3]
+minutes: 55
+sims: [galls-notebook, lesion-map, two-patients]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Imaging the Living Brain”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “On Methods and Models”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-22
+---
+
+import GallsNotebook from '../../../components/sims/GallsNotebook.astro';
+import LesionMap from '../../../components/sims/LesionMap.astro';
+import TwoPatients from '../../../components/sims/TwoPatients.astro';
+
+<Hook title="Please take off your hat">
+In 1810 you could visit a doctor, sit down, and let him feel your head. His fingers stopped above your ear. “A large organ of acquisitiveness,” he said. “Watch your purse, gentlemen.” People paid for this. Employers asked for it. Couples did it before the wedding. And it was all supported by hundreds of cases.
+</Hook>
+
+## The right idea with the wrong method
+
+The doctor was Franz Joseph Gall, and the method became known as <Term id="phrenology">**phrenology**</Term>. Gall believed three things:
+
+1. The mind consists of many separate abilities.
+2. Each ability has its own organ in the brain, and an organ that is used a lot is large.
+3. The skull takes on the shape of the brain, so you can feel the large organs from outside.
+
+The first idea is still alive, and a part of the second one too: today we call it <Term id="localisation-of-function">**localisation of function**</Term>. The third one is nonsense. The skull does not follow the brain like a glove, and the bumps that you feel are bone and muscle.
+
+But Gall had *data*. He collected skulls, visited prisons, and wrote down case after case. How can so many cases support something that is not true? Find out, and be the doctor yourself.
+
+## Try it: keep the notebook
+
+<GallsNotebook id="gall-sim" preset="start" />
+
+<TryIt sim="gall-sim" preset="start" title="1. Gall’s way">
+Write down every visitor who fits the theory. Explain the others away. What does your notebook prove after twelve people?
+</TryIt>
+
+<TryIt sim="gall-sim" preset="fair" title="2. Everybody counts">
+200 visitors, and all of them are written down. Where has the great discovery gone?
+</TryIt>
+
+<Notice>
+
+1. **More cases do not help when the choice is unfair.** 200 selected cases give a wrong answer with great confidence.
+2. **The excuses all sound reasonable.** A theory that can explain *every* visitor cannot be tested by any visitor. This is why we ask of a theory: what would show that it is wrong?
+3. **You need the boring cases too.** Four boxes are necessary: with and without the bump, with and without the behaviour. The same is true for every method in this chapter.
+
+</Notice>
+
+Phrenology did real harm. It was used to declare women, poor people and whole peoples inferior, with the authority of science. The next time somebody reads a character from a brain scan, remember the notebook.
+
+## A better way: what happens when a piece is missing?
+
+In the 1820s Pierre Flourens removed small pieces of brain in animals and looked at what they could not do any more. In 1861 Paul Broca met a man in a Paris hospital who understood what people said, but could answer only with the syllable “tan”. When the man died, Broca looked at his brain: there was a hole in the lower part of the left frontal lobe. You met the place and the problem in lesson 4.6.
+
+This is the logic of a <Term id="lesion">**lesion**</Term> study: *if the piece is gone and the ability is gone, the piece was needed for it.* It is a strong logic, because it is about **cause**. Most scanners cannot offer that, as you will see. But it has traps.
+
+<Predict
+  question="You collect 300 stroke patients. You take only those who fail in your test and mark on a map where their lesions overlap most. What do you find there?"
+  options={['The place that the test needs', 'A mixture of the place that the test needs and the places where strokes are common', 'Nothing, because every stroke is different']}
+  answer={1}
+  explain="Strokes are not spread evenly. Some parts of the brain are hit again and again, because of the way the arteries run. They will light up on your map for any test you choose."
+  sim="map-sim"
+/>
+
+## Try it: find the hidden place
+
+Somewhere on this hemisphere sits an ability. (Invented, with a new place every time.) Your only information: the lesion of each patient and the points in the test.
+
+<LesionMap id="map-sim" preset="start" />
+
+<TryIt sim="map-sim" preset="start" title="1. One by one">
+Call five patients. Red lesions belong to patients who fail. Could you make a guess now?
+</TryIt>
+
+<TryIt sim="map-sim" preset="many" title="2. Two hundred">
+Click on the place that you believe in. Then press ↺ and find out how few patients you need.
+</TryIt>
+
+<TryIt sim="map-sim" preset="trap" title="3. The trap">
+300 patients, but the map shows only those who fail. Click on the brightest spot. How far off are you?
+</TryIt>
+
+<TryIt sim="map-sim" preset="fair" title="4. The same 300 patients">
+Now those who fail are compared with those who pass. Where has the bright spot gone?
+</TryIt>
+
+<Notice>
+
+1. **One patient is a hint, and not a map.** A lesion does not stop at the border of a function.
+2. **You need patients who pass.** They show where a lesion does *not* matter. It is Gall’s notebook again.
+3. **This has happened in real research.** For years, a fold called the insula seemed necessary for planning speech, because all patients with the problem had a lesion there. Then others looked at patients without the problem. Many of them had a lesion there too: the insula is simply one of the most common places for a stroke.
+
+</Notice>
+
+## When are two abilities really separate?
+
+A patient can still read words but cannot read numbers. Does that mean that numbers have their own system? Not yet. Perhaps numbers are just harder, and a weak brain fails in the harder task first.
+
+What you want is a second patient who shows **the opposite**: numbers are fine and words are gone. This is called a <Term id="double-dissociation">**double dissociation**</Term>.
+
+<TwoPatients id="two-sim" preset="start" />
+
+<TryIt sim="two-sim" preset="single" title="1. One system, one problem">
+There is only one system here. And yet patient 1 passes test A and fails test B. How is this possible?
+</TryIt>
+
+<TryIt sim="two-sim" preset="challenge" title="2. The impossible task">
+Still one system. Get one patient into the upper left corner and the other into the lower right corner. Give it an honest try.
+</TryIt>
+
+<TryIt sim="two-sim" preset="double" title="3. Two systems">
+Now it is easy. Make test B very hard and see if the double dissociation survives.
+</TryIt>
+
+<Sorter
+  id="lesion-sorter"
+  mode="categories"
+  title="How strong is the evidence?"
+  prompt="Somebody claims: “Recognising faces has its own place in the brain.” What does each result add?"
+  bins={[
+    { id: 'none', label: 'Proves nothing' },
+    { id: 'some', label: 'A hint' },
+    { id: 'strong', label: 'Strong evidence' },
+  ]}
+  items={[
+    { text: 'One patient with a lesion there does badly with faces, and nothing else was tested', bin: 'none', explain: 'Perhaps the patient does badly in everything.' },
+    { text: 'One patient fails with faces and is fine with objects', bin: 'some', explain: 'A single dissociation. Faces could just be harder.' },
+    { text: 'One patient fails only with faces, another one only with objects', bin: 'strong', explain: 'A double dissociation.' },
+    { text: 'Ten patients who fail with faces, all with a lesion there. Nobody looked at other patients', bin: 'some', explain: 'It could be a common place for strokes.' },
+    { text: '40 patients with a lesion there fail with faces, and 60 with lesions elsewhere do not', bin: 'strong' },
+    { text: 'A man with a large bump at the back of the head never forgets a face', bin: 'none', explain: 'Good morning, Doctor Gall.' },
+  ]}
+/>
+
+<UnderTheHood title="How the map is made">
+
+For every small cell of the map we divide the patients into two groups: those with a lesion in this cell and those without. Then we compare the mean scores with a *t* value: the difference between the means, divided by how much such a difference jumps around by chance.
+
+<Math tex="t = \frac{\bar{x}_{\text{without}} - \bar{x}_{\text{with}}}{s \sqrt{\tfrac{1}{n_1} + \tfrac{1}{n_2}}}" />
+
+The method is called **voxel-based lesion-symptom mapping**. In the lab, a patient’s points fall with the share of the hidden place that is destroyed. There is noise on top, and one in eight patients does badly for another reason, for example because of a sleepless night in hospital.
+
+Because the map makes thousands of comparisons at once, some cells look good by pure luck. That problem comes back with a dead salmon in lesson 5.4.
+
+</UnderTheHood>
+
+<FinePrint title="What a lesion cannot tell you">
+
+A lesion shows that a place is **needed**. It does not show that the ability **lives** there. If you cut the cable of a lamp, it goes dark, and yet the light was not made in the cable. A lesion can also cut fibres that only pass by, so that a problem far away appears.
+
+The brain does not hold still either. In the weeks after a stroke, other parts take over some work, and patients find new ways to solve a task. A test in the first days and a test after a year measure different things.
+
+Even a double dissociation needs care. It shows that two tests do not depend on exactly the same system. It does not show how many systems there are, and not that they share nothing.
+
+And Broca’s famous patient? His brain still exists. When it was scanned in our century, the damage turned out to be much larger and deeper than the spot that carries Broca’s name.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Which of Gall’s ideas is still accepted in some form?',
+      options: ['The skull shows the shape of the brain', 'Different parts of the brain do different jobs', 'A large organ means a strong character'],
+      answer: 1,
+      explain: 'Localisation of function survived. The bumps did not.',
+      objective: 1,
+    },
+    {
+      q: 'What was the main mistake in Gall’s data?',
+      options: ['Too few cases', 'He only counted cases that fitted his theory', 'He used animals'],
+      answer: 1,
+      explain: 'He had hundreds of cases. But cases that did not fit were explained away.',
+      objective: 3,
+    },
+    {
+      q: 'Why does a lesion study say more about cause than a brain scan of healthy people?',
+      options: ['Its pictures are sharper', 'Something was changed in the brain, and then the ability changed', 'It uses more patients'],
+      answer: 1,
+      explain: 'A scan shows that activity and task go together. A lesion shows what happens without the piece.',
+      objective: 3,
+    },
+    {
+      q: 'Patient K. can name animals but not tools. What would make this a double dissociation?',
+      options: ['A second patient who can name neither', 'A second patient who can name tools but not animals', 'A second patient like K.'],
+      answer: 1,
+      explain: 'The opposite pattern rules out that tools are simply harder.',
+      objective: 3,
+    },
+    {
+      q: 'In a map of all patients who fail, one spot is the brightest. Why should you be careful?',
+      options: ['Strokes hit some places more often than others', 'Bright spots are always wrong', 'The map shows only the left hemisphere'],
+      answer: 0,
+      explain: 'Compare with patients who pass. If they often have a lesion there too, the spot tells you about arteries and not about the task.',
+      objective: 3,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Do researchers make lesions in people?">
+No. They work with people who had a stroke, an accident or an operation that they needed anyway. In animals, lesions are still made under strict rules, and there are ways to switch cells off for some minutes only. In people, a magnetic pulse can disturb a small area for a moment: this is TMS, in lesson 5.5.
+</Faq>
+
+<Faq q="Was everybody taken in by phrenology?">
+No. The emperor of Austria forbade Gall’s lectures in 1801, though for religious reasons. Flourens and others tested its claims with experiments and found no support. It stayed popular with the public for a century, like horoscopes today.
+</Faq>
+
+<Faq q="Is a bigger brain area better at its job?">
+Sometimes there is a weak relation, for example in people who have trained a skill for years. But the differences are small, they are found inside the skull with a scanner, and they say very little about one single person.
+</Faq>
+
+<Faq q="Who was right, Gall or Flourens?">
+Both, a little. Flourens found that the cortex of his birds worked as a whole, and he did not believe in separate places. Broca showed that there are such places. Today we think in networks: many abilities need several places that work together, and one place takes part in several abilities.
+</Faq>

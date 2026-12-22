@@ -1,0 +1,205 @@
+---
+title: Subdivisions of the brain
+number: '4.5'
+chapter: anatomy
+slug: subdivisions
+summary: Five Greek names that everybody forgets, and one story that makes them easy. Watch a tube grow into a brain, then take the brain apart.
+objectives: [1]
+minutes: 40
+sims: [tube-to-brain, brain-explorer]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters “Brain Structure Differentiation” and “Brain Anatomy”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+
+import TubeToBrain from '../../../components/sims/TubeToBrain.astro';
+import BrainExplorer from '../../../components/sims/BrainExplorer.astro';
+
+<Hook title="Why is there a hole in the middle?">
+Your brain is full of holes. Four strange rooms with water in them, connected by narrow passages, one of them bent like the horn of a ram. No engineer would build it like that. But nobody built it. It grew, and it started as a tube.
+</Hook>
+
+## A brain is a tube that got out of hand
+
+In the third week after conception, an embryo is a flat disc of about two millimetres. A strip of cells on its back gets a chemical order: you will be nervous system. The strip bends, its edges meet, and by the end of week four there is a closed <Term id="neural-tube">**neural tube**</Term>.
+
+The back end of the tube stays a tube. It becomes the spinal cord. The front end blows up into three rooms, a <Term id="forebrain">forebrain</Term>, a midbrain and a <Term id="hindbrain">hindbrain</Term>. A week later the first and the last have split in two, and now there are five. Every part of your brain comes from one of these five, and we still use them to sort the brain today.
+
+<Predict
+  question="One of the five rooms grows so much that it covers most of the others. Which one?"
+  options={['The first one, at the very front', 'The one in the middle', 'The last one, next to the spinal cord']}
+  answer={0}
+  explain="The telencephalon at the front grows two bubbles, and they become the hemispheres. They grow backwards over the rest, then down, and then forwards again."
+  sim="tube-sim"
+/>
+
+## Try it: watch it grow
+
+<TubeToBrain id="tube-sim" preset="start" />
+
+<TryIt sim="tube-sim" preset="plate" title="1. A plate becomes a tube">
+Look at the small picture on the right, the cut across the back. Where does the outside of the plate end up when it closes?
+</TryIt>
+
+<TryIt sim="tube-sim" preset="five" title="2. From three to five">
+The hemispheres are transparent now, and the fluid is dark blue. Which two of the three rooms split?
+</TryIt>
+
+<TryIt sim="tube-sim" preset="cover" title="3. Disappearing act">
+The diencephalon is lit. In which week do you lose sight of it from outside?
+</TryIt>
+
+<TryIt sim="tube-sim" preset="folds" title="4. The folds">
+Up to week 24 the surface is nearly smooth. Watch what happens then, and compare the size with the coin.
+</TryIt>
+
+<Notice>
+
+1. **The ventricles are the inside of the tube.** When the wall bulged, the hollow bulged with it. The lateral ventricles are bent like a C because the hemispheres grew in a C.
+2. **The order never changes.** Front to back in the embryo is still front to back in you: telencephalon, diencephalon, mesencephalon, metencephalon, myelencephalon, spinal cord.
+3. **The cortex is a late winner.** For weeks, the midbrain is the highest point of the brain. In you it is hidden so well that you can only see it from below, or when you cut the brain in half.
+
+</Notice>
+
+## The five divisions
+
+| Division | What is in it | Its hollow |
+| --- | --- | --- |
+| <Term id="telencephalon">**Telencephalon**</Term>, the end brain | cerebral cortex, white matter, basal ganglia, hippocampus, amygdala | lateral ventricles |
+| <Term id="diencephalon">**Diencephalon**</Term>, the between brain | thalamus, hypothalamus | third ventricle |
+| <Term id="mesencephalon">**Mesencephalon**</Term>, the midbrain | tectum (roof), tegmentum (floor) | cerebral aqueduct |
+| <Term id="metencephalon">**Metencephalon**</Term>, the after brain | pons, cerebellum | fourth ventricle |
+| <Term id="myelencephalon">**Myelencephalon**</Term>, the marrow brain | medulla | fourth ventricle |
+
+Another word you will meet all the time is <Term id="brainstem">**brainstem**</Term>. It is not a sixth division. It is a practical name for the stalk: midbrain, pons and medulla together, without the cerebellum.
+
+To remember the order, use the first letters T, D, Me, Met, My, or make up a sentence of your own. Silly ones work best.
+
+## Try it: take a brain apart
+
+This is the brain model of this course in three dimensions. Drag it, click on it, and pull it apart with the slider.
+
+<BrainExplorer id="explorer-sim" preset="divisions" />
+
+<TryIt sim="explorer-sim" preset="half" title="1. Cut in half">
+The colours show the divisions. Turn the brain and compare: how much of the red midbrain can you see from outside, and how much here?
+</TryIt>
+
+<TryIt sim="explorer-sim" preset="glass" title="2. Glass brain">
+The cortex is transparent. Look from the top and from the front: how many thalami do you have?
+</TryIt>
+
+<TryIt sim="explorer-sim" preset="fluid" title="3. The hollow">
+Only the ventricles are solid. Follow the way of the fluid from lesson 4.4, from the lateral ventricles down to the fourth.
+</TryIt>
+
+<TryIt sim="explorer-sim" preset="quiz" title="4. Twenty questions">
+Find a part by clicking on it. You can turn the brain and change the cortex to glass or to one half. Do not worry if you know only a few yet. Come back after lesson 4.8.
+</TryIt>
+
+<Sorter
+  id="divisions-sorter"
+  mode="categories"
+  title="Where does it belong?"
+  prompt="Put every part into its division."
+  bins={[
+    { id: 'tel', label: 'Telencephalon' },
+    { id: 'di', label: 'Diencephalon' },
+    { id: 'mes', label: 'Mesencephalon' },
+    { id: 'met', label: 'Metencephalon' },
+    { id: 'my', label: 'Myelencephalon' },
+  ]}
+  items={[
+    { text: 'Hippocampus', bin: 'tel', explain: 'It lies deep, but it is a rolled-up edge of the cortex.' },
+    { text: 'Thalamus', bin: 'di' },
+    { text: 'Cerebellum', bin: 'met', explain: 'It grows from the roof of the metencephalon. The pons is the floor.' },
+    { text: 'Superior colliculi', bin: 'mes', explain: 'They are two of the four hills on the roof of the midbrain, the tectum.' },
+    { text: 'Medulla', bin: 'my' },
+    { text: 'Hypothalamus', bin: 'di' },
+    { text: 'Caudate nucleus', bin: 'tel', explain: 'The basal ganglia belong to the end brain, although they lie next to the thalamus.' },
+    { text: 'Pons', bin: 'met' },
+    { text: 'Substantia nigra', bin: 'mes', explain: 'This one is a trap. It works with the basal ganglia, but it lies in the floor of the midbrain.' },
+    { text: 'Occipital lobe', bin: 'tel' },
+  ]}
+/>
+
+<UnderTheHood title="How do cells find their place in the cortex?">
+
+New neurons are born at the inner wall of the tube, next to the fluid. At the peak, up to 250,000 of them per minute. Then they have to travel to the surface. Special glial cells stretch from the inner to the outer wall, and the young neurons climb along them like along a rope.
+
+The cortex is built from the inside out. The first neurons settle in the deepest layer. The next ones climb past them and settle above. So the neurons near the surface of your brain are younger than the ones below, by some weeks.
+
+When a gene for this traffic is broken, neurons get stuck on the way. In some of these children the cortex has almost no folds. The disorder is called lissencephaly, "smooth brain".
+
+</UnderTheHood>
+
+<FinePrint title="No, you do not have a reptile in your head">
+
+You may have heard that the brain has three floors: a reptile brain for instincts, a mammal brain for feelings, and a human cortex for thinking. The idea is from the 1960s. It is easy to remember, and it is wrong.
+
+The comparison of embryos shows why. Lizards, mice and people all start with the same tube and the same divisions. A lizard has a telencephalon too. Evolution did not put new floors on an old house. It changed the size and the wiring of the same rooms. And feelings and thinking do not live on separate floors either: nearly everything you do uses all of them at once.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What becomes of the hollow inside the neural tube?',
+      options: ['It closes completely', 'It becomes the ventricles and the central canal of the spinal cord', 'It becomes the space between the meninges'],
+      answer: 1,
+      explain: 'The rooms with fluid in your brain are what is left of the inside of the tube.',
+      objective: 1,
+    },
+    {
+      q: 'Which two belong to the same division?',
+      options: ['Thalamus and hippocampus', 'Pons and cerebellum', 'Midbrain and medulla'],
+      answer: 1,
+      explain: 'Both come from the metencephalon: the pons from its floor, the cerebellum from its roof. Midbrain and medulla are both parts of the brainstem, but of different divisions.',
+      objective: 1,
+    },
+    {
+      q: 'Which list goes from front to back in the embryo?',
+      options: ['Telencephalon, mesencephalon, diencephalon, metencephalon', 'Telencephalon, diencephalon, mesencephalon, metencephalon', 'Diencephalon, telencephalon, mesencephalon, metencephalon'],
+      answer: 1,
+      explain: 'End, between, middle, after. The between brain lies between the end and the middle.',
+      objective: 1,
+    },
+    {
+      q: 'Why can you not see the thalamus from outside in an adult brain?',
+      options: ['It is made of white matter', 'The hemispheres have grown over it', 'It is a part of the cortex'],
+      answer: 1,
+      explain: 'In an embryo of seven weeks it is still visible from the side. Then the telencephalon covers it.',
+      objective: 1,
+    },
+    {
+      q: 'The brainstem consists of',
+      options: ['midbrain, pons and medulla', 'pons, medulla and cerebellum', 'thalamus, midbrain and pons'],
+      answer: 0,
+      explain: 'The cerebellum is attached to the brainstem but does not count as a part of it.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Do I have to learn the Greek names?">
+Yes, but only five, and they say what they mean: end (telos), between (dia), middle (mesos), after (meta) and marrow (myelos). In daily life people say midbrain, pons and medulla. You will see the Greek names in books, in papers and in exams.
+</Faq>
+
+<Faq q="Why do pregnant women take folic acid?">
+Because the neural tube closes in week four, often before a woman knows that she is pregnant. If there is too little of this vitamin, the tube is more likely to stay open. Taking it from before the pregnancy prevents a large part of these cases.
+</Faq>
+
+<Faq q="Is the brain finished at birth?">
+Far from it. It has about a quarter of its adult weight. Hardly any neurons are added, but connections are made and removed in huge numbers, and axons get their myelin. In the prefrontal cortex this goes on until you are about 25.
+</Faq>
+
+<Faq q="Is there a hole in the middle of my spinal cord too?">
+Yes, a tiny one, the central canal. It is the last bit of the original tube. In many adults it is closed in places, and that does no harm.
+</Faq>

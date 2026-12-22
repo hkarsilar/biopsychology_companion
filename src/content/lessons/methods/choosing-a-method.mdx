@@ -1,0 +1,241 @@
+---
+title: Choosing a method
+number: '5.6'
+chapter: methods
+slug: choosing-a-method
+summary: Watch the same second through four methods, put your question on a map of time and size, and convince a committee of three capybaras.
+objectives: [1, 3]
+minutes: 55
+sims: [which-film, method-map, grant]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Imaging the Living Brain”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “On Methods and Models”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-22
+---
+
+import WhichFilm from '../../../components/sims/WhichFilm.astro';
+import MethodMap from '../../../components/sims/MethodMap.astro';
+import Grant from '../../../components/sims/Grant.astro';
+
+<Hook title="The keys under the lamp">
+At night, a man is looking for his keys under a street lamp. A police officer helps him. After ten minutes she asks: “Are you sure that you lost them here?” “No,” says the man, “I lost them in the park. But here is the light.” Research can be like this. A university buys an expensive scanner, and suddenly every question is a question for a scanner. This lesson is about the other way round: first the question, then the light.
+</Hook>
+
+## Every method is half blind
+
+You have now met the most important methods of this course. Each of them throws something away. The two losses that people talk about most have a name:
+
+- <Term id="temporal-resolution">**Temporal resolution**</Term>: how close together in *time* can two events be before you see only one?
+- <Term id="spatial-resolution">**Spatial resolution**</Term>: how close together in *space* can two places be before you see only one?
+
+You can learn the numbers by heart. Or you can feel them. In the next lab, one of two films really happened. You get to see it, but only through one method.
+
+<Predict
+  question="Three areas become active, one after the other, within half a second. Which method cannot tell you the order?"
+  options={['EEG', 'An electrode in the middle area', 'fMRI']}
+  answer={2}
+  explain="The blood needs seconds. In one fMRI picture, all three areas are bright, and the order is gone."
+  sim="film-sim"
+/>
+
+<WhichFilm id="film-sim" preset="start" />
+
+<TryIt sim="film-sim" preset="start" title="1. Fast and foggy">
+EEG, two orders. Look at where the cloud begins. Was it film A or film B?
+</TryIt>
+
+<TryIt sim="film-sim" preset="slow" title="2. Sharp and late">
+The same films, now with fMRI. Be honest.
+</TryIt>
+
+<TryIt sim="film-sim" preset="wire" title="3. The best instrument in the wrong place">
+The electrode hears every action potential. Why does it not help here?
+</TryIt>
+
+<TryIt sim="film-sim" preset="near" title="4. Fill the table">
+Go on with “Next” until all twelve places are filled. Is there a method that can always tell?
+</TryIt>
+
+<Notice>
+
+1. **No method wins.** A row with “can tell” everywhere does not exist. That is why all of these methods are still in use.
+2. **“I cannot tell” is a result.** A picture always looks convincing. It never tells you by itself what it has left out.
+3. **An electrode is perfect and tiny.** It knows everything about one place, and nothing about the rest of the brain.
+
+</Notice>
+
+## The map
+
+If you draw time from left to right and size from bottom to top, each method gets its own piece of land. A question is then a point on this map: how long does it take, and how large is it?
+
+<MethodMap id="map-sim" preset="start" />
+
+<TryIt sim="map-sim" preset="start" title="1. Eight events">
+Click through the events, from one action potential to growing up. Between the shortest and the longest lie eleven zeros.
+</TryIt>
+
+<TryIt sim="map-sim" preset="hole" title="2. The great gap">
+Fifty milliseconds, one millimetre, healthy people. What would you have to invent?
+</TryIt>
+
+<TryIt sim="map-sim" preset="cause" title="3. The rules get stricter">
+Only volunteers, and only methods that show what is needed. How much land is left?
+</TryIt>
+
+## More than time and size
+
+The map is useful, but it leaves out most of what matters. Here is everything on one page:
+
+| Method | What it really measures | Time | Place | Shows what is needed? | Mind this |
+| --- | --- | --- | --- | --- | --- |
+| **Lesions** | what goes wrong without an area | – | mm to cm, any depth | **yes** | no choice of place, few patients |
+| **EEG, ERP** | voltage of millions of synapses | ms | cm, a guess | no | cheap, silent, good with babies |
+| **CT** | how much tissue stops X-rays | – | under 1 mm | no | radiation, but ready in minutes |
+| **MRI** | water in tissue | – | about 1 mm | no | no metal, 20 minutes and more |
+| **DTI** | in which direction water moves | – | about 2 mm | no | loses its way at crossings |
+| **PET** | where a tracer collects | minutes | about 5 mm | no | radiation, expensive, but knows chemistry |
+| **fMRI** | oxygen in the blood | seconds | 2 to 3 mm | no | loud, narrow, needs subtraction |
+| **TMS** | what a disturbance does | ms | 1 to 2 cm, surface only | **yes** | not with epilepsy or metal in the head |
+
+You can choose with five questions, in this order:
+
+1. **What do I want to know?** What is there (CT, MRI, DTI), what is busy (EEG, fMRI, PET), which substance (PET), or what is needed (TMS, lesions)?
+2. **How fast is it?** If the answer is “less than a second”, fMRI and PET are out.
+3. **How small is it, and how deep?** If it is deep, EEG and TMS are out.
+4. **Who is it?** A baby, a patient in danger and a healthy student need different answers.
+5. **Compared with what?** Without a good comparison, the best scanner in the world only makes a pretty picture (lesson 5.4).
+
+<Predict
+  question="You want to know where AND when the brain notices a face. What do most labs do?"
+  options={['They wait for a better scanner', 'They measure the same people twice, with fMRI for the place and with EEG for the time', 'They choose the more expensive method']}
+  answer={1}
+  explain="Two half blind methods together can see quite well. If fMRI says “fusiform gyrus” and EEG says “170 milliseconds”, you can put both together."
+/>
+
+## Convince the committee
+
+Now you are the expert. Seven people come with a question. They do not know which method they need.
+
+<Grant id="grant-sim" preset="start" />
+
+<TryIt sim="grant-sim" preset="start" title="1. Start with the babies">
+Make a bad plan on purpose and read what the committee says. Then make a good one.
+</TryIt>
+
+<TryIt sim="grant-sim" preset="food" title="2. A trap">
+There is an easy comparison and a good one. What would the easy one show you?
+</TryIt>
+
+<TryIt sim="grant-sim" preset="memory" title="3. Needed, and deep">
+You want to know what is needed, but no coil gets there. What is left?
+</TryIt>
+
+<Notice>
+
+1. **The method follows from the question.** Read it again and look for the word that decides: *within half a second*, *where*, *needed*, *is she bleeding*.
+2. **A good comparison costs nothing.** It is the cheapest way to make a study better, and the easiest thing to forget.
+3. **The most expensive method is rarely the best one.** For a baby and a melody, 50 euros beat 2,000.
+
+</Notice>
+
+<Sorter
+  id="time-sorter"
+  mode="order"
+  title="How long does one look take?"
+  prompt="Order them from the fastest to the slowest."
+  items={[
+    { text: 'An electrode hears one action potential', explain: 'About one millisecond.' },
+    { text: 'An ERP shows that a word was a surprise', explain: 'About 400 milliseconds after the word, and visible only in the average.' },
+    { text: 'The BOLD signal reaches its top', explain: 'About five seconds.' },
+    { text: 'A PET picture of dopamine is ready', explain: 'Half an hour or more, with the time that the tracer needs.' },
+    { text: 'Two MRI scans show that a patch of cortex has become thinner', explain: 'Months or years lie between them.' },
+  ]}
+/>
+
+<UnderTheHood title="How sure can you be? A detective’s rule">
+
+An area lights up in fMRI, and somebody writes: “The amygdala was active, so the people were afraid.” Is this allowed? It is called *reverse inference*, and there is a rule for it, from Thomas Bayes:
+
+<Math tex="P(\text{fear} \mid \text{active}) = \frac{P(\text{active} \mid \text{fear})\, P(\text{fear})}{P(\text{active})}" />
+
+Suppose that the amygdala is active in 80 percent of all studies with fear. That sounds good. But if it is also active in 40 percent of *all* studies (with surprise, food, faces, erotic pictures), and fear is the topic of one study in ten, you get 0.8 × 0.1 / 0.4 = 0.2. So from the bright amygdala alone, fear is only 20 percent likely.
+
+An area that does many things says little about any one of them. The detective needs other clues: what the people said, what their skin and heart did, and whether another explanation fits just as well.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+The borders on the map are soft. Depending on the machine, the task and the money, they move by a factor of two to five. With the strongest magnets, fMRI gets below one millimetre. With EEG and hundreds of people, one can find a place more exactly than we say here.
+
+In “Which film was it?”, each area is a neat spot and the skull is a simple blur. The prices in the committee lab are rough: they depend on the country, and on who counts what.
+
+Some methods are missing, because you will hardly meet them in this course: optical imaging and gene technology in animals, ultrasound that measures blood flow, and light through the skull (see below).
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'fMRI has a better … than EEG, and EEG has a better … than fMRI.',
+      options: ['temporal resolution … spatial resolution', 'spatial resolution … temporal resolution', 'price … noise'],
+      answer: 1,
+      explain: 'fMRI is good at “where”, EEG at “when”.',
+      objective: 3,
+    },
+    {
+      q: 'Which question can only PET answer?',
+      options: ['Which area is active when people read?', 'How many serotonin receptors does a medicine occupy?', 'Is there a fresh bleeding?'],
+      answer: 1,
+      explain: 'It is a question about a molecule. You need a tracer.',
+      objective: 3,
+    },
+    {
+      q: 'A researcher wants to show that the prefrontal cortex is needed to wait for a larger reward. Which plan is best?',
+      options: ['fMRI while people wait', 'TMS on the prefrontal cortex and, as a comparison, on the top of the head', 'EEG, because waiting takes time'],
+      answer: 1,
+      explain: 'Needed means: take it away and look. The second place shows that it is not just the click.',
+      objective: 3,
+    },
+    {
+      q: 'Why is a CT often the right choice at night in the emergency room, although it uses radiation?',
+      options: ['It is ready within minutes and shows fresh blood', 'It is sharper than all other methods', 'It shows activity'],
+      answer: 0,
+      explain: 'The risk of waiting is much larger than the risk of the X-rays.',
+      objective: 3,
+    },
+    {
+      q: 'A newspaper writes: “The reward centre lit up, so shoppers are addicted.” What is the main mistake?',
+      options: ['Areas have many jobs, so an active area does not prove one certain state of mind', 'Shoppers cannot be scanned', 'Reward has no place in the brain'],
+      answer: 0,
+      explain: 'The same area is active with food, music, money and jokes.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Will there ever be a method that can do everything?">
+Nobody knows. In animals, one can already watch thousands of single cells, because one may open the skull and change the genes so that active cells glow. For people, a method would have to look through bone, cost little and harm nobody. This is one of the great open problems, and not only a medical one.
+</Faq>
+
+<Faq q="What about the caps with little red lights?">
+That is **fNIRS**, near-infrared light. It goes through skin and bone, two or three centimetres deep, and measures the oxygen in the blood, as fMRI does. It is coarse, but people can sit, walk and talk. It is popular with babies and in schools.
+</Faq>
+
+<Faq q="Which method do I have to know best for the exam?">
+Ask your lecturer what is on the exam. For understanding, the names matter less than the five questions above. If you can explain for each method what it *really* measures and what it cannot tell you, you are in good shape.
+</Faq>
+
+<Faq q="Is a study with more methods always better?">
+Not always. Two methods answer more, but they also cost more, and there are more chances to find something by luck (remember the salmon). One clear question with one good comparison beats three scanners without a plan.
+</Faq>
+
+## Where you are now
+
+You know how a neuron works, how networks learn, how the brain is built, and how we know all this. With that, you can look at the big systems: next come seeing, then touch and pain, and then stress and emotion. You will meet all of these methods again there, and from now on you can ask of each picture: *what did they really measure, and compared with what?*

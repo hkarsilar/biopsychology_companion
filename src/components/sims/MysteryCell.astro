@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'mystery-cell-sim', preset = 'first', present = false } = Astro.props;
+---
+
+<nc-mystery-cell id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/mystery-cell/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-mystery-cell>
+
+<script>
+  import '../../sims/mystery-cell/element';
+</script>

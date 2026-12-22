@@ -1,0 +1,203 @@
+---
+title: Neurons as detectors
+number: '3.1'
+chapter: networks
+slug: detectors
+summary: A neuron fires when its inputs match what its connections are looking for. Build a detector yourself, then find out what a cell in the visual cortex wants to see.
+objectives: [2, 4]
+minutes: 30
+sims: [detector, mystery-cell]
+readings:
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Neural Networks”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-21
+---
+
+import Detector from '../../../components/sims/Detector.astro';
+import MysteryCell from '../../../components/sims/MysteryCell.astro';
+
+<Hook title="What does a smoke detector know?">
+There is a small box on your ceiling. It does not know what a fire is. It has never heard of toast. But if there is enough smoke, it makes noise, and if there is not, it stays quiet. One simple decision, all day long. A neuron is a lot like that. The difference is that you have 86 billion of them, and that each one is looking for something else.
+</Hook>
+
+## A neuron takes a vote
+
+In lesson 2.6 you saw how a neuron adds up its inputs. Some synapses excite it, others inhibit it, and if the total reaches <Term id="threshold">threshold</Term>, it fires. From now on we leave out the ions and keep only the arithmetic:
+
+1. Every input has a <Term id="weight">**weight**</Term>. A positive weight excites the neuron, a negative weight inhibits it, and zero means that there is no connection.
+2. The neuron adds up the weights of all inputs that are active.
+3. If the sum reaches the threshold, the neuron fires. If not, it stays silent.
+
+It is like a vote in which some voters count as "yes", some as "no", and the threshold says how large the majority has to be. What the neuron *detects* depends completely on its weights and its threshold.
+
+## Try it: build a detector
+
+The neuron below looks at 25 points of light. At the moment it is excited by the five points in the middle column, and its threshold is 5. It should fire for an upright bar and for nothing else. Does it?
+
+<Detector id="detector-sim" preset="start" />
+
+<Predict
+  question="The five points of the upright bar excite this neuron and nothing inhibits it. What happens when all 25 points are lit?"
+  options={[
+    'It stays silent, because light everywhere is not an upright bar.',
+    'It fires, exactly as it does for the upright bar.',
+    'It fires five times as strongly.',
+  ]}
+  answer={1}
+  explain="The neuron only hears from the five points it is connected to, and all five are lit. It cannot know what the other twenty are doing. Without inhibition, it cannot say: this is too much."
+  sim="detector-sim"
+/>
+
+<TryIt sim="detector-sim" preset="greedy" title="1. The greedy detector">
+Light everywhere, and a plus sign too: the neuron fires for both. Now make it better. Give the points to the left and right of the bar a minus, until you get ten out of ten.
+</TryIt>
+
+<TryIt sim="detector-sim" preset="sharp" title="2. Inhibition says what it is not">
+One possible solution. The plus sign contains the whole bar, so excitation is 5. But four lit points say no, and the sum is only 1.
+</TryIt>
+
+<TryIt sim="detector-sim" preset="careless" title="3. A careless detector">
+Same weights, but a threshold of 1. Move the threshold up and down and watch the ten pictures.
+</TryIt>
+
+<TryIt sim="detector-sim" preset="gap" title="4. A bar with a gap">
+One point of the bar is missing. Should the neuron still fire? You decide, with the threshold.
+</TryIt>
+
+<TryIt sim="detector-sim" preset="empty" title="5. Your own detector">
+No weights at all. Build a neuron that finds the rising bar. If that was easy, choose the plus sign from the list.
+</TryIt>
+
+<Notice>
+
+1. **The weights are a picture of what the neuron wants.** Look at the weights of a detector and you see its favourite stimulus.
+2. **Inhibition makes a detector specific.** Excitation says what should be there. Inhibition says what should *not* be there.
+3. **The threshold is a compromise.** Low: the neuron misses nothing, but it fires for all sorts of things. High: it never makes a false alarm, but it also misses a bar with a small gap.
+
+</Notice>
+
+The third point is true for every detector, from smoke alarms to medical tests. You cannot get rid of both kinds of mistake by moving the threshold. You can only choose which mistake is worse. For smoke, a false alarm is annoying and a missed fire is deadly, so the threshold is low and your toast sets it off.
+
+## Real detectors in the brain
+
+In 1958, David Hubel and Torsten Wiesel were recording from single cells in the <Term id="primary-visual-cortex">primary visual cortex</Term> of cats. They showed the cats black and white dots, and for a long time nothing much happened. Then, while they were pushing a glass slide into the projector, a cell began to fire like a machine gun. It was not the dot on the slide that the cell liked. It was the thin, straight shadow of the edge of the glass, moving across the screen at just the right angle.
+
+Now it is your turn. An electrode sits next to a cell. Turn on the sound if you can.
+
+<MysteryCell id="mystery-cell-sim" preset="first" />
+
+<TryIt sim="mystery-cell-sim" preset="first" title="6. Your first cell">
+Move the bar until you hear or see a few spikes. Stay there and turn the bar slowly, with the keys A and D or with the slider. When the firing is at its best, move the bar a tiny bit to the side.
+</TryIt>
+
+<TryIt sim="mystery-cell-sim" preset="anywhere" title="7. A more relaxed cell">
+Find the best angle first. Then test whether the exact place matters.
+</TryIt>
+
+<TryIt sim="mystery-cell-sim" preset="one-way" title="8. A cell with a sense of direction">
+Find the angle, then press *Sweep it across the best place*. The bar goes there and back. Count the spikes both ways.
+</TryIt>
+
+The first kind is called a <Term id="simple-cell">simple cell</Term>. It has zones where light excites it and zones next to them where light inhibits it, much like the detector you built above. The second kind is a <Term id="complex-cell">complex cell</Term>: right angle, but any place within an area. Hubel and Wiesel suggested how to make one. Take many simple cells that like the same angle at slightly different places, and let *any* of them excite the same complex cell.
+
+That idea is the most important one of this chapter. **Detectors can listen to other detectors.** Points of light make bars, bars make corners, corners make shapes. Each layer finds something a little more complicated than the one before, and no single neuron needs to do anything clever. A cell that responds to a certain feature of the outside world is called a <Term id="feature-detector">feature detector</Term>.
+
+## Where does it end?
+
+If detectors build on detectors, is there a cell at the top that detects your grandmother? People have joked about the "grandmother cell" for decades. Then, in 2005, a team led by Rodrigo Quian Quiroga recorded from patients who had electrodes in the brain because of severe epilepsy. In one patient, a cell in the temporal lobe responded to seven different photos of the actress Jennifer Aniston, and to hardly any other picture.
+
+Does that prove that there is one cell for each person you know? Most researchers do not think so. The team showed about a hundred pictures and found such a cell within a few recordings. If there were only one cell for Jennifer Aniston among billions, finding it would have been a miracle. So there are probably many cells for her, and each of those cells probably responds to other things as well that nobody happened to show. A person or a thing seems to be represented by a **pattern** over a modest number of cells. You will see in lesson 3.5 why that is a good way to do it.
+
+<UnderTheHood title="Under the hood: the neuron as a formula">
+
+The neuron in the first lab is a *threshold unit*. If *x*<sub>i</sub> is 1 when point *i* is lit and 0 when it is not, and *w*<sub>i</sub> is its weight, then
+
+<Math display label="A threshold unit" tex="\text{sum} = \sum_i w_i x_i \qquad \text{output} = \begin{cases} 1 & \text{if sum} \geq \theta \\ 0 & \text{if sum} < \theta \end{cases}" />
+
+where θ (theta) is the threshold. Warren McCulloch and Walter Pitts described such units in 1943, before anybody had recorded from a cell in the visual cortex. All networks in this chapter are made of them.
+
+The hidden cells in the second lab get a firing rate instead of yes or no. The rate depends on the difference between the angle of the bar and the angle the cell prefers, falls to almost nothing within about 40 degrees, and then depends on place or direction, according to the kind of cell. The spikes are drawn at random at that rate, so no two passes are quite the same.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **"Detector" is a convenient word, not the whole truth.** A cell that fires most for upright bars also fires a little for slightly tilted ones, and more for brighter ones. One cell alone cannot tell you which of these happened. The brain has to compare many cells.
+- **Real weights are not +1 and −1.** Synapses come in many strengths, and most neurons in the cortex have thousands of them.
+- **One neuron does not do both.** In the lab, a point of light can excite or inhibit the neuron directly. In the brain, a cell that excites its targets does not also inhibit others. Inhibition usually goes through a small neuron in between.
+- **Simple and complex cells are the ends of a scale.** Many cells lie in between. The original idea, that complex cells are built from simple cells, is supported by good evidence, but it is not the only route.
+- **The cats** were anaesthetised during the recordings. These experiments taught us how vision develops and helped to treat children, and they also cost animals' lives. Research like this now needs approval by an ethics committee that weighs both.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'A neuron has weights +2, +1 and −3 and a threshold of 2. Inputs one and two are active, input three is not. What does it do?',
+      options: ['It fires, because the sum is 3.', 'It stays silent, because the sum is 0.', 'It stays silent, because the sum is 3.'],
+      answer: 0,
+      explain: 'Only active inputs count: 2 + 1 = 3, which is at or above the threshold of 2.',
+      objective: 2,
+    },
+    {
+      q: 'A detector for upright bars also fires for a plus sign. What is the best repair?',
+      options: [
+        'Give inhibiting weights to the points next to the bar.',
+        'Give stronger exciting weights to the points on the bar.',
+        'Lower the threshold.',
+      ],
+      answer: 0,
+      explain: 'The plus sign contains the bar, so more excitation or a lower threshold cannot separate the two. Something has to say no to the extra points.',
+      objective: 2,
+    },
+    {
+      q: 'You raise the threshold of a detector. What happens?',
+      options: ['Fewer false alarms, but more misses.', 'Fewer misses, but more false alarms.', 'Fewer misses and fewer false alarms.'],
+      answer: 0,
+      explain: 'A picky detector is seldom wrong when it fires, but it often stays silent when it should not.',
+      objective: 2,
+    },
+    {
+      q: 'A cell fires for a bar tilted by 45 degrees anywhere in its receptive field. What kind of cell is it most likely to be?',
+      options: ['A simple cell', 'A complex cell', 'A photoreceptor'],
+      answer: 1,
+      explain: 'It cares about the angle but not about the exact place. A simple cell would need the bar at one place.',
+      objective: 4,
+    },
+    {
+      q: 'A cell fired for photos of one actress and for no other picture in an experiment. What can we conclude?',
+      options: [
+        'This cell alone stores the memory of the actress.',
+        'The cell is part of a group that responds to her; it may also respond to things that were not tested.',
+        'The patient had seen the photos before.',
+      ],
+      answer: 1,
+      explain: 'Only about a hundred pictures were shown, and it is very unlikely to find a unique cell among billions by chance.',
+      objective: 4,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Who sets the weights in a real brain?">
+Partly genes and development, partly experience. In lesson 1.4 you saw how visual experience changes connections in the visual cortex. Lesson 3.4 shows how a neuron can find good weights by learning from its mistakes.
+</Faq>
+
+<Faq q="How can a cell be listened to with an electrode?">
+A very thin wire picks up the small change in voltage outside the cell when it fires. Amplify it, send it to a loudspeaker, and every spike becomes a click.
+</Faq>
+
+<Faq q="Why bars? Why not dots or faces?">
+Edges are where objects end, so they carry most of the information in a picture. That is why you can recognise a line drawing. Cells that respond to dots exist in the retina, and cells that respond to faces exist further along the visual pathway. You will meet both in chapter 6.
+</Faq>
+
+<Faq q="Is a computer network with such units a model of the brain?">
+It is a model of one idea about the brain: that simple units with weights can do surprising things together. It leaves out almost everything else, including timing, chemistry and the shape of the cells. Lesson 3.6 is about what we can and cannot learn from such models.
+</Faq>

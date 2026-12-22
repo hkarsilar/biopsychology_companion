@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'net-practice-sim', preset = 'hidden', present = false } = Astro.props;
+---
+
+<nc-net-practice id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/net-practice/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-net-practice>
+
+<script>
+  import '../../sims/net-practice/element';
+</script>

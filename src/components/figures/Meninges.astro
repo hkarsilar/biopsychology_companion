@@ -1,0 +1,52 @@
+---
+/** The layers between the hair and the brain, drawn from scratch. Numbers and letters are explained below the picture. */
+const sulci = [96, 262, 446, 622];
+let surface = 'M-20,172';
+for (const x of sulci) surface += ` C${x - 74},146 ${x - 20},146 ${x - 13},196 L${x - 7},262 Q${x},282 ${x + 7},262 L${x + 13},196 C${x + 20},146 ${x + 60},148 ${x + 84},148`;
+surface += ' L760,168';
+const brain = `${surface} L760,380 L-20,380 Z`;
+const numbers: [string, number, number][] = [['1', 36, 26], ['2', 36, 70], ['3', 176, 106], ['4', 330, 121], ['5', 96, 158], ['6', 176, 150], ['7', 352, 172], ['8', 352, 254]];
+const letters: [string, number, number][] = [['A', 470, 95], ['B', 560, 116], ['C', 622, 158]];
+const spongy = Array.from({ length: 46 }, (_, i) => [12 + i * 15.6 + 5 * Math.sin(i * 2.3), 70 + 11 * Math.sin(i * 1.7), 3 + 2 * Math.abs(Math.sin(i * 3.1))]);
+const threads = Array.from({ length: 40 }, (_, i) => 10 + i * 18 + 4 * Math.sin(i * 1.9));
+---
+
+<figure class="layers">
+  <svg viewBox="0 0 720 320" role="img" aria-label="A cut through skin, skull, dura mater, arachnoid mater, fluid, pia mater, cortex and white matter">
+    <defs><clipPath id="men-brain"><path d={brain} /></clipPath></defs>
+    <rect width="720" height="320" fill="#5f9fe0" />
+    {threads.map((x) => <path d={`M${x},122 Q${x + 5},150 ${x - 2},215`} stroke="#cfe3f7" stroke-width="1.6" fill="none" opacity="0.8" />)}
+    {sulci.map((x) => (
+      <g stroke="#ffffff" stroke-width="1.5">
+        <circle cx={x - 26} cy="140" r="7" fill="#d8344a" />
+        <circle cx={x + 27} cy="138" r="8" fill="#5a63b8" />
+      </g>
+    ))}
+    <path d={brain} fill="#f5ead6" />
+    <path d={surface} fill="none" stroke="#cf9385" stroke-width="64" clip-path="url(#men-brain)" />
+    <path d={surface} fill="none" stroke="#e8772e" stroke-width="5" />
+    <rect y="0" width="720" height="46" fill="#a8724e" />
+    <rect y="36" width="720" height="10" fill="#e2b18b" />
+    {Array.from({ length: 48 }, (_, i) => <path d={`M${8 + i * 15.2},14 q-4,-10 3,-18`} stroke="#5a3a28" stroke-width="2.4" fill="none" />)}
+    <rect y="46" width="720" height="50" fill="#e9dfc4" />
+    {spongy.map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#c9b98f" />)}
+    <rect y="96" width="720" height="19" fill="#8d7bb0" />
+    <rect y="115" width="720" height="7" fill="#3f9c86" />
+    {numbers.map(([n, x, y]) => <g><circle cx={x} cy={y} r="13" fill="#ffffff" stroke="#1b2233" stroke-width="2" /><text x={x} y={y + 6} text-anchor="middle" font-size="17" font-weight="700" fill="#1b2233">{n}</text></g>)}
+    {letters.map(([n, x, y]) => <g><path d={`M${x},${y - 21} c 20,21 15,36 0,36 c -15,0 -20,-15 0,-36`} fill="#b3172b" stroke="#ffffff" stroke-width="2" /><text x={x} y={y + 9} text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">{n}</text></g>)}
+  </svg>
+  <figcaption>
+    <ol>
+      <li>Skin</li><li>Skull</li><li>Dura mater</li><li>Arachnoid mater</li><li>Cerebrospinal fluid, with blood vessels</li><li>Pia mater</li><li>Cortex</li><li>White matter</li>
+    </ol>
+    <p><strong>A, B, C</strong> are three places where blood can collect: above the dura, below the dura, and in the fluid.</p>
+  </figcaption>
+</figure>
+
+<style>
+  .layers { margin: 1.75rem 0; }
+  svg { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); font-family: var(--font-body); }
+  figcaption { font-size: 0.92em; color: var(--text-muted); margin-top: 0.6rem; }
+  ol { columns: 2; column-gap: 2rem; margin: 0; padding-left: 1.6em; }
+  p { margin: 0.5rem 0 0; }
+</style>

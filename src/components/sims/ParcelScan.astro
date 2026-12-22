@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'parcel-scan-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-parcel-scan id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/parcel-scan/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-parcel-scan>
+
+<script>
+  import '../../sims/parcel-scan/element';
+</script>

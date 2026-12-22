@@ -1,0 +1,273 @@
+---
+title: 'Protection: meninges, CSF and blood supply'
+number: '4.4'
+chapter: anatomy
+slug: protection
+summary: Your brain is as soft as pudding, floats in a bath, and would pass out after ten seconds without blood. This is how your body keeps it safe, and what happens when that fails.
+objectives: [1]
+minutes: 45
+sims: [csf-plumbing, stroke-clock]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Additional Structures”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+
+import Meninges from '../../../components/figures/Meninges.astro';
+import CsfPlumbing from '../../../components/sims/CsfPlumbing.astro';
+import StrokeClock from '../../../components/sims/StrokeClock.astro';
+
+<Hook title="A pudding in a bone">
+A fresh brain is so soft that it changes its shape when you put it on a table. It cannot store energy. It cannot replace most of its cells. And you carry it around in a head that you bump, shake and sometimes use to hit a football. How is it possible that this works for eighty years?
+</Hook>
+
+## Four lines of defence
+
+The first line is the **skull**. It is hard, and that is good against stones. But it is also closed, and that will be a problem later in this lesson.
+
+The second line is a set of three skins, the <Term id="meninges">**meninges**</Term>. From outside to inside:
+
+- The <Term id="dura-mater">**dura mater**</Term> ("hard mother") is as tough as leather and sticks to the skull.
+- The <Term id="arachnoid-mater">**arachnoid mater**</Term> looks like a spider's web. Fine threads run from it down to the next skin. The space between them is full of fluid and blood vessels.
+- The <Term id="pia-mater">**pia mater**</Term> ("tender mother") is thinner than paper. It lies directly on the brain and follows it into every groove.
+
+<Meninges />
+
+The third line is that fluid. The fourth is hidden in the walls of the blood vessels. We will meet both below.
+
+<Sorter
+  id="layers-order"
+  mode="order"
+  title="A needle on its way to the brain"
+  prompt="Which layers does it pass? Put them in order, from the hair to the cortex."
+  items={[
+    { text: 'Skin' },
+    { text: 'Skull' },
+    { text: 'Dura mater', explain: 'Tough, and attached to the bone.' },
+    { text: 'Arachnoid mater', explain: 'The spider’s web lies directly under the dura.' },
+    { text: 'Cerebrospinal fluid', explain: 'In the space between arachnoid and pia. The larger blood vessels run here too.' },
+    { text: 'Pia mater', explain: 'The only one that goes down into the grooves.' },
+    { text: 'Cortex' },
+  ]}
+/>
+
+<FinePrint title="Three places to bleed (A, B and C in the picture)">
+
+The layers tell a doctor what kind of bleeding a patient has.
+
+- **A, above the dura.** A blow to the side of the head tears an artery. Arteries have high pressure, so the blood pushes hard. Typically the patient passes out, wakes up and feels fine for an hour or two, and then gets much worse.
+- **B, below the dura.** Small veins tear. This is slow. In older people it can follow a fall that they have already forgotten, and the first sign may be confusion, weeks later.
+- **C, in the fluid.** An artery bursts, often at a weak spot that nobody knew about. Patients speak of the worst headache of their life, and it comes within seconds.
+
+Germs can get in here too. An infection of the meninges is called meningitis. A stiff neck is one of the signs, because bending the neck pulls on the irritated skins.
+
+</FinePrint>
+
+## A brain that floats
+
+The <Term id="cerebrospinal-fluid">**cerebrospinal fluid**</Term> (CSF) is clear, like water with a little salt and sugar. You have about 150 ml of it, a small glass. Most of it lies around the brain and the spinal cord. The rest is inside the brain, in four connected rooms, the <Term id="ventricle">**ventricles**</Term>.
+
+What is it good for?
+
+- **It carries the brain.** In air your brain weighs about 1400 grams. In the fluid it weighs about 50. Without this lift, the lowest cells would be crushed by the weight of the rest.
+- **It softens blows.** When your head stops suddenly, the brain moves through fluid first, not directly into bone.
+- **It cleans up.** It takes waste products away and it brings immune cells and signals.
+
+The fluid is made from blood by the <Term id="choroid-plexus">**choroid plexus**</Term>, a red fringe in the ventricles. It makes about half a litre per day, so all of your fluid is replaced three to four times a day. It flows from the two lateral ventricles to the third, through the narrow **cerebral aqueduct** to the fourth, and then through small exits to the outside. There it runs around the brain until the blood takes it back, mostly at the top of the head.
+
+New fluid never stops coming. So what happens if a passage is blocked?
+
+<Predict
+  question="A small growth closes the cerebral aqueduct, between the third and the fourth ventricle. Which rooms swell?"
+  options={['Only the third ventricle', 'The two lateral ventricles and the third', 'All four ventricles']}
+  answer={1}
+  explain="Everything before the blockage keeps filling: both lateral ventricles and the third. The fourth lies behind it and stays as it was. Look at which rooms are swollen on a scan, and you know where the blockage is."
+  sim="csf-sim"
+/>
+
+## Try it: block a passage
+
+One second is one hour. The brain on the right is a real cut through our model, and it bends when the rooms inside it swell.
+
+<CsfPlumbing id="csf-sim" preset="start" />
+
+<TryIt sim="csf-sim" preset="aqueduct" title="1. The narrowest place">
+The aqueduct is about as wide as the lead of a pencil. It is blocked now. Follow the pressure, and watch where the fluid *around* the brain goes.
+</TryIt>
+
+<TryIt sim="csf-sim" preset="monro" title="2. Only one side">
+Now the passage from the right lateral ventricle is closed. The middle of the brain does not stay in the middle. Which half suffers?
+</TryIt>
+
+<TryIt sim="csf-sim" preset="uptake" title="3. All rooms open, still too much">
+Nothing is blocked inside the brain, but the blood does not take the fluid back. Compare the picture with number 1. The pressure rises faster. Why?
+</TryIt>
+
+<TryIt sim="csf-sim" preset="shunt" title="4. Place a shunt">
+The aqueduct has been blocked for seven hours, and a surgeon has just placed a thin tube with a valve. The blockage is still there. Does that matter?
+</TryIt>
+
+<Notice>
+
+1. **The skull is a closed box.** It holds brain, blood and fluid, and nothing in it can be squeezed. If one gets more room, the others must get less. At first some fluid and blood move out and the pressure stays low. When that reserve is used up, the pressure shoots up.
+2. **The swelling points to the blockage.** The last swollen room is the one just before it.
+3. **A shunt does not repair anything.** It makes a new way out, usually to the belly, where the fluid is taken up. Many people live with one for decades.
+
+</Notice>
+
+Too much fluid in the head is called <Term id="hydrocephalus">**hydrocephalus**</Term>. In adults it is an emergency when it comes quickly. In babies the bones of the skull have not grown together yet, so the head itself grows. That is a warning sign, and it also gives the doctors some time.
+
+<UnderTheHood title="How this model works">
+
+The model is a set of five containers: left and right lateral ventricle, third, fourth, and the space around the brain. The choroid plexus adds 0.35 ml per minute, whatever the pressure. Flow between containers follows the difference in pressure, and uptake into the blood grows with the pressure.
+
+The pressure in the box is
+
+<Math display label="Pressure in the skull rises exponentially with the added volume" tex="P = P_0 \, e^{\,E \,\Delta V}" />
+
+where <Math tex="\Delta V" /> is how much more there is in the box than normal. An exponential curve is flat first and steep later. That is why patients can look almost fine and be in danger an hour later.
+
+Real life is messier. A blockage is rarely complete, and it often builds up over weeks, so that the ventricles get huge while the pressure rises only a little.
+
+</UnderTheHood>
+
+## Ten seconds of blood
+
+Your brain is 2% of your weight. It gets 15 to 20% of the blood that your heart pumps, all day and all night, because it cannot store oxygen and has almost no sugar in reserve. If the flow stops completely, you pass out within about ten seconds. After a few minutes, cells begin to die.
+
+Four arteries come up through the neck: two **carotid arteries** in front, where you can feel your pulse, and two **vertebral arteries** in the back, inside the bones of the neck. Under the brain they join in a ring, the <Term id="circle-of-willis">**circle of Willis**</Term>. If one of the four gets narrow slowly, the ring lets the others help.
+
+From there, three big arteries feed each hemisphere:
+
+| Artery | Territory | Think of |
+| --- | --- | --- |
+| **Anterior** cerebral artery | the inner side, front and top | leg, starting things |
+| **Middle** cerebral artery | most of the outer side | face, arm, language |
+| **Posterior** cerebral artery | the back, and the lower inner side | seeing |
+
+After this ring there are few connections. If a clot shuts one of the three, no other artery can feed the whole territory. This is a <Term id="stroke">**stroke**</Term>.
+
+<Predict
+  question="In the middle of a sentence, a man can no longer find his words. His right arm hangs down and the right corner of his mouth droops. Which artery is shut?"
+  options={['The right middle cerebral artery', 'The left middle cerebral artery', 'The left posterior cerebral artery']}
+  answer={1}
+  explain="Each hemisphere moves the opposite side of the body, so a weak right arm points to the left. Face, arm and language together lie in the territory of the middle artery, and in most people language is on the left as well."
+  sim="stroke-sim"
+/>
+
+## Try it: against the clock
+
+<StrokeClock id="stroke-sim" preset="start" />
+
+<TryIt sim="stroke-sim" preset="early" title="1. Opened after one hour">
+Doctors open the artery after one hour. Which jobs come back, and how long does it take?
+</TryIt>
+
+<TryIt sim="stroke-sim" preset="late" title="2. Opened after eight hours">
+The same patient, the same artery. Compare the bars next to the patient with number 1.
+</TryIt>
+
+<TryIt sim="stroke-sim" preset="right" title="3. The other side">
+The same artery on the right. Language is fine now. Ask the patient about the left arm.
+</TryIt>
+
+<TryIt sim="stroke-sim" preset="posterior" title="4. Strong arms, clear speech">
+This is the kind of stroke that people miss. Before you start it: what will the patient complain about?
+</TryIt>
+
+<TryIt sim="stroke-sim" preset="few" title="5. Few side roads, or many">
+Some people have good connections between neighbouring arteries. Compare "Few" and "Many" and open the artery at the same time.
+</TryIt>
+
+<Notice>
+
+1. **Silent is not dead.** Brain cells stop working within seconds without blood, but at the border of the territory they survive for hours. This living, silent border is the <Term id="penumbra">**penumbra**</Term>. It is what all emergency treatment is about.
+2. **You cannot tell from outside.** In the first hour and in the tenth, the arm hangs in the same way. Only a scan, or opening the artery, shows how much is left.
+3. **Time is brain.** In a typical stroke of a large artery, about two million neurons die every minute.
+
+</Notice>
+
+What should you do? Remember **FAST**: **F**ace (ask for a smile), **A**rms (lift both), **S**peech (repeat a sentence), **T**ime (call an ambulance and note the time). Do not wait to see if it gets better, and do not give an aspirin: about one stroke in seven is a bleeding, and only a scan can tell the difference.
+
+<FinePrint title="What the hospital can do">
+
+If the scan shows no bleeding, a drug can dissolve the clot. It is given in the first four and a half hours. If a large artery is shut, doctors can also push a thin tube up from the groin or the wrist and pull the clot out. This is usually done in the first six hours, and in patients with good side roads and a large penumbra up to 24 hours.
+
+One detail from the lab: the patient's forehead stays even, on both sides. The forehead gets its orders from both hemispheres. In Bell's palsy, which you met in lesson 4.3, the nerve itself is damaged, and then the forehead is still as well.
+
+</FinePrint>
+
+## A wall around every vessel
+
+In most of your body, the smallest blood vessels leak a little. Sugar, salts and medicines slip out between the cells of the wall. In the brain these cells are sealed together, and <Term id="astrocyte">astrocytes</Term> wrap their feet around the outside. This is the <Term id="blood-brain-barrier">**blood-brain barrier**</Term>.
+
+It keeps poisons, germs and the chemical chaos after a meal away from your neurons. What still gets in?
+
+- **Small molecules that dissolve in fat**: oxygen, alcohol, caffeine, nicotine, heroin.
+- **Molecules with a door of their own**: sugar and amino acids have special transporters.
+
+This matters for medicine. In Parkinson's disease the brain lacks dopamine, but dopamine cannot cross the barrier. Its building block, L-DOPA, can, because it uses a door for amino acids. In the brain it is then turned into dopamine.
+
+In a few places the barrier is open on purpose. One is a small area in the brainstem that tastes the blood for poison. If it finds some, you vomit.
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Which of the meninges follows the brain down into the grooves?',
+      options: ['The dura mater', 'The arachnoid mater', 'The pia mater'],
+      answer: 2,
+      explain: 'The pia lies directly on the brain. The arachnoid stretches across the grooves like a web, and the space below it is filled with fluid.',
+      objective: 1,
+    },
+    {
+      q: 'A scan shows that all four ventricles are swollen, and there is little fluid around the brain. Where is the blockage?',
+      options: ['Between a lateral ventricle and the third', 'In the cerebral aqueduct', 'At the exits of the fourth ventricle'],
+      answer: 2,
+      explain: 'All rooms before the blockage swell. If the fourth is swollen too, the fluid is stopped at its exits.',
+      objective: 1,
+    },
+    {
+      q: 'The pressure in the skull stays almost normal for hours and then rises quickly. Why?',
+      options: ['The choroid plexus works faster and faster', 'At first, fluid and blood can move out of the skull. Then this reserve is used up', 'The skull stretches first and then stops'],
+      answer: 1,
+      explain: 'The box is closed. While other things can make room, the pressure stays low. After that, every extra drop counts.',
+      objective: 1,
+    },
+    {
+      q: 'Two hours after a stroke, a patient cannot move the left hand. The artery is opened, and the next day the hand works again. What does this tell you?',
+      options: ['The neurons for the hand had died and grew back', 'The neurons for the hand were silent but alive', 'The other hemisphere took over within one day'],
+      answer: 1,
+      explain: 'They were in the penumbra. Dead neurons in the cortex do not come back, and when other areas take over work, that needs weeks and training.',
+      objective: 1,
+    },
+    {
+      q: 'Why do doctors give L-DOPA and not dopamine to people with Parkinson’s disease?',
+      options: ['Dopamine cannot cross the blood-brain barrier', 'Dopamine is destroyed by the CSF', 'L-DOPA fits the dopamine receptors better'],
+      answer: 0,
+      explain: 'L-DOPA is an amino acid and uses a transporter for amino acids. Behind the barrier, it is turned into dopamine.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="What happens in a concussion?">
+The head stops or turns quickly, and the soft brain moves on. Long axons are stretched, membranes leak ions, and the cells need a lot of energy to put them back. For days, the brain can be short of energy and very sensitive to a second blow. That is why a player with a concussion must leave the field, even if they say they are fine.
+</Faq>
+
+<Faq q="Why does a headache hurt if the brain has no pain receptors?">
+The brain itself feels nothing, and patients can be awake during brain surgery. But the dura and the larger blood vessels do have pain fibres. They belong to nerve V, the trigeminal nerve. In a normal tension headache, muscles and nerves outside the skull play a role too.
+</Faq>
+
+<Faq q="Can the brain recover after a stroke?">
+Partly. Some recovery in the first days is penumbra that wakes up and swelling that goes down. In the following months, neighbouring areas can learn a part of the lost job, and for this practice matters a lot. The dead tissue itself does not grow back. It becomes a hole filled with fluid.
+</Faq>
+
+<Faq q="Is it true that sleep washes the brain?">
+There is good evidence, mostly from mice, that CSF moves along the blood vessels into the brain tissue and carries waste out, and that this is stronger during sleep. How large the effect is in humans, and even some of the results in mice, are still being debated. So: plausible and exciting, but not settled.
+</Faq>

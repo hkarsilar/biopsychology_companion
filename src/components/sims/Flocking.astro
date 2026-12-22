@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'flocking-sim', preset = 'flock', present = false } = Astro.props;
+---
+
+<nc-flocking id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/flocking/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-flocking>
+
+<script>
+  import '../../sims/flocking/element';
+</script>

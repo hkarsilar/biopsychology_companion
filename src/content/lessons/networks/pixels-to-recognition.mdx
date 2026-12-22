@@ -1,0 +1,219 @@
+---
+title: From pixels to recognition
+number: '3.5'
+chapter: networks
+slug: pixels-to-recognition
+summary: You read these letters without any effort. Three machines try to do the same, with templates, with features, and with a hidden layer that finds its own features.
+objectives: [2, 4]
+minutes: 40
+sims: [letter-net, pandemonium]
+readings:
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Neural Networks”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-21
+---
+
+import LetterNet from '../../../components/sims/LetterNet.astro';
+import Pandemonium from '../../../components/sims/Pandemonium.astro';
+
+<Hook title="A letter is not a picture">
+Write down the letter A ten times. Then ask a friend to do it. You now have twenty different pictures, and in each of them the ink is in a different place. Some look more like an H than like the A next to them. And still, nobody who can read has any doubt. How do you get from a pattern of light to "this is an A"?
+</Hook>
+
+## Idea 1: compare it with a template
+
+The simplest idea is a **template**: for every letter, the brain has stored a typical picture. Something comes in, you lay it over all the templates, and the one with the most overlap wins. The machine that reads your passport can work this way. The two lines at the bottom of the page are printed in a special typeface, always the same size and in the same place.
+
+In a neural network, a template is very easy to build. It is one neuron from lesson 3.1, with positive weights where the letter has ink and negative ones where it has not. You need one such neuron for each letter.
+
+The weakness is just as clear. Move the letter a little, or turn it, or make it smaller, and the overlap is gone, although nothing important has changed. Should we store another template for every place, every size and every angle? For every handwriting? That would be millions of templates for one letter.
+
+## Idea 2: look for features
+
+An A has two sloping lines, one lying line and a closed space. It has these in every handwriting and every size. So perhaps we should not compare pictures, but **features**: small, simple parts. We know from lesson 3.1 that the visual cortex is full of neurons that respond to lines of a certain direction. It sounds like a good beginning.
+
+In 1959, Oliver Selfridge described this idea as a crowd of shouting demons, and he called it *Pandemonium*, after the capital of hell in an old poem:
+
+1. **Feature demons** each look for one simple thing and report how often they see it.
+2. **Letter demons** listen to them. The better the reports fit its own letter, the louder a demon shouts.
+3. The **decision demon** listens to the noise and picks the loudest.
+
+<Predict
+  question="You turn the letter T upside down and show it to the demons. What will they say?"
+  options={['Nothing: no demon recognises it.', 'They say T, as loudly as for a normal T.', 'They say T, but not very loudly.']}
+  answer={1}
+  explain="Upside down, a T still has one upright line, one lying line, three loose ends and one junction. Every number is the same. The demons only count, and nobody tells them where the parts are."
+  sim="pandemonium-sim"
+/>
+
+<Pandemonium id="pandemonium-sim" preset="start" />
+
+<TryIt sim="pandemonium-sim" preset="headstand" title="1. A T on its head">
+All seven numbers are right, and the figure is wrong. Then press "Another figure with the same numbers" and see what else counts as a T.
+</TryIt>
+
+<TryIt sim="pandemonium-sim" preset="between" title="2. Neither E nor F">
+The lowest line is too short for an E and should not be there for an F. Two demons shout equally loudly.
+</TryIt>
+
+<TryIt sim="pandemonium-sim" preset="egg" title="3. The word decides">
+Exactly the same figure in front of GG, and then in front of OX. Watch the decision demon change its mind.
+</TryIt>
+
+<Notice>
+
+1. **Features survive what kills templates.** Lines remain lines if a letter moves or grows.
+2. **A list of features is not enough.** It also matters *how* they are arranged. The demons do not know that, and so they accept nonsense.
+3. **What you expect changes what you see.** The information in the figure was the same in front of GG and in front of OX. The rest came from knowledge about words. We call this **top-down** processing, and the way from the light to the letter **bottom-up**.
+
+</Notice>
+
+## Idea 3: let the network find the features
+
+Selfridge had to decide which features to use. But why should a person make that choice? In lesson 3.4, a neuron found its own weights. If we put a hidden layer between the pixels and the letters and train all of it, the hidden neurons will find *something* that helps to tell the letters apart. It does not have to be anything that we have a word for.
+
+This network has 256 inputs (16 × 16 points), 24 hidden neurons and 10 outputs. It has seen 240,000 drawings, all of them made by a computer program that imitates sloppy handwriting. Next to it stands the template machine. Its templates are the average drawing of each letter.
+
+<LetterNet id="letter-net-sim" preset="start" />
+
+<TryIt sim="letter-net-sim" preset="start" title="1. Draw your own">
+Draw an A into the pad. Then a very bad one. When do the two machines get into trouble?
+</TryIt>
+
+<TryIt sim="letter-net-sim" preset="moved" title="2. A step to the right">
+The H stands a little further to the right than usual. The templates now see a V.
+</TryIt>
+
+<TryIt sim="letter-net-sim" preset="wrong" title="3. Very sure and very wrong">
+The network has limits too. This X is further to the right than anything that it saw in its training. How sure is it of its answer?
+</TryIt>
+
+<TryIt sim="letter-net-sim" preset="nonsense" title="4. Not a letter at all">
+A zigzag line. The network was never told that "none of these" is a possible answer.
+</TryIt>
+
+<Notice>
+
+1. **Click through the hidden neurons.** Hardly any of them looks like a letter, or like a line. They respond to things such as "ink here, but not there".
+2. **For every letter, about half of the hidden neurons are active.** And every hidden neuron helps with several letters. No neuron *is* the A. The A is a pattern of activity across all 24 neurons.
+3. **It learned what we showed it, and only that.** It can handle small shifts, because its training drawings were shifted a little. It has no idea that an A remains an A everywhere on the page.
+
+</Notice>
+
+## One cell for one thing, or a crowd?
+
+We now have two ways to store ten letters. The template machine uses a **local code**: one cell for one letter. The hidden layer uses a <Term id="distributed-code">**distributed code**</Term>: many cells for every letter, and many letters for every cell. What is better? One way to find out is to destroy some of it.
+
+<TryIt sim="letter-net-sim" preset="one" title="5. One neuron dies">
+Every day you lose some brain cells, and you do not notice it. Here, one of the 24 hidden neurons is dead. Look at the percentages under the charts.
+</TryIt>
+
+<TryIt sim="letter-net-sim" preset="damage" title="6. A third is gone">
+Both machines lose a third of their cells. Compare the letters one by one. Then destroy more and more.
+</TryIt>
+
+When cells die in the template machine, whole letters disappear, while the others are as good as before. When cells die in the hidden layer, everything becomes a little less certain, and for a long time hardly anything is lost. This is called <Term id="graceful-degradation">**graceful degradation**</Term>, and it is typical of brains. People with a slowly progressing disease of the brain have often lost a large part of the cells in an area before they notice the first problem.
+
+Does this mean that there are no "grandmother cells", neurons for one single person? In 2005, researchers recorded from single neurons in patients who had electrodes in the brain before epilepsy surgery. One neuron responded to seven different photos of the actress Jennifer Aniston, and to hardly anything else among about 80 other pictures. That is much closer to a local code than most people had expected. But it was surely not the *only* cell for her, or they would never have found it. And with more pictures, such cells often turn out to respond to related things too: one that responded to her also fired for another actress from the same series. The truth lies in between: a small group of cells for each thing, not one cell and not half of the brain.
+
+## How does your visual system do it?
+
+Your brain solves the problem of letters that move, turn and grow better than any of our three machines. We do not know everything about how it does it, but some parts are clear:
+
+- **Step by step.** The signal goes through a chain of areas. Early neurons see a small piece of the image and respond to simple things. Later ones see larger pieces and respond to more complex combinations.
+- **Allowing a little shift at every step.** The complex cells of lesson 3.1 respond to a line in several places. If every step forgives a little, the last one can forgive a lot. Modern image networks copied this trick.
+- **In both directions.** Between the areas there are as many connections going back as going forward. Expectations and context can influence what early areas do.
+- **With an area for reading.** People who learned to read have a region in the left hemisphere that responds more to letters and words than to other pictures. Humans have been reading for only a few thousand years, too short for evolution to build such an area. So it must be the result of learning.
+
+<UnderTheHood title="Under the hood: how the network was trained">
+
+- **Neurons.** The hidden neurons are smooth: their activity is σ(sum) = 1 / (1 + e<sup>−sum</sup>), a number between 0 and 1. You can think of it as a firing rate. The ten outputs are turned into percentages that add up to 100.
+- **Learning.** Backpropagation, with 6,000 steps of 40 drawings each. After every step, each of the more than 6,400 weights moved a little in the direction that made the error smaller. It took half a minute on a normal computer.
+- **A small push for tidy maps.** During the training, neighbouring points were encouraged to get similar weights. Without it, the network reads as well, but the maps look like noise.
+- **The template machine** compares by correlation, so it does not matter whether the ink is dark or light. What matters is where it is.
+- **The curves in "Brain damage"** are calculated in your browser, with 300 new drawings and one random order in which the cells die. Another order gives another curve. In a small network, a single unlucky loss can cost a lot, which is why the line jumps.
+
+You find the training program in the source code of this site.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **Your visual system is not a stack of 24 neurons.** The primary visual cortex alone has more than a hundred million of them on each side of the brain.
+- **You did not need 240,000 drawings.** Children learn a letter from a handful of examples. That is one of the most important differences between artificial networks and brains.
+- **Letter recognition was a hard problem for decades.** In the 1990s, networks started to read the handwritten numbers on bank cheques. Yann LeCun and his colleagues had built in the trick with the shifts.
+- **The demons are a metaphor**, but the levels are a serious idea. Later models of reading added connections back from words to letters, and could explain why a letter is easier to recognise in a word than alone.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why does template matching fail for handwriting?',
+      options: [
+        'Because the overlap with the template depends on the exact place, size and angle of the letter.',
+        'Because a template can only store straight lines.',
+        'Because a neuron cannot store a template in its weights.',
+      ],
+      answer: 0,
+      explain: 'A neuron can be an excellent template. But a letter that has moved a little hits other inputs, and the match is gone.',
+      objective: 4,
+    },
+    {
+      q: 'A model counts the lines, corners and closed spaces of a figure. Which two figures can it not tell apart?',
+      options: ['O and C', 'T and a T upside down', 'E and F'],
+      answer: 1,
+      explain: 'The parts are the same, only their arrangement is different. O has a closed space and C has not, and E has one lying line more than F.',
+      objective: 4,
+    },
+    {
+      q: 'You read an unclear letter as E in one word and as F in another. What does this show?',
+      options: ['Bottom-up processing', 'Top-down processing', 'Template matching'],
+      answer: 1,
+      explain: 'The light on your retina was the same. The difference came from what you know about words.',
+      objective: 4,
+    },
+    {
+      q: 'What is typical of a distributed code?',
+      options: [
+        'Each neuron stands for exactly one thing.',
+        'Each thing is a pattern across many neurons, and each neuron takes part in many patterns.',
+        'All neurons are active at the same time.',
+      ],
+      answer: 1,
+      explain: 'That is why the loss of a single neuron does not remove a single memory.',
+      objective: 2,
+    },
+    {
+      q: 'After a small injury, somebody forgets exactly one word completely and remembers everything else perfectly. Which kind of code would predict this?',
+      options: ['A local code', 'A distributed code', 'Both'],
+      answer: 0,
+      explain: 'With one cell for one word, the loss of that cell takes one word with it. In reality, injuries hardly ever have such effects.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="What do the hidden neurons really detect?">
+Often there is no simple answer. The network only cares about what is useful, not about what we can name. With images from the real world, however, the first hidden layer often develops detectors for edges that look a lot like the cells in the primary visual cortex.
+</Faq>
+
+<Faq q="Why is the network so sure when it is wrong?">
+Its percentages compare the ten letters with each other. They do not say how unusual the drawing is. If something is far from everything it knows, one of the ten still has to win. Large networks have the same problem.
+</Faq>
+
+<Faq q="Is the distributed code always better?">
+It is robust, and similar things automatically get similar patterns. But new learning can disturb old patterns, because everything shares the same connections. The brain seems to use both: the hippocampus stores new events with a few cells each, and the cortex slowly builds up shared patterns.
+</Faq>
+
+<Faq q="Are the drawings that I make sent anywhere?">
+No. Everything happens in your browser.
+</Faq>
