@@ -46,19 +46,14 @@ function outside(pic: BrainPicture): Source {
   };
 }
 
-const CUT_W = 420;
+const CUT_W = 460;
 function cut(vol: BrainVolume, plane: Plane, at: number): Source {
-  const aspect = aspectOf(plane);
-  const w = CUT_W;
-  const h = Math.round(w / aspect);
-  const cv = document.createElement('canvas');
-  cv.width = w;
-  cv.height = h;
-  const ctx = cv.getContext('2d')!;
-  const plain = ctx.createImageData(w, h);
-  const codes = new Uint8Array(w * h);
-  slice(vol, plane, at, plain, (t, c, out, o) => {
-    codes[o >> 2] = c;
+  const W = CUT_W;
+  const H = Math.round(W / aspectOf(plane));
+  const whole = new ImageData(W, H);
+  const all = new Uint8Array(W * H);
+  slice(vol, plane, at, whole, (t, c, out, o) => {
+    all[o >> 2] = c;
     const k = clamp((t - 135) / 95, 0, 1);
     const shade = clamp(t / 120, 0, 1);
     for (let i = 0; i < 3; i++) out[o + i] = (GREY[i] + (PALE[i] - GREY[i]) * k) * (0.72 + 0.28 * shade);
@@ -67,8 +62,31 @@ function cut(vol: BrainVolume, plane: Plane, at: number): Source {
     if (fluid) [out[o], out[o + 1], out[o + 2]] = [38, 48, 74];
     out[o + 3] = fluid ? 255 : clamp((t - 18) / 70, 0, 1) * 255;
   });
+  // Cut the empty border away, so that the brain fills the picture
+  let [x0, y0, x1, y1] = [W, H, 0, 0];
+  for (let q = 0; q < all.length; q++)
+    if (whole.data[q * 4 + 3] > 60) {
+      const [x, y] = [q % W, Math.floor(q / W)];
+      [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)];
+    }
+  if (x1 < x0) [x0, y0, x1, y1] = [0, 0, W - 1, H - 1];
+  // The two halves are told apart by the middle of the picture, so the border goes evenly on both sides
+  if (plane !== 'sagittal') [x0, x1] = [Math.min(x0, W - 1 - x1), Math.max(x1, W - 1 - x0)];
+  const w = x1 - x0 + 1;
+  const h = y1 - y0 + 1;
+  const plain = new ImageData(w, h);
+  const codes = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const from = (y + y0) * W + x0;
+    codes.set(all.subarray(from, from + w), y * w);
+    plain.data.set(whole.data.subarray(from * 4, (from + w) * 4), y * w * 4);
+  }
+  const cv = document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const ctx = cv.getContext('2d')!;
   return {
-    aspect,
+    aspect: w / h,
     image(marks) {
       const im = new ImageData(new Uint8ClampedArray(plain.data), w, h);
       const rgb = new Map([...marks].map(([c, hex]) => [c, hex === MARK ? MARK_RGB : hexRgb(hex)]));
@@ -99,6 +117,8 @@ function cut(vol: BrainVolume, plane: Plane, at: number): Source {
         const m = middle(half, w, h, code);
         if (m) out.push(m);
       }
+      // One part in the middle, not two
+      if (out.length === 2 && Math.hypot(out[0][0] - out[1][0], out[0][1] - out[1][1]) < 0.09) return [[(out[0][0] + out[1][0]) / 2, (out[0][1] + out[1][1]) / 2]];
       return out;
     },
     share: (code) => shareOf(codes, code),
@@ -193,6 +213,18 @@ export class BrainShot {
     const r = canvas.getBoundingClientRect();
     const [x, y, bw, bh] = this.box(r.width, r.height);
     return this.src.codeAt((clientX - r.left - x) / bw, (clientY - r.top - y) / bh);
+  }
+
+  /**
+   * What somebody pointed at. A finger covers more than a small part does, so a small part also counts when it is close.
+   */
+  pointed(canvas: HTMLCanvasElement, clientX: number, clientY: number, looking: string): number {
+    const want = codeOf(looking);
+    const at = this.under(canvas, clientX, clientY);
+    if (at === want || this.src.share(want) > 0.012) return at;
+    for (const r of [5, 10])
+      for (let i = 0; i < 8; i++) if (this.under(canvas, clientX + r * Math.cos((i * Math.PI) / 4), clientY + r * Math.sin((i * Math.PI) / 4)) === want) return want;
+    return at;
   }
 
   /** Where the middle of a part lies in that canvas, in CSS pixels. */

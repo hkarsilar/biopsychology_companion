@@ -9,7 +9,8 @@ export interface CourseData {
 }
 
 const css = /* css */ `
-:host { margin: 1.5rem 0 0; --sim-font: 1rem; }
+:host { margin: 1.5rem 0 0; --sim-font: 1rem; scroll-margin-top: 4.5rem; }
+.table { max-width: 44rem; margin-inline: auto; }
 h2, h3 { font-family: var(--font-display); line-height: 1.2; margin: 0 0 0.6rem; }
 h2 { font-size: 1.35em; }
 h3 { font-size: 1.1em; }
@@ -41,8 +42,11 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .bar { height: 8px; border-radius: 4px; background: var(--surface-3); overflow: hidden; margin: 0 0 1rem; }
 .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.3s; }
 .still .bar i { transition: none; }
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.6rem; }
-.top .row { margin: 0; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.6rem; }
+.top .row { margin: 0; flex: none; }
+.top .where { min-width: 0; }
+.top button { flex: none; }
+@media (hover: none) and (pointer: coarse) { .keys { display: none; } }
 .data .row { margin-top: 0.7rem; }
 .warn { border-left: 4px solid var(--warn); padding-left: 0.7rem; }
 input[type='file'] { display: none; }
@@ -115,6 +119,15 @@ export abstract class PracticeElement extends HTMLElement {
     this.$(sel).addEventListener(ev, fn);
   }
 
+  /** Show one of the three views: the start page, the practice itself, or the end. */
+  protected turnTo(view: 'home' | 'sit' | 'end'): void {
+    for (const v of ['home', 'sit', 'end']) this.$(`.${v}`).hidden = v !== view;
+    if (view === 'home') this.refresh();
+    const r = this.getBoundingClientRect();
+    // On a phone, the title of the page would push the practice off the screen
+    if (r.top < 0 || (view === 'sit' && r.top + 620 > innerHeight)) this.scrollIntoView({ block: 'start', behavior: this.still ? 'auto' : 'smooth' });
+  }
+
   // ---------- Which lessons ----------
 
   protected get lessons(): CourseData['chapters'][number]['lessons'] {
@@ -124,15 +137,17 @@ export abstract class PracticeElement extends HTMLElement {
     return this.lessons.find((l) => l.n === n);
   }
 
-  /** ?lesson=2.3, ?chapter=2 or ?exam=midterm in the address choose the lessons. */
+  /** ?lesson=2.3, ?chapter=2, ?exam=midterm or ?objective=3 in the address choose the lessons. */
   private fromAddress(): void {
     const q = new URLSearchParams(location.search);
     const lesson = q.get('lesson');
     const chapter = this.course.chapters.find((c) => String(c.n) === q.get('chapter'));
     const exam = this.course.exams.find((e) => e.id === q.get('exam'));
+    const byGoal = this.lessons.filter((l) => l.objectives.includes(Number(q.get('objective'))));
     if (lesson && this.lesson(lesson)) this.chosen = new Set([lesson]);
     else if (chapter) this.chosen = new Set(chapter.lessons.map((l) => l.n));
     else if (exam) this.chosen = new Set(exam.lessons);
+    else if (byGoal.length) this.chosen = new Set(byGoal.map((l) => l.n));
     else this.chosen = new Set(this.lessons.map((l) => l.n));
   }
 

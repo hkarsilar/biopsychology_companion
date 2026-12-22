@@ -25,6 +25,7 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/data/chapters.ts` | The course map: 9 chapters, every planned lesson and its URL |
 | `src/data/schedule.ts` | Class schedule shown on `/course/`. Update the dates here each year |
 | `src/data/sims.ts` | Simulations that get their own page in the lab |
+| `src/practice/` | Flashcards and quizzes. Questions are in `bank/1.ts` to `bank/9.ts`, one file for each chapter; pictures in `parts.ts`, calculations in `numbers.ts` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |
 | `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Yourself (an experiment without a computer), Notice, CheckYourself, Faq, Term, Math… |

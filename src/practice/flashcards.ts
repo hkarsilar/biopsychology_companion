@@ -32,8 +32,6 @@ export class FlashcardsElement extends PracticeElement {
 
   protected extraCss(): string {
     return /* css */ `
-      :host { scroll-margin-top: 4.5rem; }
-      .table { max-width: 44rem; margin-inline: auto; }
       .card { position: relative; perspective: 1400px; cursor: pointer; border-radius: var(--radius-l); }
       .turn { display: grid; transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); }
       .open .turn { transform: rotateY(180deg); }
@@ -149,8 +147,8 @@ export class FlashcardsElement extends PracticeElement {
     );
     this.listen('.start', 'click', () => this.begin());
     this.listen('.more', 'click', () => this.begin());
-    this.listen('.home-again', 'click', () => this.show('home'));
-    this.listen('.stop', 'click', () => (this.known.size + this.missed.size ? this.finish() : this.show('home')));
+    this.listen('.home-again', 'click', () => this.turnTo('home'));
+    this.listen('.stop', 'click', () => (this.known.size + this.missed.size ? this.finish() : this.turnTo('home')));
     this.listen('.show', 'click', () => this.turn());
     this.listen('.card', 'click', (e) => {
       if (!(e.target as HTMLElement).closest('a')) this.turn();
@@ -250,24 +248,16 @@ export class FlashcardsElement extends PracticeElement {
 
   // ---------- A sitting ----------
 
-  private show(view: 'home' | 'sit' | 'end'): void {
-    for (const v of ['home', 'sit', 'end']) this.$(`.${v}`).hidden = v !== view;
-    if (view === 'home') this.refresh();
-    const r = this.getBoundingClientRect();
-    // On a phone, the title of the page would push the card off the screen
-    if (r.top < 0 || (view === 'sit' && r.top + 620 > innerHeight)) this.scrollIntoView({ block: 'start', behavior: this.still ? 'auto' : 'smooth' });
-  }
-
   private begin(): void {
     this.queue = sitting(this.piles(), this.fresh);
-    if (!this.queue.length) return this.show('home');
+    if (!this.queue.length) return this.turnTo('home');
     this.total = this.queue.length;
     this.done = 0;
     this.missed.clear();
     this.known.clear();
     this.back = null;
     this.$('.sit').classList.toggle('still', this.still);
-    this.show('sit');
+    this.turnTo('sit');
     this.next();
   }
 
@@ -423,7 +413,7 @@ export class FlashcardsElement extends PracticeElement {
       ${hard.length ? `<h3>Worth another look</h3><ul class="list">${hard.map((c) => `<li><strong>${esc(c.word)}</strong>${this.lesson(c.lesson) ? `, <a href="${this.lesson(c.lesson)!.href}">lesson ${c.lesson}</a>` : ''}</li>`).join('')}</ul>` : ''}
       <p>${tomorrow ? `Tomorrow, ${cards(tomorrow)} ${tomorrow === 1 ? 'waits' : 'wait'} for you. A few minutes are enough: short and often works better than long and once.` : 'Nothing waits for you tomorrow. You can start some new cards.'}</p>`;
     this.$<HTMLButtonElement>('.more').disabled = !sitting(this.piles(), this.fresh).length;
-    this.show('end');
+    this.turnTo('end');
     this.$('#end-h').focus({ preventScroll: true });
   }
 }
