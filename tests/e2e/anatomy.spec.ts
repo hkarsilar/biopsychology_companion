@@ -99,3 +99,33 @@ test('gas and brake: the jaguar speeds up the heart, and drugs cut the pedals', 
   await page.goto('lab/gas-and-brake/?preset=bare');
   await expect(el.locator('.r-heart')).toContainText('100 per minute');
 });
+
+test('brain fluid: a blocked aqueduct raises the pressure, and a shunt lowers it', async ({ page }) => {
+  await page.goto('lab/csf-plumbing/');
+  const el = page.locator('nc-csf-plumbing');
+  await expect(el.locator('.two')).toBeVisible();
+  const pressure = async () => Number((await el.locator('.p').textContent())!.match(/\d+/)![0]);
+  await expect.poll(pressure).toBeLessThan(13);
+  await el.locator('.speed').selectOption('180');
+  await el.getByRole('button', { name: 'aqueduct' }).click();
+  await expect(el.locator('.say')).toContainText('The narrowest place is shut');
+  await expect.poll(pressure, { timeout: 15000 }).toBeGreaterThan(17);
+  await el.locator('.speed').selectOption('60');
+  await el.getByText('Place a shunt').click();
+  await expect.poll(pressure, { timeout: 15000 }).toBeLessThan(15);
+});
+
+test('stroke: symptoms follow the artery, and an early opening brings the arm back', async ({ page }) => {
+  await page.goto('lab/stroke-clock/');
+  const el = page.locator('nc-stroke-clock');
+  const arm = el.getByRole('row', { name: /Right arm/ });
+  await expect(arm).toContainText('cannot be lifted');
+  await el.getByRole('button', { name: 'Open the artery' }).click();
+  await expect(el.locator('.say')).toContainText('of the territory was saved', { timeout: 15000 });
+  await expect(arm).toContainText('strong');
+  await el.getByText('Posterior', { exact: true }).click();
+  await expect(el.getByRole('row', { name: /Seeing the right half/ })).toContainText('blind there');
+  await el.getByText('Right', { exact: true }).click();
+  await expect(el.getByRole('row', { name: /Noticing the left side/ })).toBeVisible();
+  await expect(el.getByRole('row', { name: /Finding words/ })).toHaveCount(0);
+});

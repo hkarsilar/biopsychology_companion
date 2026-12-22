@@ -487,6 +487,34 @@ export const sims: SimInfo[] = [
       'Find the damaged nerve of twelve patients',
     ],
   },
+  {
+    slug: 'csf-plumbing',
+    title: 'The plumbing of the brain',
+    blurb: 'Your brain floats in fluid that is renewed several times a day. Block one of the narrow passages, watch what swells, and place a shunt in time.',
+    lessons: ['4.4'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'block'],
+    youCan: [
+      'Follow the fluid from the ventricles to the blood',
+      'Block four different places and predict which chamber swells',
+      'Save the patient with a shunt before the pressure gets too high',
+    ],
+  },
+  {
+    slug: 'stroke-clock',
+    title: 'Stroke against the clock',
+    blurb: 'Shut one of the three big arteries and watch a patient change. Then open it again: early, or too late.',
+    lessons: ['4.4'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'artery', 'side', 'roads'],
+    youCan: [
+      'Predict the symptoms from the artery and the side',
+      'See the difference between silent and dead tissue',
+      'Find out what one hour of delay costs',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

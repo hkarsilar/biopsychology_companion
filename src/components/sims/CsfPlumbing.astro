@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'csf-plumbing-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-csf-plumbing id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/csf-plumbing/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-csf-plumbing>
+
+<script>
+  import '../../sims/csf-plumbing/element';
+</script>

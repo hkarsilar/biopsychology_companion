@@ -69,6 +69,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'arachnoid-mater',
+    term: 'Arachnoid mater',
+    definition: 'The middle layer of the meninges. Fine threads run from it to the pia, through a space filled with cerebrospinal fluid.',
+    roots: 'Greek arachne: spider',
+    lessons: ['4.4'],
+  },
+  {
     id: 'astrocyte',
     term: 'astrocyte',
     definition:
@@ -112,6 +119,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'blood-brain-barrier',
+    term: 'Blood-brain barrier',
+    definition: 'The tightly closed walls of the brain’s smallest blood vessels. They let through only small or fat-soluble molecules and those with a transporter of their own.',
+    lessons: ['4.4'],
+  },
+  {
     id: 'caudal',
     term: 'caudal',
     definition: 'Towards the tail, along the neuraxis. The opposite of rostral.',
@@ -137,6 +150,25 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The gathering of sense organs and neurons at the front end of the body during evolution: the origin of the head and the brain.',
     roots: 'Greek kephale, head.',
     lessons: ['4.1'],
+  },
+  {
+    id: 'cerebrospinal-fluid',
+    term: 'Cerebrospinal fluid (CSF)',
+    definition: 'The clear fluid in the ventricles and around the brain and the spinal cord. It carries the weight of the brain, softens blows and takes waste away.',
+    lessons: ['4.4'],
+  },
+  {
+    id: 'choroid-plexus',
+    term: 'Choroid plexus',
+    definition: 'Tissue in the ventricles, rich in blood vessels, that makes cerebrospinal fluid from blood.',
+    lessons: ['4.4'],
+  },
+  {
+    id: 'circle-of-willis',
+    term: 'Circle of Willis',
+    definition: 'A ring of arteries under the brain that connects the four arteries from the neck, so that one can stand in for another.',
+    roots: 'After the physician Thomas Willis (1621–1675)',
+    lessons: ['4.4'],
   },
   {
     id: 'complex-cell',
@@ -270,6 +302,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.1'],
   },
   {
+    id: 'dura-mater',
+    term: 'Dura mater',
+    definition: 'The outermost of the meninges: thick, tough and grown together with the skull.',
+    roots: 'Latin: hard mother',
+    lessons: ['4.4'],
+  },
+  {
     id: 'effector',
     term: 'effector',
     definition: 'A part of the body that can do something when a nerve tells it to: a muscle or a gland.',
@@ -397,6 +436,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'hydrocephalus',
+    term: 'Hydrocephalus',
+    definition: 'Too much cerebrospinal fluid in the head, for example because a passage between the ventricles is blocked.',
+    roots: 'Greek hydor: water, kephale: head',
+    lessons: ['4.4'],
+  },
+  {
     id: 'hyperpolarisation',
     term: 'hyperpolarisation',
     definition: 'A change in membrane voltage that makes the inside more negative than at rest.',
@@ -517,6 +563,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.2'],
   },
   {
+    id: 'meninges',
+    term: 'Meninges',
+    definition: 'Three skins around the brain and the spinal cord: dura mater, arachnoid mater and pia mater, from outside to inside.',
+    roots: 'Greek meninx: membrane',
+    lessons: ['4.4'],
+  },
+  {
     id: 'metabotropic-receptor',
     term: 'metabotropic receptor',
     definition:
@@ -567,6 +620,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'Layers of fatty membrane wrapped around an axon by glial cells. It insulates the axon so that action potentials travel much faster.',
     lessons: ['2.1', '2.4'],
+  },
+  {
+    id: 'neglect',
+    term: 'Neglect',
+    definition: 'Failure to notice one side of the world, usually the left after damage to the right parietal cortex, although the eyes work.',
+    lessons: ['4.4', '4.6'],
   },
   {
     id: 'neighbourhood',
@@ -644,6 +703,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'penumbra',
+    term: 'Penumbra',
+    definition: 'Brain tissue around the core of a stroke that is silent but still alive. It can be saved if blood returns in time.',
+    roots: 'Latin paene: almost, umbra: shadow',
+    lessons: ['4.4'],
+  },
+  {
     id: 'perceptron',
     term: 'Perceptron',
     definition: 'A single model neuron that learns its weights from its own mistakes. It can learn every task that one straight border can solve, and no other.',
@@ -674,6 +740,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'physiological explanation',
     definition: 'An answer to “why” that points to what happened in the body just before, such as spikes that travel from the eye to the brain to a muscle.',
     lessons: ['1.1'],
+  },
+  {
+    id: 'pia-mater',
+    term: 'Pia mater',
+    definition: 'The innermost of the meninges: a very thin skin that follows the brain into every groove.',
+    roots: 'Latin: tender mother',
+    lessons: ['4.4'],
   },
   {
     id: 'posterior',
@@ -831,6 +904,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'stroke',
+    term: 'Stroke',
+    definition: 'Sudden loss of brain function because a part of the brain gets no blood. An artery is shut by a clot (ischaemic, most cases) or has burst (haemorrhagic).',
+    lessons: ['4.4'],
+  },
+  {
     id: 'supervised-learning',
     term: 'Supervised learning',
     definition: 'Learning with a teacher: after every example, the learner is told what the right answer would have been and corrects itself.',
@@ -935,6 +1014,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'On the side of the belly. In the human head this is the bottom. The opposite of dorsal.',
     roots: 'venter: belly.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'ventricle',
+    term: 'Ventricle',
+    definition: 'One of four connected hollow rooms inside the brain, filled with cerebrospinal fluid: two lateral ventricles, the third and the fourth.',
+    roots: 'Latin ventriculus: little belly',
+    lessons: ['4.4', '4.5'],
   },
   {
     id: 'voltage-gated-channel',

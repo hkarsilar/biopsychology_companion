@@ -47,14 +47,14 @@ export class NerveClinicElement extends SimElement {
         .tests button[data-r='bad']::before { content: '✗'; color: var(--bad); font-weight: 700; }
         .result { min-height: 3.6em; margin: var(--sim-gap) 0; }
         .nerves { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 0.35rem; margin-top: 0.4rem; }
-        .nerves button { justify-content: flex-start; text-align: left; border-radius: var(--radius-s); padding: 0.3rem 0.6rem; line-height: 1.2; }
+        .nerves button { justify-content: flex-start; text-align: left; white-space: normal; min-width: 0; border-radius: var(--radius-s); padding: 0.3rem 0.6rem; line-height: 1.2; }
         .nerves b { font-family: var(--font-mono); font-weight: 500; min-width: 2.6em; color: var(--text-muted); }
         .nerves small { display: block; font-weight: 400; color: var(--text-muted); font-size: 0.8em; }
         .ask { margin: 0.2rem 0 0; font-weight: 600; }
         .verdict { min-height: 3em; margin: 0.7rem 0 0; }
         .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
         .count { font-family: var(--font-mono); font-size: 0.84em; color: var(--text-muted); }
-        @container (max-width: 640px) { .room { grid-template-columns: 1fr; } .tests { grid-template-columns: 1fr 1fr; } .tests button { white-space: normal; text-align: left; line-height: 1.2; } .nerves { grid-template-columns: 1fr 1fr; } }
+        @container (max-width: 640px) { .room { grid-template-columns: 1fr; } .tests { grid-template-columns: 1fr 1fr; } .tests button { white-space: normal; text-align: left; line-height: 1.2; } .nerves { grid-template-columns: 1fr 1fr; } .nerves b { min-width: 2.2em; } .nerves button { padding: 0.3rem 0.45rem; } }
       </style>
       <div class="sim" part="sim">
         ${head('The nerve clinic', 'Eleven simple tests for twelve pairs of nerves')}
@@ -69,7 +69,7 @@ export class NerveClinicElement extends SimElement {
         </div>
         <p class="caption result" aria-live="polite"></p>
         <p class="ask"></p>
-        <div class="nerves" role="group" aria-label="The twelve cranial nerves">${NERVES.map((n) => `<button type="button" data-n="${n.n}"><b>${n.roman}</b><span>${n.name}<small>${KIND[n.kind]}</small></span></button>`).join('')}</div>
+        <div class="nerves" role="group" aria-label="The twelve cranial nerves">${NERVES.map((n) => `<button type="button" data-n="${n.n}"><b>${n.roman}</b><span>${n.name.replace(/(Vestibulo|Glosso)/, '$1&shy;')}<small>${KIND[n.kind]}</small></span></button>`).join('')}</div>
         <p class="verdict" aria-live="polite"></p>
         <div class="row"><button class="next primary" type="button">Next patient</button></div>
         ${footer([])}
