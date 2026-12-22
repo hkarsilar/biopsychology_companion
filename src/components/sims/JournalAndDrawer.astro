@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'journal-and-drawer-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-journal-and-drawer id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/journal-and-drawer/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-journal-and-drawer>
+
+<script>
+  import '../../sims/journal-and-drawer/element';
+</script>

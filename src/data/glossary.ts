@@ -983,6 +983,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['7.7'],
   },
   {
+    id: 'gene-environment-interaction',
+    term: 'Gene–environment interaction',
+    definition: 'When the effect of an experience depends on a person’s genes, or the effect of a gene on what the person experiences.',
+    lessons: ['9.4'],
+  },
+  {
     id: 'glia',
     term: 'Glia',
     definition:
@@ -1032,7 +1038,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'heritability',
     term: 'Heritability',
     definition: 'The part of the differences between people in a group that goes together with differences in their genes. It says nothing about one single person.',
-    lessons: ['9.1'],
+    lessons: ['9.1', '9.4'],
   },
   {
     id: 'hermann-grid',
@@ -1539,7 +1545,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'negative-feedback',
     term: 'Negative feedback',
     definition: 'The end of a chain holds back its own beginning. A heating system with a thermostat works like this, and so does the HPA axis: cortisol stops CRH and ACTH.',
-    lessons: ['8.3'],
+    lessons: ['8.3', '9.4'],
   },
   {
     id: 'neglect',
@@ -1849,6 +1855,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'positive-feedback',
+    term: 'Positive feedback',
+    definition: 'A loop in which a change makes itself larger, as when sodium that flows in opens more sodium channels. The word says nothing about good or bad.',
+    lessons: ['2.3', '9.4'],
+  },
+  {
     id: 'pet',
     term: 'Positron emission tomography (PET)',
     definition: 'A scan that shows where a weakly radioactive substance collects in the brain. The substance decides what you see: use of sugar, dopamine, or the deposits of Alzheimer’s disease.',
@@ -1940,6 +1952,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.5'],
   },
   {
+    id: 'publication-bias',
+    term: 'Publication bias',
+    definition: 'The tendency that studies with clear results are printed and the others are not, so that the journals show effects that are too large.',
+    lessons: ['9.4'],
+  },
+  {
     id: 'pupil',
     term: 'Pupil',
     definition: 'The hole in the iris through which light enters the eye. It gets wide in the dark and when you are excited.',
@@ -1998,6 +2016,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Repetitive TMS (rTMS)',
     definition: 'Many magnetic pulses in a row. They can change how easily an area is excited for a while afterwards, and they are used as a treatment for depression.',
     lessons: ['5.5'],
+  },
+  {
+    id: 'replication',
+    term: 'Replication',
+    definition: 'Doing a study again, with new people, to see whether its result comes back.',
+    roots: 'Latin replicare (to unfold again)',
+    lessons: ['9.4'],
   },
   {
     id: 'repolarisation',
@@ -2077,6 +2102,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A slowly adapting receptor deep in the skin that answers when the skin is stretched.',
     roots: 'Angelo Ruffini, Italian anatomist',
     lessons: ['7.2'],
+  },
+  {
+    id: 'rumination',
+    term: 'Rumination',
+    definition: 'Going over the same worries and questions again and again without getting anywhere.',
+    roots: 'Latin ruminare (to chew again, as a cow does)',
+    lessons: ['9.1', '9.4'],
   },
   {
     id: 'saccade',

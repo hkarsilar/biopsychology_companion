@@ -138,3 +138,40 @@ test('a day without tryptophan: healthy people and people who recovered with an 
   await expect(el.locator('tr[data-g="ssri"] td').first()).toHaveText('6');
   await expect(el.locator('.why')).toContainText('This fits all five rows');
 });
+
+test('the downward spiral: a loss that stays, a cut that helps', async ({ page }) => {
+  await page.goto('lab/spiral/?preset=loss');
+  const el = page.locator('nc-spiral');
+  for (let i = 0; i < 16; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('the mood is still low');
+  await el.getByRole('button', { name: 'Cut this arrow' }).click();
+  await expect(el.locator('.say')).toContainText('cannot keep itself going');
+  for (let i = 0; i < 6; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('The episode is over');
+  await el.locator('.reset').click();
+  await expect(el.locator('.say')).toContainText('Everything is quiet');
+  await expect(el.getByRole('button', { name: 'Cut this arrow' })).toBeVisible();
+  // the same loss with weak arrows
+  await page.goto('lab/spiral/?preset=weak');
+  for (let i = 0; i < 18; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('Back to normal');
+  await el.locator('.c-net').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(el.locator('.quote')).toContainText('the darker it gets');
+});
+
+test('the journal and the drawer: small studies, then a large one', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('lab/journal-and-drawer/');
+  const el = page.locator('nc-journal-and-drawer');
+  await expect(el.locator('.m1')).toContainText('+');
+  for (let i = 0; i < 3; i++) await el.getByRole('button', { name: 'Twenty studies' }).click();
+  await expect(el.locator('.say')).toContainText('60 studies');
+  await expect(el.locator('.say')).toContainText('look into the drawer');
+  await el.getByText('40,000', { exact: true }).click();
+  for (let i = 0; i < 3; i++) await el.getByRole('button', { name: 'One study' }).click();
+  await el.getByRole('button', { name: 'No', exact: true }).click();
+  await expect(el.locator('.say')).toContainText('Yes, you are right');
+  await el.getByRole('button', { name: 'Another gene' }).click();
+  await expect(el.locator('.say')).toContainText('One famous study');
+});

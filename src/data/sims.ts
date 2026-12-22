@@ -1825,6 +1825,34 @@ export const sims: SimInfo[] = [
       'Choose the one conclusion that fits every row.',
     ],
   },
+  {
+    slug: 'spiral',
+    title: 'The downward spiral',
+    blurb: 'Trouble, cortisol, bad sleep, rumination and a low mood push each other in a loop. Let something happen, watch the spiral, and find the arrow that you have to cut.',
+    lessons: ['9.4'],
+    chapter: 'depression',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'See why the same event passes in one person and pulls down another one.',
+      'Cut one arrow after another, and find out which cuts break the loop.',
+      'Watch how one episode makes the next one easier.',
+    ],
+  },
+  {
+    slug: 'journal-and-drawer',
+    title: 'The journal and the drawer',
+    blurb: 'A famous study says that a gene variant makes hard events more dangerous. Repeat it as often as you like, see which results are printed, and find out whether it is true.',
+    lessons: ['9.4'],
+    chapter: 'depression',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Do twenty small studies and count how many reach the journal.',
+      'Find out what happens if you look at the same data in ten different ways.',
+      'See why one study with 40,000 people says more than twenty small ones.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */
