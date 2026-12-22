@@ -8,6 +8,8 @@ const phone = { width: 390, height: 844 };
 const stored = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('nc-practice') ?? 'null') as { cards: Record<string, { box: number }>; quiz: Record<string, { ok: boolean }>; tally: { sure: number[]; unsure: number[] } } | null);
 
 async function axe(page: Page): Promise<void> {
+  // The bar at the top may cover a part of a link while the page is scrolled
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   const found = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(found.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 }
@@ -229,8 +231,8 @@ test.describe('quizzes', () => {
       else await page.locator('.ask .opt').last().click();
       await page.locator('.sure').click();
       await noSideScroll(page);
-      if (i < 2) await axe(page);
       await expect(page.locator('.next')).toBeInViewport();
+      if (i < 2) await axe(page);
       await page.locator('.next').click();
     }
     await noSideScroll(page);

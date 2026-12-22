@@ -40,6 +40,16 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 4. Mention other lessons as plain text ("lesson 2.4"): the build turns each mention into a link as soon as that lesson exists (`src/lib/lesson-links.ts`).
 5. Run `npm run dev` and open the lesson. Chapter pages, the course page and next/previous links update by themselves.
 
+### Adding a practice question
+
+Questions are lines in `src/practice/bank/<chapter>.ts`. The quiz shuffles the options, so the right answer always comes first:
+
+```ts
+one('2.4', 'What does myelin do to the axon’s length constant?', 'It makes it longer.', ['It makes it shorter.', 'It does not change it.', 'It makes it zero.'], 'Shown after the answer.'),
+```
+
+There are four helpers: `one` (one right answer and three wrong ones), `many` (right ones, then wrong ones), `order` (steps in the right order) and `short` (a good answer in words, then the points that it must contain). `npx vitest run src/practice` checks the form, and also that the right answers are not simply the longest ones.
+
 ### The sorter
 
 `<Sorter>` (`src/components/lesson/Sorter.astro`) is a sorting activity that works with buttons only, so it is usable with a keyboard and a screen reader and fits a phone screen. Nothing is stored or sent.

@@ -1,4 +1,4 @@
-import { codeOf, idOf } from '../sims/shared/brain/regions';
+import { codeOf, infoOf } from '../sims/shared/brain/regions';
 import { esc, PracticeElement } from './base';
 import { BrainShot, MARK } from './brain-shot';
 import { fits, written } from './numbers';
@@ -526,7 +526,7 @@ export class QuizElement extends PracticeElement {
       const cv = this.root.querySelector<HTMLCanvasElement>('.pic canvas');
       if (!cv) return;
       const id = now.part!.id;
-      const chosen = now.pointed ? idOf(now.pointed) : null;
+      const chosen = infoOf(now.pointed)?.id;
       const marks: { id: string; color?: string; find?: boolean }[] = [];
       if (chosen && !(now.done && chosen === id)) marks.push({ id: chosen, color: OTHER, find: !now.done });
       if (now.q.kind === 'name' || now.done) marks.push({ id, color: MARK, find: true });

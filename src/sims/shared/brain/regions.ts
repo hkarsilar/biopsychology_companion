@@ -109,6 +109,7 @@ export const PART_INFO: Record<Part, PartInfo> = {
 
 export const WHITE = 63;
 export const codeOf = (id: string): number => {
+  if (id === 'white') return WHITE;
   const r = REGIONS.findIndex((x) => x.id === id);
   if (r >= 0) return r + 1;
   const p = PARTS.indexOf(id as Part);
