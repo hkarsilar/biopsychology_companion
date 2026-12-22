@@ -819,6 +819,62 @@ export const sims: SimInfo[] = [
       'Get lost at a crossing, and repair it',
     ],
   },
+  {
+    slug: 'pet-lines',
+    title: 'Where did it come from?',
+    blurb: 'Inject a radioactive tracer, collect lines, and watch a picture grow. Then find out who has which disease.',
+    lessons: ['5.4'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'person', 'tracer', 'n'],
+    youCan: [
+      'See why one decay tells you almost nothing',
+      'Compare sugar, dopamine and amyloid',
+      'Find Parkinson’s and Alzheimer’s disease',
+    ],
+  },
+  {
+    slug: 'slow-echo',
+    title: 'The slow echo',
+    blurb: 'Cells answer at once, blood takes five seconds. Place twenty pictures so that the scanner can see the answer.',
+    lessons: ['5.4'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'on', 'noise', 'two'],
+    youCan: [
+      'See what fMRI really measures',
+      'Hide twenty answers in a flat line',
+      'Find out why you cannot tell who was first',
+    ],
+  },
+  {
+    slug: 'a-minus-b',
+    title: 'A minus B',
+    blurb: 'Every brain picture in the news is a difference. Choose two tasks, subtract, and answer four questions.',
+    lessons: ['5.4'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'a', 'b', 'q'],
+    youCan: [
+      'See why one picture alone says nothing',
+      'Find the area for faces with the right comparison',
+      'Discover what the brain does when it has nothing to do',
+    ],
+  },
+  {
+    slug: 'dead-salmon',
+    title: 'The dead salmon',
+    blurb: 'An fMRI study of a dead fish and a living capybara. Set the rule that decides which voxels get a colour.',
+    lessons: ['5.4'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'p', 'seed'],
+    youCan: [
+      'Watch a dead fish react to photos',
+      'Find a rule that keeps the fish empty and the visual cortex coloured',
+      'See what happens when you are too strict',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

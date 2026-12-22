@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'a-minus-b-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-a-minus-b id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/a-minus-b/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-a-minus-b>
+
+<script>
+  import '../../sims/a-minus-b/element';
+</script>

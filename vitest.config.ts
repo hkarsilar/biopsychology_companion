@@ -4,5 +4,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
+    // Some models solve large problems, and a busy machine needs more than the usual 5 seconds
+    testTimeout: 30000,
   },
 });

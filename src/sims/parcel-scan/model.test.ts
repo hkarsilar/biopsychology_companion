@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { alike, angles, cake, capybara, dolls, N, paint, Scanner, shadow } from './model';
+import { angles, N, shadow } from '../shared/tomo';
+import { alike, cake, capybara, dolls, paint, Scanner } from './model';
 
 describe('shadows and slices', () => {
   const disc = paint((x, y) => (Math.hypot(x, y) < 0.5 ? 1 : 0));

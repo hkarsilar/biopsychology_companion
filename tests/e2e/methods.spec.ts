@@ -131,3 +131,59 @@ test('water paths: the hand path gets lost, two directions repair it', async ({ 
   await el.getByRole('button', { name: 'A ventricle' }).click();
   await expect(el.locator('.say')).toContainText('Nothing is in the way');
 });
+
+test('PET: lines become a picture, and the right tracer gives the diagnosis', async ({ page }) => {
+  await page.goto('lab/pet-lines/?preset=hand');
+  const el = page.locator('nc-pet-lines');
+  const say = el.locator('.say');
+  await expect(say).toContainText('Two bright commas', { timeout: 30000 });
+  await el.getByRole('button', { name: 'Alzheimer’s disease' }).click();
+  await expect(say).toContainText('That does not fit');
+  await el.getByRole('button', { name: 'Parkinson’s disease' }).click();
+  await expect(say).toContainText('Yes, Parkinson’s disease');
+  await page.goto('lab/pet-lines/?preset=start');
+  await el.locator('.step').click();
+  await expect(say).toContainText('somewhere on this line');
+});
+
+test('slow echo: an even rhythm hides itself, blocks stand out', async ({ page }) => {
+  await page.goto('lab/slow-echo/?preset=pair');
+  const el = page.locator('nc-slow-echo');
+  await expect(el.locator('.say')).toContainText('only one hill');
+  await el.getByRole('button', { name: 'Even rhythm' }).click();
+  await expect(el.locator('.say')).toContainText('nearly nothing to see');
+  await el.getByRole('button', { name: 'Blocks' }).click();
+  await expect(el.locator('.say')).toContainText('four blocks');
+  await el.locator('.c-chart').focus();
+  await page.keyboard.press('Enter');
+  await expect(el.locator('.say')).not.toContainText('four blocks');
+});
+
+test('A minus B: the right comparison leaves one step', async ({ page }) => {
+  await page.goto('lab/a-minus-b/');
+  const el = page.locator('nc-a-minus-b');
+  const say = el.locator('.say');
+  await expect(say).toContainText('Not yet', { timeout: 30000 });
+  await el.getByLabel('Task B', { exact: true }).selectOption('houses');
+  await expect(say).toContainText('fusiform gyrus');
+  await el.getByRole('button', { name: 'Swap A and B' }).click();
+  await expect(say).toContainText('The wrong way round');
+  await el.getByRole('button', { name: 'Which areas search for a fitting word?' }).click();
+  await el.getByLabel('Task A', { exact: true }).selectOption('verb');
+  await el.getByLabel('Task B', { exact: true }).selectOption('aloud');
+  await expect(say).toContainText('Broca’s area');
+});
+
+test('dead salmon: the corrected rule empties the fish and keeps the visual cortex', async ({ page }) => {
+  await page.goto('lab/dead-salmon/');
+  const el = page.locator('nc-dead-salmon');
+  const say = el.locator('.say');
+  await expect(say).toContainText('voxels of a dead fish react');
+  await expect(el.locator('.shoal .hit')).toHaveCount(20);
+  await el.getByText('corrected', { exact: true }).click();
+  await expect(say).toContainText('That works.');
+  await el.locator('input.strict').fill('9');
+  await expect(say).toContainText('Now you miss the truth as well');
+  await el.getByRole('button', { name: 'Scan a new fish' }).click();
+  await expect(el.locator('.shoal .hit')).toHaveCount(0);
+});

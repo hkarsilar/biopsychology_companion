@@ -185,6 +185,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'bold-signal',
+    term: 'BOLD signal',
+    definition: 'The signal behind fMRI, blood oxygen level dependent. It rises when fresh blood with much oxygen flows into an active area. It peaks about five seconds after the cells were busy.',
+    lessons: ['5.4'],
+  },
+  {
     id: 'brainstem',
     term: 'Brainstem',
     definition: 'Midbrain, pons and medulla together: the stalk between the spinal cord and the rest of the brain.',
@@ -373,6 +379,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7'],
   },
   {
+    id: 'default-mode-network',
+    term: 'Default mode network',
+    definition: 'A group of areas, mostly on the inner side of the brain, that are busier when a person rests and lets the mind wander than during a demanding task.',
+    lessons: ['5.4'],
+  },
+  {
     id: 'dendrite',
     term: 'Dendrite',
     definition:
@@ -557,6 +569,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Functional explanation',
     definition: 'An answer to “why” that points to what a behaviour is good for here and now, such as getting food.',
     lessons: ['1.1'],
+  },
+  {
+    id: 'fmri',
+    term: 'Functional MRI (fMRI)',
+    definition: 'A series of MRI pictures that shows where the blood carries more oxygen than a moment ago. It tells us indirectly where cells have been busy.',
+    lessons: ['5.4'],
   },
   {
     id: 'ganglion',
@@ -888,6 +906,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.3'],
   },
   {
+    id: 'multiple-comparisons',
+    term: 'Multiple comparisons',
+    definition: 'The problem that many tests give many false alarms. If you test thousands of voxels, some look active by luck alone, unless you ask for stronger proof.',
+    lessons: ['5.4'],
+  },
+  {
     id: 'multiple-sclerosis',
     term: 'Multiple sclerosis (MS)',
     definition:
@@ -1090,6 +1114,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The bulge in the middle of the brainstem. It connects the cortex with the cerebellum and takes part in sleep, breathing and movements of the face.',
     roots: 'Latin pons, bridge',
     lessons: ['4.8'],
+  },
+  {
+    id: 'pet',
+    term: 'Positron emission tomography (PET)',
+    definition: 'A scan that shows where a weakly radioactive substance collects in the brain. The substance decides what you see: use of sugar, dopamine, or the deposits of Alzheimer’s disease.',
+    roots: 'Greek tomos, slice, and graphein, to write',
+    lessons: ['5.4'],
   },
   {
     id: 'posterior',
@@ -1298,6 +1329,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7', '4.8'],
   },
   {
+    id: 'subtraction-method',
+    term: 'Subtraction method',
+    definition: 'Measure during two tasks that differ in only one step, and take the difference. What is left belongs to that step, if the other steps have not changed.',
+    lessons: ['5.4'],
+  },
+  {
     id: 'sulcus',
     term: 'Sulcus',
     definition: 'A groove between two gyri. Plural: sulci. A very deep one is called a fissure.',
@@ -1389,6 +1426,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'How quickly a membrane’s voltage settles after a change: the time it takes to get about 63 percent of the way to its new level. Written τ (tau).',
     lessons: ['2.6'],
+  },
+  {
+    id: 'tracer',
+    term: 'Tracer',
+    definition: 'A substance with a radioactive label that is injected before a PET scan. It behaves like a known substance in the body and reveals where that substance goes.',
+    lessons: ['5.4'],
   },
   {
     id: 'tractography',

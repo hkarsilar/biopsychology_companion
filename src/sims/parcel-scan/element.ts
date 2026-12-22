@@ -3,7 +3,8 @@ import { clamp, footer, head, seg, slider, toggle, transport } from '../shared/k
 import { fitCanvas, readPalette, roundRect } from '../shared/canvas';
 import { BrainVolume } from '../shared/brain/volume';
 import { HeadSlice } from '../shared/brain/head-slice';
-import { angles, cake, capybara, dolls, N, paint, Scanner, smear, sharpen } from './model';
+import { angles, N, sharpen, smear } from '../shared/tomo';
+import { cake, capybara, dolls, paint, Scanner } from './model';
 
 /**
  * <nc-parcel-scan>: shadows from many sides become a picture of the inside.
