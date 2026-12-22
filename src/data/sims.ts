@@ -1313,6 +1313,34 @@ export const sims: SimInfo[] = [
       'Walk around a square in somebody’s memory.',
     ],
   },
+  {
+    slug: 'hold-the-cup',
+    title: 'Hold the cup',
+    blurb: 'Lift a paper cup and keep it while somebody fills it and it gets wet. Six kinds of news from your hand tell you how, until your fingers go numb.',
+    lessons: ['7.1'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Watch what your skin reports from the first touch to the last.',
+      'Hold a cup yourself, with as little force as possible.',
+      'Try the same with numb fingers.',
+    ],
+  },
+  {
+    slug: 'arm-in-the-dark',
+    title: 'An arm in the dark',
+    blurb: 'Bring your hand to five lights. Then the room gets dark. Then you stop feeling where your arm is.',
+    lessons: ['7.1'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Steer an arm with and without light.',
+      'Take away the sense of position, which hardly anybody knows that they have.',
+      'Compare how far you are off in all four cases.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

@@ -1,0 +1,225 @@
+---
+title: The somatosenses
+number: '7.1'
+chapter: touch
+slug: somatosenses
+summary: Hold a cup, and six kinds of news arrive at the same time. Then lose one sense that you did not know you had.
+objectives: [2, 5]
+minutes: 40
+sims: [hold-the-cup, arm-in-the-dark]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Feeling the world: our sense of touch”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on touch, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import HoldTheCup from '../../../components/sims/HoldTheCup.astro';
+import ArmInTheDark from '../../../components/sims/ArmInTheDark.astro';
+
+<Hook title="Where is your left foot?">
+Do not look. You know where it is, whether the knee is bent, and where the toes point. You also know that you are wearing something on it, or not, whether it is cold, and that nothing hurts. You did not know any of this a moment ago. Or rather, a part of your brain knew it all the time, and did not bother you with it. This chapter is about the news from inside and outside of your body: your largest sense, and the one that you hardly ever think about.
+</Hook>
+
+## Not one sense, but many
+
+Seeing has the eyes, and hearing has the ears. The sense of touch has no single organ. Its sensors sit in the skin, the muscles, the joints, the bones and the gut, everywhere in the body (*soma*). So one speaks of the <Term id="somatosensation">**somatosenses**</Term>, in the plural.
+
+| Sense | What it tells you | Where the sensors are |
+| --- | --- | --- |
+| **Touch** | pressure, vibration, texture, stretching of the skin | in the skin |
+| <Term id="proprioception">**Proprioception**</Term> | where your arms and legs are, and how they move | in muscles, tendons and joints |
+| <Term id="thermoception">**Thermoception**</Term> | warm and cold | free nerve endings in the skin |
+| <Term id="nociception">**Nociception**</Term> | something is about to damage you: heat, pressure, chemicals | free nerve endings, nearly everywhere |
+| Itch | get this insect off me | free nerve endings in the skin |
+| <Term id="interoception">**Interoception**</Term> | hunger, a full bladder, a racing heart | in the organs, often through the vagus nerve |
+
+All of them have one thing in common. They go in one direction: from the body to the brain. The axons that carry the news are <Term id="afferent">afferent</Term>. The orders that go back to the muscles use other axons, and they belong to the motor system (lesson 4.3).
+
+## The story of a cup
+
+You take a cup, hold it for a while, and put it down. What could be simpler? Look at what your hand reports in these few seconds.
+
+<HoldTheCup id="cup-sim" preset="start" />
+
+<TryIt sim="cup-sim" preset="start" title="1. Leave it to the hand">
+Press Play, and only watch the lines. Which ones speak all the time? Which ones speak only when something changes?
+</TryIt>
+
+<TryIt sim="cup-sim" preset="mine" title="2. You decide">
+Now the slider is in your hands. Lift the cup and keep it until the end. Can you do it with less than 50% too much force?
+</TryIt>
+
+<TryIt sim="cup-sim" preset="numb" title="3. Numb fingers">
+The same again, after an injection into the finger nerves. You still see the cup. Is this enough?
+</TryIt>
+
+<TryIt sim="cup-sim" preset="numb-auto" title="4. What a numb hand does">
+This is what people really do when their fingers are numb. Look at the distance between the two upper lines.
+</TryIt>
+
+<Notice>
+
+- **Some lines report a state, others report a change.** Steady pressure goes on as long as you hold the cup. The first line speaks when you touch the cup, when it slips and when you let go. In between, it is silent. In lesson 7.2, you will see why.
+- **A cup slips a little before it really slips.** The edge of the contact gives way first. Your skin notices this tremble, and about 70 milliseconds later, your grip is firmer. You do not decide this. You do not even notice it.
+- **Without the skin, we hold everything much too firmly**, and still drop more. The muscles are as strong as before. They only do not know what to do.
+
+</Notice>
+
+This is why touch is so hard to replace. Engineers have built artificial hands with strong and fast motors. The difficult part is an egg.
+
+<UnderTheHood title="How much force does a cup need?">
+
+Two fingers press from both sides with the force <Math tex="G" />. Friction holds the cup, and it is proportional to this force. The factor <Math tex="\mu" /> says how rough the two surfaces are. The cup stays as long as
+
+<Math tex="2 \, \mu \, G \ge W" display />
+
+where <Math tex="W" /> is its weight. For the full cup in the lab, <Math tex="W" /> is about 5.2 newton (as much as half a litre). With dry fingers, <Math tex="\mu" /> is about 0.75, and you need at least
+
+<Math tex="G = \frac{5.2}{2 \cdot 0.75} \approx 3.5 \text{ newton.}" display />
+
+When the cup gets wet, <Math tex="\mu" /> falls to 0.42, and suddenly you need 6.2 newton. Your hand knows neither <Math tex="\mu" /> nor <Math tex="W" />. It simply keeps a little more than what is needed, and corrects itself whenever the skin trembles. This works for every cup in the world, including those that you have never held before.
+
+</UnderTheHood>
+
+## The sense that nobody misses
+
+Ask people how many senses they have, and they say five. The one that they forget is the one without which they could not even sit on a chair.
+
+Proprioception comes mainly from <Term id="muscle-spindle">**muscle spindles**</Term>: tiny fibres inside your muscles that report how long the muscle is, and how fast its length changes. Other sensors in the tendons report how hard it pulls. From all this together, your brain calculates where every part of you is.
+
+What if this is gone? In 1971, a young butcher called Ian Waterman, 19 years old, had an infection. His own immune system then attacked the thick nerve fibres that carry touch and position, from the neck down. The thin fibres for pain and temperature survived, and so did the ones that move the muscles. He was not paralysed. But when he wanted to stand up, he fell into a heap on the floor. In bed, he once woke up because a hand was lying on his face. It was his own.
+
+<Predict
+  question="Ian’s muscles are strong and healthy. Can he learn to walk again?"
+  options={['No, never', 'Yes, if he looks at his legs and thinks about every step', 'Yes, after some weeks it goes by itself']}
+  answer={1}
+  explain="It took him more than a year. Until today, he plans every movement and controls it with his eyes. It never became automatic."
+  sim="arm-sim"
+/>
+
+<ArmInTheDark id="arm-sim" preset="start" />
+
+<TryIt sim="arm-sim" preset="start" title="1. Like every day">
+Five lights, one after the other. Drag on the pad to move the hand.
+</TryIt>
+
+<TryIt sim="arm-sim" preset="dark" title="2. Lights off">
+You do not see your arm any more. But you feel it.
+</TryIt>
+
+<TryIt sim="arm-sim" preset="numb" title="3. Ian by day">
+You see the arm, but you do not feel it. Stop for some seconds before you touch, and watch what it does.
+</TryIt>
+
+<TryIt sim="arm-sim" preset="nothing" title="4. Ian at night">
+Do your best. And then compare the four results.
+</TryIt>
+
+<Notice>
+
+- With a sense of position, light hardly makes a difference. This is why you can scratch your ear in the dark.
+- Without it, the eyes can take over, but it costs all your attention. When the light went out in a room, Ian fell down.
+- It is not enough to know which orders you have given. Muscles get tired, clothes are in the way, and the arm is heavier when you hold something. **To move well, one has to know what has really happened.**
+
+</Notice>
+
+Oliver Sacks describes a woman, Christina, to whom nearly the same happened. She could not say it better than that she had lost her body. She did not feel her hands as her own. Sacks called her *The Disembodied Lady*.
+
+<Sorter
+  id="where-lost"
+  mode="categories"
+  title="How can one lose the sense of position?"
+  prompt="The news from a muscle has a long way to go. Where is it interrupted?"
+  bins={[
+    { id: 'pns', label: 'In the nerves outside' },
+    { id: 'cord', label: 'In the spinal cord' },
+    { id: 'brain', label: 'In the brain' },
+  ]}
+  items={[
+    { text: 'Too much vitamin B6 for months damages the thick sensory fibres.', bin: 'pns', explain: 'The cell bodies of these fibres lie just outside the cord and are easily poisoned.' },
+    { text: 'The immune system attacks the thick fibres after an infection.', bin: 'pns', explain: 'As in Ian Waterman.' },
+    { text: 'Multiple sclerosis makes a gap in the myelin of the dorsal columns.', bin: 'cord', explain: 'The dorsal columns carry touch and position upwards (lesson 4.8).' },
+    { text: 'Untreated syphilis destroys the back part of the cord after many years.', bin: 'cord', explain: 'People walk with stamping steps and look at their feet. It was common a hundred years ago.' },
+    { text: 'A stroke hits the primary somatosensory cortex.', bin: 'brain', explain: 'Only on the opposite side of the body.' },
+    { text: 'Years of diabetes damage the longest nerves first.', bin: 'pns', explain: 'It begins in the feet.' },
+  ]}
+/>
+
+<Yourself title="Two small tests">
+
+**Meet in the dark.** Hold up your left index finger, and close your eyes. Now touch its tip with the right index finger, quickly. You are off by one or two centimetres at most. How did you know where the *left* one was?
+
+**Forget your clothes.** Did you feel your socks a minute ago? You do now. Next, put something small on the back of your hand, such as a paper clip, and do not move. After some seconds, it is gone. Then move the hand a tiny bit, and it is back.
+
+</Yourself>
+
+## How do we know what is us?
+
+There is one more thing that the somatosenses do, and it is so basic that it sounds strange to mention it. When you see a hand, how do you know that it is yours? Because it does what you want. Because what you see and what you feel fit together. This is not a fact but a conclusion, drawn by your brain every second. And it can be wrong. In lesson 7.6, you will get a rubber hand.
+
+<FinePrint title="What we have simplified">
+
+**How many somatosenses are there?** It depends on how one counts. Some researchers have a separate class for slow and gentle stroking, which has its own thin fibres and feels pleasant. Others put tickling on the list.
+
+**In the lab,** the forces are realistic, but the numbers of spikes are chosen so that you can see them. In your fingertips, thousands of fibres are active at the same time. And your hand is even smarter than the model: before it lifts a cup, it has already guessed the weight from looking at it. This is why a milk carton that is empty flies up in your hand.
+
+**Position sense** does not come from the muscles alone. Stretched skin over the joints helps, above all in the fingers. The joints themselves report mostly the end of a movement.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'You hold a cup, and nothing moves. Which signals go on all the time?',
+      options: ['Only vibration', 'Steady pressure, stretch, and the news from muscles and tendons', 'None, because nothing changes', 'Only pain'],
+      answer: 1,
+      explain: 'Some sensors report a state, others only a change.',
+      objective: 5,
+    },
+    {
+      q: 'Why do people with numb fingers hold things so firmly?',
+      options: ['Their muscles get stronger', 'They do not notice small slips, so they stay on the safe side', 'They want to feel something', 'The reflex is faster'],
+      answer: 1,
+      explain: 'A small safety margin only works if somebody tells you when it gets too small.',
+      objective: 5,
+    },
+    {
+      q: 'What did Ian Waterman lose?',
+      options: ['Movement', 'Touch and position from the neck down', 'Pain and temperature', 'His sight'],
+      answer: 1,
+      explain: 'The thick fibres were destroyed. The thin ones for pain and temperature, and the motor fibres, survived.',
+      objective: 5,
+    },
+    {
+      q: 'Why did he fall when the light went out?',
+      options: ['He was afraid of the dark', 'His eyes had taken over the job of his sense of position', 'His muscles need light', 'He had damage in the cerebellum'],
+      answer: 1,
+      explain: 'Without position sense and without sight, nothing tells him where his legs are.',
+      objective: 5,
+    },
+    {
+      q: 'Which of these is NOT a part of the somatosensory system?',
+      options: ['Free nerve endings for temperature', 'Muscle spindles', 'The axons that make a muscle contract', 'The sensors for vibration'],
+      answer: 2,
+      explain: 'They are efferent and belong to the motor system.',
+      objective: 5,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is balance a somatosense?">
+Usually it is counted separately. It comes from an organ in the inner ear that reports how your head turns and where down is. But standing upright needs both, and the eyes as well. Try to stand on one leg, and then close your eyes.
+</Faq>
+
+<Faq q="Can one live without any touch at all?">
+Hardly anybody is born without it, so we do not know much. A few people have a change in the gene for the most important touch channel, PIEZO2. They can walk if they look, and are lost when blindfolded. They do not notice a light touch, but they do feel pain and temperature. And babies who are not touched enough do badly even when they are well fed. So it seems to be more than a tool for holding cups.
+</Faq>
+
+<Faq q="Why can I not tickle myself?">
+Because your brain predicts what your own movements will feel like, and takes it away from the news. What is left is boring. When a robot does the tickling a fraction of a second after your movement, it begins to tickle again.
+</Faq>

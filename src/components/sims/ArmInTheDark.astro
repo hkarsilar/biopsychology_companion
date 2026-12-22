@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'arm-in-the-dark-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-arm-in-the-dark id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/arm-in-the-dark/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-arm-in-the-dark>
+
+<script>
+  import '../../sims/arm-in-the-dark/element';
+</script>

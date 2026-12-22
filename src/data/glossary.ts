@@ -39,7 +39,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Afferent',
     definition: 'Going towards the brain or the spinal cord. Afferent nerve fibres bring news from the senses.',
     roots: 'ad: towards; ferre: to carry. Afferent arrives.',
-    lessons: ['4.3', '4.8'],
+    lessons: ['4.3', '4.8', '7.1'],
   },
   {
     id: 'afterimage',
@@ -895,6 +895,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'interoception',
+    term: 'Interoception',
+    definition: 'The sense of what goes on inside the body: hunger, heartbeat, a full bladder.',
+    lessons: ['7.1'],
+  },
+  {
     id: 'interpreter',
     term: 'Interpreter',
     definition: 'Gazzaniga’s name for a system in the left hemisphere that finds reasons for what the person does, even when it does not know the real reason.',
@@ -1161,6 +1167,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'muscle-spindle',
+    term: 'Muscle spindle',
+    definition: 'A tiny sensor inside a muscle that reports how long the muscle is and how fast this changes.',
+    lessons: ['7.1'],
+  },
+  {
     id: 'myelencephalon',
     term: 'Myelencephalon',
     definition: 'The last division of the brain: the medulla, which continues into the spinal cord.',
@@ -1224,6 +1236,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Neurotransmitter',
     definition: 'A chemical that a neuron releases at a synapse to pass a signal to another cell.',
     lessons: ['2.5', '2.7'],
+  },
+  {
+    id: 'nociception',
+    term: 'Nociception',
+    definition: 'Signals about damage, or about something that will soon cause damage. Usually, but not always, they are felt as pain.',
+    roots: 'Latin nocere, to harm',
+    lessons: ['7.1'],
   },
   {
     id: 'node-of-ranvier',
@@ -1468,6 +1487,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7', '4.8'],
   },
   {
+    id: 'proprioception',
+    term: 'Proprioception',
+    definition: 'The sense of where your own arms, legs and joints are and how they move. It comes mainly from muscle spindles.',
+    roots: 'Latin proprius, own',
+    lessons: ['7.1'],
+  },
+  {
     id: 'prosopagnosia',
     term: 'Prosopagnosia',
     definition: 'Faces are seen but do not tell who it is. It can be there from birth or follow damage to the fusiform gyrus, above all on the right.',
@@ -1688,6 +1714,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'somatosensation',
+    term: 'Somatosensation',
+    definition: 'All senses of the body together: touch, position, temperature, pain, itch, and the news from the organs.',
+    roots: 'Greek soma, body',
+    lessons: ['7.1'],
+  },
+  {
     id: 'spatial-resolution',
     term: 'Spatial resolution',
     definition: 'How close together in space two places can be before a method sees them as one. fMRI: two or three millimetres. EEG: some centimetres.',
@@ -1828,6 +1861,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A pair of egg-shaped structures in the middle of the brain. Nearly all signals from the senses stop here before they reach the cortex.',
     roots: 'Greek thalamos, inner room',
     lessons: ['4.7', '6.6'],
+  },
+  {
+    id: 'thermoception',
+    term: 'Thermoception',
+    definition: 'The sense of warm and cold, from free nerve endings in the skin.',
+    roots: 'Greek therme, heat',
+    lessons: ['7.1'],
   },
   {
     id: 'threshold',
