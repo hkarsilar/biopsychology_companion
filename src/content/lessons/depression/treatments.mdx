@@ -1,0 +1,298 @@
+---
+title: Treatments and how they work
+number: '9.5'
+chapter: depression
+slug: treatments
+summary: Where tablets, therapy, exercise, magnet pulses, ketamine and ECT get into the loop of a depression, how fast each of them works and how long it lasts, and how one finds out whether it was really the treatment that helped.
+objectives: [3, 6]
+minutes: 65
+sims: [treatment-bench, what-the-tablet-did]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapters “Affective disorders”, “Psychopharmacology: how do drugs work on the brain?” and “Placebos”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the part “Behavior”, and the chapter “Drug and Toxin Effects”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import TreatmentBench from '../../../components/sims/TreatmentBench.astro';
+import WhatTheTabletDid from '../../../components/sims/WhatTheTabletDid.astro';
+
+<Support />
+
+<Hook title="Three ways out">
+Lotte, Karim and Marijke are sitting at the same table, in a group for people who have had a depression. All three of them are well again. Lotte took a small white tablet every morning for a year. Karim never took one. He talked to a psychologist on fourteen Tuesdays, and he had to write a list of things to do each week, and do them. Marijke had tried two kinds of tablets and one kind of therapy before. In the end, she was treated in a hospital, under anaesthesia, twice a week for a month. “So who of us got the right treatment?” asks Karim.
+</Hook>
+
+All three of them did. In the last lesson, you saw why this is possible. A depression can become a loop, in which many parts keep each other going. You do not need to undo the first cause to break a loop. You need to weaken it somewhere, and for long enough.
+
+So we can ask three simple questions about each treatment. **Where** does it get into the loop? **How fast** does it work? And what happens **afterwards**, when it stops?
+
+## A hundred people on the bench
+
+Here are a hundred people. Each of them has the loop from lesson 9.4, but no two loops are exactly the same. All of them have been ill for some weeks. You can switch on eight treatments. Then a year goes by.
+
+<Predict
+  question="A hundred people with a depression begin with the same antidepressant. How many of them are completely well after about three months?"
+  options={['About ninety', 'About sixty', 'About a third']}
+  answer={2}
+  explain="About a third. This sounds bad, but it is only the first try. Many of the others get well with a second treatment, or with two at the same time. The mistake is to think that nothing helps because the first thing did not."
+  sim="bench-sim"
+/>
+
+<TreatmentBench id="bench-sim" preset="start" />
+
+<TryIt sim="bench-sim" preset="start" title="1. No treatment">
+Press “Play” and let the whole year go by. How many people get well without any help, and how long does it take?
+</TryIt>
+
+<TryIt sim="bench-sim" preset="tablets" title="2. Tablets">
+Stop in week 3. Who would still believe in the tablets? Then go on to week 12. Click on somebody who is well, and on somebody who is not. Look at the arrows of both.
+</TryIt>
+
+<TryIt sim="bench-sim" preset="second" title="3. A second treatment">
+After eight weeks, everybody who is still ill gets something else as well. How far does the line go now?
+</TryIt>
+
+<TryIt sim="bench-sim" preset="stop" title="4. Stopping early">
+In week 12, the tablets stop, because so many people feel well. Watch the orange arrows. Then do the same with therapy, and stop it in week 16.
+</TryIt>
+
+<TryIt sim="bench-sim" preset="ketamine" title="5. One week of ketamine">
+Look at the very first days. No other treatment does this. And where are these people in week 6?
+</TryIt>
+
+<TryIt sim="bench-sim" preset="ect" title="6. ECT">
+Four weeks, then nothing. This is the strongest treatment that we know. What is still missing? Start again, and give something else in week 3.
+</TryIt>
+
+<Notice>
+
+- **Every treatment gets into the loop at another place.** But the parts are connected, so in the end, all the discs become emptier.
+- **People differ more than treatments do.** The same tablet does a lot for one person and nothing for the next one. Nobody can say beforehand who is who. So one has to try, and be ready to change.
+- **Nearly everything needs weeks.** The loop is made of slow parts. Those who stop after two weeks have not tried it yet.
+- **Being well is not the end of the treatment.** After an early stop, many people fall ill again. What one has learned stays longer than what one has swallowed.
+
+</Notice>
+
+## Tablets: from the synapse to the mood
+
+You know the <Term id="ssri">SSRIs</Term> from lesson 9.3. They block the transporter that takes serotonin back, so more of it stays in the synapse. You also know the riddle: this happens within hours, but the mood takes weeks.
+
+The loop helps to solve it. Even after a single tablet, the amygdala of healthy people reacts less to frightened faces. People notice friendly faces a bit more often than before, although their mood has not changed at all. So at first, a tablet does not make anybody happy. It changes *what gets in*. The world looks a little less hostile, day after day, and then the mood can follow. At the same time, in the hippocampus, new neurons grow in and dendrites grow back.
+
+Two things are important for everybody who takes such tablets, or knows somebody who does:
+
+- **The first weeks need care.** Some people feel restless before they feel better. In studies with people under 25, thoughts of suicide became a little more frequent in the first weeks. So a doctor should see young people often at the beginning. If this happens to you or to a friend, call the doctor on the same day.
+- **Never stop from one day to the next.** The brain has adapted. Many people get dizzy, sleep badly or feel something like small electric shocks. With a doctor, one goes down slowly, over weeks or months.
+
+For how long? In 31 studies, people who were well again either went on with their tablets or got a dummy without knowing it. In most of these studies, this went on for a year. Then **41%** of those with the dummy had fallen ill again, but only **18%** of those who had gone on. This is why the advice is to go on for at least half a year after one feels well.
+
+## Talking and doing
+
+In the 1960s, the American psychiatrist Aaron Beck listened to his patients and noticed something. Between an event and a feeling, there was nearly always a short thought, so quick that people hardly noticed it. A friend walks past without a greeting. “She does not like me any more.” And then the mood falls. Such thoughts were always about the same three things: I am worth nothing, the world is against me, and it will never change.
+
+<Term id="cognitive-therapy">**Cognitive therapy**</Term> teaches people to catch this thought, write it down and test it like a scientist. This has nothing to do with “thinking positively”.
+
+| What happened | The first thought | What speaks for it, and what against it? | What else could it be? |
+|---|---|---|---|
+| Sanne walked past without a word | “She does not like me any more.” | *For:* she did not say hello. *Against:* on Friday, she asked if I was coming along | She had her earphones in and was late |
+| I failed the exam | “I am too stupid for this.” | *For:* I failed. *Against:* I passed the five before it | I had slept four hours a night for a month |
+
+The other arrow is just as interesting. A person who feels low does less, and doing less makes the mood lower. <Term id="behavioural-activation">**Behavioural activation**</Term> begins right there. One does not wait for the mood. One makes a plan with small, clear steps, and carries it out *although* one does not feel like it. The mood comes afterwards. When researchers compared this simple part with the whole of cognitive therapy, it did about equally well. And it can be taught to people who are not psychologists, which matters in countries with few of them.
+
+Is talking a biological treatment? You know the answer since chapter 1. All learning changes synapses. There is no treatment of the mind that leaves the brain as it was.
+
+And which is better, tablets or therapy? In 2020, researchers put 101 studies with nearly 12,000 people together. After some weeks, there was **no difference** between the two. But both *together* did better than either one alone. You have seen why: they weaken different arrows. Later, there is a difference. In a study with people who had become well, treatment was stopped. Within a year, **76%** of those who had taken tablets were ill again. Of those who had been in therapy, it was **31%**.
+
+**Exercise** and **sleep** belong here as well. Both of them are more than good advice. In studies, three times a week of something that makes you breathe hard helps clearly, although these studies are smaller and less strict than those with tablets. The problem is not the effect. The problem is that somebody with a depression can hardly get out of the door. So it helps to go with somebody else.
+
+## When it has to be fast
+
+Some people cannot wait for six weeks. They have stopped eating, or their life is in danger. And for about one person in three, two or more treatments have not worked. What can be done then?
+
+**ECT.** In 1938 in Rome, two doctors sent an electric current through the head of a patient to start a seizure, as in epilepsy. The first treatments were rough, and films have kept this picture alive. Today, <Term id="ect">**electroconvulsive therapy**</Term> looks very different. The person sleeps under a short anaesthesia, the muscles are relaxed, and after a few minutes it is over. More than half of the people with the most severe depressions become completely well, often within three weeks. No other treatment reaches this. The price is a gap in the memory for the weeks around the treatment. In most people, it becomes smaller again, but not always completely. And without another treatment afterwards, the effect does not last: in one large study, **84%** fell ill again within half a year.
+
+**Ketamine** has been used as an anaesthetic for a long time. In 2006, researchers gave a small dose of it to 17 people for whom nothing had worked. Most of them felt clearly better *on the next day*. After a week, it was still about a third. <Term id="ketamine">Ketamine</Term> does not begin with serotonin. It blocks a receptor for glutamate, and in animals, new spines grow on dendrites within a day. This has shown that weeks of waiting are not a law of nature. But ketamine is also used as a drug, it can make people dependent, and during the hour itself people may feel as if they are outside their body. So it is only given in a clinic. A close relative of it, as a nasal spray, has been allowed in Europe and the United States since 2019.
+
+**Magnet pulses.** You have met <Term id="rtms">rTMS</Term> in lesson 5.5. A coil over the left prefrontal cortex drives a region that is less active in many people with depression. It needs no anaesthesia, but it takes four to six weeks.
+
+<Sorter
+  id="where-sorter"
+  mode="categories"
+  title="Where does it get in?"
+  prompt="Each sentence comes from a treatment. Put it where the treatment gets into the loop."
+  bins={[
+    { id: 'tab', label: 'calmer amygdala, growing hippocampus' },
+    { id: 'cog', label: 'low mood → rumination' },
+    { id: 'act', label: 'low mood → doing less' },
+    { id: 'slp', label: 'bad sleep' },
+  ]}
+  items={[
+    { text: '“Write down what went through your head just before you began to cry.”', bin: 'cog', explain: 'This is how one learns to catch the first thought.' },
+    { text: '“Take one every morning. You will not feel much in the first two weeks.”', bin: 'tab', explain: 'An SSRI. The synapse changes at once, and the slow parts follow.' },
+    { text: '“On Wednesday at four, you water the plants of your neighbour, however you feel.”', bin: 'act', explain: 'A small step with a fixed time. The mood comes afterwards.' },
+    { text: '“Get up at seven every day, also after a bad night, and do not lie in bed awake.”', bin: 'slp', explain: 'This is the core of sleep therapy. It is hard in the first week and works in the third.' },
+    { text: '“How sure are you, from 0 to 100, that nobody would miss you at the party?”', bin: 'cog', explain: 'The thought is treated like a claim that one can test.' },
+    { text: '“Which three things did you do last week, and how did you feel during each of them?”', bin: 'act', explain: 'Many people discover that doing something felt better than they had expected.' },
+  ]}
+/>
+
+## But was it the treatment?
+
+Now we have to be careful. Lotte took her tablets, and she got well. Does this show that the tablets work?
+
+<Predict
+  question="You give a tablet to a hundred people with a severe depression. After eight weeks, their average has fallen from 24 points to 14. There was only sugar in the tablet. How is this possible?"
+  options={['It is not possible. The scale must be wrong', 'It was all in their imagination, and they are still just as ill', 'Time, a bad week at the start, and care and hope all make people better']}
+  answer={2}
+  explain="None of this is imagination. Many episodes get lighter by themselves in eight weeks. People go to the doctor when it is worst, so the next measurement is often better. And somebody who listens every week is a help. A study has to separate all of this from the tablet."
+  sim="tablet-sim"
+/>
+
+<WhatTheTabletDid id="tablet-sim" preset="nobody" />
+
+<TryIt sim="tablet-sim" preset="nobody" title="1. Before and after">
+Only sugar, and nobody to compare with. Run a trial. Would you buy this tablet?
+</TryIt>
+
+<TryIt sim="tablet-sim" preset="wait" title="2. A waiting list">
+Now others wait for eight weeks without a treatment. Is the comparison fair? Then switch on “Show what no study can see” and compare the colours of both groups.
+</TryIt>
+
+<TryIt sim="tablet-sim" preset="open" title="3. Everybody knows">
+Both groups get sugar, and both know which one is called “the real tablet”. Run twenty trials. Then tick “Nobody knows who gets what” and run twenty more.
+</TryIt>
+
+<TryIt sim="tablet-sim" preset="small" title="4. A real antidepressant, twenty people">
+Run twenty trials. How many of them see the effect? Now take 300 people in each group.
+</TryIt>
+
+<TryIt sim="tablet-sim" preset="secret" title="5. A secret tablet">
+Is it a real one or sugar? Choose your comparison well, and use as few people as you can.
+</TryIt>
+
+<Notice>
+
+- **“They got better” says nothing about why.** People join a study in a bad week, time goes by, and somebody takes care of them.
+- **The two groups must be equal in everything but one thing.** This is what a dummy tablet is for. The <Term id="placebo">placebo</Term> is not a trick. It is a way of giving both groups the same hope.
+- **Nobody may know who gets what,** neither the people nor those who measure them. This is called <Term id="blinding">**blinding**</Term>.
+- **A small effect needs many people.** With twenty in each group, most trials overlook a tablet that does work.
+
+</Notice>
+
+And the real numbers? In 2018, a group in Oxford put **522 trials** with **116,477 people** together, including many that had been left in the drawer. All 21 antidepressants in them did better than a dummy tablet. But on average, the difference was small. Of a hundred people with a real tablet, about 50 lose at least half of their points within eight weeks. Of a hundred with a dummy, it is about 38.
+
+One can read this in two ways, and both are right. First: **a large part of the improvement does not come from the substance.** It comes from time, care and hope, and a good doctor or psychologist uses all three. Second: **twelve more people out of a hundred is a lot,** for an illness that is so common. And an average hides who is who. In your hundred people on the bench, the tablets did nothing for some, and a lot for others.
+
+Psychotherapy has it harder here. How do you give somebody a dummy conversation without anybody noticing? You cannot. So its studies are often compared with a waiting list, and you have just seen what this does. When the comparison is stricter, the effect of therapy becomes smaller, too. It ends up at about the same size as that of tablets.
+
+## Another illness, another treatment
+
+In lesson 9.1, you met people who have weeks of depression, but at other times also episodes of <Term id="mania">mania</Term>. This is <Term id="bipolar-disorder">bipolar disorder</Term>, and it is treated in another way. An antidepressant alone can even push somebody from a depression into a mania. This is one reason why a doctor asks about *good* times, too.
+
+The best-known medicine for it is not even a complicated molecule. It is a simple ion. In 1949, the Australian doctor John Cade gave **lithium** to ten people with mania, and they became calm. <Term id="lithium">Lithium</Term> sits right below hydrogen in the table of elements, just above sodium. It makes both the high and the low episodes rarer, and people who take it die by suicide less often. How it does this is still not clear. It changes several signals inside neurons. One thing is very clear: a little too much of it is poisonous. So the blood has to be checked regularly.
+
+<UnderTheHood title="How large is “small”?">
+
+The scale of our trial goes from 0 to 52 points. With the tablet, people got better by about 10.6 points, and with the dummy by about 8.4. Is a difference of 2.2 points large or small? It depends on how much people differ from each other anyway. So one divides by the standard deviation, which is a measure of this:
+
+<Math display label="Effect size" tex="d = \frac{\text{difference between the averages}}{\text{standard deviation}} = \frac{10.6 - 8.4}{6.8} \approx 0.3" />
+
+This number is called the <Term id="effect-size">**effect size**</Term>. With it, one can compare studies that use different scales. In the 522 real trials, it was also 0.30.
+
+| *d* | Take one person from each group at random. How often is the one with the treatment better off? |
+|---|---|
+| 0 | 50 of 100 times, like tossing a coin |
+| 0.3 | 58 of 100 times |
+| 0.8 | 71 of 100 times |
+| 2 | 92 of 100 times |
+
+And how many people are needed to see it? As a rule of thumb, each group needs about 16 divided by *d*² people, if a study should find the effect in eight of ten cases. For *d* = 0.3, that is 16 / 0.09 ≈ **180 people in each group**. Check it in the lab. Then think of the famous small studies in lesson 9.4.
+
+</UnderTheHood>
+
+<Yourself title="Test a prediction">
+
+This experiment comes from therapy, and it is interesting for everybody. Low mood makes people expect less from everything. Is that also true for you, on an ordinary day?
+
+Choose five things that you will do this week, small ones and larger ones: calling your grandmother, going for a run, the lecture on Thursday, washing up, a dinner with friends. Write down *before* each of them how much you think you will enjoy it, from 0 to 10. Write down *afterwards* how much you did.
+
+Look at the ten numbers at the end of the week. Were you better at predicting some things than others? Many people expect too little from things that begin with an effort, such as sport or meeting people. If that is true for you, you now know which of your own predictions not to believe.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The hundred people are made up.** We chose the strength of the treatments so that the numbers come close to those of real studies: how many get well without treatment, with tablets, with therapy and with ECT, and how many fall ill again. Which arrow a treatment weakens is what research suggests today. It is not proven for all of them.
+
+**Real groups are not the same.** ECT and ketamine are mostly studied in people for whom other treatments have failed. On our bench, everybody can get everything, so you cannot use it to say which treatment is “the best”.
+
+**On the bench, one can switch on all eight treatments.** In real life, nobody can do this. They cost time and energy, some of them do not go together, and side effects add up.
+
+**Side effects are missing.** SSRIs often cause nausea in the first weeks, and later many people have less interest in sex. This is a common reason for stopping, and a good reason for talking to the doctor about another one.
+
+**Whether the small average hides large effects in some people** is still being debated. When one looks only at people with very severe depressions, the difference between tablet and dummy seems to be larger in some analyses, but not in all of them.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why can very different treatments all help against depression?',
+      options: ['All of them raise serotonin', 'They weaken the same loop at different points', 'None of them does anything, it is only time', 'They all work in the same people'],
+      answer: 1,
+      explain: 'The parts keep each other going. If one connection gets weaker, the others also get less.',
+      objective: 6,
+    },
+    {
+      q: 'Somebody has taken an SSRI for eight days and feels no better. What is the best advice?',
+      options: ['Stop today, it does not work', 'Take twice as many', 'Go on, and speak to the doctor. The mood often follows only after two to six weeks', 'Change to another one every week until one works'],
+      answer: 2,
+      explain: 'The synapse changes at once, but the slow parts of the loop need weeks. If the person feels restless or worse, the doctor should know on the same day.',
+      objective: 6,
+    },
+    {
+      q: 'A company tests a tablet. A hundred people take it, and after two months, their depression is much lighter. What do you know now?',
+      options: ['The tablet works', 'The tablet does not work', 'Not much, because there was nobody to compare with', 'It works, but only in severe cases'],
+      answer: 2,
+      explain: 'Time, a bad week at the start, and care and hope would also have made them better.',
+      objective: 3,
+    },
+    {
+      q: 'In a study, both the tablet and the dummy group take something every morning. But the nurses who measure the mood know who gets what. What is the problem?',
+      options: ['There is none, because the patients do not know', 'The nurses may see and rate the two groups differently without wanting to', 'The dummy group gets no hope at all', 'The groups are too small'],
+      answer: 1,
+      explain: 'This is why both sides must not know: the people and those who measure them.',
+      objective: 3,
+    },
+    {
+      q: 'What is special about ketamine as a treatment for depression?',
+      options: ['It cures depression for good after one dose', 'It works within hours, through receptors for glutamate, but the effect of one dose is soon over', 'It is an SSRI in a higher dose', 'It is the standard treatment for bipolar disorder'],
+      answer: 1,
+      explain: 'It showed that a treatment does not have to begin with serotonin, and does not have to take weeks.',
+      objective: 6,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="I think that I need help. Where do I begin?">
+With one conversation. In the Netherlands, your family doctor (*huisarts*) is the first step, and you do not need a good reason or the right words. “I have not been feeling well for some weeks” is enough. Most universities also have student psychologists. You do not have to know which treatment you want. If you cannot make the call yourself, ask a friend to sit next to you. And if you have thoughts of ending your life, do not wait for an appointment. The numbers at the top of this page are answered day and night.
+</Faq>
+
+<Faq q="Do antidepressants change who I am? Do they make people addicted?">
+They do not make healthy people happy, and there is no high. Nobody needs more and more of them, as with alcohol or heroin. But the brain gets used to them, and so one has to stop slowly. Some people say that their feelings become flatter, the good ones too. That is a real side effect and not your new personality. Tell the doctor, because another dose or another medicine often solves it. Many others say the opposite: “I am myself again.”
+</Faq>
+
+<Faq q="If placebos do so much, why not simply give everybody sugar?">
+Because one would have to lie, and because it would be worse than what we have. A real treatment also comes with time, care and hope, *and* it does something of its own on top. But there is something to learn from the placebo. How a doctor explains a treatment, how much time they take and whether the patient trusts them is a part of the treatment. It can be done well or badly.
+</Faq>
+
+## All the levels at once
+
+In lesson 1.2, you met the levels: molecules, cells, networks, brains, people. In this chapter, you have crossed all of them, in both directions. A contract that ended became cortisol. Cortisol made dendrites shorter. Shorter dendrites became a page that one reads three times without keeping anything. And on the way back, a walk with a friend can become a new neuron.
+
+This is what biopsychology is about. Not that we are “only” a brain, but that everything we do, learn and tell each other also happens there.

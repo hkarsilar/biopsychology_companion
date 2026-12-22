@@ -1853,6 +1853,34 @@ export const sims: SimInfo[] = [
       'See why one study with 40,000 people says more than twenty small ones.',
     ],
   },
+  {
+    slug: 'treatment-bench',
+    title: 'The treatment bench',
+    blurb: 'A hundred people with a depression and eight treatments, from tablets and therapy to exercise and ECT. Each one gets into the loop at another place, with its own speed.',
+    lessons: ['9.5'],
+    chapter: 'depression',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'compare any treatment with no treatment at all, in the same hundred people.',
+      'see where each treatment gets into the loop of one person.',
+      'stop too early, and see who falls ill again.',
+    ],
+  },
+  {
+    slug: 'what-the-tablet-did',
+    title: 'What did the tablet do?',
+    blurb: 'People take a tablet for eight weeks and get better. Compare them with nobody, with a waiting list or with a dummy tablet, and find out how much of it was really the tablet.',
+    lessons: ['9.5'],
+    chapter: 'depression',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'run a trial with sugar that looks like a great success.',
+      'see the four reasons why people in a study get better.',
+      'find out if a secret tablet works, with as few people as possible.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

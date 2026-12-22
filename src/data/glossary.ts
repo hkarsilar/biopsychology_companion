@@ -289,6 +289,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['8.2'],
   },
   {
+    id: 'behavioural-activation',
+    term: 'Behavioural activation',
+    definition: 'A psychological treatment of depression. One plans small, clear activities and carries them out although the mood is low. The mood follows the activity, and not the other way round.',
+    lessons: ['9.5'],
+  },
+  {
     id: 'bipolar-cell',
     term: 'Bipolar cell',
     definition: 'A cell in the middle of the retina that passes the signal from the receptors to the ganglion cells.',
@@ -299,7 +305,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Bipolar disorder',
     definition: 'A mood disorder with highs as well. Bipolar I has at least one mania, bipolar II has depressions and milder highs, called hypomania.',
     roots: 'bi: two; polus: end of an axis.',
-    lessons: ['9.1'],
+    lessons: ['9.1', '9.5'],
   },
   {
     id: 'bipolar-neuron',
@@ -319,6 +325,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Blind spot',
     definition: 'The place in the retina where the axons and blood vessels leave the eye. There are no receptors, so you see nothing there.',
     lessons: ['6.2'],
+  },
+  {
+    id: 'blinding',
+    term: 'Blinding',
+    definition: 'In a trial, the people do not know who gets the real treatment and who gets the dummy. If those who measure the result do not know it either, the trial is double-blind.',
+    lessons: ['9.5'],
   },
   {
     id: 'blindsight',
@@ -452,6 +464,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A ring of arteries under the brain that connects the four arteries from the neck, so that one can stand in for another.',
     roots: 'After the physician Thomas Willis (1621–1675)',
     lessons: ['4.4'],
+  },
+  {
+    id: 'cognitive-therapy',
+    term: 'Cognitive therapy',
+    definition: 'A psychological treatment, first developed by Aaron Beck. One learns to notice quick, automatic thoughts, to test them against the facts, and to change them where they are wrong. Together with changes in behaviour, it is called cognitive behavioural therapy (CBT).',
+    lessons: ['9.5'],
   },
   {
     id: 'colliculi',
@@ -808,6 +826,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.2', '4.8'],
   },
   {
+    id: 'effect-size',
+    term: 'Effect size',
+    definition: 'The difference between two averages, divided by the standard deviation. It tells how large a difference is compared with the usual differences between people.',
+    lessons: ['9.5'],
+  },
+  {
     id: 'effector',
     term: 'Effector',
     definition: 'A part of the body that can do something when a nerve tells it to: a muscle or a gland.',
@@ -819,6 +843,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'Going away from the brain or the spinal cord. Efferent nerve fibres carry commands to muscles and glands.',
     roots: 'ex: out; ferre: to carry. Efferent exits.',
     lessons: ['4.3', '4.8'],
+  },
+  {
+    id: 'ect',
+    term: 'Electroconvulsive therapy (ECT)',
+    definition: 'A treatment for very severe depression. Under a short anaesthesia, an electric current starts a seizure in the brain. It is the most effective treatment that is known, but it can leave gaps in the memory, and its effect must be kept up by another treatment.',
+    lessons: ['9.5'],
   },
   {
     id: 'electrostatic-pressure',
@@ -1223,6 +1253,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['8.2'],
   },
   {
+    id: 'ketamine',
+    term: 'Ketamine',
+    definition: 'An anaesthetic that blocks a receptor for glutamate. In a small dose, it can lift a depression within hours, but the effect of one dose lasts only for days.',
+    lessons: ['9.3', '9.5'],
+  },
+  {
     id: 'lateral',
     term: 'Lateral',
     definition: 'Away from the middle, towards the side. The opposite of medial.',
@@ -1316,6 +1352,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.2', '3.3', '3.4'],
   },
   {
+    id: 'lithium',
+    term: 'Lithium',
+    definition: 'A simple ion that makes both the manic and the depressive episodes of bipolar disorder rarer. The dose must be controlled in the blood, because a little too much is poisonous.',
+    roots: 'Greek lithos, stone',
+    lessons: ['9.5'],
+  },
+  {
     id: 'localisation-of-function',
     term: 'Localisation of function',
     definition: 'The idea that different parts of the brain do different jobs.',
@@ -1363,7 +1406,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'mania',
     term: 'Mania',
     definition: 'A week or more of unusually high or irritable mood, with a lot of energy, hardly any need for sleep, and actions that end badly.',
-    lessons: ['9.1'],
+    lessons: ['9.1', '9.5'],
   },
   {
     id: 'mechanically-gated',
@@ -1845,7 +1888,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Placebo effect',
     definition: 'A real change, for example less pain, that comes from the expectation of a treatment and not from the substance in it. The opposite, a harm by expectation, is called nocebo.',
     roots: 'Latin placebo, I will please',
-    lessons: ['7.7'],
+    lessons: ['7.7', '9.5'],
   },
   {
     id: 'pons',
@@ -2015,7 +2058,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'rtms',
     term: 'Repetitive TMS (rTMS)',
     definition: 'Many magnetic pulses in a row. They can change how easily an area is excited for a while afterwards, and they are used as a treatment for depression.',
-    lessons: ['5.5'],
+    lessons: ['5.5', '9.5'],
   },
   {
     id: 'replication',
@@ -2258,7 +2301,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'ssri',
     term: 'SSRI',
     definition: 'Selective serotonin reuptake inhibitor: a medicine that blocks the transporters for serotonin, so that it stays in the synapse for longer.',
-    lessons: ['2.7', '9.3'],
+    lessons: ['2.7', '9.3', '9.5'],
   },
   {
     id: 'stereopsis',

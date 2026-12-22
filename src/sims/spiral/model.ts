@@ -50,6 +50,9 @@ export interface Setting {
   /** How strongly the parts pull on each other */
   pull: number;
   cut: ReadonlySet<number>;
+  /** Strength of each arrow and relief for each part, for people and treatments that differ */
+  gain?: number[];
+  ease?: number[];
 }
 /** The slider goes from 0 to 10; one resting place at the left end, a deep second one at the right end */
 export const pull = (level: number): number => 0.86 + 0.0262 * level;
@@ -60,7 +63,8 @@ export function target(x: State, s: Setting, push: number): State {
   const sum = PARTS.map(() => -HALF);
   sum[0] += push;
   sum[MOOD] += 0.6 * push;
-  for (let k = 0; k < ARROWS.length; k++) if (!s.cut.has(k)) sum[TO[k]] += s.pull * ARROWS[k].w * x[FROM[k]];
+  for (let k = 0; k < ARROWS.length; k++) if (!s.cut.has(k)) sum[TO[k]] += s.pull * ARROWS[k].w * (s.gain?.[k] ?? 1) * x[FROM[k]];
+  if (s.ease) for (let i = 0; i < sum.length; i++) sum[i] -= s.ease[i];
   return sum.map(squash);
 }
 export function step(x: State, s: Setting, push: number, days: number): State {

@@ -175,3 +175,54 @@ test('the journal and the drawer: small studies, then a large one', async ({ pag
   await el.getByRole('button', { name: 'Another gene' }).click();
   await expect(el.locator('.say')).toContainText('One famous study');
 });
+
+test('the treatment bench: tablets need weeks, and an early stop costs', async ({ page }) => {
+  await page.goto('lab/treatment-bench/');
+  const el = page.locator('nc-treatment-bench');
+  const step = async (n: number) => {
+    for (let i = 0; i < n; i++) await el.locator('.step').click();
+  };
+  await expect(el.locator('.say')).toContainText('all of them ill');
+  await step(12);
+  await expect(el.locator('.say')).toContainText('Nobody gets a treatment');
+  await el.locator('.reset').click();
+  await el.getByRole('button', { name: 'SSRI tablets' }).click();
+  await expect(el.getByRole('button', { name: 'SSRI tablets' })).toHaveAttribute('aria-pressed', 'true');
+  await step(2);
+  await expect(el.locator('.say')).toContainText('change slowly');
+  await step(10);
+  await expect(el.locator('.say')).toContainText('Without a treatment, it would be');
+  await expect(el.locator('.say')).toContainText('What would you do now?');
+  await el.getByRole('button', { name: 'SSRI tablets' }).click();
+  await step(14);
+  await expect(el.locator('.say')).toContainText('are ill again');
+  // somebody else
+  const before = await el.locator('.who').first().textContent();
+  await el.locator('.c-town').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(el.locator('.who').first()).not.toHaveText(before!);
+  await expect(el.locator('.who').first()).toContainText('Person 46');
+});
+
+test('what did the tablet do: sugar looks good until the comparison is fair', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('lab/what-the-tablet-did/?preset=nobody');
+  const el = page.locator('nc-what-the-tablet-did');
+  await el.getByRole('button', { name: 'One trial' }).click();
+  await expect(el.locator('.say')).toContainText('the tablet takes away');
+  await expect(el.locator('.say')).toContainText('only sugar');
+  await expect(el.locator('.blind')).toBeDisabled();
+  await el.getByText('with a dummy tablet', { exact: true }).click();
+  await el.getByText('Nobody knows who gets what').click();
+  await el.getByRole('button', { name: 'Twenty trials' }).click();
+  await expect(el.locator('.c-all')).toHaveAttribute('aria-label', /21 trials so far/);
+  await el.locator('.seen').check();
+  await expect(el.locator('.c-dots')).toHaveAttribute('aria-label', /tablet 0\.0/);
+  await el.getByText('a secret', { exact: true }).click();
+  await expect(el.locator('.seen')).toBeDisabled();
+  await el.getByRole('button', { name: 'Twenty trials' }).click();
+  await el.getByRole('button', { name: 'No, it is sugar' }).click();
+  await expect(el.locator('.sc')).toContainText('of 1 right');
+  await el.getByRole('button', { name: 'Next secret tablet' }).click();
+  await expect(el.locator('.say')).toContainText('does not say what is in it');
+});
