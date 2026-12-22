@@ -180,10 +180,22 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7'],
   },
   {
+    id: 'bipolar-cell',
+    term: 'Bipolar cell',
+    definition: 'A cell in the middle of the retina that passes the signal from the receptors to the ganglion cells.',
+    lessons: ['6.2'],
+  },
+  {
     id: 'bipolar-neuron',
     term: 'Bipolar neuron',
     definition: 'A neuron with one dendrite and one axon on opposite sides of the cell body, such as the smell neurons in the nose.',
     lessons: ['2.1'],
+  },
+  {
+    id: 'blind-spot',
+    term: 'Blind spot',
+    definition: 'The place in the retina where the axons and blood vessels leave the eye. There are no receptors, so you see nothing there.',
+    lessons: ['6.2'],
   },
   {
     id: 'blood-brain-barrier',
@@ -322,6 +334,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.4'],
   },
   {
+    id: 'cone',
+    term: 'Cone',
+    definition: 'A receptor of the retina for bright light, colour and fine detail. There are three types.',
+    lessons: ['6.2'],
+  },
+  {
     id: 'connectionism',
     term: 'Connectionism',
     definition: 'The view that thinking is the work of many simple, connected units that act at the same time, and that knowledge lies in the strength of their connections.',
@@ -339,6 +357,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'On the opposite side of the body. The left motor cortex moves the right hand.',
     roots: 'contra: against; latus: side.',
     lessons: ['4.2', '4.9'],
+  },
+  {
+    id: 'convergence',
+    term: 'Convergence',
+    definition: 'Many cells send their signals to one cell. In the retina, sharing helps in the dark but costs detail.',
+    roots: 'Latin convergere, to lean together',
+    lessons: ['6.2'],
   },
   {
     id: 'cornea',
@@ -497,6 +522,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.1'],
   },
   {
+    id: 'duplexity-theory',
+    term: 'Duplexity theory',
+    definition: 'The idea that we have two visual systems in one eye: rods for dim light and cones for bright light, detail and colour.',
+    roots: 'Latin duplex, twofold',
+    lessons: ['6.2'],
+  },
+  {
     id: 'dura-mater',
     term: 'Dura mater',
     definition: 'The outermost of the meninges: thick, tough and grown together with the skull.',
@@ -586,10 +618,23 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.1', '3.5'],
   },
   {
+    id: 'filling-in',
+    term: 'Filling-in',
+    definition: 'The brain completes a gap in the picture with whatever lies around it, for example at the blind spot.',
+    lessons: ['6.2'],
+  },
+  {
     id: 'forebrain',
     term: 'Forebrain',
     definition: 'Telencephalon and diencephalon together. Also called prosencephalon.',
     lessons: ['4.5'],
+  },
+  {
+    id: 'fovea',
+    term: 'Fovea',
+    definition: 'The small pit in the middle of the retina where cones stand most densely. Only here do you see really sharply.',
+    roots: 'Latin fovea, small pit',
+    lessons: ['6.2'],
   },
   {
     id: 'functional-explanation',
@@ -1274,6 +1319,19 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'retina',
+    term: 'Retina',
+    definition: 'The thin sheet of neurons at the back of the eye. Its receptors turn light into signals, and its other cells begin to work on them.',
+    roots: 'Latin rete, net: from the net of blood vessels on it',
+    lessons: ['6.2'],
+  },
+  {
+    id: 'ganglion-cell',
+    term: 'Retinal ganglion cell',
+    definition: 'The last cell of the retina. The axons of all ganglion cells together form the optic nerve.',
+    lessons: ['6.2'],
+  },
+  {
     id: 'retrograde-amnesia',
     term: 'Retrograde amnesia',
     definition: 'Memories from before the damage are lost, usually the most recent ones first.',
@@ -1288,11 +1346,24 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5', '2.7'],
   },
   {
+    id: 'rod',
+    term: 'Rod',
+    definition: 'A receptor of the retina for dim light. It can answer to a single photon, but it cannot tell colours apart.',
+    lessons: ['6.2'],
+  },
+  {
     id: 'rostral',
     term: 'Rostral',
     definition: 'Towards the nose, along the neuraxis. The opposite of caudal.',
     roots: 'rostrum: beak.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'saccade',
+    term: 'Saccade',
+    definition: 'A fast jump of both eyes from one place to another. You make about three per second.',
+    roots: 'French saccade, a jerk of the reins',
+    lessons: ['6.2'],
   },
   {
     id: 'sagittal-section',
@@ -1339,6 +1410,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Simple cell',
     definition: 'A cell in the primary visual cortex that responds best to a bar or edge with a certain angle at one exact place.',
     lessons: ['3.1'],
+  },
+  {
+    id: 'smooth-pursuit',
+    term: 'Smooth pursuit',
+    definition: 'A slow, smooth eye movement that keeps something moving on the fovea.',
+    lessons: ['6.2'],
   },
   {
     id: 'sodium-potassium-pump',
@@ -1580,10 +1657,23 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4', '4.5'],
   },
   {
+    id: 'vergence',
+    term: 'Vergence',
+    definition: 'The two eyes turn towards each other for something near, and apart again for something far away.',
+    lessons: ['6.2'],
+  },
+  {
     id: 'virtual-lesion',
     term: 'Virtual lesion',
     definition: 'A short disturbance of a healthy area by TMS. If a task becomes worse, the area is needed for it. After a moment, everything is back to normal.',
     lessons: ['5.5'],
+  },
+  {
+    id: 'visual-acuity',
+    term: 'Visual acuity',
+    definition: 'How fine the smallest detail is that an eye can see.',
+    roots: 'Latin acutus, sharp',
+    lessons: ['6.2'],
   },
   {
     id: 'voltage-gated-channel',

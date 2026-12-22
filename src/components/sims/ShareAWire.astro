@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'share-a-wire-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-share-a-wire id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/share-a-wire/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-share-a-wire>
+
+<script>
+  import '../../sims/share-a-wire/element';
+</script>

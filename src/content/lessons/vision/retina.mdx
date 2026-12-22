@@ -1,0 +1,294 @@
+---
+title: The retina
+number: '6.2'
+chapter: vision
+slug: retina
+summary: Measure the hole in your own field of view, look for a strawberry with an eye that is sharp only in the middle, and find out why you need two kinds of receptors.
+objectives: [1, 4]
+minutes: 65
+sims: [retina-tour, blind-spot, fovea, share-a-wire]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on the eye and the retina, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import RetinaTour from '../../../components/sims/RetinaTour.astro';
+import BlindSpot from '../../../components/sims/BlindSpot.astro';
+import Fovea from '../../../components/sims/Fovea.astro';
+import ShareAWire from '../../../components/sims/ShareAWire.astro';
+
+<Hook title="A camera that nobody would buy">
+Imagine a camera. It takes a sharp picture only in the very middle, a spot as large as your thumbnail at arm’s length. All around it, everything is mush. A little to the side, there is a hole where it records nothing at all. The wires run across the front of the sensor, and the light has to find its way between them. You would send it back at once. You have two of them, and you have been happy with them for years. This lesson shows you the faults. It is harder to explain why you never noticed.
+</Hook>
+
+## A piece of brain at the back of the eye
+
+The <Term id="retina">**retina**</Term> is as thin as a wet paper tissue. It grows out of the same tube as the brain (lesson 4.4), so it *is* a piece of brain, and the only one that a doctor can look at without opening you up. It does not only record light. It already works on the picture.
+
+There are five kinds of neurons in it, and they stand in the wrong order.
+
+<Predict
+  question="The light comes in through the lens. Which cells of the retina does it meet first?"
+  options={['The rods and cones, because they need the light', 'The ganglion cells, which send the finished signal to the brain', 'The pigment epithelium']}
+  answer={1}
+  explain="The receptors stand at the very back. The light must pass all the other cells first, and then the signal has to come back."
+  sim="tour-sim"
+/>
+
+<RetinaTour id="tour-sim" preset="start" />
+
+<TryIt sim="tour-sim" preset="edge" title="1. Down with the light, up with the message">
+Follow one photon. Name every cell that the message passes on its way back. Then compare: how many receptors belong to one ganglion cell on the left, and how many in the middle?
+</TryIt>
+
+<TryIt sim="tour-sim" preset="fovea" title="2. The best place">
+What is different here? Look at the cells above the cones.
+</TryIt>
+
+<TryIt sim="tour-sim" preset="blind" title="3. The way out">
+Wait for a photon that falls into the middle.
+</TryIt>
+
+<TryIt sim="tour-sim" preset="octopus" title="4. Somebody has done it better">
+An octopus has built an eye like ours, independently of us, and the other way round. Which problem does it not have?
+</TryIt>
+
+<Notice>
+
+1. **Three cells in a row:** receptor, <Term id="bipolar-cell">**bipolar cell**</Term>, <Term id="ganglion-cell">**ganglion cell**</Term>. Two more kinds run sideways: horizontal and amacrine cells. They are the reason why the retina can compare neighbours (lesson 6.4).
+2. **More than a hundred million receptors, but only one million axons** leave the eye. So the retina has to throw most of the picture away, and the art is to throw away the right things.
+3. **Only the ganglion cells fire action potentials.** The distances before them are so short that graded potentials are enough.
+
+</Notice>
+
+## The hole
+
+All the axons of the ganglion cells meet in one place and leave the eye there as the optic nerve. Blood vessels come and go through the same hole. So there are no receptors in this place, and what falls there is not seen. This is the <Term id="blind-spot">**blind spot**</Term>. It lies about 15 degrees from the middle, on the side of your ear.
+
+The French priest Edme Mariotte found it in 1660. King Charles II of England is said to have enjoyed it very much: he closed one eye, looked a little to the side, and took the heads off his courtiers without an axe.
+
+<BlindSpot id="spot-sim" preset="start" />
+
+<TryIt sim="spot-sim" preset="start" title="1. Map it">
+It takes about a minute. The most difficult part is not to look at the dot.
+</TryIt>
+
+<TryIt sim="spot-sim" preset="head" title="2. Off with the head">
+Be king. What do you see where the head was?
+</TryIt>
+
+<TryIt sim="spot-sim" preset="line" title="3. Mend a line">
+There is a gap in the red line. Look at the cross. Is it still there?
+</TryIt>
+
+<TryIt sim="spot-sim" preset="dots" title="4. Mend a pattern">
+And now a hole in a pattern of dots.
+</TryIt>
+
+<Notice>
+
+1. **You did not see black.** Black is something that you see. Here there was nothing to see, not even black. It is like asking what you see behind your head.
+2. **The gap was filled** with a line or with dots, whatever was around it. We call this <Term id="filling-in">**filling-in**</Term>. Your brain does not wait for missing information. It uses the best guess.
+3. **You never notice it with both eyes open**, because the hole of one eye is not where the hole of the other one is. And your eyes never stand still.
+
+</Notice>
+
+## The sharp window
+
+In the middle of the retina, there is a small pit, the <Term id="fovea">**fovea**</Term>. The other cells are pushed aside, and cones stand there as closely as they can, about 180,000 on one square millimetre. A little farther out, there are far fewer.
+
+So you see sharply only in the direction in which you look, in a window of about 2 degrees. (Hold out your arm: that is your thumbnail.) Everything else is there, but it is coarse.
+
+<Predict
+  question="Keep your eyes on this word: HERE. Without moving them, how many words to the right can you read?"
+  options={['One to three', 'About ten', 'The whole line']}
+  answer={0}
+  explain="And while you were testing it, your eyes wanted to jump all the time. They usually do, and that is why it feels as if everything were sharp."
+  sim="fovea-sim"
+/>
+
+<Fovea id="fovea-sim" preset="start" />
+
+<TryIt sim="fovea-sim" preset="start" title="1. Find the strawberry">
+One of fifty bathing capybaras has a strawberry on its head. You decide where the eye looks. How many looks do you need?
+</TryIt>
+
+<TryIt sim="fovea-sim" preset="memory" title="2. The illusion of a sharp world">
+Press Play and let the eye search. Every look adds a sharp spot to the picture. At which moment would you say “I see everything”?
+</TryIt>
+
+<TryIt sim="fovea-sim" preset="letters" title="3. Your own window">
+Look at the cross. The letters become larger towards the outside, just fast enough to stay readable. That is how much worse your eyes get, degree by degree.
+</TryIt>
+
+<TryIt sim="fovea-sim" preset="same" title="4. And now without help">
+All letters have the same size. How far out can you go?
+</TryIt>
+
+<Notice>
+
+1. **The edge of your eye has a different job.** It does not tell you what something is. It tells you *where* something is, and that something is moving. Then the fovea goes there to look.
+2. **The two receptors live in different places.** Move the slider under the curves: in the very middle, there are no rods at all, and at 18 degrees there are most of them.
+3. **Seeing is something that you do.** You do not get one large picture. You ask a question, three times a second, and each time you get a small and sharp answer.
+
+</Notice>
+
+## How the eyes move
+
+Six muscles pull at each eyeball, two for left and right and four for up, down and rolling. Three cranial nerves tell them what to do (lesson 4.3). With them, you make four kinds of movement.
+
+| Movement | What it does | Speed |
+| --- | --- | --- |
+| <Term id="saccade">**Saccade**</Term> | jumps to a new place | up to 700° per second, the fastest movement of your body |
+| <Term id="smooth-pursuit">**Smooth pursuit**</Term> | follows something that moves | up to about 30° per second, and only if there is something to follow |
+| <Term id="vergence">**Vergence**</Term> | turns both eyes inwards for near things, outwards for far ones | slow |
+| **Reflex of the balance organ** | keeps the eyes on the target while your head moves | within a hundredth of a second |
+
+You are nearly blind *during* a saccade. The picture smears across the retina, and your brain turns the volume down for that moment. All in all, you spend more than an hour of every day like this.
+
+<Yourself title="The movement that you can never see">
+Go to a mirror and look at your left eye, then at your right eye, and back again. You will not see your eyes move, not once. Now let a friend do the same while you watch *their* eyes. Then try one more thing: let your eyes glide slowly along the edge of the ceiling. Your friend will tell you that they jump. Now follow your friend’s finger instead, and they glide.
+</Yourself>
+
+## Two kinds of receptors
+
+Now the big question. Cones make sharp pictures in colour. Why then do you have twenty times as many <Term id="rod">**rods**</Term> as <Term id="cone">**cones**</Term>?
+
+| | Rods | Cones |
+| --- | --- | --- |
+| How many in one eye? | about 100 million | about 5 million |
+| Where? | everywhere except in the fovea | above all in the fovea |
+| Which light? | very little. A single photon is enough for an answer | daylight and lamps |
+| Colour? | no, there is only one type | yes, there are three types |
+| Wiring | many share one ganglion cell | in the fovea, each has its own |
+| Good for | seeing *that* something is there | seeing *what* it is |
+
+This is the <Term id="duplexity-theory">**duplexity theory**</Term>: two eyes in one, one for the night and one for the day. The rods are more sensitive than the cones, but the wiring is just as important. Try it.
+
+<Predict
+  question="It is night, and photons are rare. What helps a retina more?"
+  options={['Each receptor gets a line of its own to the brain', 'Many receptors share one line', 'It makes no difference, the number of photons is the same']}
+  answer={1}
+  explain="One photon could be chance, and a cell must not shout because of it. If sixteen receptors report together, three photons at the same time mean something."
+  sim="share-sim"
+/>
+
+<ShareAWire id="share-sim" preset="start" />
+
+<TryIt sim="share-sim" preset="start" title="1. One line each, by moonlight">
+Look at the left picture and at the middle one. The photons are there. Why does the brain hear nothing of them? Join more receptors until you know who it is.
+</TryIt>
+
+<TryIt sim="share-sim" preset="star" title="2. Starlight">
+How much sharing do you need now? And what is left of the picture?
+</TryIt>
+
+<TryIt sim="share-sim" preset="day" title="3. By day">
+Join more and more receptors in broad daylight. What do you gain, and what do you lose?
+</TryIt>
+
+<TryIt sim="share-sim" preset="moon" title="4. Night watch">
+Press “Another night” and guess. Can you get five in a row? By starlight as well?
+</TryIt>
+
+<Notice>
+
+1. **You cannot have both.** Sharing (<Term id="convergence">**convergence**</Term>) makes an eye sensitive, and a line of your own makes it sharp (<Term id="visual-acuity">**visual acuity**</Term>). No eye can be built that is best at both in the same place.
+2. **So you have both, in different places.** The fovea is wired for detail, the rest for sensitivity.
+3. **The best amount of sharing depends on the light.** Your retina knows this trick too: when it gets dark, it joins more receptors together.
+
+</Notice>
+
+<Yourself title="Look past a star">
+On a clear night, find a star that you can only just see. Look straight at it, and it is gone. Look a little to the side of it, and it comes back. There are no rods in your fovea, so at night you have a second blind spot, right in the middle.
+</Yourself>
+
+<UnderTheHood title="Why chance is a problem for a cell">
+
+Photons do not arrive like soldiers. They arrive like raindrops on a tile. If a receptor catches *m* photons on average, the real number jumps around *m* with a typical error of
+
+<Math tex="\sqrt{m}" />
+
+With 100 photons, the error is 10, or 10 per cent. With 1 photon, it is 1, or 100 per cent: you know nothing. If *n* cells put their photons together, they catch *n·m*, and the error is only
+
+<Math tex="\frac{\sqrt{n\,m}}{n\,m} = \frac{1}{\sqrt{n\,m}}" />
+
+So sixteen cells together are four times as certain as one. But they can only say *one* thing for all sixteen places.
+
+In 1942, Selig Hecht, Simon Shlaer and Maurice Pirenne tested how little light a person can see. They let people sit in the dark for forty minutes and showed flashes 20 degrees from the centre. (Why there?) About **90 photons at the cornea** were enough. Most were lost on the way. Only 5 to 14 were caught by the retina, and these were spread over 500 rods. So one rod must be able to answer to a single photon. In 1979, Denis Baylor and his colleagues put single rods of a toad into a glass tube and saw exactly that.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+The slice in the first lab has a few dozen cells. A real one is packed. And there are more than a hundred types of cells in the retina: at least a dozen bipolar, about twenty kinds of ganglion and even more amacrine cells. A few ganglion cells even react to light themselves. They have nothing to do with pictures. They set your inner clock to day and night.
+
+Older books say 120 million rods and 6 million cones. Careful counts gave about 90 and 4.5 million, with large differences between people.
+
+In the blind spot lab, we do not know how far away you sit. We use the fact that the spot lies about 15.5 degrees from the centre in nearly everybody. If yours lies somewhere else, all numbers are a bit off.
+
+In “Who is out there?”, the numbers of photons are made up so that you can see what happens in one look. Real rods and cones are not the same cells with different wiring, and joining happens in several steps.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'In which order does the signal travel through the retina?',
+      options: ['Ganglion cell, bipolar cell, receptor', 'Receptor, bipolar cell, ganglion cell', 'Receptor, horizontal cell, amacrine cell'],
+      answer: 1,
+      explain: 'The light goes one way, and the signal goes the other way. Horizontal and amacrine cells run sideways.',
+      objective: 1,
+    },
+    {
+      q: 'Why does everybody have a blind spot?',
+      options: ['Because the receptors there die with age', 'Because the axons of the ganglion cells leave the eye there, and there is no room for receptors', 'Because there are only rods there'],
+      answer: 1,
+      explain: 'The axons run on the inside of the retina, so they need a hole to get out.',
+      objective: 1,
+    },
+    {
+      q: 'You look straight at a faint star, and it disappears. Why?',
+      options: ['It falls into the blind spot', 'There are no rods in the fovea, and cones need more light', 'Your pupil closes'],
+      answer: 1,
+      explain: 'Look about 15 degrees to the side, and it falls on the place with the most rods.',
+      objective: 4,
+    },
+    {
+      q: 'What is the price of high convergence?',
+      options: ['Less detail', 'Less sensitivity to light', 'More action potentials'],
+      answer: 0,
+      explain: 'The ganglion cell knows that light has fallen on one of its receptors, but not on which one.',
+      objective: 4,
+    },
+    {
+      q: 'You read this sentence. What do your eyes do?',
+      options: ['They glide smoothly along the line', 'They jump about eight letters at a time and stand still in between', 'They stand still, and the attention moves'],
+      answer: 1,
+      explain: 'Saccades. Without something that moves, your eyes cannot glide.',
+      objective: 4,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="If the retina is the wrong way round, does it not blur the picture?">
+Less than you would think. The cells in front are nearly clear, and in the fovea they are pushed aside. Long, thin glial cells also guide light through the layers like glass fibres. The way it is built may also have an advantage: the receptors touch the pigment epithelium, and that is where they get their food and their fresh pigment. They need a lot of both.
+</Faq>
+
+<Faq q="Can I train the edge of my vision?">
+A little. You can learn to pay attention to what is there, as drivers and football players do. You cannot grow more ganglion cells. And speed reading does not work by “seeing whole pages”: people who read faster than about 400 words a minute understand less.
+</Faq>
+
+<Faq q="Why do letters get mixed up when I look next to them?">
+That is <em>crowding</em>. A single letter at the edge can be read, but with neighbours it turns into a tangle, even if it is large enough. This does not happen in the retina. It happens in the cortex, where the features of neighbours are mixed together.
+</Faq>
+
+<Faq q="What do eye trackers measure?">
+Where the fovea points. A camera watches your pupil and the reflection of a small lamp on your cornea. Psychologists use it to find out what you look at first, what you never look at, and when you go back. It does not show what you are thinking.
+</Faq>

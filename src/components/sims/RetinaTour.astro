@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'retina-tour-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-retina-tour id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/retina-tour/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-retina-tour>
+
+<script>
+  import '../../sims/retina-tour/element';
+</script>

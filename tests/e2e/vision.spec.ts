@@ -37,3 +37,66 @@ test('eyes on a head: a rabbit is safe, a cat lands', async ({ page }) => {
   expect(Number((await el.locator('.n-see').textContent())!.split(' ')[0])).toBeLessThan(17);
   expect(Number((await el.locator('.n-hit').textContent())!.split(' ')[0])).toBeGreaterThan(13);
 });
+
+test('a piece of retina: nothing is caught where the nerve leaves', async ({ page }) => {
+  await page.goto('lab/retina-tour/');
+  const el = page.locator('nc-retina-tour');
+  await el.getByRole('button', { name: 'One photon' }).click();
+  await expect(el.locator('.cap')).toHaveText('1 photon, 1 caught by a receptor.');
+  await el.getByText('Where the nerve leaves').click();
+  for (let i = 0; i < 12; i++) await el.getByRole('button', { name: 'One photon' }).click();
+  const [, n, got] = (await el.locator('.cap').textContent())!.match(/(\d+) photons, (\d+)/)!;
+  expect(Number(n)).toBe(12);
+  expect(Number(got)).toBeLessThan(12);
+  await el.getByRole('button', { name: 'Ganglion cells' }).click();
+  await expect(el.locator('.say')).toContainText('only cells that leave the eye');
+});
+
+test('blind spot: the presses of a slow finger still give the right size', async ({ page }) => {
+  await page.goto('lab/blind-spot/');
+  const el = page.locator('nc-blind-spot');
+  await el.getByRole('button', { name: 'Start', exact: true }).click();
+  // A perfect observer with a real spot 0.55 ± 0.1 picture widths away, who is 0.02 late on every press
+  await el.evaluate((node) => {
+    const e = node as unknown as { at: number; shadowRoot: ShadowRoot; pause(): void };
+    const go = e.shadowRoot.querySelector<HTMLButtonElement>('.go')!;
+    for (const x of [0.47, 0.67, 0.63, 0.43]) {
+      e.at = x;
+      go.click();
+    }
+    for (let i = 0; i < 8; i++) {
+      e.at = 0.11;
+      go.click();
+    }
+  });
+  const say = el.locator('.say');
+  await expect(say).toContainText('Your blind spot is');
+  const width = Number((await say.textContent())!.match(/is ([\d.]+)° wide/)![1]);
+  expect(width).toBeGreaterThan(5);
+  expect(width).toBeLessThan(6.2);
+  await el.getByText('The head of a friend').click();
+  await expect(say).toContainText('Your friend has no head.');
+});
+
+test('the sharp window: an eye finds the strawberry by jumping', async ({ page }) => {
+  await page.goto('lab/fovea/');
+  const el = page.locator('nc-fovea');
+  const look = el.getByRole('button', { name: 'One look' });
+  for (let i = 0; i < 52 && !(await el.locator('.say').textContent())!.includes('There it is'); i++) await look.click();
+  await expect(el.locator('.say')).toContainText('There it is');
+  await el.getByText('Letters for your own eyes').click();
+  await expect(el.locator('.say')).toContainText('Look only at the cross');
+});
+
+test('who is out there: sharing helps by moonlight and hurts by day', async ({ page }) => {
+  await page.goto('lab/share-a-wire/?preset=moon&share=1');
+  const el = page.locator('nc-share-a-wire');
+  await expect(el.locator('.say')).toContainText('Nothing');
+  await el.getByText('16', { exact: true }).click();
+  await expect(el.locator('.say')).not.toContainText('Nothing');
+  await el.getByRole('button', { name: 'A rabbit' }).click();
+  await expect(el.locator('.say')).toContainText('Right!');
+  await el.getByRole('button', { name: 'Another night' }).click();
+  await el.getByText('Daylight').click();
+  await expect(el.locator('.say')).toContainText('Coarse');
+});
