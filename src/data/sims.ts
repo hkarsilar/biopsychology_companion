@@ -1601,6 +1601,48 @@ export const sims: SimInfo[] = [
       'Test yourself: does your judgement change slowly or in a step?',
     ],
   },
+  {
+    slug: 'two-alarms',
+    title: 'Two alarms, one clock',
+    blurb: 'A dog barks right behind you. Guess when the heart, the adrenaline and the cortisol are at their peak, then watch the body on a clock that runs from one second to a day.',
+    lessons: ['8.3'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Place five events on a time line before you see the answer.',
+      'Watch nerves and hormones travel through a see-through body.',
+      'Cut the nerves, silence the pituitary gland, or block adrenaline at the heart.',
+    ],
+  },
+  {
+    slug: 'loop-with-a-brake',
+    title: 'A loop with a brake',
+    blurb: 'CRH, ACTH and cortisol run in a loop, and the last one stops the first two. Push the loop with stress, make the brain hard of hearing, or fool it with a tablet.',
+    lessons: ['8.3', '9.2'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Watch the cortisol peak long after the stress is over.',
+      'Weaken the brake and compare with a healthy twin.',
+      'Follow two days and nights, with and without a tablet that looks like cortisol.',
+    ],
+  },
+  {
+    slug: 'broken-loop',
+    title: 'Where is the loop broken?',
+    blurb: 'Six people with too much or too little cortisol. Order blood tests, read them together, and find the place at which the stress loop is broken.',
+    lessons: ['8.3'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Order up to four blood tests for each person.',
+      'Work out from ACTH and cortisol who has stopped listening to whom.',
+      'See why a normal morning value does not prove a healthy loop.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

@@ -1,0 +1,273 @@
+---
+title: The body's stress response
+number: '8.3'
+chapter: emotion
+slug: stress-response
+summary: A dog barks, and the body sounds two alarms. One takes seconds, the other one half an hour. The second one switches itself off, and a lot depends on that.
+objectives: [2, 6]
+minutes: 55
+sims: [two-alarms, loop-with-a-brake, broken-loop]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on stress and the HPA axis, in the part “Behavior”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Affective disorders”, for the link with depression'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+import TwoAlarms from '../../../components/sims/TwoAlarms.astro';
+import LoopWithABrake from '../../../components/sims/LoopWithABrake.astro';
+import BrokenLoop from '../../../components/sims/BrokenLoop.astro';
+
+<Hook title="A bad day for a zebra">
+A zebra sees a lion. For three minutes, its body does everything that a body can do. Then it is all over, one way or the other, and the zebra eats grass. Now think of yourself: an unpaid bill, a difficult message, an exam in two weeks. There is no lion, and nothing to run away from. But your body switches on the same machine, and it can leave it on for months.
+</Hook>
+
+In lesson 8.2, we said that an emotion has a body. Here is the engine room. And one word needs to be cleaned up before we start. In daily life, "stress" is the exam *and* the feeling *and* the stomach ache. In this course, the thing outside is the <Term id="stressor">**stressor**</Term>, and stress is what the body does with it.
+
+## Two alarms
+
+The body wants to stay the same inside: 37 degrees, a certain amount of sugar, salt and water. This is called <Term id="homeostasis">**homeostasis**</Term>. A stressor is anything that threatens this balance, or that *you expect* to threaten it. And for the answer, there are two systems.
+
+**The fast one uses nerves.** You know it from lesson 4.3: the <Term id="sympathetic">sympathetic</Term> nervous system. It reaches the heart directly. It also reaches the inside of the <Term id="adrenal-glands">**adrenal glands**</Term>, two small caps on top of the kidneys, and these pour <Term id="adrenaline">**adrenaline**</Term> into the blood.
+
+**The slow one uses only hormones.** It has three stations, and its name is made of their first letters, the <Term id="hpa-axis">**HPA axis**</Term>:
+
+1. The <Term id="hypothalamus">**h**ypothalamus</Term> releases <Term id="crh">**CRH**</Term>. This hormone has only one centimetre to go.
+2. The <Term id="pituitary-gland">**p**ituitary gland</Term> hears it and sends <Term id="acth">**ACTH**</Term> into the blood.
+3. The outside of the **a**drenal glands hears the ACTH and makes <Term id="cortisol">**cortisol**</Term>.
+
+So both alarms end in the same small gland, but in different layers of it. The inside listens to a nerve. The outside listens to the blood.
+
+A dog barks right behind you. When is each part at its strongest? Do not think about it for too long, just pull the dots.
+
+<TwoAlarms id="alarm-sim" preset="start" />
+
+<TryIt sim="alarm-sim" preset="start" title="1. Guess first">
+Pull all five dots, then show the answer. Which one surprised you most?
+</TryIt>
+
+<TryIt sim="alarm-sim" preset="watch" title="2. Follow the dots">
+Watch the body on the left. At which moment do you see dots of three colours at the same time?
+</TryIt>
+
+<TryIt sim="alarm-sim" preset="nerve" title="3. Cut the nerves">
+What is missing now, and what is not?
+</TryIt>
+
+<TryIt sim="alarm-sim" preset="pituitary" title="4. A silent pituitary gland">
+The same question. Compare with number 3.
+</TryIt>
+
+<TryIt sim="alarm-sim" preset="blocker" title="5. The tablet of the violinist">
+The adrenaline is there. Why is the heart so calm?
+</TryIt>
+
+<Notice>
+
+- **The times lie far apart.** From seconds to hours, each part of the answer is roughly ten times slower than the one before.
+- **Cortisol comes too late for the dog.** So its job must be another one: to fill up the stores, and to prepare for the next time.
+- **One gland, two alarms.** Each of them can fail while the other one works.
+
+</Notice>
+
+<Sorter
+  id="alarm-sorter"
+  mode="categories"
+  title="Which alarm?"
+  prompt="Sort the cards: the fast alarm, or the slow one?"
+  bins={[{ id: 'fast', label: 'Fast: nerves and adrenaline' }, { id: 'slow', label: 'Slow: the HPA axis' }]}
+  items={[
+    { text: 'The inside of the adrenal glands', bin: 'fast', explain: 'The medulla. Nerves end there.' },
+    { text: 'The outside of the adrenal glands', bin: 'slow', explain: 'The cortex. It waits for ACTH.' },
+    { text: 'Needs the pituitary gland', bin: 'slow', explain: 'It is the P in HPA.' },
+    { text: 'Your heart jumps within two beats', bin: 'fast', explain: 'Only a nerve is that quick.' },
+    { text: 'Its hormone goes into the cells and changes which genes are read', bin: 'slow', explain: 'Cortisol passes through the membrane of the cell. Adrenaline has to stay outside.' },
+    { text: 'A blood test 30 minutes after the exam shows it best', bin: 'slow', explain: 'By then, the adrenaline is long gone.' },
+  ]}
+/>
+
+## The loop that stops itself
+
+What does cortisol do? It brings sugar into the blood, and it takes this sugar from somewhere: from muscles, from stores. It turns down whatever can wait: the immune system, digestion, growth, sex. During a dangerous hour, this is a clever plan. During a whole year, it is a list of diseases.
+
+So somebody has to end it. And this is the most elegant part of the system: **cortisol ends it itself**. The brain has receptors for cortisol, in the hypothalamus, in the <Term id="hippocampus">hippocampus</Term>, and in the pituitary gland below. When they notice a lot of it, they stop sending CRH and ACTH. The end of the chain holds back its beginning. This is <Term id="negative-feedback">**negative feedback**</Term>, and the heating in your room works in the same way.
+
+<Predict
+  question="Somebody has 15 minutes of stress. Then it is over, from one moment to the next. What does the cortisol in the blood do?"
+  options={['It falls at once', 'It goes on rising for a while, then it falls', 'It stays high until the evening']}
+  answer={1}
+  explain="There is still ACTH in the blood, and the adrenal glands need time. Look at the order in which the three curves come down."
+  sim="loop-sim"
+/>
+
+<LoopWithABrake id="loop-sim" preset="start" />
+
+<TryIt sim="loop-sim" preset="start" title="1. Fifteen minutes of stress">
+Press the button and wait. Which of the three hormones is the first to fall?
+</TryIt>
+
+<TryIt sim="loop-sim" preset="deaf" title="2. A brain that is hard of hearing">
+The brain hears only a quarter of the cortisol. Look at the level *before* any stress, and then add some.
+</TryIt>
+
+<TryIt sim="loop-sim" preset="again" title="3. No time to come down">
+The brake is healthy, but there is a new stressor every 50 minutes. Where does the curve settle?
+</TryIt>
+
+<TryIt sim="loop-sim" preset="days" title="4. Two quiet days">
+Nobody has any stress here. When is the highest point, and when is the lowest?
+</TryIt>
+
+<TryIt sim="loop-sim" preset="tablet" title="5. Fool the brake">
+At 11 in the evening, this person takes a tablet that looks like cortisol to the brain. What happens to the next morning?
+</TryIt>
+
+<Notice>
+
+- **The brake is pulled by the thing it has to stop.** Nobody has to decide that the danger is over.
+- **A weak brake shows even without stress.** The level at rest is too high, and the same stressor has a much larger effect.
+- **Cortisol is not a "stress hormone" and nothing else.** Every morning, you have more of it than after many stressors. It wakes you up.
+
+</Notice>
+
+## When the loop is broken
+
+Doctors can read this loop. They measure two or three points, and ask at which place it no longer makes sense. You can do the same now. One rule is enough: **if cortisol goes up, ACTH should go down, and the other way round.** Whoever does not follow the rule is your suspect.
+
+<BrokenLoop id="broken-sim" preset="start" />
+
+<TryIt sim="broken-sim" preset="start" title="1. The first patient">
+Start with the cortisol in the morning. Then ask the pituitary gland.
+</TryIt>
+
+<TryIt sim="broken-sim" preset="third" title="2. The student">
+Which test shows best that this loop is healthy?
+</TryIt>
+
+<TryIt sim="broken-sim" preset="fourth" title="3. Too much and too little">
+He looks like a person with too much cortisol. What does his blood say?
+</TryIt>
+
+## What makes a stressor?
+
+Cold, blood loss and hunger are stressors for every body. But most of ours come from the head, and the same thing is a nightmare for one person and fun for another. Four properties make the slow alarm more likely:
+
+- it is **new**,
+- you **cannot predict** it,
+- you feel that you have **no control**,
+- and it threatens **how others see you**.
+
+In 2004, two researchers put together more than 200 experiments in which people had done something unpleasant in a laboratory. Hard sums alone, or noise alone, did very little to cortisol. The strongest answer by far came when two things met: *others were judging*, and *nothing the person did could help*. Giving a talk in front of a jury with stone faces is the standard method today.
+
+So the HPA axis asks a question that needs a cortex: *what does this mean for me?* This is the appraisal of lesson 8.2.
+
+## The price
+
+In 1936, the young Hans Selye injected rats with all kinds of things, and saw the same three changes each time: large adrenal glands, a shrunken thymus (a part of the immune system), and ulcers in the stomach. It did not matter what he had injected. He had found stress. His three stages are still taught: *alarm*, *resistance* and *exhaustion*.
+
+Today, we know that the third stage is mostly not that the hormones run out. The damage comes because they *stay*. Bruce McEwen called this the <Term id="allostatic-load">**allostatic load**</Term>: the wear and tear of a system that adapts again and again. The same cortisol that saves you today
+
+| within an hour | after months |
+| --- | --- |
+| brings sugar into the blood | raises the risk of diabetes, and builds fat at the belly |
+| supports a high blood pressure | damages the vessels |
+| keeps the immune system from overreacting | makes infections more likely |
+| helps you to remember the danger | harms the hippocampus, which you need for remembering |
+
+The third line has been tested. In a study from 1991, almost 400 healthy volunteers got drops with a cold virus into the nose, and were then watched in quarantine. Among those with little stress in their lives, about one in four got a cold. Among those with the most, it was nearly one in two.
+
+And the last line closes a circle. The hippocampus is a part of the *brake*. If long stress harms the hippocampus, the brake becomes weaker, and then there is more cortisol. This is where depression comes in, and lesson 9.2 starts exactly there.
+
+<UnderTheHood title="Why the loop forgives so much">
+
+Our model has three equations of the same kind. Each hormone moves towards the level that the one before it demands:
+
+<Math display label="Cortisol follows ACTH" tex="\frac{dF}{dt} = \frac{g \cdot A - F}{\tau}" />
+
+Here, *F* is cortisol, *A* is ACTH, *g* is the strength of the adrenal glands, and *τ* is about an hour. The brake is a factor in front of CRH and ACTH:
+
+<Math display label="The brake" tex="h(F) = \frac{2}{1 + F^2}" />
+
+At a normal level (*F* = 1), the factor is 1. Without any cortisol it is 2, and with a lot of it, it goes towards 0. At rest, everything has to fit together: <Math tex="F = g \cdot h(F)^2" />.
+
+Now take away half of the adrenal tissue, so *g* = 0.5. Without a brake, half of the cortisol would be gone. With the brake, *F* falls only to 0.78. There is less cortisol, so the brake is looser, so there is more ACTH, and this makes the rest of the gland work harder. This is why people with Addison's disease often notice nothing until most of the gland is destroyed.
+
+And it is why one blood value can look nearly normal although something is badly wrong. The other value, ACTH, tells you how hard the system has to work for it.
+
+</UnderTheHood>
+
+<Yourself title="Four questions for a stressful moment">
+
+Take three moments of the last week in which you felt stressed. Give each of them 0, 1 or 2 points for each of the four questions: Was it **new**? Could I **not predict** it? Did I have **no control**? Did it threaten **how others see me**?
+
+Look at the one with the most points. Which of the four could you change the next time? You can rarely remove an exam. But you can go and look at the room on the day before (new), ask how it will be done (predict), and practise in front of a friend (others).
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The alarm is not the same for everything.** Selye thought so, but a cold bath, a bleeding wound and a talk use partly different routes, and the balance between the two alarms differs.
+
+**There are two receptors for cortisol.** One of them holds cortisol so well that it is busy nearly all the time. The other one, the <Term id="glucocorticoid-receptor">glucocorticoid receptor</Term>, only joins in when there is a lot. The brake in our model is one simple curve.
+
+**Cortisol comes in pulses,** about one per hour, even at rest. Our curves are smooth. The numbers are typical values, not limits for a diagnosis: each laboratory has its own.
+
+**The patients in the third lab are invented,** and their values come from the same model with one broken part. Real diagnosis needs more tests and more patience.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'In which order does the HPA axis work?',
+      options: ['ACTH, CRH, cortisol', 'CRH, ACTH, cortisol', 'Cortisol, ACTH, CRH', 'Adrenaline, ACTH, cortisol'],
+      answer: 1,
+      explain: 'Hypothalamus (CRH), pituitary gland (ACTH), adrenal cortex (cortisol).',
+      objective: 6,
+    },
+    {
+      q: 'You want to measure the hormones after an oral exam that took ten minutes. When will you find the most cortisol?',
+      options: ['During the first minute', 'Exactly at the end', 'About 20 to 30 minutes after the beginning', 'On the next day'],
+      answer: 2,
+      explain: 'The slow alarm needs half an hour. For adrenaline, you would have to take blood during the exam.',
+      objective: 6,
+    },
+    {
+      q: 'Cortisol makes the pituitary gland send less ACTH. What is this called?',
+      options: ['Negative feedback', 'Homeostasis', 'Allostatic load', 'Lateral inhibition'],
+      answer: 0,
+      explain: 'The end of the chain holds back its beginning.',
+      objective: 6,
+    },
+    {
+      q: 'A patient has very little cortisol and a lot of ACTH. Where is the problem?',
+      options: ['In the hypothalamus', 'In the pituitary gland', 'In the adrenal glands', 'The loop is healthy'],
+      answer: 2,
+      explain: 'The pituitary gland does what it should: it asks louder and louder. But the adrenal glands do not answer.',
+      objective: 6,
+    },
+    {
+      q: 'The nerves to both adrenal glands are cut. What is missing after a fright?',
+      options: ['The adrenaline in the blood', 'The cortisol', 'Both', 'The faster heart'],
+      answer: 0,
+      explain: 'The inside of the gland needs the nerve. The outside waits for ACTH, which comes with the blood. And the heart has its own nerve.',
+      objective: 6,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is stress always bad?">
+No. A short stress with an end makes you awake and focused, and what you learn then often stays better. It is a curve with a hill: too little stress and you are bored, a medium amount and you are at your best, too much and nothing works. What harms is the stress that comes too often, or does not end. By the way: people whose adrenal glands do not work at all are not relaxed. Without treatment, they die.
+</Faq>
+
+<Faq q="Can my watch measure my stress?">
+It measures your heart, and mainly how regularly it beats. This tells something about the fast alarm, but the same number comes from coffee, a cold or the stairs. You know this problem from the dials in lesson 8.2. No watch measures cortisol today. And a single test of your cortisol says little, because the time of day matters more than your mood.
+</Faq>
+
+<Faq q="Can my adrenal glands get tired from too much stress?">
+"Adrenal fatigue" is a popular idea on the internet, together with tablets against it. Doctors have looked for it, and have found no good evidence. Adrenal glands that are asked for more simply grow. There is a real disease in which they fail, Addison's, but its cause is mostly the immune system, not stress. If you are exhausted for weeks, this is a good reason to see a doctor, and not a reason to buy a powder.
+</Faq>

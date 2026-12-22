@@ -96,3 +96,49 @@ test('the face in between: a muscle, a mixture, and the test', async ({ page }) 
   }
   await expect(el.locator('.count')).toContainText('Finished');
 });
+
+test('two alarms: guess, show, and cut the nerves', async ({ page }) => {
+  await page.goto('lab/two-alarms/');
+  const el = page.locator('nc-two-alarms');
+  await el.locator('.g-heart').fill('0.7');
+  await expect(el.locator('.t-heart')).toHaveText('5 seconds');
+  await el.locator('.g-cortisol').fill('1');
+  await el.getByRole('button', { name: 'Show the answer' }).click();
+  await expect(el.locator('.t-heart')).toContainText('very close');
+  await expect(el.locator('.t-cortisol')).toContainText('times too early');
+  await el.locator('.when').fill('3.25');
+  await expect(el.locator('.say')).toContainText('Now the cortisol arrives');
+  await el.getByText('The nerves to the adrenal glands are cut', { exact: true }).click();
+  await expect(el.locator('.t-adrenaline')).toHaveText('missing');
+  await expect(el.locator('.t-cortisol')).not.toHaveText('missing');
+});
+
+test('a loop with a brake: stress, a weak brake, and a tablet', async ({ page }) => {
+  await page.goto('lab/loop-with-a-brake/');
+  const el = page.locator('nc-loop-with-a-brake');
+  await el.getByRole('button', { name: '15 minutes of stress' }).click();
+  for (let i = 0; i < 5; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('The brake.');
+  await el.locator('input.ears').fill('20');
+  await expect(el.locator('.o-ears')).toHaveText('20%');
+  await el.getByText('Two days and nights', { exact: true }).click();
+  await el.locator('.step').click();
+  await el.getByRole('button', { name: 'A tablet that looks like cortisol' }).click();
+  for (let i = 0; i < 5; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('The morning is missing');
+});
+
+test('where is the loop broken: two patients', async ({ page }) => {
+  await page.goto('lab/broken-loop/');
+  const el = page.locator('nc-broken-loop');
+  await el.getByRole('button', { name: 'Order: Cortisol at 8 in the morning' }).click();
+  await expect(el.locator('.c-morning')).toContainText('too low');
+  await el.getByRole('button', { name: 'The pituitary gland is silent' }).click();
+  await expect(el.locator('.say')).toContainText('does not fit');
+  await el.getByRole('button', { name: 'Order: ACTH at 8 in the morning' }).click();
+  await expect(el.locator('.c-acth')).toContainText('too high');
+  await el.getByRole('button', { name: 'The adrenal glands are destroyed' }).click();
+  await expect(el.locator('.say')).toContainText('Yes, with 2 tests');
+  await el.getByRole('button', { name: 'Next person' }).click();
+  await expect(el.locator('.story')).toContainText('Mr Okafor');
+});

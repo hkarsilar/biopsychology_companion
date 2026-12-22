@@ -31,6 +31,7 @@ const defaultPrompt =
   mode === 'order'
     ? 'Use the arrow buttons to move each step up or down, then press Check.'
     : 'Pick a card, then press Place here on the box it belongs in. Press Check when you are done.';
+if (mode !== 'categories' && mode !== 'order') throw new Error(`Sorter "${id}" needs mode="categories" or mode="order"`);
 if (mode === 'categories') {
   const ids = (bins ?? []).map((b) => b.id);
   const bad = items.filter((i) => !ids.includes(i.bin as string));

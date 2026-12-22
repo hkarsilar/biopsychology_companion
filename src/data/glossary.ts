@@ -29,6 +29,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.9'],
   },
   {
+    id: 'acth',
+    term: 'ACTH',
+    definition: 'Adrenocorticotropic hormone. The pituitary gland sends it into the blood, and it makes the outside of the adrenal glands produce cortisol.',
+    lessons: ['8.3'],
+  },
+  {
     id: 'action-potential',
     term: 'Action potential',
     definition: 'A brief, all-or-none reversal of the voltage across a neuron’s membrane that travels down the axon. Also called a spike.',
@@ -40,6 +46,19 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The answer of a receptor gets weaker although the stimulus stays the same. Some receptors adapt quickly, others slowly.',
     roots: 'Latin adaptare, to make fit',
     lessons: ['7.2'],
+  },
+  {
+    id: 'adrenal-glands',
+    term: 'Adrenal glands',
+    definition: 'Two small glands on top of the kidneys. The inside (medulla) makes adrenaline when nerves tell it to. The outside (cortex) makes cortisol when ACTH arrives with the blood.',
+    roots: 'Latin ad renes, “next to the kidneys”',
+    lessons: ['8.3'],
+  },
+  {
+    id: 'adrenaline',
+    term: 'Adrenaline',
+    definition: 'The fast stress hormone, from the inside of the adrenal glands. It speeds up the heart, opens the airways and brings sugar into the blood within a minute. In American English: epinephrine.',
+    lessons: ['8.3'],
   },
   {
     id: 'affective-circumplex',
@@ -86,6 +105,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A stimulus that reaches threshold produces a full-sized action potential; one that falls short produces none. A stronger stimulus raises the firing rate, not the size of each spike.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'allostatic-load',
+    term: 'Allostatic load',
+    definition: 'The price of adapting again and again: the wear and tear in body and brain when the stress systems are switched on too often, or do not switch off.',
+    roots: 'Greek allos, “other”, and stasis, “standing”: staying stable by changing',
+    lessons: ['8.3'],
   },
   {
     id: 'alpha-waves',
@@ -512,11 +538,24 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'cortisol',
+    term: 'Cortisol',
+    definition: 'The hormone at the end of the HPA axis. It brings sugar into the blood, slows down the immune system, and tells the brain to stop the alarm. It also has a high point every morning, without any stress.',
+    roots: 'Latin cortex, “bark”: it comes from the outer layer of the adrenal gland',
+    lessons: ['8.3'],
+  },
+  {
     id: 'cranial-nerve',
     term: 'Cranial nerve',
     definition: 'One of the twelve pairs of nerves that leave the brain directly and not through the spinal cord. Most of them serve the head and the neck.',
     roots: 'cranium: skull.',
     lessons: ['4.3'],
+  },
+  {
+    id: 'crh',
+    term: 'CRH',
+    definition: 'Corticotropin-releasing hormone. The hypothalamus sends it over a very short way to the pituitary gland. It is the first of the three hormones of the HPA axis.',
+    lessons: ['8.3'],
   },
   {
     id: 'critical-period',
@@ -888,6 +927,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.3'],
   },
   {
+    id: 'glucocorticoid-receptor',
+    term: 'Glucocorticoid receptor',
+    definition: 'The receptor for cortisol. It sits inside the cell, and together with cortisol it goes into the nucleus and changes which genes are read. The hippocampus, the hypothalamus and the pituitary gland use it to notice that there is enough.',
+    lessons: ['8.3'],
+  },
+  {
     id: 'goldman-equation',
     term: 'Goldman equation',
     definition:
@@ -937,7 +982,14 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hippocampus',
     definition: 'A curved structure on the inner side of the temporal lobe. It is needed to make new memories of facts and events, and to find your way.',
     roots: 'Greek hippokampos, sea horse',
-    lessons: ['4.7'],
+    lessons: ['4.7', '8.3'],
+  },
+  {
+    id: 'homeostasis',
+    term: 'Homeostasis',
+    definition: 'Keeping the inside of the body the same, although the world outside changes: temperature, sugar, salt, water.',
+    roots: 'Greek homoios, “similar”, and stasis, “standing”',
+    lessons: ['8.3'],
   },
   {
     id: 'homonymous-hemianopia',
@@ -966,6 +1018,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'hpa-axis',
+    term: 'HPA axis',
+    definition: 'The slow stress system: the hypothalamus sends CRH to the pituitary gland, the pituitary gland sends ACTH into the blood, and the outside of the adrenal glands answers with cortisol.',
+    roots: 'H for hypothalamus, P for pituitary, A for adrenal',
+    lessons: ['8.3'],
+  },
+  {
     id: 'huntingtons-disease',
     term: 'Huntington’s disease',
     definition: 'An inherited disease that destroys cells in the striatum. It causes movements that the person does not want.',
@@ -990,7 +1049,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hypothalamus',
     definition: 'A small structure below the thalamus that keeps the body in balance. It controls the autonomic nervous system and the pituitary gland.',
     roots: 'Greek hypo, below',
-    lessons: ['4.7', '8.1'],
+    lessons: ['4.7', '8.1', '8.3'],
   },
   {
     id: 'implementational-level',
@@ -1351,6 +1410,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.4'],
   },
   {
+    id: 'negative-feedback',
+    term: 'Negative feedback',
+    definition: 'The end of a chain holds back its own beginning. A heating system with a thermostat works like this, and so does the HPA axis: cortisol stops CRH and ACTH.',
+    lessons: ['8.3'],
+  },
+  {
     id: 'neglect',
     term: 'Neglect',
     definition: 'Failure to notice one side of the world, usually the left after damage to the right parietal cortex, although the eyes work.',
@@ -1628,7 +1693,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'pituitary-gland',
     term: 'Pituitary gland',
     definition: 'A gland of the size of a pea below the hypothalamus. It releases hormones that control other glands and growth.',
-    lessons: ['4.7'],
+    lessons: ['4.7', '8.3'],
   },
   {
     id: 'placebo',
@@ -2000,6 +2065,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.1'],
   },
   {
+    id: 'stressor',
+    term: 'Stressor',
+    definition: 'The thing that causes stress, such as a cold bath, a dog or an exam. The word “stress” is better kept for the reaction of the body.',
+    lessons: ['8.3'],
+  },
+  {
     id: 'stroke',
     term: 'Stroke',
     definition: 'Sudden loss of brain function because a part of the brain gets no blood. An artery is shut by a clot (ischaemic, most cases) or has burst (haemorrhagic).',
@@ -2042,7 +2113,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'sympathetic',
     term: 'Sympathetic nervous system',
     definition: 'The division of the autonomic nervous system that prepares the body for effort: fight, flight or freeze. Its nerves leave the middle of the spinal cord.',
-    lessons: ['4.3'],
+    lessons: ['4.3', '8.3'],
   },
   {
     id: 'synapse',
