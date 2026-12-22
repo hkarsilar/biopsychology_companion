@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { rng } from '../shared/canvas';
-import { direction, explain, pose, question, WORDS } from './model';
+import { pose } from '../shared/animal';
+import { direction, explain, question, WORDS } from './model';
 
 describe('stand up', () => {
   it('keeps the directions of the brain, and turns those of the cord', () => {

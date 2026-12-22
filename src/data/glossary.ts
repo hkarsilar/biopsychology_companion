@@ -21,6 +21,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.3'],
   },
   {
+    id: 'afferent',
+    term: 'afferent',
+    definition: 'Going towards the brain or the spinal cord. Afferent nerve fibres bring news from the senses.',
+    roots: 'ad: towards; ferre: to carry. Afferent arrives.',
+    lessons: ['4.3'],
+  },
+  {
     id: 'agonist',
     term: 'agonist',
     definition:
@@ -70,6 +77,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'autonomic-nervous-system',
+    term: 'autonomic nervous system',
+    definition: 'The part of the peripheral nervous system that looks after the inner organs, without asking you: heart, smooth muscle and glands. It has a sympathetic and a parasympathetic division, and the enteric nervous system is often counted as a third.',
+    roots: 'autos: self; nomos: law.',
+    lessons: ['4.3'],
+  },
+  {
     id: 'autoreceptor',
     term: 'autoreceptor',
     definition:
@@ -115,7 +129,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'central-nervous-system',
     term: 'central nervous system (CNS)',
     definition: 'The brain and the spinal cord: the parts of the nervous system enclosed by the skull and the spine.',
-    lessons: ['2.1'],
+    lessons: ['2.1', '4.3'],
   },
   {
     id: 'cephalization',
@@ -177,6 +191,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'cranial-nerve',
+    term: 'cranial nerve',
+    definition: 'One of the twelve pairs of nerves that leave the brain directly and not through the spinal cord. Most of them serve the head and the neck.',
+    roots: 'cranium: skull.',
+    lessons: ['4.3'],
+  },
+  {
     id: 'critical-period',
     term: 'critical period',
     definition: 'A stretch of early life in which experience can easily and lastingly change certain connections in the brain.',
@@ -209,6 +230,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A change in membrane voltage towards zero or above, making the inside less negative.',
     roots: 'de- (away from) + polarisation: the membrane loses some of its charge difference.',
     lessons: ['2.2', '2.3'],
+  },
+  {
+    id: 'dermatome',
+    term: 'dermatome',
+    definition: 'The strip of skin whose feeling reaches the spinal cord through one pair of spinal nerves. The muscles of one pair are called a myotome.',
+    roots: 'derma: skin; tome: cut.',
+    lessons: ['4.3'],
   },
   {
     id: 'deterministic',
@@ -248,6 +276,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.1'],
   },
   {
+    id: 'efferent',
+    term: 'efferent',
+    definition: 'Going away from the brain or the spinal cord. Efferent nerve fibres carry commands to muscles and glands.',
+    roots: 'ex: out; ferre: to carry. Efferent exits.',
+    lessons: ['4.3'],
+  },
+  {
     id: 'electrostatic-pressure',
     term: 'electrostatic pressure',
     definition:
@@ -267,6 +302,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The weight of a brain divided by the weight that you would expect for a mammal of that size. For humans it is about 7.',
     roots: 'Greek enkephalos, what is inside the head.',
     lessons: ['4.1'],
+  },
+  {
+    id: 'enteric-nervous-system',
+    term: 'enteric nervous system',
+    definition: 'The network of a hundred million neurons or more in the wall of the gut. It can run digestion without orders from the brain.',
+    roots: 'enteron: gut.',
+    lessons: ['4.3'],
   },
   {
     id: 'epsp',
@@ -335,6 +377,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Graceful degradation',
     definition: 'When a system loses parts of itself, it gets slightly worse at everything instead of failing completely at something. Typical of networks that share information across many cells.',
     lessons: ['3.5'],
+  },
+  {
+    id: 'heart-rate-variability',
+    term: 'heart rate variability',
+    definition: 'How much the time between two heartbeats changes from one beat to the next. A high value is a sign of an active parasympathetic nervous system.',
+    lessons: ['4.3'],
   },
   {
     id: 'hidden-layer',
@@ -589,6 +637,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.1'],
   },
   {
+    id: 'parasympathetic',
+    term: 'parasympathetic nervous system',
+    definition: 'The division of the autonomic nervous system that lets the body recover: rest and digest. Its nerves leave the brainstem and the lowest part of the spinal cord.',
+    roots: 'para: beside.',
+    lessons: ['4.3'],
+  },
+  {
     id: 'perceptron',
     term: 'Perceptron',
     definition: 'A single model neuron that learns its weights from its own mistakes. It can learn every task that one straight border can solve, and no other.',
@@ -599,7 +654,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'peripheral nervous system (PNS)',
     definition:
       'All the nerves outside the brain and spinal cord, which carry signals between the central nervous system and the rest of the body.',
-    lessons: ['2.1'],
+    lessons: ['2.1', '4.3'],
   },
   {
     id: 'permeability',
@@ -757,16 +812,35 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'somatic-nervous-system',
+    term: 'somatic nervous system',
+    definition: 'The part of the peripheral nervous system that deals with the outside world: it brings news from the skin, the muscles and the senses, and it moves the skeletal muscles.',
+    roots: 'soma: body.',
+    lessons: ['4.3'],
+  },
+  {
     id: 'spatial-summation',
     term: 'spatial summation',
     definition: 'Adding up postsynaptic potentials from different synapses that are active at about the same time.',
     lessons: ['2.6'],
   },
   {
+    id: 'spinal-nerve',
+    term: 'spinal nerve',
+    definition: 'One of the 31 pairs of nerves that leave the spinal cord, each with afferent and efferent fibres.',
+    lessons: ['4.3'],
+  },
+  {
     id: 'supervised-learning',
     term: 'Supervised learning',
     definition: 'Learning with a teacher: after every example, the learner is told what the right answer would have been and corrects itself.',
     lessons: ['3.4'],
+  },
+  {
+    id: 'sympathetic',
+    term: 'sympathetic nervous system',
+    definition: 'The division of the autonomic nervous system that prepares the body for effort: fight, flight or freeze. Its nerves leave the middle of the spinal cord.',
+    lessons: ['4.3'],
   },
   {
     id: 'synapse',
@@ -847,6 +921,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A neuron with one stalk that splits into two branches, one from the skin and one into the spinal cord. Touch and pain neurons have this shape. Also called pseudo-unipolar.',
     lessons: ['2.1'],
+  },
+  {
+    id: 'vagus-nerve',
+    term: 'vagus nerve',
+    definition: 'The tenth cranial nerve. It runs from the brainstem to the throat, heart, lungs, stomach and gut, and carries most of the parasympathetic traffic. About 80% of its fibres are afferent.',
+    roots: 'vagus: wandering.',
+    lessons: ['4.3'],
   },
   {
     id: 'ventral',

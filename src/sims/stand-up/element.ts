@@ -1,7 +1,8 @@
 import { SimElement } from '../shared/sim-element';
 import { clamp, footer, head, seg, slider } from '../shared/kit';
 import { fitCanvas, readPalette, rng, withAlpha } from '../shared/canvas';
-import { direction, explain, pose, question, STANDING, WORDS, type Place, type Question, type Tube, type Word, type XY } from './model';
+import { drawBody, drawNervous, pose, type XY } from '../shared/animal';
+import { direction, explain, question, STANDING, WORDS, type Place, type Question, type Word } from './model';
 
 /**
  * <nc-stand-up>: a capybara gets up and becomes a person, and the direction words turn with its spinal cord.
@@ -17,7 +18,6 @@ export const STAND_PRESETS: Record<string, { t: number; words?: Words; quiz?: bo
   body: { t: 1, words: 'body' },
   quiz: { t: 0, quiz: true },
 };
-const CORD = '#ffd166';
 const NAMES: Record<Place, string> = { brain: 'brain', neck: 'neck', back: 'back' };
 
 export class StandUpElement extends SimElement {
@@ -189,58 +189,8 @@ export class StandUpElement extends SimElement {
     ctx.stroke();
 
     const p = pose(t);
-    const fur = blend([168, 114, 78], [190, 146, 118], t);
-    const dark = blend([112, 74, 50], [138, 100, 80], t);
-    const tubes = (list: Tube[], grow: number, color: string) => {
-      ctx.fillStyle = color;
-      for (const tube of list) for (let i = 1; i < tube.length; i++) capsule(ctx, tube[i - 1], tube[i], grow, X, Y, s);
-    };
-    const lw = Math.max(2, s * 0.012) / s;
-    tubes(p.far, lw, dark);
-    tubes(p.far, 0, blend([132, 88, 60], [160, 120, 96], t));
-    const ear = (grow: number, color: string) => {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(X(p.ear[0]), Y(p.ear[1]), (p.ear[2] + grow) * s, 0, 7);
-      ctx.fill();
-    };
-    if (t < 0.6) ear(lw, dark);
-    tubes(p.body, lw, dark);
-    if (t < 0.6) ear(0, dark);
-    tubes(p.body, 0, fur);
-    if (t >= 0.6) ear(0, withAlpha(dark, 0.8));
-    ctx.fillStyle = '#2b1d16';
-    ctx.beginPath();
-    ctx.arc(X(p.eye[0]), Y(p.eye[1]), p.eye[2] * s, 0, 7);
-    ctx.fill();
-
-    // Nervous system
-    const cord = smooth(p.cord);
-    const path = () => {
-      ctx.beginPath();
-      cord.forEach(([x, y], i) => (i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))));
-    };
-    ctx.lineCap = ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#6b4a1f';
-    ctx.lineWidth = 0.062 * s;
-    path();
-    ctx.stroke();
-    ctx.strokeStyle = CORD;
-    ctx.lineWidth = 0.042 * s;
-    path();
-    ctx.stroke();
-    ctx.lineWidth = Math.max(1, 0.01 * s);
-    ctx.strokeStyle = '#6b4a1f';
-    ctx.fillStyle = CORD;
-    for (const [x, y, rx, ry] of [
-      [...p.cerebellum.at, p.cerebellum.r, p.cerebellum.r * 0.85],
-      [...p.brain.at, p.brain.w, p.brain.h],
-    ] as [number, number, number, number][]) {
-      ctx.beginPath();
-      ctx.ellipse(X(x), Y(y), rx * s, ry * s, 0, 0, 7);
-      ctx.fill();
-      ctx.stroke();
-    }
+    drawBody(ctx, p, t, { X, Y, s });
+    drawNervous(ctx, p, { X, Y, s });
 
     // Arrows
     const size = clamp(s * 0.075, 12, 19);
@@ -312,43 +262,6 @@ export class StandUpElement extends SimElement {
     for (const spot of ['brain', 'back'] as Place[])
       for (const word of WORDS) arrow(p.spots[spot], direction(spot, word, t), s * far, isAlong(word) ? pal.along : pal.across, word, s * 0.04, t > 0.4 ? beside(spot, direction(spot, word, t)) : '');
   }
-}
-
-function blend(a: number[], b: number[], t: number): string {
-  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
-}
-
-/** A tube between two circles of different size. */
-function capsule(ctx: CanvasRenderingContext2D, a: [number, number, number], b: [number, number, number], grow: number, X: (x: number) => number, Y: (y: number) => number, s: number) {
-  const [x0, y0, r0] = [X(a[0]), Y(a[1]), (a[2] + grow) * s];
-  const [x1, y1, r1] = [X(b[0]), Y(b[1]), (b[2] + grow) * s];
-  const d = Math.hypot(x1 - x0, y1 - y0);
-  ctx.beginPath();
-  if (d <= Math.abs(r0 - r1) + 0.01) {
-    const big = r0 > r1;
-    ctx.arc(big ? x0 : x1, big ? y0 : y1, Math.max(r0, r1), 0, 7);
-  } else {
-    const a0 = Math.atan2(y1 - y0, x1 - x0);
-    const k = Math.acos((r0 - r1) / d);
-    ctx.arc(x0, y0, r0, a0 + k, a0 - k + 2 * Math.PI);
-    ctx.arc(x1, y1, r1, a0 - k, a0 + k);
-  }
-  ctx.closePath();
-  ctx.fill();
-}
-
-/** A smooth line through all points. */
-function smooth(p: XY[], n = 12): XY[] {
-  const out: XY[] = [];
-  for (let i = 0; i < p.length - 1; i++) {
-    const [a, b, c, d] = [p[Math.max(0, i - 1)], p[i], p[i + 1], p[Math.min(p.length - 1, i + 2)]];
-    for (let k = 0; k < n; k++) {
-      const u = k / n;
-      out.push([0, 1].map((e) => 0.5 * (2 * b[e] + (c[e] - a[e]) * u + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * u * u + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * u ** 3)) as XY);
-    }
-  }
-  out.push(p[p.length - 1]);
-  return out;
 }
 
 if (!customElements.get('nc-stand-up')) customElements.define('nc-stand-up', StandUpElement);

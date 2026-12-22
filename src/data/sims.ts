@@ -459,6 +459,34 @@ export const sims: SimInfo[] = [
       'Test yourself on arrows without labels',
     ],
   },
+  {
+    slug: 'gas-and-brake',
+    title: 'Gas and brake',
+    blurb: 'The autonomic nervous system of a capybara, with two pedals. A jaguar comes, lunch is served, an exam is near: watch what nine organs do.',
+    lessons: ['4.3'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Scare a capybara and see nine organs change',
+      'Compare two ways to calm down, and see why slow breathing helps',
+      'Cut both nerves with drugs and find out how fast the heart beats by itself',
+    ],
+  },
+  {
+    slug: 'nerve-clinic',
+    title: 'The nerve clinic',
+    blurb: 'A patient, eleven simple tests and twelve pairs of cranial nerves. Switch nerves off and see what goes wrong, then find the damaged nerve yourself.',
+    lessons: ['4.3'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'nerve', 'side'],
+    youCan: [
+      'Do the tests that a neurologist does with a torch, a cup of coffee and a finger',
+      'Switch off any of the twelve cranial nerves, on either side',
+      'Find the damaged nerve of twelve patients',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

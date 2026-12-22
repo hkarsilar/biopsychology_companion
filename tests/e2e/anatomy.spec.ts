@@ -67,3 +67,35 @@ test('brain slicer: names the place, and hide and seek gives directions', async 
   await el.getByRole('slider', { name: /Horizontal cut/ }).fill('-35');
   await expect(el.locator('.ask')).toContainText('Found: the cerebellum');
 });
+
+test('nerve clinic: a test shows the broken nerve, and a diagnosis is judged', async ({ page }) => {
+  await page.goto('lab/nerve-clinic/?nerve=7&side=left');
+  const el = page.locator('nc-nerve-clinic');
+  await el.getByRole('button', { name: 'Smile and close your eyes' }).click();
+  await expect(el.locator('.result')).toContainText('left side of the face does not move');
+  await el.getByRole('button', { name: 'Show your tongue' }).click();
+  await expect(el.locator('.result')).toContainText('comes out straight');
+  await el.getByText('Find the damaged nerve').click();
+  await expect(el.locator('.count')).toContainText('Patient 1');
+  // Try nerve after nerve until the right one is found
+  for (const b of await el.locator('.nerves button').all()) {
+    await b.click();
+    if (await el.getByRole('button', { name: 'Next patient' }).isVisible()) break;
+  }
+  await expect(el.locator('.verdict')).toContainText('Yes');
+  await expect(el.locator('.count')).toContainText('solved: 1');
+});
+
+test('gas and brake: the jaguar speeds up the heart, and drugs cut the pedals', async ({ page }) => {
+  await page.goto('lab/gas-and-brake/');
+  const el = page.locator('nc-gas-and-brake');
+  const rate = async () => Number((await el.locator('.r-heart').textContent())!.match(/\d+/)![0]);
+  expect(await rate()).toBeLessThan(85);
+  await el.locator('.speed').selectOption('3');
+  await el.getByText('A jaguar!').click();
+  await expect(el.locator('.say')).toContainText('full gas');
+  await expect.poll(rate, { timeout: 15000 }).toBeGreaterThan(140);
+  await expect(el.locator('tr[data-o="saliva"] .now')).toHaveText('dry');
+  await page.goto('lab/gas-and-brake/?preset=bare');
+  await expect(el.locator('.r-heart')).toContainText('100 per minute');
+});
