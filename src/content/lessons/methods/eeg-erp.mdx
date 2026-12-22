@@ -1,0 +1,249 @@
+---
+title: EEG and ERP
+number: '5.2'
+chapter: methods
+slug: eeg-erp
+summary: Hear sixty cells as a choir, pull the answer of a brain out of the noise with a thousand beeps, and find out why nobody can say for sure where it came from.
+objectives: [2, 3]
+minutes: 55
+sims: [brain-waves, erp-average, inverse-problem]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Imaging the Living Brain”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “On Methods and Models”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-22
+---
+
+import BrainWaves from '../../../components/sims/BrainWaves.astro';
+import ErpAverage from '../../../components/sims/ErpAverage.astro';
+import InverseProblem from '../../../components/sims/InverseProblem.astro';
+
+<Hook title="A telegram from the brain">
+As a young soldier, Hans Berger fell off his horse and nearly died under a wheel. That evening a telegram came from his father: his sister had had a terrible feeling that something had happened to him. Berger was sure that his thoughts had reached her, and he spent his life looking for the energy of the mind. He never found telepathy. But in 1924 he became the first person to record the electric waves of a human brain.
+</Hook>
+
+## What an electrode on the head can hear
+
+The <Term id="eeg">**electroencephalogram**</Term>, or EEG, measures voltage on the scalp. The voltages are tiny, some millionths of a volt, and they change from one millisecond to the next. Where do they come from?
+
+Not from action potentials. These are too short, and they go in all directions. The sources are the **synapses on pyramidal cells**, the large cells of the cortex. They stand side by side like trees in a forest. When many synapses at one end are active, one end of the cell becomes a bit more negative and the other a bit more positive: a tiny battery, called a **dipole**. One battery is far too weak. You need tens of thousands that do the same at the same time.
+
+<Predict
+  question="Sixty cells swing between plus and minus. You record from above. When is your signal largest?"
+  options={['When every single cell swings as strongly as it can', 'When they all swing at the same moment', 'When as many different rhythms as possible are mixed']}
+  answer={1}
+  explain="The electrode hears the sum. Cells that swing at different moments cancel each other out, however strong they are."
+  sim="wave-sim"
+/>
+
+## Try it: a choir of cells
+
+<BrainWaves id="wave-sim" preset="start" />
+
+<TryIt sim="wave-sim" preset="apart" title="1. Everybody for themselves">
+Look at the cells, then at the EEG. Are these cells quiet? Now move the first slider to the right.
+</TryIt>
+
+<TryIt sim="wave-sim" preset="closed" title="2. Close your eyes">
+This is what Berger saw first, about ten waves per second. Compare it with open eyes. Which brain is busier?
+</TryIt>
+
+<TryIt sim="wave-sim" preset="deep" title="3. Good night">
+Large and slow. Where does the peak move in the small picture on the right?
+</TryIt>
+
+<TryIt sim="wave-sim" preset="blink" title="4. A blink">
+The eye is a battery too, and a strong one. Then clench the teeth. How would you explain this to a person in an EEG study?
+</TryIt>
+
+<TryIt sim="wave-sim" preset="hum" title="5. The wall socket">
+Switch on the filter. What does it take away, and what does it leave?
+</TryIt>
+
+| Band | Swings per second | Typical for |
+| --- | --- | --- |
+| delta | below 4 | deep sleep |
+| theta | 4 to 8 | drowsiness, and some kinds of memory work |
+| <Term id="alpha-waves">alpha</Term> | 8 to 13 | awake and relaxed, eyes closed |
+| beta | 13 to 30 | awake and busy |
+| gamma | above 30 | hard to measure, easily confused with muscles |
+
+<Notice>
+
+1. **A large EEG does not mean a lot of work.** It means that many cells do the same. A busy cortex has small, fast waves.
+2. **Most of what you record is not the brain.** Eyes, muscles, sweat and power lines are all louder. Much of the work in an EEG lab is getting rid of these <Term id="artefact">**artefacts**</Term>.
+3. **Doctors read the pattern.** An EEG shows the stage of sleep, the storm of a seizure, and whether a cortex is active at all.
+
+</Notice>
+
+## The answer to one beep
+
+Now you want to know more: what does the brain do when it hears *this* tone? You play a beep and look at the EEG. And you see nothing, because the answer is ten times smaller than all the rest.
+
+The trick is patience. Play the beep again and again, cut out a piece of EEG around each one, and take the **mean**. Everything that has nothing to do with the beep is sometimes up and sometimes down, and it disappears. What comes at the same time after each beep stays. This is an <Term id="erp">**event-related potential**</Term>, or ERP.
+
+<ErpAverage id="erp-sim" preset="start" />
+
+<TryIt sim="erp-sim" preset="one" title="1. One beep">
+Look for an answer. Then play 20 tones, and 200. When would you trust the picture?
+</TryIt>
+
+<TryIt sim="erp-sim" preset="many" title="2. A thousand beeps">
+Until when do the two curves run together? What is different from there on?
+</TryIt>
+
+<TryIt sim="erp-sim" preset="ignore" title="3. A good book">
+The same tones, but nobody counts them. Which waves stay, and which one goes?
+</TryIt>
+
+The waves have simple names: **P** for positive and **N** for negative, and then a number for the order (P3) or for the time in milliseconds (P300, N400). Two of them are worth knowing.
+
+- The <Term id="p300">**P300**</Term> comes when something rare matters to you. People who cannot move at all can use it to write: letters flash one after the other, and the brain answers to the letter they want.
+- The **N400** comes when a word does not fit. *I take my coffee with milk and … socks.*
+
+<Notice>
+
+1. **Four times as many trials give half the noise.** This is why EEG studies are long and boring for the people in them.
+2. **Time is the great strength.** You can see that the brain treats two tones differently after 250 ms, long before anybody presses a button.
+3. **Early waves follow the ear, late waves follow the mind.** The first ones come whether you listen or not.
+
+</Notice>
+
+## So where is it?
+
+We know *when*. Now we would like to know *where*. Working back from the scalp to the source is called the <Term id="inverse-problem">**inverse problem**</Term>. You have 32 electrodes all around the head. That should be enough, shouldn't it?
+
+<Predict
+  question="You find one source inside the head that explains 99% of the voltage on the scalp. What do you know?"
+  options={['This is where the activity was', 'The activity could have been there, but other arrangements could explain the same voltage', 'Nothing at all']}
+  answer={1}
+  explain="From the source to the scalp, the way is clear. Back from the scalp to the source, there are always many ways. This is the inverse problem."
+  sim="source-sim"
+/>
+
+<InverseProblem id="source-sim" preset="start" />
+
+<TryIt sim="source-sim" preset="start" title="1. One hidden source">
+Move and turn your source until it fits. Then look.
+</TryIt>
+
+<TryIt sim="source-sim" preset="strip" title="2. Another head">
+Again you will find a very good fit. How far off are you this time?
+</TryIt>
+
+<TryIt sim="source-sim" preset="pair" title="3. In the middle">
+Many people place the source in the middle of the head here. What is really going on?
+</TryIt>
+
+<TryIt sim="source-sim" preset="silent" title="4. The invisible storm">
+Two walls of one fold are active. Switch one of them off and watch the scalp.
+</TryIt>
+
+The skull makes it worse. It is a bad conductor, and it smears the pattern like frosted glass. With many electrodes and good assumptions you can say “probably here, give or take two centimetres”. If you want to know the place exactly, you need a scanner (lessons 5.3 and 5.4), and then you lose the time.
+
+<Sorter
+  id="eeg-sorter"
+  mode="categories"
+  title="A job for EEG?"
+  prompt="Which of these questions can you answer well with EEG?"
+  bins={[
+    { id: 'yes', label: 'Good job for EEG' },
+    { id: 'no', label: 'Take something else' },
+  ]}
+  items={[
+    { text: 'Is this patient having a seizure right now?', bin: 'yes' },
+    { text: 'How many milliseconds after a face appears does the brain react differently than to a house?', bin: 'yes', explain: 'About 170, and you see it as an N170.' },
+    { text: 'Is the left or the right amygdala more active?', bin: 'no', explain: 'Too deep, and its cells point in all directions.' },
+    { text: 'Which stage of sleep is this?', bin: 'yes' },
+    { text: 'Is there a tumour behind the eye?', bin: 'no', explain: 'EEG does not show structure. Take MRI or CT.' },
+    { text: 'Does a baby notice that a sound has changed?', bin: 'yes', explain: 'A baby cannot press a button, but its ERP answers.' },
+    { text: 'Which square centimetre of cortex reads words?', bin: 'no', explain: 'The inverse problem.' },
+  ]}
+/>
+
+<UnderTheHood title="Why the square root?">
+
+Let the answer to the tone be *S* and the noise in one trial have the size *σ*. In the mean of *n* trials, *S* stays the same. The noise becomes smaller, but only by the square root of *n*:
+
+<Math tex="\text{noise in the mean} = \frac{\sigma}{\sqrt{n}}" />
+
+With a P3 of 8 µV and noise of 14 µV you see something after some 20 trials. For a wave of 1 µV you need nearly a thousand.
+
+There is a condition: the answer has to come at the *same time* in every trial. If it comes a bit earlier here and a bit later there, the mean becomes low and wide, and you may think that the brain’s answer was weak. It was just not punctual.
+
+In the lab with the sixty cells, each cell has its own place in the rhythm. The first slider pulls all of them towards the same moment. No cell ever swings more or less strongly.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+Sixty cells are a cartoon. A signal that you can see on the scalp needs several square centimetres of cortex, with many millions of cells.
+
+The head in the third lab is flat and round. Real programs use the true shape of the person’s head from an MRI scan. That helps, but it does not solve the problem, because it is a problem of mathematics and not of computers: several arrangements of sources give *exactly* the same voltage outside.
+
+There is a sister method. **MEG** measures the magnetic fields of the same cells. Magnetic fields go through the skull as if it were not there, so MEG is better at the *where*. But it needs a room full of shielding and costs millions.
+
+Berger’s horse accident is a story that he told himself, many years later.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What does an EEG electrode on the scalp mainly pick up?',
+      options: ['Action potentials of single cells', 'Synaptic activity of many pyramidal cells at the same time', 'Oxygen in the blood'],
+      answer: 1,
+      explain: 'Only many cells side by side, active together, are strong enough to be seen through the skull.',
+      objective: 2,
+    },
+    {
+      q: 'A person closes their eyes, and large waves at 10 Hz appear at the back of the head. What does it mean?',
+      options: ['The visual cortex works harder', 'Many cells of the visual cortex have fallen into the same rhythm', 'The person is asleep'],
+      answer: 1,
+      explain: 'Alpha waves show common rhythm, not hard work.',
+      objective: 2,
+    },
+    {
+      q: 'You have the mean of 50 trials and want half as much noise. How many trials do you need in total?',
+      options: ['100', '200', '2500'],
+      answer: 1,
+      explain: 'Half the noise needs four times the trials.',
+      objective: 3,
+    },
+    {
+      q: 'The P300 to a rare tone disappears when the person reads a book. What does this tell you?',
+      options: ['The ear no longer hears the tone', 'The P300 has to do with noticing that the tone matters', 'The electrodes have moved'],
+      answer: 1,
+      explain: 'The early waves are still there, so the tone was heard.',
+      objective: 2,
+    },
+    {
+      q: 'Why can EEG not tell you exactly where activity comes from?',
+      options: ['It has too few electrodes, and with 10,000 it would be solved', 'Different sources inside can give the same voltage outside', 'The brain is too fast'],
+      answer: 1,
+      explain: 'More electrodes help a little. But the way back is not unique.',
+      objective: 3,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Can EEG read my thoughts?">
+No. It can tell if you are asleep, startled or having a seizure. After a lot of training with one person, a computer can guess between a few choices, such as “left hand” and “right hand”, well enough to steer a robot arm slowly. It cannot read a sentence from your scalp.
+</Faq>
+
+<Faq q="Does the electricity hurt?">
+No current goes in. The electrodes only listen, with some gel on the skin for better contact. The worst part is washing your hair afterwards.
+</Faq>
+
+<Faq q="Are the headbands you can buy for meditation real EEG?">
+They do record something. But with two or three dry sensors on the forehead, much of it is muscles and eye movements. “Relaxed” on the screen often means that you kept your forehead still.
+</Faq>
+
+<Faq q="Why do some papers draw negative upwards?">
+It is an old habit from the first labs, and many people kept it. Always look at the axis before you say that a wave goes up. You can turn the picture in the lab above and see how confusing it is.
+</Faq>

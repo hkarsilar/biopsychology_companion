@@ -721,6 +721,48 @@ export const sims: SimInfo[] = [
       'Change which test is harder',
     ],
   },
+  {
+    slug: 'brain-waves',
+    title: 'Sixty cells and one electrode',
+    blurb: 'Let sixty cells swing apart or together and read the EEG above them. Then blink, and see how loud an eye is.',
+    lessons: ['5.2'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'state', 'sync', 'hz', 'hum', 'filter'],
+    youCan: [
+      'Make a silent scalp out of sixty busy cells',
+      'Go from beta to delta waves',
+      'Disturb the recording and filter it again',
+    ],
+  },
+  {
+    slug: 'erp-average',
+    title: 'A whisper in the noise',
+    blurb: 'The answer of the brain to one tone is lost in the EEG. Play a thousand tones and watch it appear.',
+    lessons: ['5.2'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'n', 'ignore', 'up'],
+    youCan: [
+      'Find out how many tones you need',
+      'See the P3 that only rare tones have',
+      'Let the person ignore the tones',
+    ],
+  },
+  {
+    slug: 'inverse-problem',
+    title: 'Where does it come from?',
+    blurb: 'You know the voltage all around the head. Place one source inside that explains it, and then learn what was really there.',
+    lessons: ['5.2'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'riddle'],
+    youCan: [
+      'Find a hidden source from outside',
+      'Explain a strip of cortex with one wrong source',
+      'See two active sources that nobody can measure',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

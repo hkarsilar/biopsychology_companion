@@ -48,6 +48,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.3'],
   },
   {
+    id: 'alpha-waves',
+    term: 'Alpha waves',
+    definition: 'Waves of 8 to 13 swings per second in the EEG. They are strongest at the back of the head when a person is awake with closed eyes.',
+    lessons: ['5.2'],
+  },
+  {
     id: 'amblyopia',
     term: 'Amblyopia',
     definition: 'Poor vision in one eye that comes from the brain, not from the eye, usually because the eyes did not get equal or matching input in childhood. Also called a lazy eye.',
@@ -102,6 +108,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A bundle of axons in the shape of an arch that connects the language areas of the temporal and the frontal lobe. After damage, repeating words is hard: conduction aphasia.',
     roots: 'Latin arcuatus, curved like a bow, and fasciculus, small bundle',
     lessons: ['4.6'],
+  },
+  {
+    id: 'artefact',
+    term: 'Artefact',
+    definition: 'Something in a recording that does not come from what you want to measure, for example a blink in the EEG.',
+    roots: 'Latin arte factum, made by skill',
+    lessons: ['5.2'],
   },
   {
     id: 'association-cortex',
@@ -439,6 +452,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'eeg',
+    term: 'EEG (electroencephalogram)',
+    definition: 'A recording of tiny voltages on the scalp. It shows the common activity of many cortical cells, millisecond by millisecond, but not exactly where they are.',
+    roots: 'Greek enkephalos, brain, and gramma, writing',
+    lessons: ['5.2', '4.8'],
+  },
+  {
     id: 'effector',
     term: 'Effector',
     definition: 'A part of the body that can do something when a nerve tells it to: a muscle or a gland.',
@@ -492,6 +512,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'The voltage at which an ion’s electrical pull exactly balances its concentration push, so it has no net flow. About +50 mV for sodium and −77 mV for potassium in the squid axon model.',
     lessons: ['2.2', '2.3'],
+  },
+  {
+    id: 'erp',
+    term: 'ERP (event-related potential)',
+    definition: 'The answer of the brain to an event such as a tone, found by taking the mean of the EEG over many trials.',
+    lessons: ['5.2'],
   },
   {
     id: 'exocytosis',
@@ -649,6 +675,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Interpreter',
     definition: 'Gazzaniga’s name for a system in the left hemisphere that finds reasons for what the person does, even when it does not know the real reason.',
     lessons: ['4.9'],
+  },
+  {
+    id: 'inverse-problem',
+    term: 'Inverse problem',
+    definition: 'Working back from the voltage on the scalp to the sources in the brain. It has no single solution, because different sources can give the same voltage.',
+    lessons: ['5.2'],
   },
   {
     id: 'ion',
@@ -948,6 +980,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The development of one individual, from egg to adult. A developmental, or ontogenetic, explanation points to growth and learning during a life.',
     roots: 'Greek on, being, and genesis, origin',
     lessons: ['1.1'],
+  },
+  {
+    id: 'p300',
+    term: 'P300 (P3)',
+    definition: 'A positive wave in the ERP about 300 ms or more after something rare that matters to the person.',
+    lessons: ['5.2'],
   },
   {
     id: 'parasympathetic',

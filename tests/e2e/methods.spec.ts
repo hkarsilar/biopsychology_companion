@@ -38,3 +38,40 @@ test('one system or two: only two systems give a double dissociation', async ({ 
   await el.locator('input.gap').fill('0');
   await expect(el.locator('.say')).toContainText('A double dissociation.');
 });
+
+test('brain waves: cells apart are nearly silent, a blink is loud', async ({ page }) => {
+  await page.goto('lab/brain-waves/?preset=apart');
+  const el = page.locator('nc-brain-waves');
+  await expect(el.locator('.say')).toContainText('Every cell for itself');
+  await el.getByText('Deep sleep').click();
+  await expect(el.locator('.say')).toContainText('delta waves');
+  await el.getByText('Hum from the power line').click();
+  await expect(el.locator('.say')).toContainText('louder than the brain');
+  await el.getByText('Filter at 50 Hz').click();
+  await expect(el.locator('.say')).toContainText('The hum is gone');
+});
+
+test('ERP: the P3 appears with many tones and only with attention', async ({ page }) => {
+  await page.goto('lab/erp-average/');
+  const el = page.locator('nc-erp-average');
+  await el.getByRole('button', { name: 'One tone' }).click();
+  await expect(el.locator('.say')).toContainText('Can you see an answer');
+  await el.getByRole('button', { name: '200 tones' }).click();
+  await expect(el.locator('.say')).toContainText('the P3', { timeout: 30000 });
+  await el.getByText('ignore the tones').click();
+  await expect(el.locator('.say')).toContainText('the P3 is gone', { timeout: 30000 });
+});
+
+test('inverse problem: a good fit in the wrong place', async ({ page }) => {
+  await page.goto('lab/inverse-problem/?preset=strip');
+  const el = page.locator('nc-inverse-problem');
+  const show = el.getByRole('button', { name: 'Show what was really there' });
+  await expect(show).toBeDisabled();
+  await el.locator('.c-head').focus();
+  for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowRight');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowUp');
+  for (let i = 0; i < 12; i++) await page.keyboard.press('.');
+  await expect(show).toBeEnabled();
+  await show.click();
+  await expect(el.locator('.say')).toContainText('A whole strip of cortex');
+});
