@@ -15,6 +15,13 @@ export interface GlossaryEntry {
 
 export const glossary: GlossaryEntry[] = [
   {
+    id: 'accommodation',
+    term: 'Accommodation',
+    definition: 'The lens changes its shape so that the picture on the retina is sharp: round for near things, flat for far ones.',
+    roots: 'Latin accommodare, to make fit',
+    lessons: ['6.1'],
+  },
+  {
     id: 'action-potential',
     term: 'Action potential',
     definition: 'A brief, all-or-none reversal of the voltage across a neuron’s membrane that travels down the axon. Also called a spike.',
@@ -262,6 +269,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'ciliary-muscle',
+    term: 'Ciliary muscle',
+    definition: 'The ring of muscle around the lens. When it contracts, the threads that hold the lens go slack, and the lens becomes round and strong.',
+    roots: 'Latin cilium, eyelash',
+    lessons: ['6.1'],
+  },
+  {
     id: 'circle-of-willis',
     term: 'Circle of Willis',
     definition: 'A ring of arteries under the brain that connects the four arteries from the neck, so that one can stand in for another.',
@@ -325,6 +339,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'On the opposite side of the body. The left motor cortex moves the right hand.',
     roots: 'contra: against; latus: side.',
     lessons: ['4.2', '4.9'],
+  },
+  {
+    id: 'cornea',
+    term: 'Cornea',
+    definition: 'The clear, curved window at the front of the eye. It does about two thirds of all the bending of light.',
+    roots: 'Latin cornu, horn',
+    lessons: ['6.1'],
   },
   {
     id: 'coronal-section',
@@ -431,6 +452,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Diffusion',
     definition: 'The spreading of particles from where they are crowded to where they are scarce, driven by their random jiggling.',
     lessons: ['2.2'],
+  },
+  {
+    id: 'dioptre',
+    term: 'Dioptre',
+    definition: 'The unit for the power of a lens: one divided by the distance, in metres, at which it brings light from far away to a point.',
+    lessons: ['6.1'],
   },
   {
     id: 'distributed-code',
@@ -1181,10 +1208,23 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7', '4.8'],
   },
   {
+    id: 'pupil',
+    term: 'Pupil',
+    definition: 'The hole in the iris through which light enters the eye. It gets wide in the dark and when you are excited.',
+    roots: 'Latin pupilla, little doll: the small picture of yourself that you see in someone’s eye',
+    lessons: ['6.1'],
+  },
+  {
     id: 'receptive-field',
     term: 'Receptive field',
     definition: 'The region of the sensory surface (for example, a patch of retina) where a stimulus changes a neuron’s firing.',
     lessons: ['6.4'],
+  },
+  {
+    id: 'receptor-potential',
+    term: 'Receptor potential',
+    definition: 'The change in membrane potential with which a sensory receptor answers. It is graded: a stronger stimulus makes a larger change.',
+    lessons: ['6.1'],
   },
   {
     id: 'reductionism',
@@ -1286,7 +1326,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'sensory-receptor',
     term: 'Sensory receptor',
     definition: 'A cell that turns something in the world or in the body, such as light, touch or a chemical, into an electrical signal. Not to be confused with a receptor protein, to which a transmitter binds.',
-    lessons: ['4.1'],
+    lessons: ['4.1', '6.1'],
   },
   {
     id: 'sham',
@@ -1345,6 +1385,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Spinothalamic tract',
     definition: 'The cable for pain and temperature. Its fibres cross to the other side of the spinal cord soon after they enter it.',
     lessons: ['4.8'],
+  },
+  {
+    id: 'stereopsis',
+    term: 'Stereopsis',
+    definition: 'Seeing depth from the small differences between the pictures of the two eyes.',
+    roots: 'Greek stereos, solid + opsis, sight',
+    lessons: ['6.1'],
   },
   {
     id: 'stroke',
@@ -1483,6 +1530,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A coil on the head sends a short, strong magnetic pulse through the skull. The pulse makes an electric field in the cortex below, and cells there fire or are disturbed for a moment.',
     roots: 'Latin trans, through, and cranium, skull',
     lessons: ['5.5'],
+  },
+  {
+    id: 'transduction',
+    term: 'Transduction',
+    definition: 'Turning energy from the world (light, pressure, heat, a molecule) into a change of a receptor’s membrane potential. Every sense starts with it.',
+    roots: 'Latin trans-, across + ducere, to lead',
+    lessons: ['6.1'],
   },
   {
     id: 'truth-table',

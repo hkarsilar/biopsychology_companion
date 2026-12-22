@@ -959,6 +959,51 @@ export const sims: SimInfo[] = [
       'Read what a critical reader would say about your plan',
     ],
   },
+  {
+    slug: 'wavelength-camera',
+    title: 'One meadow, every wavelength',
+    blurb: 'Photograph a meadow in ultraviolet, in one colour of light or in body heat, and borrow the eyes of a dog, a bee and a snake.',
+    lessons: ['6.1'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset', 'nm', 'eyes'],
+    youCan: [
+      'Tune a camera to any wavelength from 200 nanometres to 20 micrometres.',
+      'Find a message, landing marks and a mouse that you cannot see with your own eyes.',
+      'See the meadow with the receptors of a dog, a bee and a pit viper.',
+      'Compare the sunlight that reaches the ground with what water lets through.',
+    ],
+  },
+  {
+    slug: 'focus-the-eye',
+    title: 'Focus the eye',
+    blurb: 'Follow the light through cornea and lens onto the retina, and find the right glasses for three people.',
+    lessons: ['6.1'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset', 'eye', 'look', 'glasses', 'pupil', 'near'],
+    youCan: [
+      'Watch the lens become round when the eye looks from a tower to a phone.',
+      'Make an eye too long, too short or too old, and correct it with glasses.',
+      'See the picture on the retina, with everything that is out of focus.',
+      'Make the pupil tiny and get a sharp picture without any lens at all.',
+    ],
+  },
+  {
+    slug: 'eyes-on-a-head',
+    title: 'Eyes on a head',
+    blurb: 'Move an animal’s eyes from the front to the sides, and find out who is safe and who is well fed.',
+    lessons: ['6.1'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset', 'angle', 'width'],
+    youCan: [
+      'Drag a jaguar around the animal and see where it disappears.',
+      'Borrow the eyes of a cat, an owl, a horse or a rabbit.',
+      'Let twenty nights pass: count the attacks it noticed and the leaps that landed.',
+      'Look for eyes that are good at both, and find out what they cost.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

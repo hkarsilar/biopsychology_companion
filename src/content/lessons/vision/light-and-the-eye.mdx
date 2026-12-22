@@ -1,0 +1,287 @@
+---
+title: Light and the eye
+number: '6.1'
+chapter: vision
+slug: light-and-the-eye
+summary: Photograph a meadow with light that you cannot see, find the right glasses for three people, and move the eyes of an animal around its head.
+objectives: [1, 4]
+minutes: 55
+sims: [wavelength-camera, focus-the-eye, eyes-on-a-head]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on the eye, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import { url as siteUrl } from '../../../lib/url';
+import WavelengthCamera from '../../../components/sims/WavelengthCamera.astro';
+import FocusTheEye from '../../../components/sims/FocusTheEye.astro';
+import EyesOnAHead from '../../../components/sims/EyesOnAHead.astro';
+
+<Hook title="A sign that you cannot read">
+There is a sign in the meadow below. It says something, in large letters. You are looking straight at it, in bright sunshine, and you see an empty white board. A bee flies past and could read every letter, if only bees could read. Nothing is wrong with your eyes. The sign is simply written in a light that never reaches your retina. What else is standing in front of you right now?
+</Hook>
+
+## Light is a small part of something large
+
+Light is an electromagnetic wave. So are radio waves, the rays in a microwave oven and X-rays. The only difference is the **wavelength**, the distance from one top of the wave to the next. It goes from kilometres down to less than the size of an atom.
+
+Out of all this, your eye uses a tiny piece: from about **380 to 700 nanometres**, millionths of a millimetre. We call this piece *visible*, but that says something about us and nothing about the light.
+
+<Predict
+  question="Why do our eyes use exactly this piece?"
+  options={['It is the only light that comes from the sun', 'The sun sends most of its light here, and this light gets through water', 'It is the only light that lenses can bend']}
+  answer={1}
+  explain="Eyes began in the sea, and an eye is still full of water. Look at the two curves below the picture: only in one place are both high."
+  sim="meadow-sim"
+/>
+
+<WavelengthCamera id="meadow-sim" preset="start" />
+
+<TryIt sim="meadow-sim" preset="camera" title="1. A camera for one wavelength">
+Move the slider through the colours that you know. Which flowers become bright in blue light, and which in red light?
+</TryIt>
+
+<TryIt sim="meadow-sim" preset="ultraviolet" title="2. Below violet">
+Go under 400 nanometres. What does the sign say? And what do the yellow flowers have in the middle?
+</TryIt>
+
+<TryIt sim="meadow-sim" preset="leaves" title="3. Above red">
+A little above 700 nanometres, something strange happens to every tree. What?
+</TryIt>
+
+<TryIt sim="meadow-sim" preset="heat" title="4. Far above red">
+At 10 micrometres, no sunlight is needed any more. Who is shining now? Find the animal in the grass.
+</TryIt>
+
+<TryIt sim="meadow-sim" preset="dog" title="5. Borrow an eye">
+Look at the same meadow as a dog, as a bee and as a pit viper. Which poppy would you show to a dog?
+</TryIt>
+
+<Notice>
+
+1. **No animal sees the world as it is.** Each sees what is useful to it. Bees see ultraviolet, because flowers write to them in it. Some snakes feel the heat of a mouse. Neither is better than you, and neither is worse.
+2. **There are no colours in the meadow.** There are only wavelengths. Colour is something that a nervous system makes, and lesson 6.5 shows how.
+3. **We borrow other eyes when we need them.** Cameras for infrared find people in the dark, and cameras for ultraviolet find skin damaged by the sun.
+
+</Notice>
+
+Three words for what you *see*, and what they belong to in the light:
+
+| You see | In the light, it is mostly |
+| --- | --- |
+| **Hue**: red, green, blue … | the wavelength |
+| **Brightness** | how much light there is (the number of photons) |
+| **Saturation**: deep red or pale pink | how pure the light is, one wavelength or many |
+
+“Mostly” is an important word here. You will soon meet two grey patches with exactly the same light that look different (lesson 6.4), and two very different lights that look exactly the same (lesson 6.5).
+
+## Two jobs for an eye
+
+An eye has to do two things.
+
+1. **Optics:** bring all the light from one point of the world together in one point at the back of the eye. Otherwise there is light, but no picture. This is physics, and glass could do it.
+2. <Term id="transduction">**Transduction**</Term>: turn this light into a language that neurons understand, a change in membrane potential. No glass can do that. The cells that do it are called **receptors**, and their answer is a <Term id="receptor-potential">**receptor potential**</Term>.
+
+Every sense has this second step. It is different in the ear, the skin and the tongue, but afterwards everything is the same: ions, transmitters and action potentials. This lesson is about the first job. Lesson 6.3 is about the second.
+
+## The way of the light
+
+Light passes through a surprising number of things before anybody notices it.
+
+<Sorter
+  id="light-path"
+  mode="order"
+  title="From the window to the retina"
+  prompt="Put the parts in the order in which the light meets them."
+  items={[
+    { text: 'Cornea: the clear, curved window at the front', explain: 'It does about two thirds of all the bending. It has no blood vessels, so it takes its oxygen from the air.' },
+    { text: 'Aqueous humour: a clear fluid', explain: 'Humour is an old word for a fluid of the body. This one is made new all the time. If it cannot flow away, the pressure rises, and that can damage the optic nerve (glaucoma).' },
+    { text: 'Pupil: a hole in the iris', explain: 'It is black because hardly any light comes back out.' },
+    { text: 'Lens: clear and elastic', explain: 'It does the last third of the bending, but it is the only part that can change.' },
+    { text: 'Vitreous humour: a clear jelly that fills the eye', explain: 'The little threads that you sometimes see floating against a blue sky are in here.' },
+    { text: 'Retina: a thin sheet of neurons', explain: 'Here the picture lands, upside down.' },
+  ]}
+/>
+
+## Focus
+
+The cornea has a fixed curve. For the fine work, there is the lens. It hangs on hundreds of thin threads inside a ring of muscle, the <Term id="ciliary-muscle">**ciliary muscle**</Term>.
+
+- **You look far away:** the muscle is relaxed, the ring is wide, and the threads pull the lens flat.
+- **You look at your phone:** the muscle pulls together, the ring gets *smaller*, the threads go slack, and the lens becomes round by itself, because it is elastic.
+
+This is <Term id="accommodation">**accommodation**</Term>. It is worth reading twice, because everybody expects the opposite: the muscle works when you look at something **near**. That is why your eyes get tired from reading and not from looking out of the window.
+
+<Predict
+  question="Someone’s eyeball is one millimetre too long. What do they see badly?"
+  options={['Things that are near', 'Things that are far away', 'Everything']}
+  answer={1}
+  explain="The rays from far away meet too early, in front of the retina. Rays from near things meet a little later, and that is just right for a long eye."
+  sim="focus-sim"
+/>
+
+<FocusTheEye id="focus-sim" preset="start" />
+
+<TryIt sim="focus-sim" preset="near" title="1. A round lens">
+Let the eye look at the tower, then at the phone, and watch the lens and the muscle around it. What happens to the thing that it does *not* look at?
+</TryIt>
+
+<TryIt sim="focus-sim" preset="long" title="2. The tower is a blur">
+Give this eye the *weakest* glasses with which all three things are sharp.
+</TryIt>
+
+<TryIt sim="focus-sim" preset="short" title="3. All is sharp, and still a headache">
+Compare how much the lens must add here and in the first eye. When is the ciliary muscle allowed to rest?
+</TryIt>
+
+<TryIt sim="focus-sim" preset="old" title="4. Arms that are too short">
+Can you find one pair of glasses that makes the phone *and* the tower sharp? If not, what would you sell to this person?
+</TryIt>
+
+<TryIt sim="focus-sim" preset="pinhole" title="5. No lens at all">
+Make the pupil very small. Why is everything sharp now, and what do you pay for it?
+</TryIt>
+
+<Notice>
+
+1. **It is nearly always the length of the eyeball.** One millimetre is enough for glasses of about three dioptres. An eye that is too long is short-sighted (*myopia*), one that is too short is long-sighted (*hyperopia*).
+2. **The lens gets stiff with age.** At ten, a child can read a book in front of its nose. At fifty, nearly everybody holds the menu farther and farther away. This is *presbyopia*, and it is not an illness.
+3. **The picture is upside down.** Tick the box and see. Nobody has to turn it back, because nobody sits inside your head and looks at it. “Up” is simply what your brain calls the lower part of the retina.
+
+</Notice>
+
+<Yourself title="How close is too close?">
+Close one eye and hold one finger upright in front of the other. Bring it closer until it becomes a blur and cannot be made sharp again. This is your **near point**. Ask somebody of your age and somebody over fifty to do the same, and compare. If you wear glasses: take them off, make a tiny hole with your curled finger and look through it at something blurred.
+</Yourself>
+
+## The pupil
+
+The iris is a ring of muscle with a hole in it, the **pupil**. In bright light, it is about 2 millimetres wide, in the dark up to 8. That changes the light by a factor of about sixteen. But the difference between a starry night and a beach is more than a factor of a hundred million. So the pupil can only do a small part of the job, and the cells of the retina must do the rest (lesson 6.3).
+
+The pupil has a second use. You have just seen it: **a small hole makes a sharp picture**, even when the lens is not perfect. So in good light, the pupil closes as far as it can. In the dark, we need every photon and pay with sharpness.
+
+And the pupil tells on you. It is moved by the <a href={siteUrl('/lab/gas-and-brake/')}>two parts of the autonomic nervous system</a>. It opens when you are excited, when you do hard sums and when you look at somebody you like.
+
+<Yourself title="Two pupils, one light">
+Stand in front of a mirror in a room that is not too bright. Cover one eye with your hand for ten seconds, watch the *other* pupil, and take the hand away. Both pupils always move together, even when only one eye gets more light. Doctors use this to test the brainstem.
+</Yourself>
+
+## Where to put the eyes
+
+You have two eyes. You could use them to see twice as much. Instead, both of yours look at nearly the same thing. Was that a good idea?
+
+<Predict
+  question="Who has eyes on the sides of the head?"
+  options={['Mostly animals that hunt', 'Mostly animals that are hunted', 'It is a matter of chance']}
+  answer={1}
+  explain="An animal that is hunted must notice something, somewhere, in time. An animal that hunts must know exactly how far away dinner is."
+  sim="head-sim"
+/>
+
+<EyesOnAHead id="head-sim" preset="start" />
+
+<TryIt sim="head-sim" preset="start" title="1. Where is the jaguar?">
+Drag the jaguar once around the animal. Where does it disappear from the long picture? Now move the eyes until it has nowhere left to hide.
+</TryIt>
+
+<TryIt sim="head-sim" preset="rabbit" title="2. A rabbit goes fishing">
+Press Play with the eyes of a rabbit, and then with those of a cat. Who is safe? Who gets dinner?
+</TryIt>
+
+<TryIt sim="head-sim" preset="start" title="3. Can you have both?">
+Leave the width at 170° and move only the angle. Add up “sees” and “both eyes” each time. What do you find? Then make each eye wider. What do you think that costs?
+</TryIt>
+
+<Notice>
+
+1. **What you win behind you, you lose in front of you.** As long as each eye sees the same width, the whole view and the shared view always add up to the same number.
+2. **Two eyes give you distance.** They stand about six centimetres apart, so each gets a slightly different picture. The brain turns this difference into depth (<Term id="stereopsis">**stereopsis**</Term>). It works best for things that you can nearly touch, and for a tree at a hundred metres it is useless.
+3. **It is a rule with exceptions.** Fruit bats and many monkeys do not hunt and still have eyes in front. If you jump from branch to branch, a mistake of thirty centimetres is a serious one.
+
+</Notice>
+
+<UnderTheHood title="How strong is an eye?">
+
+Opticians measure the power of a lens in **dioptres** (D): one divided by the distance, in metres, at which it brings light from far away to a point.
+
+<Math tex="P = \frac{1}{f}" />
+
+Your eye is about 17 millimetres long, counted from the middle of its optics, so it needs about 1 / 0.017 ≈ 60 dioptres. (The eyeball is longer, because it is full of water and not of air.) The cornea gives about 43, the relaxed lens the rest.
+
+To see something at a distance *d*, you need 1/*d* more. For a phone at 33 centimetres, that is 3 dioptres. For a phone at 10 centimetres, it is 10. This is also how you calculate how old a lens is: at twenty, it can add about 12 dioptres, at sixty less than one.
+
+Why is everything a blur under water? The cornea bends light because the air in front of it is different from the water behind it. Under water, there is water on both sides, and 43 dioptres are gone. Diving goggles do only one thing: they put the air back.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+In the eye lab, the shift of the meeting point is drawn three times too large, and the rays are much steeper than in a real scene. Otherwise you would see nothing: one millimetre is a lot for an eye. We treat the cornea and the lens as one, and the blur is a clean disc. Real eyes also have *astigmatism*, a cornea that is curved more in one direction than in the other.
+
+The meadow is made up, but the curves are not: leaves really are very bright just above red, and many yellow flowers really have dark marks in ultraviolet. Nobody knows what a bee *experiences*. We only shifted its colours so that you can see the differences.
+
+The angles of the five animals are rounded values from the literature. Our animal keeps its eyes and its head still. Real ones turn both.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What makes visible light different from radio waves?',
+      options: ['It is made of particles, and radio waves are not', 'Its wavelength, and the fact that we have receptors for it', 'It is faster'],
+      answer: 1,
+      explain: 'Both are electromagnetic waves and travel at the same speed. “Visible” says something about our receptors.',
+      objective: 4,
+    },
+    {
+      q: 'You look up from this page and out of the window. What happens?',
+      options: ['The ciliary muscle relaxes, and the lens becomes flat', 'The ciliary muscle pulls together, and the lens becomes round', 'The cornea becomes flat'],
+      answer: 0,
+      explain: 'A relaxed muscle is a wide ring. The threads are tight and pull the lens flat.',
+      objective: 1,
+    },
+    {
+      q: 'Which part of the eye bends the light most?',
+      options: ['The lens', 'The cornea', 'The vitreous humour'],
+      answer: 1,
+      explain: 'About two thirds, because light goes from air into something wet there. The lens does the fine work.',
+      objective: 1,
+    },
+    {
+      q: 'What is transduction?',
+      options: ['Bending light with the lens', 'Turning energy from the world, such as light, into a change of the membrane potential', 'Sending signals from the eye to the cortex'],
+      answer: 1,
+      explain: 'It happens in the receptors of every sense.',
+      objective: 4,
+    },
+    {
+      q: 'You find the skull of an unknown animal. Its eyes sat in front, close together. What do you guess?',
+      options: ['It had to judge distances well', 'It could look behind itself', 'It was active at night'],
+      answer: 0,
+      explain: 'Both eyes saw the same part of the world. It was perhaps a hunter, or it lived in trees.',
+      objective: 4,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Does reading in bad light ruin my eyes?">
+No. It makes them tired, but there is no good evidence for lasting damage. What does seem to matter is daylight in childhood: children who spend more time outside are less often short-sighted later.
+</Faq>
+
+<Faq q="Do blue-light glasses help?">
+Not against tired eyes, as far as we know. In good trials, they did no better than normal glasses. Your eyes get tired because the ciliary muscle works for hours and because you blink less in front of a screen. Look out of the window now and then.
+</Faq>
+
+<Faq q="Why are my pupils red in some photos?">
+The flash is so fast that the pupil has no time to close. The light goes in, hits the blood vessels at the back of the eye and comes straight out again. In cats, it comes back green or yellow, because they have a mirror behind the retina. It gives their receptors a second chance to catch each photon.
+</Faq>
+
+<Faq q="What happens in a laser operation?">
+The laser does not touch the lens. It takes away a very thin layer of the cornea, so that its curve fits the length of the eye. It cannot do anything against a lens that has become stiff.
+</Faq>

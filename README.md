@@ -27,7 +27,7 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/data/sims.ts` | Simulations that get their own page in the lab |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |
-| `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Notice, CheckYourself, Faq, Term, Math… |
+| `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Yourself (an experiment without a computer), Notice, CheckYourself, Faq, Term, Math… |
 | `src/sims/` | Simulations as framework-free web components (`<nc-…>`), each with a pure model and tests |
 | `src/styles/tokens.css` | Colours, fonts and sizes for both themes |
 
