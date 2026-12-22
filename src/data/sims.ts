@@ -875,6 +875,48 @@ export const sims: SimInfo[] = [
       'See what happens when you are too strict',
     ],
   },
+  {
+    slug: 'magnet-coil',
+    title: 'The magnetic coil',
+    blurb: 'Hold a coil to the head of a volunteer, look where its field goes, and press. Find the thumb, a flash and the end of a sentence.',
+    lessons: ['5.5'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'y', 'z', 'power', 'shape'],
+    youCan: [
+      'Make a thumb jump and measure the answer of the muscle',
+      'Find the threshold of one person',
+      'See why the hippocampus is out of reach',
+    ],
+  },
+  {
+    slug: 'only-watching',
+    title: 'Needed, or only watching?',
+    blurb: 'Five areas light up during a task. Disturb them one by one with a coil and find out which of them do the job.',
+    lessons: ['5.5'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'seed', 'twins'],
+    youCan: [
+      'See why a bright area may be useless for the task',
+      'Prove that an area is needed',
+      'Catch two areas that stand in for each other',
+    ],
+  },
+  {
+    slug: 'right-moment',
+    title: 'The right moment',
+    blurb: 'One magnetic pulse, some milliseconds after a picture. Find out where and when it hurts, and what else you have to test.',
+    lessons: ['5.5'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'site', 'job', 't', 'film'],
+    youCan: [
+      'Find the short time in which V1 is needed',
+      'Use a control to rule out the click of the coil',
+      'Show that MT is needed for movement and not for letters',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

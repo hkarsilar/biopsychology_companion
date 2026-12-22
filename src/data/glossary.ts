@@ -1076,6 +1076,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.2'],
   },
   {
+    id: 'phosphene',
+    term: 'Phosphene',
+    definition: 'A flash or spot of light that you see although no light falls into the eye, for example after pressure on the eye or a pulse on the visual cortex.',
+    roots: 'Greek phos, light, and phainein, to show',
+    lessons: ['5.5'],
+  },
+  {
     id: 'phrenology',
     term: 'Phrenology',
     definition: 'The old belief that bumps on the skull show the strength of abilities and character. It was wrong, and it was misused to call groups of people inferior.',
@@ -1196,6 +1203,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.3'],
   },
   {
+    id: 'rtms',
+    term: 'Repetitive TMS (rTMS)',
+    definition: 'Many magnetic pulses in a row. They can change how easily an area is excited for a while afterwards, and they are used as a treatment for depression.',
+    lessons: ['5.5'],
+  },
+  {
     id: 'repolarisation',
     term: 'Repolarisation',
     definition: 'The return of the membrane voltage towards its negative resting value after a depolarisation.',
@@ -1268,6 +1281,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Sensory receptor',
     definition: 'A cell that turns something in the world or in the body, such as light, touch or a chemical, into an electrical signal. Not to be confused with a receptor protein, to which a transmitter binds.',
     lessons: ['4.1'],
+  },
+  {
+    id: 'sham',
+    term: 'Sham stimulation',
+    definition: 'A fake treatment that looks, sounds and feels like the real one, but does not reach the brain. It shows how much of an effect comes from expectation, noise and care.',
+    lessons: ['5.5'],
   },
   {
     id: 'simple-cell',
@@ -1441,6 +1460,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.3'],
   },
   {
+    id: 'tms',
+    term: 'Transcranial magnetic stimulation (TMS)',
+    definition: 'A coil on the head sends a short, strong magnetic pulse through the skull. The pulse makes an electric field in the cortex below, and cells there fire or are disturbed for a moment.',
+    roots: 'Latin trans, through, and cranium, skull',
+    lessons: ['5.5'],
+  },
+  {
     id: 'truth-table',
     term: 'Truth table',
     definition: 'A list of all combinations of yes-or-no inputs, with the right output for each.',
@@ -1480,6 +1506,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'One of four connected hollow rooms inside the brain, filled with cerebrospinal fluid: two lateral ventricles, the third and the fourth.',
     roots: 'Latin ventriculus: little belly',
     lessons: ['4.4', '4.5'],
+  },
+  {
+    id: 'virtual-lesion',
+    term: 'Virtual lesion',
+    definition: 'A short disturbance of a healthy area by TMS. If a task becomes worse, the area is needed for it. After a moment, everything is back to normal.',
+    lessons: ['5.5'],
   },
   {
     id: 'voltage-gated-channel',

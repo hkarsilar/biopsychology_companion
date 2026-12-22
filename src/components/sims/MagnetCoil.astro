@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'magnet-coil-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-magnet-coil id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/magnet-coil/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-magnet-coil>
+
+<script>
+  import '../../sims/magnet-coil/element';
+</script>

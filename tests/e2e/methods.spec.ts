@@ -187,3 +187,57 @@ test('dead salmon: the corrected rule empties the fish and keeps the visual cort
   await el.getByRole('button', { name: 'Scan a new fish' }).click();
   await expect(el.locator('.shoal .hit')).toHaveCount(0);
 });
+
+test('magnetic coil: thumb, threshold, flash, and the doctors’ spot', async ({ page }) => {
+  await page.goto('lab/magnet-coil/?preset=threshold&power=52');
+  const el = page.locator('nc-magnet-coil');
+  const say = el.locator('.say');
+  await expect(el.locator('.where')).toContainText('primary motor cortex', { timeout: 30000 });
+  await el.getByRole('button', { name: 'Ten single pulses' }).click();
+  await expect(say).toContainText('This is her threshold', { timeout: 20000 });
+  await expect(el.locator('.goals .won')).toHaveCount(2);
+  // Six centimetres to the front, and many pulses
+  await el.locator('.c-brain').focus();
+  for (let i = 0; i < 14; i++) await page.keyboard.press('ArrowLeft');
+  for (let i = 0; i < 2; i++) await page.keyboard.press('ArrowDown');
+  await expect(el.locator('.where')).toContainText('from the hand spot');
+  await el.locator('input.power').fill('62');
+  await el.getByRole('button', { name: 'Ten pulses in one second' }).click();
+  await expect(say).toContainText('the doctors’ spot', { timeout: 20000 });
+  await page.goto('lab/magnet-coil/?y=-112&z=-8&power=85');
+  await expect(el.locator('.where')).toContainText('visual', { timeout: 30000 });
+  await el.getByRole('button', { name: 'One pulse' }).click();
+  await expect(say).toContainText('phosphene');
+});
+
+test('only watching: a bright area can be useless', async ({ page }) => {
+  await page.goto('lab/only-watching/?preset=start');
+  const el = page.locator('nc-only-watching');
+  let needed = 0;
+  for (const l of ['A', 'B', 'C', 'D', 'E', 'F']) {
+    await el.getByRole('button', { name: l, exact: true }).click();
+    await el.getByRole('button', { name: 'Run 40 trials' }).click();
+    const bad = (await el.locator('.say').textContent())!.includes('guessing');
+    if (bad) needed++;
+    await el.getByRole('button', { name: `${bad ? 'needed' : 'only watching'}: area ${l}` }).click();
+    await el.getByRole('button', { name: l, exact: true }).click();
+  }
+  expect(needed).toBe(2);
+  await el.getByRole('button', { name: 'Check my verdict' }).click();
+  await expect(el.locator('.say')).toContainText('All six are right');
+});
+
+test('right moment: a hole around 100 ms, and none on the top of the head', async ({ page }) => {
+  await page.goto('lab/right-moment/');
+  const el = page.locator('nc-right-moment');
+  const go = async (t: number) => {
+    await el.locator('input.time').fill(String(t));
+    await el.getByRole('button', { name: '20 trials' }).click();
+  };
+  for (const t of [0, 40, 80, 100, 120, 180, 220]) await go(t);
+  await expect(el.locator('.say')).toContainText('A hole');
+  await el.getByText('Top of the head').click();
+  for (const t of [0, 40, 80, 100, 120, 180, 220]) await go(t);
+  await expect(el.locator('.say')).toContainText('No hole');
+  await expect(el.locator('.goals .won')).toHaveCount(2);
+});
