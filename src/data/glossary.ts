@@ -55,6 +55,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.4'],
   },
   {
+    id: 'amygdala',
+    term: 'Amygdala',
+    definition: 'A small group of nuclei in front of the hippocampus. It notices what is important, above all danger, and learns to fear.',
+    roots: 'Greek amygdale, almond',
+    lessons: ['4.7'],
+  },
+  {
     id: 'antagonist',
     term: 'antagonist',
     definition:
@@ -67,6 +74,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'At the front of the body or the brain. The opposite of posterior.',
     roots: 'ante: before.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'anterograde-amnesia',
+    term: 'Anterograde amnesia',
+    definition: 'New facts and events after the damage are not kept.',
+    roots: 'Latin ante, before, and gradi, to go: forwards',
+    lessons: ['4.7'],
   },
   {
     id: 'aphasia',
@@ -131,6 +145,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The cone-shaped region where the axon leaves the cell body; spikes usually start just beyond it.',
     roots: 'hillock: a small hill.',
     lessons: ['2.1', '2.6'],
+  },
+  {
+    id: 'basal-ganglia',
+    term: 'Basal ganglia',
+    definition: 'A group of nuclei deep in the hemispheres, mainly caudate nucleus, putamen and globus pallidus. They choose which movement may start, and learn skills and habits.',
+    lessons: ['4.7'],
   },
   {
     id: 'bipolar-neuron',
@@ -247,6 +267,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.6'],
   },
   {
+    id: 'consolidation',
+    term: 'Consolidation',
+    definition: 'The slow process that makes a new memory stable and independent of the hippocampus.',
+    lessons: ['4.7'],
+  },
+  {
     id: 'contralateral',
     term: 'contralateral',
     definition: 'On the opposite side of the body. The left motor cortex moves the right hand.',
@@ -278,6 +304,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'cross section',
     definition: 'A cut at a right angle to the long axis, like a slice of sausage. The spinal cord is usually shown in cross section.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'declarative-memory',
+    term: 'Declarative memory',
+    definition: 'Memory for facts and events: what you can tell. It needs the hippocampus.',
+    lessons: ['4.7'],
   },
   {
     id: 'dendrite',
@@ -494,6 +526,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.5'],
   },
   {
+    id: 'hippocampus',
+    term: 'Hippocampus',
+    definition: 'A curved structure on the inner side of the temporal lobe. It is needed to make new memories of facts and events, and to find your way.',
+    roots: 'Greek hippokampos, sea horse',
+    lessons: ['4.7'],
+  },
+  {
     id: 'homunculus',
     term: 'Homunculus',
     definition: 'The picture of a body in which every part is as large as its piece of the motor or somatosensory cortex.',
@@ -505,6 +544,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'horizontal section',
     definition: 'A cut parallel to the floor, which divides the top of the brain from the bottom. Also called an axial section.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'huntingtons-disease',
+    term: 'Huntington’s disease',
+    definition: 'An inherited disease that destroys cells in the striatum. It causes movements that the person does not want.',
+    lessons: ['4.7'],
   },
   {
     id: 'hydrocephalus',
@@ -519,6 +564,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A change in membrane voltage that makes the inside more negative than at rest.',
     roots: 'hyper- (beyond) + polarisation.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'hypothalamus',
+    term: 'Hypothalamus',
+    definition: 'A small structure below the thalamus that keeps the body in balance. It controls the autonomic nervous system and the pituitary gland.',
+    roots: 'Greek hypo, below',
+    lessons: ['4.7'],
   },
   {
     id: 'implementational-level',
@@ -779,6 +831,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.4'],
   },
   {
+    id: 'nucleus-accumbens',
+    term: 'Nucleus accumbens',
+    definition: 'The lower front part of the striatum. With dopamine it turns a possible reward into effort.',
+    lessons: ['4.7'],
+  },
+  {
     id: 'ocular-dominance',
     term: 'ocular dominance',
     definition: 'The preference of a cell in the visual cortex for signals from one eye. Cells with the same preference form stripes or columns.',
@@ -805,6 +863,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The division of the autonomic nervous system that lets the body recover: rest and digest. Its nerves leave the brainstem and the lowest part of the spinal cord.',
     roots: 'para: beside.',
     lessons: ['4.3'],
+  },
+  {
+    id: 'parkinsons-disease',
+    term: 'Parkinson’s disease',
+    definition: 'A disease in which the dopamine cells of the substantia nigra die. Movements start late and are small and stiff, and the hands may shake at rest.',
+    lessons: ['4.7'],
   },
   {
     id: 'penumbra',
@@ -853,6 +917,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'pituitary-gland',
+    term: 'Pituitary gland',
+    definition: 'A gland of the size of a pea below the hypothalamus. It releases hormones that control other glands and growth.',
+    lessons: ['4.7'],
+  },
+  {
     id: 'posterior',
     term: 'posterior',
     definition: 'At the back of the body or the brain. The opposite of anterior.',
@@ -890,6 +960,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'primary visual cortex',
     definition: 'The first part of the cortex to receive signals from the eyes, at the back of the occipital lobe. Also called V1 or striate cortex.',
     lessons: ['1.4', '4.6'],
+  },
+  {
+    id: 'procedural-memory',
+    term: 'Procedural memory',
+    definition: 'Memory for skills and habits: what you can do. It needs the basal ganglia and the cerebellum.',
+    lessons: ['4.7'],
   },
   {
     id: 'receptive-field',
@@ -930,6 +1006,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'resting potential',
     definition: 'The membrane potential of a neuron that is not being stimulated, typically about −70 millivolts (inside negative).',
     lessons: ['2.2'],
+  },
+  {
+    id: 'retrograde-amnesia',
+    term: 'Retrograde amnesia',
+    definition: 'Memories from before the damage are lost, usually the most recent ones first.',
+    roots: 'Latin retro, backwards',
+    lessons: ['4.7'],
   },
   {
     id: 'reuptake',
@@ -1026,6 +1109,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'substantia-nigra',
+    term: 'Substantia nigra',
+    definition: 'A dark nucleus in the midbrain. Its cells send dopamine to the striatum.',
+    roots: 'Latin, black substance',
+    lessons: ['4.7'],
+  },
+  {
     id: 'sulcus',
     term: 'Sulcus',
     definition: 'A groove between two gyri. Plural: sulci. A very deep one is called a fissure.',
@@ -1096,6 +1186,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A toxin from pufferfish and some other animals that blocks voltage-gated sodium channels from the outside.',
     roots: 'Tetraodontiformes, the order of fish that includes pufferfish.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'thalamus',
+    term: 'Thalamus',
+    definition: 'A pair of egg-shaped structures in the middle of the brain. Nearly all signals from the senses stop here before they reach the cortex.',
+    roots: 'Greek thalamos, inner room',
+    lessons: ['4.7'],
   },
   {
     id: 'threshold',

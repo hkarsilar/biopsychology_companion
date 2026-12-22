@@ -198,3 +198,45 @@ test('lost for words: three tests tell the aphasias apart', async ({ page }) => 
   await el.locator('.quizbox').getByRole('button', { name: 'Broca’s area' }).click();
   await expect(el.locator('.quizbox')).toContainText('Not this time. Wernicke’s aphasia');
 });
+
+test('mirror tracing: the pencil goes the other way, and H.M. learns without knowing it', async ({ page }) => {
+  await page.goto('lab/mirror-tracing/');
+  const el = page.locator('nc-mirror-tracing');
+  const star = el.locator('.c-star');
+  await star.focus();
+  // In the mirror, the up arrow moves the pencil down along the star
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press('ArrowUp');
+    if (i % 3 === 0) await page.keyboard.press('ArrowRight');
+  }
+  await expect(el.locator('.d')).not.toHaveText('0%');
+  const done = parseInt((await el.locator('.d').textContent())!, 10);
+  expect(done).toBeGreaterThan(3);
+  await el.getByText('Watch H.M.').click();
+  await expect(el.locator('.said')).toContainText('Have you ever done this before?');
+});
+
+test('gatekeeper: dopamine decides whether a wish becomes a movement', async ({ page }) => {
+  await page.goto('lab/action-gate/?preset=one');
+  const el = page.locator('nc-action-gate');
+  await expect(el.locator('.say')).toContainText('The gate for “walk” is open', { timeout: 15000 });
+  await el.getByText('Parkinson’s disease').click();
+  await expect(el.locator('.say')).toContainText('wants to walk, but nothing happens', { timeout: 15000 });
+  await el.getByText('Deep brain stimulation').click();
+  await expect(el.locator('.say')).toContainText('The gate for “walk” is open', { timeout: 15000 });
+});
+
+test('lesion lab: predict, run, and diagnose', async ({ page }) => {
+  await page.goto('lab/lesion-lab/');
+  const el = page.locator('nc-lesion-lab');
+  const cell = (t: string) => el.locator(`.cell[data-t=${t}]`);
+  await cell('words').getByRole('button').click();
+  await cell('skill').getByRole('button').click();
+  await el.getByRole('button', { name: 'Run all tests' }).click();
+  await expect(cell('words').getByRole('button')).toContainText('right', { timeout: 20000 });
+  await expect(cell('skill').getByRole('button')).toContainText('wrong');
+  await el.getByText('Unknown patients').click();
+  await expect(el.locator('.say')).toContainText('Which structure is missing?', { timeout: 20000 });
+  await el.getByRole('button', { name: 'Basal ganglia' }).click();
+  await expect(el.locator('.say')).toContainText('Right: the basal ganglia');
+});

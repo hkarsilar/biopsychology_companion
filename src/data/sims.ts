@@ -565,6 +565,49 @@ export const sims: SimInfo[] = [
       'Find out what is damaged in eight unknown patients',
     ],
   },
+  {
+    slug: 'mirror-tracing',
+    title: 'Mirror tracing',
+    blurb: 'Draw a star that you see only in a mirror. Then watch a man learn it who does not remember a single attempt.',
+    lessons: ['4.7'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'who', 'mirror'],
+    youCan: [
+      'Measure your own learning curve',
+      'Compare yourself with the famous patient H.M.',
+      'See what your hidden hand really did',
+    ],
+  },
+  {
+    slug: 'action-gate',
+    title: 'The gatekeeper',
+    blurb: 'Three wishes, one body. See how the basal ganglia release one brake at a time, and what happens when dopamine runs out.',
+    lessons: ['4.7'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'wishes', 'dopamine'],
+    youCan: [
+      'Let wishes compete for the body',
+      'Take dopamine away, or give too much',
+      'Switch on deep brain stimulation',
+      'Watch movements that nobody asked for',
+    ],
+  },
+  {
+    slug: 'lesion-lab',
+    title: 'Lesion lab',
+    blurb: 'One deep structure is missing. Predict which of seven tests will fail, run them, and then diagnose six unknown patients.',
+    lessons: ['4.7'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'lesion', 'quiz'],
+    youCan: [
+      'Compare a patient with a healthy volunteer in seven tests',
+      'See how knowing, doing and fearing come apart',
+      'Diagnose unknown patients from their results',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

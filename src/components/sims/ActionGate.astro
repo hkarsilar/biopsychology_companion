@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'action-gate-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-action-gate id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/action-gate/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-action-gate>
+
+<script>
+  import '../../sims/action-gate/element';
+</script>

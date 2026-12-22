@@ -1,0 +1,248 @@
+---
+title: Deep structures
+number: '4.7'
+chapter: anatomy
+slug: deep-structures
+summary: Below the cortex lie the station, the thermostat, the gatekeeper, the alarm and the diary of the brain. Learn a skill with a man who forgets everything, and find out which piece is missing in six patients.
+objectives: [1, 2, 6]
+minutes: 60
+sims: [mirror-tracing, action-gate, lesion-lab]
+readings:
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters “Brain Anatomy” and “Additional Structures”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+
+import MirrorTracing from '../../../components/sims/MirrorTracing.astro';
+import ActionGate from '../../../components/sims/ActionGate.astro';
+import LesionLab from '../../../components/sims/LesionLab.astro';
+import { url as siteUrl } from '../../../lib/url';
+
+<Hook title="Good morning, have we met?">
+Every morning for years, the psychologist Brenda Milner said hello to Henry, and every morning Henry met her for the first time. He was friendly and clever, he could do a crossword, and he remembered his childhood. But since an operation in 1953 he had not kept a single new day. One small piece of brain was missing on each side.
+</Hook>
+
+## Under the cortex
+
+Take the cortex away and you find a group of older structures around the ventricles. They are small, but nothing works without them.
+
+| Structure | Think of it as | Job |
+| --- | --- | --- |
+| <Term id="thalamus">**Thalamus**</Term> | the station | passes signals from the senses to the right piece of cortex |
+| <Term id="hypothalamus">**Hypothalamus**</Term> | the thermostat | keeps the body in balance: temperature, water, food, sleep, hormones |
+| <Term id="basal-ganglia">**Basal ganglia**</Term> | the gatekeeper | choose which movement may start, and learn habits |
+| <Term id="nucleus-accumbens">**Nucleus accumbens**</Term> | the push | turns a possible reward into effort |
+| <Term id="hippocampus">**Hippocampus**</Term> | the diary | makes new memories of facts and events |
+| <Term id="amygdala">**Amygdala**</Term> | the alarm | notices what matters, above all danger |
+
+You can find all of them in the <a href={siteUrl('/lab/brain-explorer/') + '?preset=glass'}>glass brain</a>. Hippocampus, amygdala, hypothalamus and some neighbours are often put together as the **limbic system**, the system of emotion and memory. The name is handy, but nobody agrees on the exact list.
+
+## The diary: Henry's missing days
+
+Henry Molaison, known as H.M. until he died in 2008, had terrible epilepsy. A surgeon removed the inner part of both temporal lobes, with most of the hippocampus. The seizures got better. But Henry had severe <Term id="anterograde-amnesia">**anterograde amnesia**</Term>: nothing new stayed for longer than a few minutes. He also had some <Term id="retrograde-amnesia">**retrograde amnesia**</Term>, which means that some memories from the last years before the operation were gone. His childhood was safe.
+
+So the hippocampus is not the archive. It helps to write new memories, and over months and years they become independent of it. That process is called <Term id="consolidation">**consolidation**</Term>.
+
+<Predict
+  question="Henry practises a difficult drawing task on three days in a row. He never remembers that he has done it before. What happens to his errors?"
+  options={['Every day he starts again from zero', 'He gets better, day after day', 'He gets better during one day, but loses it overnight']}
+  answer={1}
+  explain="His hand learned nearly as well as yours, and it kept the skill overnight. Milner had found out that there is more than one kind of memory."
+  sim="mirror-sim"
+/>
+
+## Try it: learn it yourself
+
+Your hand is behind a screen, and you see it only in a mirror. Up is down. Go round the star.
+
+<MirrorTracing id="mirror-sim" preset="start" />
+
+<TryIt sim="mirror-sim" preset="start" title="1. Three attempts">
+Do it at least three times. Your errors appear in the graph. Where on the star do you get stuck?
+</TryIt>
+
+<TryIt sim="mirror-sim" preset="plain" title="2. Without the mirror">
+Do it once without the mirror. How large is the difference?
+</TryIt>
+
+<TryIt sim="mirror-sim" preset="hm" title="3. Watch Henry">
+Three days in a minute. Read what he says at the start of every day, and compare it with the line in the graph.
+</TryIt>
+
+<Notice>
+
+1. **Memory is not one thing.** <Term id="declarative-memory">**Declarative memory**</Term> is what you can tell: facts and events. It needs the hippocampus. <Term id="procedural-memory">**Procedural memory**</Term> is what you can do: skills and habits. It needs the basal ganglia and the cerebellum.
+2. **You can know how without knowing that.** Henry had the skill and did not know that he had it.
+3. **Short-term memory is something else again.** He could repeat a phone number, and keep it as long as nobody disturbed him.
+
+</Notice>
+
+## The gatekeeper: one body, many wishes
+
+Right now you could stand up, scratch your nose or open the window. You do not do all of it at once. Something holds these movements back and lets one through.
+
+That is the job of the <Term id="basal-ganglia">basal ganglia</Term>: the **caudate nucleus** and the **putamen** (together the **striatum**), the **globus pallidus**, and two partners, the **subthalamic nucleus** and the <Term id="substantia-nigra">**substantia nigra**</Term>. Their exit, the inner part of the globus pallidus (GPi), is always firing. It is a brake on every movement. To move, you do not press the accelerator. You release one brake.
+
+Two teams of cells in the striatum fight about this brake. The **go cells** silence it. The **stop cells** take a detour and make it stronger. And dopamine from the substantia nigra helps the go cells and calms the stop cells.
+
+<ActionGate id="gate-sim" preset="start" />
+
+<TryIt sim="gate-sim" preset="one" title="1. One wish">
+Watch the blue column. What happens in the brake cells just before the capybara walks? And in the other two columns?
+</TryIt>
+
+<TryIt sim="gate-sim" preset="tie" title="2. Three equal wishes">
+You want everything, and you want it equally. Then make one wish a little stronger.
+</TryIt>
+
+<TryIt sim="gate-sim" preset="parkinson" title="3. Dopamine runs out">
+The wish is as strong as before. Raise dopamine slowly. Where does the capybara start to walk?
+</TryIt>
+
+<TryIt sim="gate-sim" preset="strong" title="4. Fire!">
+Still very little dopamine, but now the wish is as strong as it gets. This happens in real patients too.
+</TryIt>
+
+<TryIt sim="gate-sim" preset="much" title="5. Too much of it">
+What does a body do when two gates open at the same time?
+</TryIt>
+
+<TryIt sim="gate-sim" preset="huntington" title="6. No wish at all">
+The stop cells are dying. Nobody asks for a movement. Wait and watch.
+</TryIt>
+
+In <Term id="parkinsons-disease">**Parkinson's disease**</Term> the dopamine cells of the substantia nigra die. Movements start late and stay small, the muscles are stiff, and a hand shakes at rest. The first signs appear only when more than half of the dopamine in the striatum is gone, because the brain makes up for the loss for a long time. The drug levodopa is turned into dopamine and brings the movements back. When the dose is too high, unwanted movements appear. **Deep brain stimulation** uses an electrode, often in the subthalamic nucleus, to weaken the brake.
+
+In <Term id="huntingtons-disease">**Huntington's disease**</Term>, a gene kills cells in the striatum, the stop cells first. The result is the opposite: movements that nobody asked for.
+
+## Alarm, push, station, thermostat
+
+**The amygdala** learns what is dangerous. If a blue light is followed by a loud horn a few times, the light alone makes your fingers sweat. A patient without amygdalas knows perfectly well that the horn comes after the light, but does not sweat. A patient without hippocampi sweats and does not know why. Two patients, two tests, opposite results: this is the strongest kind of evidence that two things are really separate, and you will meet it again in lesson 5.1.
+
+**The nucleus accumbens** sits where the caudate and the putamen meet. Dopamine arrives here too, from cells next to the substantia nigra. It is often called the pleasure centre, but that is not quite right. Rats without dopamine in this place still like sugar as much as before. They just do not make an effort to get it.
+
+**The thalamus** is where nearly every sense has its last stop before the cortex. Vision goes through the lateral geniculate nucleus, hearing through the medial one, and touch through a part on the side below. Only smell takes another way. The thalamus is not just a cable box: the cortex sends more axons back to it than it receives, and tells it what to let through.
+
+**The hypothalamus** has the size of an almond, and it runs the body. It measures temperature, salt and hormones in the blood, and it answers in three ways: through the autonomic nervous system from lesson 4.3, through hormones of the <Term id="pituitary-gland">**pituitary gland**</Term>, and by making you *want* something, such as a glass of water. Students remember its topics as the four F's: fighting, fleeing, feeding and mating.
+
+## Try it: which piece is missing?
+
+<LesionLab id="lesion-sim" preset="start" />
+
+<TryIt sim="lesion-sim" preset="start" title="1. Predict Henry">
+You know him by now. Which of the seven tests will he fail? Mark them first.
+</TryIt>
+
+<TryIt sim="lesion-sim" preset="amygdala" title="2. Without the alarm">
+Read what this patient says about the blue light, and look at the sweat.
+</TryIt>
+
+<TryIt sim="lesion-sim" preset="accumbens" title="3. Liking and wanting">
+Only one test goes wrong, and only a part of it. Which part is fine?
+</TryIt>
+
+<TryIt sim="lesion-sim" preset="quiz" title="4. Six unknown patients">
+Now you see the results first.
+</TryIt>
+
+<Sorter
+  id="memory-sorter"
+  mode="categories"
+  title="Would Henry keep it?"
+  prompt="Henry learns all of these after his operation. What will be there next week?"
+  bins={[
+    { id: 'gone', label: 'Gone' },
+    { id: 'kept', label: 'Still there' },
+  ]}
+  items={[
+    { text: 'The name of the new president', bin: 'gone', explain: 'A fact. (He did pick up a few very famous names over the years, but very slowly.)' },
+    { text: 'Riding a new kind of scooter', bin: 'kept' },
+    { text: 'What he had for lunch', bin: 'gone' },
+    { text: 'Solving a puzzle a little faster', bin: 'kept' },
+    { text: 'The way to the new laboratory', bin: 'gone', explain: 'The hippocampus is also a map. It has cells that fire only in one place.' },
+    { text: 'Sweating at a tone that came with a loud noise', bin: 'kept', explain: 'This is the work of the amygdala. He could not say why.' },
+    { text: 'That he has met you before', bin: 'gone' },
+  ]}
+/>
+
+<UnderTheHood title="Why two brakes in a row make a go">
+
+The go cells use GABA, so they inhibit. The brake cells in the GPi use GABA too. When a go cell inhibits a cell that inhibits the thalamus, the thalamus becomes *more* active. Minus times minus is plus. This is called disinhibition, and the brain uses it a lot.
+
+The stop cells have one more minus on their way: they inhibit the GPe, the GPe inhibits the subthalamic nucleus and the GPi, and so the brake gets stronger. Three times minus is minus again. You can follow every sign in the lab above: green ends excite, red ends inhibit.
+
+Dopamine does opposite things in the two teams because they have different receptors. Go cells have D1 receptors, which make a cell easier to excite. Stop cells have D2 receptors, which make it harder. One messenger, two effects: you saw the same principle in lesson 2.7.
+
+The equations of the lab follow a well-known model by Gurney, Prescott and Redgrave from 2001. It needs no boss. The strongest wish wins because every wish releases its own brake and presses all the others.
+
+</UnderTheHood>
+
+<FinePrint title="One structure, one job? Not really">
+
+Tables with one job per structure are useful for learning, and too tidy. The amygdala also reacts to very good things. The hippocampus is also needed to imagine the future. The basal ganglia take part in thinking and in mood, which is why Parkinson's disease is not only about movement. And a patient with a real lesion rarely has clean borders: Henry's surgeon removed part of the cortex around the hippocampus too, and some of his problems came from there.
+
+The results in the lesion lab show patterns that are known from patients and from animals. They are not measurements of six people.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'After an illness a woman can tell you all about her school years, but not that you were in the room ten minutes ago. What is the name for this?',
+      options: ['Retrograde amnesia', 'Anterograde amnesia', 'Aphasia'],
+      answer: 1,
+      explain: 'Anterograde means forwards: no new memories from the illness on. Retrograde amnesia is the loss of older memories.',
+      objective: 1,
+    },
+    {
+      q: 'What do the output cells of the basal ganglia (GPi) do while you sit still?',
+      options: ['They are silent', 'They fire fast and inhibit the thalamus', 'They fire fast and excite the thalamus'],
+      answer: 1,
+      explain: 'The brake is on all the time. A movement starts when the brake of one channel is released.',
+      objective: 2,
+    },
+    {
+      q: 'Why does levodopa help in Parkinson’s disease?',
+      options: ['It repairs the substantia nigra', 'It replaces the missing messenger', 'It strengthens the muscles'],
+      answer: 1,
+      explain: 'The cells stay dead, but the brain turns levodopa into dopamine, and the go cells get help again.',
+      objective: 2,
+    },
+    {
+      q: 'A rat enjoys sugar water but does not press a lever for it any more. Which structure do you suspect?',
+      options: ['Nucleus accumbens', 'Hippocampus', 'Thalamus'],
+      answer: 0,
+      explain: 'The liking is there and the wanting is gone.',
+      objective: 6,
+    },
+    {
+      q: 'Which sense reaches the cortex without a stop in the thalamus?',
+      options: ['Hearing', 'Touch', 'Smell'],
+      answer: 2,
+      explain: 'Smell goes from the olfactory bulb straight to old parts of the cortex and to the amygdala. Perhaps that is why a smell can hit you so directly.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Did Henry know that something was wrong?">
+Yes, in his own way. He once said that every day was alone in itself, whatever joy or sorrow he had had. He took part in research for more than fifty years, and he liked to hear that it helped others. When he died, he gave his brain to science.
+</Faq>
+
+<Faq q="Is dopamine the happiness hormone?">
+No. It is a messenger between neurons, and it has several jobs. Here it helps to start movements and to make an effort. It also tells the brain when a reward was better than expected. The feeling of pleasure depends more on other messengers.
+</Faq>
+
+<Faq q="Are the basal ganglia really ganglia?">
+No. A ganglion is a group of cell bodies outside the central nervous system. These are nuclei, inside it. The name is old, and it stuck.
+</Faq>
+
+<Faq q="Can a person live without an amygdala?">
+Yes. A woman known as S.M. lost both through a rare disease. She walks up to strangers without worry, and she handled snakes in a pet shop. But when researchers let her breathe air with a lot of carbon dioxide, she panicked. So there is fear without an amygdala, when the danger comes from inside the body.
+</Faq>
