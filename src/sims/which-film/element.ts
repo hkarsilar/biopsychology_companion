@@ -223,7 +223,7 @@ export class WhichFilmElement extends SimElement {
     const wide = Math.min(w, h * this.pic.aspect) * 0.94;
     const tall = wide / this.pic.aspect;
     const [x0, y0] = [x + (w - wide) / 2, y + (h - tall) / 2];
-    this.pic.paint('#77747f', () => null);
+    this.pic.paint('#77747f', () => null, 'plain');
     this.pic.draw(ctx, x0, y0, wide);
     const im = new ImageData(COLS, ROWS);
     // The films themselves are what a perfect camera would see
@@ -260,7 +260,7 @@ export class WhichFilmElement extends SimElement {
   private trace(ctx: CanvasRenderingContext2D, x: number, w: number, h: number, film: Spot[], pal: Record<string, string>) {
     if (this.pic) {
       const wide = w * 0.42;
-      this.pic.paint('#77747f', () => null);
+      this.pic.paint('#77747f', () => null, 'plain');
       this.pic.draw(ctx, x + w * 0.05, h * 0.03, wide);
       const [u, v] = [(80 - WIRE[0]) / 192, (84 - WIRE[1]) / 160];
       const [px, py] = [x + w * 0.05 + u * wide, h * 0.03 + (v * wide) / this.pic.aspect];

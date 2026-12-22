@@ -395,7 +395,7 @@ export class MagnetCoilElement extends SimElement {
     const tall = wide / pic.aspect;
     const [x0, y0] = [(w - wide) / 2, (h - tall) / 2 + h * 0.02];
     this.box = { x: x0, y: y0, w: wide };
-    pic.paint(PLAIN, () => null);
+    pic.paint(PLAIN, () => null, 'plain');
     pic.draw(ctx, x0, y0, wide);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';

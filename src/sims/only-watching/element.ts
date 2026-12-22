@@ -196,7 +196,7 @@ export class OnlyWatchingElement extends SimElement {
     const tall = wide / 1.2;
     const box = (this.box = { x: (w - wide) / 2 - w * 0.01, y: (h - tall) / 2 + h * 0.03, w: wide, h: tall });
     if (this.pic) {
-      this.pic.paint('#8d8b98', () => null);
+      this.pic.paint('#8d8b98', () => null, 'plain');
       ctx.globalAlpha = 0.55;
       this.pic.draw(ctx, box.x, box.y, wide);
       ctx.globalAlpha = 1;

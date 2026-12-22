@@ -198,7 +198,7 @@ export class RightMomentElement extends SimElement {
     }
     if (!this.pic) return;
     const [v1, va, mt] = ['v1', 'visual-association', 'mt'].map(codeOf);
-    const [b1, b2] = [busy('v1', this.time), busy('mt', this.time)];
+    const [b1, b2] = [busy('v1', this.time), busy('mt', this.time)].map((b) => Math.round(b * 40) / 40);
     const glow = (k: number) => {
       const c = [217, 176, 164].map((v, i) => Math.round(v + ([255, 132, 20][i] - v) * Math.min(1, k)));
       return `rgb(${c.join(',')})`;
@@ -207,7 +207,7 @@ export class RightMomentElement extends SimElement {
     this.pic.paint(PLAIN, (code) => {
       if (this.film) return code === v1 ? hex(glow(b1)) : code === va ? hex(glow(b1 * 0.75)) : code === mt ? hex(glow(b2)) : null;
       return code === v1 || (code === va && this.site === 'v1') ? (this.site === 'v1' ? SITES.v1.color : null) : code === mt && this.site === 'mt' ? SITES.mt.color : null;
-    });
+    }, this.film ? `film|${b1}|${b2}` : this.site);
     this.pic.draw(ctx, x0, y0, wide);
     const [u, v] = SITES[this.site].at;
     const [cx, cy] = [x0 + u * wide, y0 + (v * wide) / this.pic.aspect];
