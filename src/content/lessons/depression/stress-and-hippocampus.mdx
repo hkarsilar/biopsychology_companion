@@ -1,0 +1,237 @@
+---
+title: Stress and the hippocampus
+number: '9.2'
+chapter: depression
+slug: stress-and-hippocampus
+summary: What weeks of stress do to the branches of a neuron, why the hippocampus of depressed people is a little smaller, and how to find out which of the two came first.
+objectives: [1, 3, 6]
+minutes: 55
+sims: [loop-with-a-brake, trees-in-a-storm, which-came-first]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Affective disorders”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on stress and the HPA axis, in the part “Behavior”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import LoopWithABrake from '../../../components/sims/LoopWithABrake.astro';
+import TreesInAStorm from '../../../components/sims/TreesInAStorm.astro';
+import WhichCameFirst from '../../../components/sims/WhichCameFirst.astro';
+
+<Support />
+
+<Hook title="Where did I put my bicycle?">
+Think of the hardest weeks that you have had. Perhaps you moved, or somebody was ill, or everything had to be finished on the same Friday. Many people remember these weeks strangely badly. The bicycle was gone, because it stood somewhere else. A name that you know did not come. And small things, a door, a phone, made your heart jump. You forgot more, and you were more afraid. Both are to be found in the brain, a few millimetres apart.
+</Hook>
+
+In lesson 8.3, you met the HPA axis, and you saw that cortisol stops its own production. The brain listens to cortisol in three places: the hypothalamus, the pituitary gland, and the <Term id="hippocampus">hippocampus</Term>. Few areas of the brain have as many <Term id="glucocorticoid-receptor">receptors for cortisol</Term> as this one. So the hippocampus does two jobs at the same time. It stores where you put the bicycle, and it is a part of the brake.
+
+## A brake that does not grip
+
+If you measure cortisol in many people with a severe depression, it is often too high, above all in the evening, when it should be low. Now give them a tablet with dexamethasone before they go to bed. This medicine looks like cortisol to the brain. In a healthy person, the morning peak is then missing. In about half of the people with a severe depression, it is not. The brake has been pressed, and it does not grip.
+
+You can build this in the lab that you know from lesson 8.3.
+
+<LoopWithABrake id="loop-sim" preset="deaf" />
+
+<TryIt sim="loop-sim" preset="deaf" title="1. Hard of hearing">
+The loop with receptors that hear less. Compare the height of the hill, and how long it takes to come down.
+</TryIt>
+
+<TryIt sim="loop-sim" preset="tablet" title="2. The test">
+Give the tablet and wait for the next morning. Then make the brain hard of hearing, and do it once more.
+</TryIt>
+
+Not everybody with a depression has too much cortisol, and some have less than usual. So the tablet is no test for depression. You know the reason from lesson 9.1: it is a mixed group. But in many people, something is wrong with the brake. What can break it?
+
+## Weeks of stress
+
+Bruce McEwen's group in New York looked at the hippocampus of rats that had been under stress for a few hours every day. After three weeks, they stained single neurons and measured their <Term id="dendrite">dendrites</Term>. Later, Sumantra Chattarji in Bangalore did the same with the <Term id="amygdala">amygdala</Term>, and this result surprised everybody.
+
+<Predict
+  question="After weeks of stress, the dendrites in the hippocampus are shorter. What happens to the dendrites in the amygdala of the same rats?"
+  options={['They get shorter, too: cortisol is bad for neurons', 'Nothing', 'They grow longer']}
+  answer={2}
+  explain="The same hormone, and the opposite effect. Cortisol does not simply harm neurons. It changes them, and what it does depends on the place."
+  sim="tree-sim"
+/>
+
+<TreesInAStorm id="tree-sim" preset="start" />
+
+<TryIt sim="tree-sim" preset="start" title="1. Five bad weeks">
+Follow both trees until the end of week 16. Which one is back to normal?
+</TryIt>
+
+<TryIt sim="tree-sim" preset="short" title="2. One bad week">
+How much of it can you still see a month later?
+</TryIt>
+
+<TryIt sim="tree-sim" preset="long" title="3. No end">
+The load is only half as large, but it does not stop. Look at the cortisol between week 4 and week 16. The load stays the same. Does the cortisol?
+</TryIt>
+
+<TryIt sim="tree-sim" preset="pauses" title="4. Breaks">
+Two hard weeks, one quiet week, and again. Then plan your own sixteen weeks with ten hard ones. How do you have to spread them?
+</TryIt>
+
+<Notice>
+
+- **The branches are pulled in, but the cells are alive.** In the hippocampus, they grow back in quiet weeks. This is <Term id="neuroplasticity">plasticity</Term>, not destruction.
+- **The amygdala keeps what it has built.** The rat finds its way again, and it is still easily frightened.
+- **A worn hippocampus makes more cortisol from the same stress.** The cause is made stronger by its own effect.
+
+</Notice>
+
+The last point is so important that you should put it together yourself.
+
+<Sorter
+  id="circle-sorter"
+  mode="order"
+  title="A circle, cut open"
+  prompt="Begin with a hard time that does not end, and put the steps in the right order."
+  items={[
+    { text: 'The stress goes on for weeks', explain: 'Work, money, an illness in the family.' },
+    { text: 'Cortisol is high on most days', explain: 'The adrenal cortex does what it is told.' },
+    { text: 'Dendrites in the hippocampus become shorter', explain: 'Fewer branches, fewer synapses, fewer messages.' },
+    { text: 'The hippocampus holds the hypothalamus back less well', explain: 'It is a part of the brake.' },
+    { text: 'The same stress now brings even more cortisol', explain: 'And so it goes on with the second step. It is a circle.' },
+  ]}
+/>
+
+## And in people?
+
+Nobody can stain the neurons of a living person. But one can measure the volume of the hippocampus with MRI (lesson 5.3), and this has been done in thousands of people. The answer is the same in most studies: on average, the hippocampus of people with a depression is **a little smaller**. "A little" means one or two percent over all patients, and more in those who had many episodes or became ill very young. You cannot see it in a single person.
+
+It fits so well with the rats that one would like to stop here: stress shrinks the hippocampus, done. But look at the sentence once more. A study has compared two groups, once. What do you really know?
+
+<WhichCameFirst id="egg-sim" preset="start" />
+
+<TryIt sim="egg-sim" preset="start" title="1. The first world">
+Begin with "One scan". What do you know now? Then choose the next study with care.
+</TryIt>
+
+<TryIt sim="egg-sim" preset="second" title="2. The second world">
+In this world, no single study is enough. Which two are?
+</TryIt>
+
+<TryIt sim="egg-sim" preset="third" title="3. The third world">
+Here, the two things have nothing to do with each other, and still they always come together. Which study shows it?
+</TryIt>
+
+<Notice>
+
+- **One comparison fits every story.** "Smaller in ill people" is true in all three worlds.
+- **Time and twins can tell a cause from a result.** Who was smaller *before*? And is the healthy twin smaller, too?
+- **The third factor is easily forgotten,** because it only shows if you ask about it.
+
+</Notice>
+
+And in our own world? All of these studies have been done, and the honest answer is: **a bit of everything**. People who were ill for more years without treatment often have a smaller hippocampus. In twins, however, the healthy one is sometimes small as well. Healthy daughters of depressed mothers, who have a higher risk, already show a small difference. And in some studies, the difference was largest, or only there, in people who had been abused as children.
+
+## A brake that is built early
+
+Childhood keeps coming up. Why? Michael Meaney in Montreal found a possible answer in an unusual place: in the way that rat mothers lick their babies. Some do it a lot, some only a little, and both are normal. When the babies are grown up, those who were licked a lot are calmer. Their cortisol goes up less and comes down sooner. And in their hippocampus, there are more receptors for it. They have the better brake.
+
+Is it in the genes? The researchers exchanged the babies on the first day. The brake followed the mother who had *raised* the rat, not the one who had given birth to it. Licking changes chemical marks on the DNA next to the gene for the receptor. The text of the gene stays the same, but it is read more often. Changes of this kind are called <Term id="epigenetic">**epigenetic**</Term>.
+
+People are not rats, and a hard childhood is no verdict. Most people who had one never become depressed. But it can set the brake a little weaker, and it does so long before there is any depression.
+
+<UnderTheHood title="One hormone, two receptors">
+
+How can cortisol help you to learn on one day and disturb you on another one? The hippocampus has two receptors for it. The first one, called MR, holds cortisol very tightly. The second one, called GR, holds it loosely. How many receptors are taken at the concentration *c*?
+
+<Math display label="Share of receptors that are taken" tex="\text{share} = \frac{c}{c + K}" />
+
+*K* is the concentration at which half of them are taken: about 0.5 nmol/l for MR and 5 nmol/l for GR.
+
+| | MR taken | GR taken |
+|---|---|---|
+| a quiet evening, 1 nmol/l free hormone | 67% | 17% |
+| a normal morning, 5 nmol/l | 91% | 50% |
+| strong stress, 25 nmol/l | 98% | 83% |
+
+So the first receptor is nearly always busy. It is needed for a healthy hippocampus. The second one is the messenger of stress. The best learning is found when the first one is full and the second one is taken in part. With less cortisol, you learn badly, and also with much more. If you draw this, you get a hill, and it is called the *inverted U*.
+
+You know this formula. It is the same one for every key that fits into a lock, also for the receptors at a synapse in lesson 2.5.
+
+</UnderTheHood>
+
+<Yourself title="Give the hippocampus something to do">
+
+Leave your phone in your pocket and walk to a place in your town that you have not walked to before, twenty minutes away. Look at the map before you go, but not on the way. When you are back, draw the way from memory, with street corners, shops and smells.
+
+Then draw the way home from a place where you always follow the arrow on the screen. Many people notice that the second map is emptier, although they have done this way fifty times. Somebody who follows an arrow does not need a map in the head, and does not make one.
+
+A walk in daylight is also one of the best studied things against stress. So the experiment does no harm in any case.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The differences in the third lab are far too large.** There, the hippocampus is 6 to 8% smaller, so that 60 people are enough. With the real difference, one needs many hundreds. A good part of the disagreement between old studies comes from this.
+
+**The curves of the trees are a model.** The direction and the order of size are taken from experiments: about three weeks until one sees something, a few weeks for growing back, and hardly any way back in the amygdala. The exact numbers are ours. In female rats, the result in the hippocampus is often different, and for a long time nobody had looked.
+
+**The stress of these rats was severe,** several hours each day without a way out. An exam period is not the same.
+
+**A smaller volume on a scan does not tell you what is missing.** It could be branches, support cells, water, or cells that were never born. The last one is the topic of the next lesson.
+
+**The marks on the DNA** have been shown well in rats. The studies in humans are small, and one cannot take a sample from a living hippocampus.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why does damage to the hippocampus lead to more cortisol?',
+      options: ['The hippocampus produces cortisol', 'It is a part of the brake that holds the HPA axis back', 'Damaged neurons release CRH', 'It no longer controls the adrenal glands directly'],
+      answer: 1,
+      explain: 'It listens to cortisol with many receptors, and holds the hypothalamus back.',
+      objective: 1,
+    },
+    {
+      q: 'What do several weeks of stress do in rats?',
+      options: ['Dendrites get shorter in the hippocampus and in the amygdala', 'Dendrites get longer in both', 'Dendrites get shorter in the hippocampus and longer in the amygdala', 'Neurons die in both areas'],
+      answer: 2,
+      explain: 'So the rat remembers less well, and it is more easily frightened.',
+      objective: 6,
+    },
+    {
+      q: 'A study finds that depressed people have a smaller hippocampus than healthy people. What follows?',
+      options: ['Depression shrinks the hippocampus', 'A small hippocampus causes depression', 'Stress causes both', 'Only that the two go together; it does not tell why'],
+      answer: 3,
+      explain: 'All of the first three would give this result.',
+      objective: 3,
+    },
+    {
+      q: 'In pairs of identical twins, only one twin has been ill. Both have an equally small hippocampus. Which explanation is now very unlikely?',
+      options: ['The illness has made the hippocampus smaller', 'The small hippocampus was a risk from the beginning', 'Something in the shared childhood made it smaller', 'Genes have made it smaller'],
+      answer: 0,
+      explain: 'The healthy twin has never been ill, and the hippocampus is just as small.',
+      objective: 3,
+    },
+    {
+      q: 'How did the researchers show that the weaker brake of some rats did not simply come from their genes?',
+      options: ['They read the whole DNA', 'They let mothers raise the babies of other mothers', 'They gave the rats dexamethasone', 'They compared twins'],
+      answer: 1,
+      explain: 'The brake followed the mother who had raised the rat.',
+      objective: 3,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is my exam period shrinking my brain?">
+Not in a way that should worry you. The effects in rats need weeks of heavy stress without a way out, and in the hippocampus they go back when it is over. There is even one study with students who learned for a very hard medical exam for months: parts of their hippocampus had grown, not shrunk. What does harm your memory during exams is much simpler. It is too little sleep.
+</Faq>
+
+<Faq q="Can the hippocampus grow again?">
+To a degree, yes. In one well-known study, older people walked briskly for forty minutes, three times a week. After a year, their hippocampus was about 2% larger, while it had become smaller in the group that only did stretching. Not every study has found this. But exercise is good for sleep, mood and heart as well, so you do not need to wait for the last word.
+</Faq>
+
+<Faq q="Can medicines with cortisone make people depressed?">
+They can change the mood. With high doses for a longer time, some people become unusually cheerful and restless, and others become depressed. It usually disappears when the dose is lowered. If this happens to you, call your doctor. Do not simply stop, because your own adrenal glands need time to start again, as you have seen in lesson 8.3.
+</Faq>

@@ -74,3 +74,15 @@ test('which came first: one scan is not enough, two studies are', async ({ page 
   await el.getByRole('button', { name: 'Another world' }).click();
   await expect(el.locator('.find')).toContainText('Choose a study');
 });
+
+test('a loop with a brake: the tablet does not work when the brain is hard of hearing', async ({ page }) => {
+  await page.goto('lab/loop-with-a-brake/?preset=tablet');
+  const el = page.locator('nc-loop-with-a-brake');
+  await el.locator('.reset').click();
+  await el.getByText('Two days and nights', { exact: true }).click();
+  await el.locator('input.ears').fill('25');
+  for (let i = 0; i < 11; i++) await el.locator('.step').click();
+  await el.getByRole('button', { name: 'A tablet that looks like cortisol' }).click();
+  for (let i = 0; i < 5; i++) await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('in spite of the tablet');
+});

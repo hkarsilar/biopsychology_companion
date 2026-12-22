@@ -131,7 +131,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Amygdala',
     definition: 'A small group of nuclei in front of the hippocampus. It notices what is important, above all danger, and learns to fear.',
     roots: 'Greek amygdale, almond',
-    lessons: ['4.7', '8.1', '8.2', '8.4'],
+    lessons: ['4.7', '8.1', '8.2', '8.4', '9.2'],
   },
   {
     id: 'anhedonia',
@@ -650,7 +650,7 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A branched extension of a neuron that receives messages from other neurons at synapses and carries them towards the cell body.',
     roots: 'Greek dendron, tree.',
-    lessons: ['2.1'],
+    lessons: ['2.1', '9.2'],
   },
   {
     id: 'dendritic-spine',
@@ -855,6 +855,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'epigenetic',
+    term: 'Epigenetic',
+    definition: 'Changes that decide how often a gene is read, without changing the text of the gene. Experiences can leave such marks on the DNA.',
+    roots: 'epi: on top of; genetic: about genes.',
+    lessons: ['9.2'],
+  },
+  {
     id: 'epsp',
     term: 'EPSP',
     definition:
@@ -986,7 +993,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'glucocorticoid-receptor',
     term: 'Glucocorticoid receptor',
     definition: 'The receptor for cortisol. It sits inside the cell, and together with cortisol it goes into the nucleus and changes which genes are read. The hippocampus, the hypothalamus and the pituitary gland use it to notice that there is enough.',
-    lessons: ['8.3'],
+    lessons: ['8.3', '9.2'],
   },
   {
     id: 'goldman-equation',
@@ -1044,7 +1051,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hippocampus',
     definition: 'A curved structure on the inner side of the temporal lobe. It is needed to make new memories of facts and events, and to find your way.',
     roots: 'Greek hippokampos, sea horse',
-    lessons: ['4.7', '8.3', '8.4'],
+    lessons: ['4.7', '8.3', '8.4', '9.2'],
   },
   {
     id: 'homeostasis',
@@ -1557,7 +1564,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Neuroplasticity',
     definition: 'The ability of the brain to change its connections, and with them its maps, through use, learning and injury.',
     roots: 'Greek plastikos, that can be formed',
-    lessons: ['7.6'],
+    lessons: ['7.6', '9.2'],
   },
   {
     id: 'neurotransmitter',

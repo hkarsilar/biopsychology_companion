@@ -122,6 +122,7 @@ test('a loop with a brake: stress, a weak brake, and a tablet', async ({ page })
   await el.locator('input.ears').fill('20');
   await expect(el.locator('.o-ears')).toHaveText('20%');
   await el.getByText('Two days and nights', { exact: true }).click();
+  await el.locator('input.ears').fill('100');
   await el.locator('.step').click();
   await el.getByRole('button', { name: 'A tablet that looks like cortisol' }).click();
   for (let i = 0; i < 5; i++) await el.locator('.step').click();

@@ -144,7 +144,7 @@ export class LoopWithABrakeElement extends SimElement {
     if (l.view === 'days') {
       const h = l.hour;
       if (this.given && l.minute - this.given < 1200)
-        return h < 4 || h > 20 ? '<strong>The brain hears a lot of “cortisol”</strong> and pulls the brake as hard as it can. But this cortisol is a tablet. Wait for the morning.' : '<strong>The morning is missing.</strong> No ACTH, and so nearly no cortisol from the adrenal glands. A healthy loop believes the tablet. This is a test that doctors use.';
+        return h < 4 || h > 20 ? '<strong>The brain hears a lot of “cortisol”</strong> and pulls the brake as hard as it can. But this cortisol is a tablet. Wait for the morning.' : l.ears < 0.6 && c.cortisol > 0.55 ? '<strong>The morning is still there, in spite of the tablet.</strong> The brake is pressed, and it does not grip. Doctors find this in about half of the people with a severe depression.' : '<strong>The morning is missing.</strong> No ACTH, and so nearly no cortisol from the adrenal glands. A healthy loop believes the tablet. This is a test that doctors use.';
       if (this.given && l.minute - this.given < 2880) return h > 4 && h < 14 ? '<strong>The second morning is coming back,</strong> because the body is breaking down the tablet.' : 'The tablet is still in the blood, but it becomes less.';
       return h >= 22 || h < 2.5
         ? '<strong>Around midnight, there is nearly no cortisol.</strong> If a doctor finds a lot of it now, something is wrong.'

@@ -155,7 +155,7 @@ export class TreesInAStormElement extends SimElement {
           const f = Math.min(1, (end - b.d0) / (b.d1 - b.d0));
           const [x0, y0] = [cx + b.x0 * k, cy - b.y0 * k];
           const [x1, y1] = [cx + (b.x0 + (b.x1 - b.x0) * f) * k, cy - (b.y0 + (b.y1 - b.y0) * f) * k];
-          const extra = !ghost && b.d1 > first;
+          const extra = !ghost && lim > first + 0.005 && (b.d0 + b.d1) / 2 > first;
           c.strokeStyle = ghost ? 'rgba(120, 100, 70, 0.26)' : extra ? '#b03a22' : '#3a2a1c';
           c.lineWidth = Math.max(1, (6.2 - b.order * 1.35) * (k / 220) * (1 - 0.25 * b.d0));
           c.beginPath();
