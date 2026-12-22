@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'the-same-heat-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-the-same-heat id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/the-same-heat/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-the-same-heat>
+
+<script>
+  import '../../sims/the-same-heat/element';
+</script>

@@ -116,6 +116,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'anterior-cingulate-cortex',
+    term: 'Anterior cingulate cortex (ACC)',
+    definition: 'The front part of the belt of cortex above the corpus callosum. It is active when something is unpleasant, difficult or goes wrong.',
+    roots: 'Latin cingulum, belt',
+    lessons: ['7.7'],
+  },
+  {
     id: 'anterograde-amnesia',
     term: 'Anterograde amnesia',
     definition: 'New facts and events after the damage are not kept.',
@@ -703,6 +710,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.1'],
   },
   {
+    id: 'endogenous-opioids',
+    term: 'Endogenous opioids',
+    definition: 'Substances that the body makes itself, such as endorphins and enkephalins, and that act on the same receptors as morphine.',
+    roots: 'Greek endon, inside, and genes, born',
+    lessons: ['7.7'],
+  },
+  {
     id: 'enriched-environment',
     term: 'Enriched environment',
     definition: 'In animal research: a large cage with company, tunnels and things that change. Compared to an empty cage, it leads to more dendrites and synapses.',
@@ -810,6 +824,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A group of nerve cell bodies that lie together outside the brain and spinal cord. In animals such as insects and leeches, every body segment has its own.',
     roots: 'Greek ganglion, a knot or swelling.',
     lessons: ['4.1', '4.3'],
+  },
+  {
+    id: 'gate-control-theory',
+    term: 'Gate control theory',
+    definition: 'The idea that small cells in the dorsal horn of the spinal cord decide how much of a pain message goes up. Touch and the brain can close this gate.',
+    lessons: ['7.7'],
   },
   {
     id: 'glia',
@@ -942,6 +962,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A second gate on the voltage-gated sodium channel that plugs it shortly after it opens, and stays shut until the membrane repolarises.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'insula',
+    term: 'Insula',
+    definition: 'A part of the cortex hidden in the depth of the lateral fissure. It has to do with the state of your own body: pain, warmth, disgust, hunger, heartbeat.',
+    roots: 'Latin insula, island',
+    lessons: ['7.7'],
   },
   {
     id: 'interneuron',
@@ -1331,7 +1358,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Nociception',
     definition: 'Signals about damage, or about something that will soon cause damage. Usually, but not always, they are felt as pain.',
     roots: 'Latin nocere, to harm',
-    lessons: ['7.1'],
+    lessons: ['7.1', '7.7'],
   },
   {
     id: 'node-of-ranvier',
@@ -1426,6 +1453,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['7.2'],
   },
   {
+    id: 'pain-asymbolia',
+    term: 'Pain asymbolia',
+    definition: 'To feel a pain, its place and its strength, but not to be bothered by it. Seen after damage of the insula.',
+    lessons: ['7.7'],
+  },
+  {
     id: 'parahippocampal-place-area',
     term: 'Parahippocampal place area (PPA)',
     definition: 'An area next to the hippocampus that answers to rooms, streets and landscapes more than to things or faces.',
@@ -1461,7 +1494,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'periaqueductal-grey',
     term: 'Periaqueductal grey',
     definition: 'Grey matter around the narrow canal of the midbrain. It turns pain down and takes part in defence, for example freezing.',
-    lessons: ['4.8'],
+    lessons: ['4.8', '7.7'],
   },
   {
     id: 'peripheral-nervous-system',
@@ -1528,6 +1561,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Pituitary gland',
     definition: 'A gland of the size of a pea below the hypothalamus. It releases hormones that control other glands and growth.',
     lessons: ['4.7'],
+  },
+  {
+    id: 'placebo',
+    term: 'Placebo effect',
+    definition: 'A real change, for example less pain, that comes from the expectation of a treatment and not from the substance in it. The opposite, a harm by expectation, is called nocebo.',
+    roots: 'Latin placebo, I will please',
+    lessons: ['7.7'],
   },
   {
     id: 'pons',
@@ -1775,6 +1815,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Secondary somatosensory cortex (S2)',
     definition: 'An area in the upper wall of the lateral fissure. It gets its messages from S1, has to do with both sides of the body, and puts single pieces of touch together to things that you can recognise.',
     lessons: ['7.5'],
+  },
+  {
+    id: 'sensitisation',
+    term: 'Sensitisation',
+    definition: 'Pain fibres, or the cells in the cord behind them, answer to less and less. After a sunburn, a warm shower is enough.',
+    lessons: ['7.7'],
   },
   {
     id: 'sensory-neuron',

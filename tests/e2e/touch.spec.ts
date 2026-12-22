@@ -181,3 +181,24 @@ test('the rubber hand: together, then the hammer', async ({ page }) => {
   await expect(el.locator('.say')).toContainText('You jump!', { timeout: 10000 });
   await expect(el.locator('tbody tr').first()).toContainText('big');
 });
+
+test('the gate: hit the elbow, then rub it', async ({ page }) => {
+  await page.goto('lab/gate-control/');
+  const el = page.locator('nc-gate-control');
+  await el.getByRole('button', { name: 'Hit the elbow on a table' }).click();
+  await expect(el.locator('.say')).toContainText('The gate is open', { timeout: 10000 });
+  await el.locator('input.rub').check();
+  await expect(el.locator('.say')).toContainText('You rub it');
+});
+
+test('the same heat: a cream, and then naloxone', async ({ page }) => {
+  await page.goto('lab/the-same-heat/?preset=cream');
+  const el = page.locator('nc-the-same-heat');
+  const go = el.getByRole('button', { name: 'Touch the arm with the plate' });
+  await go.click();
+  await expect(el.locator('.say')).toContainText('The cream works', { timeout: 12000 });
+  await el.getByText('Naloxone', { exact: true }).click();
+  await go.click();
+  await expect(el.locator('.say')).toContainText('The effect of the cream is gone', { timeout: 12000 });
+  await expect(el.locator('tbody tr')).toHaveCount(2);
+});

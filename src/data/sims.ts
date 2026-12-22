@@ -1490,6 +1490,34 @@ export const sims: SimInfo[] = [
       'Test with a hammer whose hand it is.',
     ],
   },
+  {
+    slug: 'gate-control',
+    title: 'The gate',
+    blurb: 'Hit your elbow, and then rub it. Watch the small cell in the spinal cord that decides what the brain will hear.',
+    lessons: ['7.7'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Follow the fast and the slow pain into the spinal cord.',
+      'Close the gate from below by rubbing, and from above with the brain.',
+      'See where morphine acts.',
+    ],
+  },
+  {
+    slug: 'the-same-heat',
+    title: 'The same heat',
+    blurb: 'One hot plate, always the same. Change what the person believes, takes or is, and see what happens to the pain.',
+    lessons: ['7.7'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Give an empty cream, and then block it with a drug.',
+      'Make a pain just as strong, but only half as bad.',
+      'Meet two people for whom pain is something different.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */
