@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'gages-rod-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-gages-rod id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/gages-rod/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-gages-rod>
+
+<script>
+  import '../../sims/gages-rod/element';
+</script>

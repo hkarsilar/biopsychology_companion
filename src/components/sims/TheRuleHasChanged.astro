@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'the-rule-has-changed-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-the-rule-has-changed id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/the-rule-has-changed/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-the-rule-has-changed>
+
+<script>
+  import '../../sims/the-rule-has-changed/element';
+</script>

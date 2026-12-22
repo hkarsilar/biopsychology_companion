@@ -387,10 +387,10 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'plan', 'size', 'myelin', 'cut'],
     youCan: [
-      'Touch the animal anywhere and see who answers',
-      'Let its body grow from a tenth of a millimetre to ten metres',
-      'Cut it in two and find out which half still works',
-      'Drop food and see which animal can find it',
+      'Touch the animal anywhere and see who answers.',
+      'Let its body grow from a tenth of a millimetre to ten metres.',
+      'Cut it in two and find out which half still works.',
+      'Drop food and see which animal can find it.',
     ],
   },
   {
@@ -402,9 +402,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'by'],
     youCan: [
-      'Guess who is on top before you look',
-      'Compare weight, share of the body, and numbers of neurons',
-      'See why a raven is cleverer than its 14 grams suggest',
+      'Guess who is on top before you look.',
+      'Compare weight, share of the body, and numbers of neurons.',
+      'See why a raven is cleverer than its 14 grams suggest.',
     ],
   },
   {
@@ -416,9 +416,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'view', 'look', 'x', 'y', 'z'],
     youCan: [
-      'Cut a whole brain in three directions, millimetre by millimetre',
-      'Click on any place and learn its name and its job',
-      'Find fourteen parts with nothing but words like medial and posterior',
+      'Cut a whole brain in three directions, millimetre by millimetre.',
+      'Click on any place and learn its name and its job.',
+      'Find fourteen parts with nothing but words like medial and posterior.',
     ],
   },
   {
@@ -430,9 +430,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 't', 'words'],
     youCan: [
-      'Turn an animal on four legs into a person on two',
-      'See which directions turn with the body and which stay',
-      'Test yourself on arrows without labels',
+      'Turn an animal on four legs into a person on two.',
+      'See which directions turn with the body and which stay.',
+      'Test yourself on arrows without labels.',
     ],
   },
   {
@@ -444,9 +444,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset'],
     youCan: [
-      'Scare a capybara and see nine organs change',
-      'Compare two ways to calm down, and see why slow breathing helps',
-      'Cut both nerves with drugs and find out how fast the heart beats by itself',
+      'Scare a capybara and see nine organs change.',
+      'Compare two ways to calm down, and see why slow breathing helps.',
+      'Cut both nerves with drugs and find out how fast the heart beats by itself.',
     ],
   },
   {
@@ -458,9 +458,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'nerve', 'side'],
     youCan: [
-      'Do the tests that a neurologist does with a torch, a cup of coffee and a finger',
-      'Switch off any of the twelve cranial nerves, on either side',
-      'Find the damaged nerve of twelve patients',
+      'Do the tests that a neurologist does with a torch, a cup of coffee and a finger.',
+      'Switch off any of the twelve cranial nerves, on either side.',
+      'Find the damaged nerve of twelve patients.',
     ],
   },
   {
@@ -472,9 +472,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'block'],
     youCan: [
-      'Follow the fluid from the ventricles to the blood',
-      'Block four different places and predict which chamber swells',
-      'Save the patient with a shunt before the pressure gets too high',
+      'Follow the fluid from the ventricles to the blood.',
+      'Block four different places and predict which chamber swells.',
+      'Save the patient with a shunt before the pressure gets too high.',
     ],
   },
   {
@@ -486,9 +486,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'artery', 'side', 'roads'],
     youCan: [
-      'Predict the symptoms from the artery and the side',
-      'See the difference between silent and dead tissue',
-      'Find out what one hour of delay costs',
+      'Predict the symptoms from the artery and the side.',
+      'See the difference between silent and dead tissue.',
+      'Find out what one hour of delay costs.',
     ],
   },
   {
@@ -500,10 +500,10 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'parts', 'look', 'colour', 'apart'],
     youCan: [
-      'See where a part lies from every side',
-      'Look through the cortex at the deep structures',
-      'Take the brain apart and put it back together',
-      'Find twenty parts in the quiz',
+      'See where a part lies from every side.',
+      'Look through the cortex at the deep structures.',
+      'Take the brain apart and put it back together.',
+      'Find twenty parts in the quiz.',
     ],
   },
   {
@@ -515,9 +515,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'week'],
     youCan: [
-      'Watch a flat plate close into the neural tube',
-      'See where the five divisions of your brain come from',
-      'Find out why the ventricles have such strange shapes',
+      'Watch a flat plate close into the neural tube.',
+      'See where the five divisions of your brain come from.',
+      'Find out why the ventricles have such strange shapes.',
     ],
   },
   {
@@ -529,10 +529,10 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'view', 'side'],
     youCan: [
-      'Find the map of the body along the central sulcus',
-      'See which side answers when you touch the other',
-      'Notice how much of the cortex says nothing',
-      'Solve eight tasks of a brain surgeon',
+      'Find the map of the body along the central sulcus.',
+      'See which side answers when you touch the other.',
+      'Notice how much of the cortex says nothing.',
+      'Solve eight tasks of a brain surgeon.',
     ],
   },
   {
@@ -544,9 +544,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'damage', 'quiz'],
     youCan: [
-      'Type your own sentence and hear what becomes of it',
-      'Compare speaking, repeating and understanding',
-      'Find out what is damaged in eight unknown patients',
+      'Type your own sentence and hear what becomes of it.',
+      'Compare speaking, repeating and understanding.',
+      'Find out what is damaged in eight unknown patients.',
     ],
   },
   {
@@ -558,9 +558,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'who', 'mirror'],
     youCan: [
-      'Measure your own learning curve',
+      'Measure your own learning curve.',
       'Compare yourself with the famous patient H.M.',
-      'See what your hidden hand really did',
+      'See what your hidden hand really did.',
     ],
   },
   {
@@ -572,10 +572,10 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'wishes', 'dopamine'],
     youCan: [
-      'Let wishes compete for the body',
-      'Take dopamine away, or give too much',
-      'Switch on deep brain stimulation',
-      'Watch movements that nobody asked for',
+      'Let wishes compete for the body.',
+      'Take dopamine away, or give too much.',
+      'Switch on deep brain stimulation.',
+      'Watch movements that nobody asked for.',
     ],
   },
   {
@@ -587,9 +587,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'lesion', 'quiz'],
     youCan: [
-      'Compare a patient with a healthy volunteer in seven tests',
-      'See how knowing, doing and fearing come apart',
-      'Diagnose unknown patients from their results',
+      'Compare a patient with a healthy volunteer in seven tests.',
+      'See how knowing, doing and fearing come apart.',
+      'Diagnose unknown patients from their results.',
     ],
   },
   {
@@ -601,10 +601,10 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'level', 'injury'],
     youCan: [
-      'Draw your own injury with a brush',
-      'Find out why half a cut splits the senses',
-      'Move the injury from the neck to the tail',
-      'Test every place of the body',
+      'Draw your own injury with a brush.',
+      'Find out why half a cut splits the senses.',
+      'Move the injury from the neck to the tail.',
+      'Test every place of the body.',
     ],
   },
   {
@@ -616,9 +616,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'who'],
     youCan: [
-      'Measure how fast your own arm learns',
-      'Feel the after-effect when the glasses come off',
-      'Compare yourself with a patient whose cerebellum is damaged',
+      'Measure how fast your own arm learns.',
+      'Feel the after-effect when the glasses come off.',
+      'Compare yourself with a patient whose cerebellum is damaged.',
     ],
   },
   {
@@ -630,9 +630,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'cut', 'front'],
     youCan: [
-      'Find the cut that puts a healthy cortex to sleep',
-      'Find the one that stops the breathing',
-      'See why a person can be awake and unable to move',
+      'Find the cut that puts a healthy cortex to sleep.',
+      'Find the one that stops the breathing.',
+      'See why a person can be awake and unable to move.',
     ],
   },
   {
@@ -644,9 +644,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'left', 'right', 'cut', 'ms'],
     youCan: [
-      'Find a word that the voice denies and the left hand knows',
-      'Hear the left half invent a reason',
-      'Predict eight answers before you see them',
+      'Find a word that the voice denies and the left hand knows.',
+      'Hear the left half invent a reason.',
+      'Predict eight answers before you see them.',
     ],
   },
   {
@@ -658,9 +658,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'turned'],
     youCan: [
-      'Measure a small difference between the two halves of your own brain',
-      'Compare your result with pure guessing',
-      'Turn the faces upside down and try again',
+      'Measure a small difference between the two halves of your own brain.',
+      'Compare your result with pure guessing.',
+      'Turn the faces upside down and try again.',
     ],
   },
   {
@@ -672,9 +672,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset'],
     youCan: [
-      'Prove phrenology by leaving out cases',
-      'Sink it by writing down everybody',
-      'Let 200 visitors come at once',
+      'Prove phrenology by leaving out cases.',
+      'Sink it by writing down everybody.',
+      'Let 200 visitors come at once.',
     ],
   },
   {
@@ -686,9 +686,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'n', 'way', 'place'],
     youCan: [
-      'Find a hidden place in the cortex from the lesions of others',
-      'See why it is a trap to look only at patients who fail',
-      'Try to do it with fewer patients',
+      'Find a hidden place in the cortex from the lesions of others.',
+      'See why it is a trap to look only at patients who fail.',
+      'Try to do it with fewer patients.',
     ],
   },
   {
@@ -700,9 +700,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset'],
     youCan: [
-      'Make a single dissociation with one system',
-      'Find out why a double one is different',
-      'Change which test is harder',
+      'Make a single dissociation with one system.',
+      'Find out why a double one is different.',
+      'Change which test is harder.',
     ],
   },
   {
@@ -714,9 +714,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'state', 'sync', 'hz', 'hum', 'filter'],
     youCan: [
-      'Make a silent scalp out of sixty busy cells',
-      'Go from beta to delta waves',
-      'Disturb the recording and filter it again',
+      'Make a silent scalp out of sixty busy cells.',
+      'Go from beta to delta waves.',
+      'Disturb the recording and filter it again.',
     ],
   },
   {
@@ -728,9 +728,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'n', 'ignore', 'up'],
     youCan: [
-      'Find out how many tones you need',
-      'See the P3 that only rare tones have',
-      'Let the person ignore the tones',
+      'Find out how many tones you need.',
+      'See the P3 that only rare tones have.',
+      'Let the person ignore the tones.',
     ],
   },
   {
@@ -742,9 +742,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'riddle'],
     youCan: [
-      'Find a hidden source from outside',
-      'Explain a strip of cortex with one wrong source',
-      'See two active sources that nobody can measure',
+      'Find a hidden source from outside.',
+      'Explain a strip of cortex with one wrong source.',
+      'See two active sources that nobody can measure.',
     ],
   },
   {
@@ -756,9 +756,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'thing', 'n', 'filter'],
     youCan: [
-      'Look inside three parcels without opening them',
-      'See why one X-ray is not enough',
-      'Find a bleeding in a head',
+      'Look inside three parcels without opening them.',
+      'See why one X-ray is not enough.',
+      'Find a bleeding in a head.',
     ],
   },
   {
@@ -770,9 +770,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'tr', 'te', 'quiet', 'patches'],
     youCan: [
-      'Make a T1 and a T2 picture of the same head',
-      'See why the picture changes',
-      'Find the patches of multiple sclerosis',
+      'Make a T1 and a T2 picture of the same head.',
+      'See why the picture changes.',
+      'Find the patches of multiple sclerosis.',
     ],
   },
   {
@@ -784,9 +784,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'patient'],
     youCan: [
-      'Tell a bleeding from a blocked artery',
-      'Learn when MRI is dangerous',
-      'Find out who needs no scan at all',
+      'Tell a bleeding from a blocked artery.',
+      'Learn when MRI is dangerous.',
+      'Find out who needs no scan at all.',
     ],
   },
   {
@@ -798,9 +798,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'x', 'z', 'two', 'real'],
     youCan: [
-      'Watch water in fluid, grey and white matter',
-      'Follow a path from the cortex to the brainstem',
-      'Get lost at a crossing, and repair it',
+      'Watch water in fluid, grey and white matter.',
+      'Follow a path from the cortex to the brainstem.',
+      'Get lost at a crossing, and repair it.',
     ],
   },
   {
@@ -812,9 +812,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'person', 'tracer', 'n'],
     youCan: [
-      'See why one decay tells you almost nothing',
-      'Compare sugar, dopamine and amyloid',
-      'Find Parkinson’s and Alzheimer’s disease',
+      'See why one decay tells you almost nothing.',
+      'Compare sugar, dopamine and amyloid.',
+      'Find Parkinson’s and Alzheimer’s disease.',
     ],
   },
   {
@@ -826,9 +826,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'on', 'noise', 'two'],
     youCan: [
-      'See what fMRI really measures',
-      'Hide twenty answers in a flat line',
-      'Find out why you cannot tell who was first',
+      'See what fMRI really measures.',
+      'Hide twenty answers in a flat line.',
+      'Find out why you cannot tell who was first.',
     ],
   },
   {
@@ -840,9 +840,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'a', 'b', 'q'],
     youCan: [
-      'See why one picture alone says nothing',
-      'Find the area for faces with the right comparison',
-      'Discover what the brain does when it has nothing to do',
+      'See why one picture alone says nothing.',
+      'Find the area for faces with the right comparison.',
+      'Discover what the brain does when it has nothing to do.',
     ],
   },
   {
@@ -854,9 +854,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'p', 'seed'],
     youCan: [
-      'Watch a dead fish react to photos',
-      'Find a rule that keeps the fish empty and the visual cortex coloured',
-      'See what happens when you are too strict',
+      'Watch a dead fish react to photos.',
+      'Find a rule that keeps the fish empty and the visual cortex coloured.',
+      'See what happens when you are too strict.',
     ],
   },
   {
@@ -868,9 +868,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'y', 'z', 'power', 'shape'],
     youCan: [
-      'Make a thumb jump and measure the answer of the muscle',
-      'Find the threshold of one person',
-      'See why the hippocampus is out of reach',
+      'Make a thumb jump and measure the answer of the muscle.',
+      'Find the threshold of one person.',
+      'See why the hippocampus is out of reach.',
     ],
   },
   {
@@ -882,9 +882,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'seed', 'twins'],
     youCan: [
-      'See why a bright area may be useless for the task',
-      'Prove that an area is needed',
-      'Catch two areas that stand in for each other',
+      'See why a bright area may be useless for the task.',
+      'Prove that an area is needed.',
+      'Catch two areas that stand in for each other.',
     ],
   },
   {
@@ -896,9 +896,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'site', 'job', 't', 'film'],
     youCan: [
-      'Find the short time in which V1 is needed',
-      'Use a control to rule out the click of the coil',
-      'Show that MT is needed for movement and not for letters',
+      'Find the short time in which V1 is needed.',
+      'Use a control to rule out the click of the coil.',
+      'Show that MT is needed for movement and not for letters.',
     ],
   },
   {
@@ -910,9 +910,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'pair', 'camera'],
     youCan: [
-      'Look at the same second through EEG, fMRI, PET and an electrode',
-      'Fill in the table of what each method can tell apart',
-      'Find the blind spot of every method',
+      'Look at the same second through EEG, fMRI, PET and an electrode.',
+      'Fill in the table of what each method can tell apart.',
+      'Find the blind spot of every method.',
     ],
   },
   {
@@ -924,9 +924,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'event', 't', 's', 'healthy', 'cause'],
     youCan: [
-      'See which method can catch an action potential, a face or a childhood',
-      'Find the gap that no method fills',
-      'Restrict the map to healthy volunteers, or to proof of a cause',
+      'See which method can catch an action potential, a face or a childhood.',
+      'Find the gap that no method fills.',
+      'Restrict the map to healthy volunteers, or to proof of a cause.',
     ],
   },
   {
@@ -938,9 +938,9 @@ export const sims: SimInfo[] = [
     status: 'ready',
     params: ['preset', 'q'],
     youCan: [
-      'Match real questions with eight methods',
-      'Find the comparison that makes a study worth something',
-      'Read what a critical reader would say about your plan',
+      'Match real questions with eight methods.',
+      'Find the comparison that makes a study worth something.',
+      'Read what a critical reader would say about your plan.',
     ],
   },
   {
@@ -1516,6 +1516,47 @@ export const sims: SimInfo[] = [
       'Give an empty cream, and then block it with a drug.',
       'Make a pain just as strong, but only half as bad.',
       'Meet two people for whom pain is something different.',
+    ],
+  },
+  {
+    slug: 'gages-rod',
+    title: 'The way of the rod',
+    blurb: 'Phineas Gage’s iron rod in three dimensions. Choose where it comes out, see which parts of the brain it hits, and check whether this fits with the notes of 1848.',
+    lessons: ['8.1'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset', 'x', 'y'],
+    youCan: [
+      'Turn a head with a brain inside, and move the rod through it in slow motion.',
+      'Choose the way out and read how much of each area is destroyed.',
+      'Use what the doctors wrote to rule out ways that cannot be right.',
+    ],
+  },
+  {
+    slug: 'the-rule-has-changed',
+    title: 'The rule has changed',
+    blurb: 'Sort 48 cups by a secret rule that changes without a word. Then watch a healthy person and a person with frontal damage play the same game.',
+    lessons: ['8.1'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Find a secret rule only from “yes” and “no”.',
+      'See, cup by cup, which rule was used and where somebody got stuck.',
+      'Compare your result with two other players.',
+    ],
+  },
+  {
+    slug: 'how-a-story-grows',
+    title: 'How a story grows',
+    blurb: 'Eight famous sentences about Phineas Gage. Which were written down at the time, which came years later, and which have no source?',
+    lessons: ['8.1'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Decide for each sentence how good its source is.',
+      'See the distance between an event and its first record on a time line.',
     ],
   },
 ];

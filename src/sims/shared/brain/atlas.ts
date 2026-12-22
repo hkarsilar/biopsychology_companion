@@ -16,6 +16,14 @@ export interface Look {
   move?: Vec;
   /** 0 to 1: lights up */
   glow?: number;
+  /** Glass is drawn from back to front. A hull around everything else needs a higher number, so that it comes last. */
+  layer?: number;
+}
+/** A straight round tunnel through the brain, drawn as a hole */
+export interface Tunnel {
+  from: Vec;
+  to: Vec;
+  radius: number;
 }
 export interface Hit {
   /** 'cortex' or the name of a part */
@@ -27,18 +35,26 @@ export interface Hit {
 const VERTEX = `
 in vec3 a_pos; in vec3 a_nor; in float a_open; in vec4 a_col;
 uniform mat4 u_view; uniform mat4 u_eye; uniform vec3 u_move;
-out vec3 v_nor; out vec3 v_pos; out float v_open; out vec3 v_col; out float v_x;
+out vec3 v_nor; out vec3 v_pos; out float v_open; out vec3 v_col; out float v_x; out vec3 v_at;
 void main() {
+  v_at = a_pos + u_move;
   vec4 p = u_view * vec4(a_pos + u_move, 1.0);
   v_pos = p.xyz; v_nor = mat3(u_view) * a_nor; v_open = a_open; v_col = a_col.rgb; v_x = a_pos.x;
   gl_Position = u_eye * p;
 }`;
 const FRAGMENT = `
-in vec3 v_nor; in vec3 v_pos; in float v_open; in vec3 v_col; in float v_x;
+in vec3 v_nor; in vec3 v_pos; in float v_open; in vec3 v_col; in float v_x; in vec3 v_at;
 uniform float u_alpha; uniform float u_glow; uniform float u_cut;
+uniform float u_hole; uniform vec3 u_from; uniform vec3 u_way;
 out vec4 color;
 void main() {
   if (u_cut > 0.5 && v_x < 0.0) discard;
+  if (u_hole > 0.0) {
+    vec3 q = v_at - u_from;
+    float off = length(q - u_way * dot(q, u_way));
+    if (off < u_hole) discard;
+    if (!gl_FrontFacing && u_alpha > 0.99) { color = vec4(vec3(0.42, 0.13, 0.13) * (0.55 + 0.45 * smoothstep(u_hole + 26.0, u_hole, off)), 1.0); return; }
+  }
   vec3 v = normalize(-v_pos);
   if (!gl_FrontFacing && u_cut > 0.5 && u_alpha > 0.99) { color = vec4(mix(v_col, vec3(1.0, 0.95, 0.88), 0.3) * 0.82, 1.0); return; }
   vec3 n = normalize(gl_FrontFacing ? v_nor : -v_nor);
@@ -84,6 +100,8 @@ interface Item {
   mesh: Mesh3;
   vao: WebGLVertexArrayObject;
   color: WebGLBuffer;
+  /** Places and directions of the corners, for parts that change their form */
+  form: [WebGLBuffer, WebGLBuffer];
   bytes: Uint8Array<ArrayBuffer>;
   key: string;
 }
@@ -99,6 +117,8 @@ export class BrainAtlas {
   /** Show the painted cut (only while the brain is in one piece) */
   flat = true;
   background = '#0e1320';
+  /** A hole through every part, except those of your own with the id 'whole' */
+  tunnel: Tunnel | null = null;
   private items: Item[] = [];
   private cut: { pic: BrainPicture; key: string; p: WebGLProgram; vao: WebGLVertexArrayObject; image: WebGLTexture; codes: WebGLTexture } | null = null;
   private gl: WebGL2RenderingContext;
@@ -136,8 +156,9 @@ export class BrainAtlas {
       this.draw(this.looks);
     });
   }
-  static async load(canvas: HTMLCanvasElement): Promise<BrainAtlas> {
-    return new BrainAtlas(canvas, await loadMeshes());
+  /** `extra`: parts of your own, drawn after those of the brain. */
+  static async load(canvas: HTMLCanvasElement, extra: Mesh3[] = []): Promise<BrainAtlas> {
+    return new BrainAtlas(canvas, [...(await loadMeshes()), ...extra]);
   }
 
   private setup() {
@@ -155,15 +176,14 @@ export class BrainAtlas {
         gl.vertexAttribPointer(i, size, type, norm, 0, 0);
         return b;
       };
-      attr(0, mesh.pos, 3, gl.FLOAT, false);
-      attr(1, mesh.nor, 3, gl.FLOAT, false);
+      const form: Item['form'] = [attr(0, mesh.pos, 3, gl.FLOAT, false), attr(1, mesh.nor, 3, gl.FLOAT, false)];
       attr(2, mesh.open, 1, gl.FLOAT, false);
       const bytes = new Uint8Array(n * 4);
       for (let i = 0; i < n; i++) bytes[i * 4 + 3] = mesh.codes ? mesh.codes[i] : mesh.code;
       const color = attr(3, bytes, 4, gl.UNSIGNED_BYTE, true);
       buffer(gl, mesh.tri as Uint16Array<ArrayBuffer>, gl.ELEMENT_ARRAY_BUFFER);
       gl.bindVertexArray(null);
-      return { mesh, vao, color, bytes, key: '' };
+      return { mesh, vao, color, form, bytes, key: '' };
     });
   }
 
@@ -234,6 +254,27 @@ export class BrainAtlas {
       this.upload(it);
     }
   }
+  /** Colours of the cortex, point by point. Use this or paintCortex, with different keys. */
+  paintPoints(key: string, color: (x: number, y: number, z: number, code: number) => [number, number, number]): void {
+    if (key === this.cortexKey) return;
+    this.cortexKey = key;
+    for (const it of this.items) {
+      const { codes, pos } = it.mesh;
+      if (!codes) continue;
+      for (let i = 0; i < codes.length; i++) it.bytes.set(color(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2], codes[i]), i * 4);
+      this.upload(it);
+    }
+  }
+  /** Send the changed corners (pos and nor) of one part of your own again. */
+  reshape(mesh: Mesh3): void {
+    const { gl } = this;
+    const it = this.items.find((q) => q.mesh === mesh);
+    if (!it) return;
+    [mesh.pos, mesh.nor].forEach((d, i) => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, it.form[i]);
+      gl.bufferData(gl.ARRAY_BUFFER, d as Float32Array<ArrayBuffer>, gl.STATIC_DRAW);
+    });
+  }
   private upload(it: Item) {
     const { gl } = this;
     gl.bindBuffer(gl.ARRAY_BUFFER, it.color);
@@ -280,6 +321,12 @@ export class BrainAtlas {
     gl.uniformMatrix4fv(this.set(this.main, 'u_eye'), false, cam.eye);
     gl.uniform1f(this.set(this.main, 'u_cut'), this.half ? 1 : 0);
     gl.depthFunc(gl.LEQUAL);
+    if (this.tunnel) {
+      const { from: a, to: b } = this.tunnel;
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1;
+      gl.uniform3fv(this.set(this.main, 'u_from'), a);
+      gl.uniform3fv(this.set(this.main, 'u_way'), [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l]);
+    }
     const one = (it: Item, look: Look) => {
       if (!it.mesh.codes && look.color !== it.key) {
         it.key = look.color;
@@ -290,6 +337,7 @@ export class BrainAtlas {
       gl.uniform3fv(this.set(this.main, 'u_move'), look.move ?? [0, 0, 0]);
       gl.uniform1f(this.set(this.main, 'u_alpha'), look.alpha);
       gl.uniform1f(this.set(this.main, 'u_glow'), look.glow ?? 0);
+      gl.uniform1f(this.set(this.main, 'u_hole'), this.tunnel && it.mesh.id !== 'whole' ? this.tunnel.radius : 0);
       gl.bindVertexArray(it.vao);
       gl.drawElements(gl.TRIANGLES, it.mesh.tri.length, gl.UNSIGNED_SHORT, 0);
     };
@@ -309,7 +357,7 @@ export class BrainAtlas {
     gl.useProgram(this.main);
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    for (const [, it, look] of glass.sort((a, b2) => b2[0] - a[0])) {
+    for (const [, it, look] of glass.sort((a, b2) => (a[2].layer ?? 0) - (b2[2].layer ?? 0) || b2[0] - a[0])) {
       gl.colorMask(false, false, false, false);
       one(it, look);
       gl.colorMask(true, true, true, true);

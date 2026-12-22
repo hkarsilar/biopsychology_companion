@@ -99,7 +99,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Amygdala',
     definition: 'A small group of nuclei in front of the hippocampus. It notices what is important, above all danger, and learns to fear.',
     roots: 'Greek amygdale, almond',
-    lessons: ['4.7'],
+    lessons: ['4.7', '8.1'],
   },
   {
     id: 'antagonist',
@@ -120,7 +120,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Anterior cingulate cortex (ACC)',
     definition: 'The front part of the belt of cortex above the corpus callosum. It is active when something is unpleasant, difficult or goes wrong.',
     roots: 'Latin cingulum, belt',
-    lessons: ['7.7'],
+    lessons: ['7.7', '8.1'],
   },
   {
     id: 'anterograde-amnesia',
@@ -599,6 +599,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.1'],
   },
   {
+    id: 'disinhibition',
+    term: 'Disinhibition',
+    definition: 'Doing or saying at once what one would normally hold back. It is a typical sign of damage to the orbitofrontal or ventromedial prefrontal cortex.',
+    lessons: ['8.1'],
+  },
+  {
     id: 'distributed-code',
     term: 'Distributed code',
     definition: 'A way to store things as patterns across many neurons, in which every neuron takes part in many patterns. The opposite is a local code, with one cell for one thing.',
@@ -637,10 +643,16 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.8'],
   },
   {
+    id: 'dlpfc',
+    term: 'Dorsolateral prefrontal cortex (dlPFC)',
+    definition: 'The upper and outer part of the prefrontal cortex. It is needed for working memory, planning and changing from one rule to another.',
+    lessons: ['8.1'],
+  },
+  {
     id: 'double-dissociation',
     term: 'Double dissociation',
     definition: 'One patient fails in test A but not in test B, another one fails in test B but not in test A. One shared system cannot explain this.',
-    lessons: ['4.7', '5.1', '6.8'],
+    lessons: ['4.7', '5.1', '6.8', '8.1'],
   },
   {
     id: 'dti',
@@ -948,7 +960,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hypothalamus',
     definition: 'A small structure below the thalamus that keeps the body in balance. It controls the autonomic nervous system and the pituitary gland.',
     roots: 'Greek hypo, below',
-    lessons: ['4.7'],
+    lessons: ['4.7', '8.1'],
   },
   {
     id: 'implementational-level',
@@ -1100,6 +1112,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Lightness constancy',
     definition: 'A white page looks white in the sun and in the shade, although the light that it sends into the eye is very different.',
     lessons: ['6.4'],
+  },
+  {
+    id: 'limbic-system',
+    term: 'Limbic system',
+    definition: 'An old name for a group of structures around the brainstem and the corpus callosum that have to do with emotion, drives and memory: amygdala, hippocampus, hypothalamus, cingulate cortex and others.',
+    roots: 'Latin limbus, border',
+    lessons: ['8.1'],
   },
   {
     id: 'linearly-separable',
@@ -1434,6 +1453,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.6'],
   },
   {
+    id: 'orbitofrontal-cortex',
+    term: 'Orbitofrontal cortex (OFC)',
+    definition: 'The part of the prefrontal cortex just above the eyes. It keeps track of what something is worth to you, and notices when this changes.',
+    lessons: ['8.1'],
+  },
+  {
     id: 'orientation-column',
     term: 'Orientation column',
     definition: 'Cells of V1 that lie below each other and prefer lines at the same angle.',
@@ -1508,6 +1533,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Permeability',
     definition: 'How easily an ion can cross a membrane. It depends on how many open channels there are for that ion.',
     lessons: ['2.2'],
+  },
+  {
+    id: 'perseveration',
+    term: 'Perseveration',
+    definition: 'Going on with an action or an idea although it no longer makes sense, and often although one knows this. It is typical of frontal lobe damage.',
+    roots: 'Latin perseverare, to persist',
+    lessons: ['8.1'],
   },
   {
     id: 'phantom-limb',
@@ -1596,6 +1628,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'On the receiving side of a synapse.',
     roots: 'post- (after) + synapse',
     lessons: ['2.5'],
+  },
+  {
+    id: 'prefrontal-cortex',
+    term: 'Prefrontal cortex',
+    definition: 'The part of the frontal lobe in front of the motor areas. It is needed for planning, keeping things in mind, changing from one rule to another, and bringing feelings into decisions.',
+    lessons: ['8.1'],
   },
   {
     id: 'presynaptic',
@@ -2183,6 +2221,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'One of four connected hollow rooms inside the brain, filled with cerebrospinal fluid: two lateral ventricles, the third and the fourth.',
     roots: 'Latin ventriculus: little belly',
     lessons: ['4.4', '4.5'],
+  },
+  {
+    id: 'vmpfc',
+    term: 'Ventromedial prefrontal cortex (vmPFC)',
+    definition: 'The lower, middle part of the prefrontal cortex. It brings feelings into decisions and can calm down the amygdala. People with damage here have a normal IQ and make bad decisions.',
+    roots: 'Latin venter, belly + medius, in the middle',
+    lessons: ['8.1'],
   },
   {
     id: 'vergence',
