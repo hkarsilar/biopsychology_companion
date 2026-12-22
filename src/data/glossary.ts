@@ -332,7 +332,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Corpus callosum',
     definition: 'The thick band of about 200 million axons that connects the two hemispheres. When it is cut, each half knows only what reaches it directly.',
     roots: 'Latin corpus callosum, tough body',
-    lessons: ['4.9'],
+    lessons: ['4.9', '5.3'],
   },
   {
     id: 'corticospinal-tract',
@@ -358,6 +358,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Cross section',
     definition: 'A cut at a right angle to the long axis, like a slice of sausage. The spinal cord is usually shown in cross section.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'ct',
+    term: 'CT (computed tomography)',
+    definition: 'X-ray shadows from many directions, from which a computer calculates slices. Quick, and best for bone and fresh blood.',
+    roots: 'Greek tomos, slice, and graphein, to write',
+    lessons: ['5.3'],
   },
   {
     id: 'declarative-memory',
@@ -437,6 +444,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Double dissociation',
     definition: 'One patient fails in test A but not in test B, another one fails in test B but not in test A. One shared system cannot explain this.',
     lessons: ['5.1', '4.7'],
+  },
+  {
+    id: 'dti',
+    term: 'DTI (diffusion tensor imaging)',
+    definition: 'A kind of MRI that measures how far water gets in each direction. In white matter, water moves along the axons, so DTI shows which way bundles run.',
+    lessons: ['5.3'],
   },
   {
     id: 'dualism',
@@ -869,11 +882,17 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'mri',
+    term: 'MRI (magnetic resonance imaging)',
+    definition: 'Pictures of soft tissue from the radio signals of hydrogen in a strong magnetic field. No X-rays.',
+    lessons: ['5.3'],
+  },
+  {
     id: 'multiple-sclerosis',
     term: 'Multiple sclerosis (MS)',
     definition:
       'A disease in which the immune system attacks myelin in the brain and spinal cord. Signals slow down or fail, causing symptoms such as blurred vision, numbness, weakness and fatigue.',
-    lessons: ['2.4'],
+    lessons: ['2.4', '5.3'],
   },
   {
     id: 'multipolar-neuron',
@@ -1372,6 +1391,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.6'],
   },
   {
+    id: 'tractography',
+    term: 'Tractography',
+    definition: 'Calculating the probable path of a bundle of axons by going from voxel to voxel along the main direction of the water.',
+    roots: 'Latin tractus, a track, and Greek graphein, to write',
+    lessons: ['5.3'],
+  },
+  {
     id: 'truth-table',
     term: 'Truth table',
     definition: 'A list of all combinations of yes-or-no inputs, with the right output for each.',
@@ -1417,6 +1443,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Voltage-gated channel',
     definition: 'A protein pore in the membrane that opens or closes when the voltage across the membrane changes.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'voxel',
+    term: 'Voxel',
+    definition: 'The small box that is the smallest piece of a brain scan, as a pixel is the smallest piece of a photo.',
+    roots: 'from volume and pixel',
+    lessons: ['5.3'],
   },
   {
     id: 'weight',

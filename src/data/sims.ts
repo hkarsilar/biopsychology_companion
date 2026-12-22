@@ -763,6 +763,62 @@ export const sims: SimInfo[] = [
       'See two active sources that nobody can measure',
     ],
   },
+  {
+    slug: 'parcel-scan',
+    title: 'What is in the parcel?',
+    blurb: 'Take X-ray shadows from many sides and let the computer draw the inside. How few shadows do you need?',
+    lessons: ['5.3'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'thing', 'n', 'filter'],
+    youCan: [
+      'Look inside three parcels without opening them',
+      'See why one X-ray is not enough',
+      'Find a bleeding in a head',
+    ],
+  },
+  {
+    slug: 'two-clocks',
+    title: 'Two waiting times',
+    blurb: 'An MRI scanner pushes, waits and listens. Choose the two waits and make white matter white, fluid white, or only the disease.',
+    lessons: ['5.3'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'tr', 'te', 'quiet', 'patches'],
+    youCan: [
+      'Make a T1 and a T2 picture of the same head',
+      'See why the picture changes',
+      'Find the patches of multiple sclerosis',
+    ],
+  },
+  {
+    slug: 'night-shift',
+    title: 'Night shift',
+    blurb: 'Six people come to the emergency room. Choose between CT and MRI, look through the slices, and mind the clock.',
+    lessons: ['5.3'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'patient'],
+    youCan: [
+      'Tell a bleeding from a blocked artery',
+      'Learn when MRI is dangerous',
+      'Find out who needs no scan at all',
+    ],
+  },
+  {
+    slug: 'water-paths',
+    title: 'Follow the water',
+    blurb: 'Water moves along axons more easily than across them. Use it to find the bundles of the white matter, and see how a crossing sends you the wrong way.',
+    lessons: ['5.3'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'x', 'z', 'two', 'real'],
+    youCan: [
+      'Watch water in fluid, grey and white matter',
+      'Follow a path from the cortex to the brainstem',
+      'Get lost at a crossing, and repair it',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

@@ -1,0 +1,275 @@
+---
+title: CT, MRI and DTI
+number: '5.3'
+chapter: methods
+slug: ct-mri-dti
+summary: Look into a closed parcel with X-rays, tune a magnet until a disease lights up, work one night in the emergency room, and follow water along the cables of the brain.
+objectives: [1, 3]
+minutes: 65
+sims: [parcel-scan, two-clocks, night-shift, water-paths]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Imaging the Living Brain”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “On Methods and Models”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-22
+---
+
+import ParcelScan from '../../../components/sims/ParcelScan.astro';
+import TwoClocks from '../../../components/sims/TwoClocks.astro';
+import NightShift from '../../../components/sims/NightShift.astro';
+import WaterPaths from '../../../components/sims/WaterPaths.astro';
+
+<Hook title="A box, an engineer and a brain from the butcher">
+Can you find out what is in a closed box, if you may shoot rays through it from all sides? Godfrey Hounsfield asked himself this question in the 1960s, on a walk in the countryside. He worked for a company that made records and electronics. He tried it with an old lathe, then with the brains of cows from a butcher, and the first scans took nine days. In 1971 he looked into the head of a living woman and saw her tumour. Until then, the only way to see a brain was to open the skull.
+</Hook>
+
+## Three ways to look at structure
+
+Lesson 5.2 showed *when* something happens in the brain. This lesson is about *what is there*: bone, blood, tumours, grey matter, bundles of axons. None of these pictures shows a thought. A dead brain would look nearly the same.
+
+| Method | What it uses | What it shows best |
+| --- | --- | --- |
+| **CT** | X-rays from many sides | bone, fresh blood |
+| **MRI** | a strong magnet and radio waves | grey and white matter, swelling, inflammation |
+| **DTI** | an MRI scanner that watches water move | bundles of axons |
+
+## CT: many shadows make a slice
+
+An ordinary X-ray is a shadow. Bone stops more rays than brain, so it leaves a stronger shadow. But everything lies on top of everything, and the skull hides what is behind it.
+
+In <Term id="ct">**computed tomography**</Term>, or CT, the X-ray source turns around the head and takes shadows from many directions. A computer puts them together. (*Tomos* is Greek for slice.)
+
+<Predict
+  question="You have shadows of a closed parcel from only four directions. What can the computer draw?"
+  options={['Nothing at all', 'Some places where there may be something, and a lot of stripes', 'A sharp picture, only darker']}
+  answer={1}
+  explain="Each shadow is smeared back along the way it came. Where the smears cross, there may be something. The stripes only disappear when there are many directions."
+  sim="ct-sim"
+/>
+
+<ParcelScan id="ct-sim" preset="start" />
+
+<TryIt sim="ct-sim" preset="start" title="1. As few as possible">
+Add shadows one step at a time. After how many do you know what is in the parcel?
+</TryIt>
+
+<TryIt sim="ct-sim" preset="dolls" title="2. Things inside things">
+How many dolls can you see in one shadow? And in a slice?
+</TryIt>
+
+<TryIt sim="ct-sim" preset="blur" title="3. Fog">
+180 shadows, and still not sharp. Switch on the sharpening. What does it take away?
+</TryIt>
+
+<TryIt sim="ct-sim" preset="head" title="4. A head">
+Increase the shadows until you are sure. Bone is easy. When do you see the blood?
+</TryIt>
+
+<Notice>
+
+1. **One shadow has no depth.** You need many directions to know where something is.
+2. **The picture is calculated.** Nobody has ever seen it. With too little information, a computer still draws something, and some of that is not real.
+3. **CT is fast and cheap, but it uses X-rays.** One CT of the head is about as much radiation as you get from nature in eight months. That is a small risk, and no reason to refuse a scan that you need. It is a reason not to order one for fun.
+
+</Notice>
+
+## MRI: push, wait and listen
+
+Your brain is mostly water, and water contains hydrogen. The core of a hydrogen atom, a **proton**, behaves like a tiny compass needle. In the tube of an <Term id="mri">**MRI**</Term> scanner there is a magnetic field about 60,000 times stronger than that of the Earth, and the protons line up with it.
+
+Then it goes like this:
+
+1. **Push.** A short radio signal pushes the protons over. All of them now turn together, in step.
+2. **Listen.** Things that turn in step send a weak radio signal back. After a while they lose the step and the signal fades.
+3. **Wait.** The protons line up again, and the next push can come.
+
+How fast this happens is different in fluid, grey matter and white matter. You cannot change that. But you decide how long to wait and when to listen, and *that* decides what your picture looks like.
+
+<TwoClocks id="mri-sim" preset="start" />
+
+<TryIt sim="mri-sim" preset="start" title="1. A boring picture">
+You waited long and listened early. Why do all tissues look nearly the same? Now make the first wait shorter until white matter is white and fluid is black.
+</TryIt>
+
+<TryIt sim="mri-sim" preset="t1" title="2. Turn it around">
+Now fluid should be white. Which of the two waits do you have to change? (Both.)
+</TryIt>
+
+<TryIt sim="mri-sim" preset="hunt" title="3. Find the disease">
+This person has several inflamed patches. How many do you count here? Find the setting where they light up and nothing else does.
+</TryIt>
+
+- A **T1 picture** (short wait, early listening) looks like a real brain that you cut: white matter is white, grey matter is grey, fluid is black. Take it to look at shapes and sizes.
+- A **T2 picture** (long wait, late listening) shows water. Fluid is white, and so is everything that swells. Take it to look for disease.
+
+<Notice>
+
+1. **It is one machine and one head.** Only your two choices have changed. “An MRI” is not one picture but a whole family.
+2. **White does not mean “active”, and it does not mean “white matter”.** Always ask first what kind of picture it is.
+3. **There is no radiation in an MRI.** But there is a very strong magnet, it is always on, and it pulls at everything made of iron.
+
+</Notice>
+
+## Night shift
+
+Now you have both machines. Which one do you take? Six people will come in tonight.
+
+<NightShift id="night-sim" preset="start" />
+
+<TryIt sim="night-sim" preset="same" title="1. The same story">
+First treat Ria, then Samir. They tell you the same thing. Why would it be a disaster to treat them in the same way?
+</TryIt>
+
+<TryIt sim="night-sim" preset="slow" title="2. Lena">
+Try a CT first. What do you see? Then take the scan that you should have taken.
+</TryIt>
+
+<TryIt sim="night-sim" preset="exam" title="3. Just to be sure">
+Aylin’s father wants a scan. What is the harm in looking?
+</TryIt>
+
+<Sorter
+  id="scan-sorter"
+  mode="categories"
+  title="CT or MRI?"
+  prompt="Which scan comes first?"
+  bins={[
+    { id: 'ct', label: 'CT' },
+    { id: 'mri', label: 'MRI' },
+  ]}
+  items={[
+    { text: 'A fall from a ladder, and now vomiting', bin: 'ct', explain: 'Bone and blood, and it has to be quick.' },
+    { text: 'A sudden, terrible headache, like a blow', bin: 'ct', explain: 'It could be a bleeding between brain and skull.' },
+    { text: 'A person with an old heart pacemaker', bin: 'ct', explain: 'Many old pacemakers do not survive the magnet, and nor does the person.' },
+    { text: 'Seizures for years, and one wants to find a small scar in the hippocampus', bin: 'mri', explain: 'Fine differences in grey matter.' },
+    { text: 'Has the medicine for multiple sclerosis stopped new patches?', bin: 'mri' },
+    { text: 'Measuring the cortex of 200 healthy students for a study', bin: 'mri', explain: 'No X-rays for people who do not need them.' },
+  ]}
+/>
+
+## DTI: ask the water
+
+T1 pictures show that white matter is there. They do not show where the axons in it go. Every spot looks the same, like a field of grass from an airplane.
+
+But water knows. Its molecules never sit still, they are pushed around at random. In a glass they spread in all directions. In a bundle of axons they move easily *along* the axons, and hardly *across*, because membranes and myelin are in the way. An MRI scanner can measure how far the water gets in each direction. This is **diffusion imaging**, and its best-known form is <Term id="dti">**DTI**</Term>, diffusion tensor imaging.
+
+The scanner does this for each small box of the brain. Such a box is called a <Term id="voxel">**voxel**</Term>, and it is about two millimetres wide. If you go from box to box, always along the direction of the water, you get a path. This is called <Term id="tractography">**tractography**</Term>.
+
+<Predict
+  question="In one voxel, two bundles of axons cross each other like two roads. What does the water say?"
+  options={['It points along the thicker bundle, always', 'It spreads along both, and no single direction wins', 'It does not move at all']}
+  answer={1}
+  explain="Water follows both bundles. If you ask for one direction only, you get a bad answer or none."
+  sim="dti-sim"
+/>
+
+<WaterPaths id="dti-sim" preset="start" />
+
+<TryIt sim="dti-sim" preset="chamber" title="1. Free water">
+Compare the ventricle with the bridge and with deep white matter. When is the cloud long, and when is it round?
+</TryIt>
+
+<TryIt sim="dti-sim" preset="leg" title="2. The way to the muscles">
+This path goes from the motor cortex down to the brainstem, 11 centimetres. Nobody has cut anything.
+</TryIt>
+
+<TryIt sim="dti-sim" preset="hand" title="3. Lost">
+You start only one centimetre further out, below the hand area. Where does the path stop? Look into that box. Then allow two directions.
+</TryIt>
+
+<Notice>
+
+1. **DTI does not see axons.** It sees water, and we conclude the rest. The box is a thousand times wider than an axon.
+2. **At least half of the boxes in white matter contain crossing bundles.** Simple DTI loses its way there. That is why studies for a long time “did not find” the path from the hand and the face.
+3. **The path has no direction of traffic.** You cannot see whether signals go up or down, or whether any signals go at all.
+
+</Notice>
+
+Surgeons use these pictures to plan a way to a tumour that spares the bundles for speech and movement. Researchers use them to see how white matter grows in children, and what is torn after a car accident, when CT and an ordinary MRI look normal.
+
+<UnderTheHood title="The three formulas behind the pictures">
+
+**CT.** A ray that crosses tissue gets weaker step by step. From what is left, the scanner calculates the sum of everything on the way. Smearing all these sums back gives a foggy picture, because each point also gets something from its neighbours. Sharpening each shadow before you smear it takes away exactly this fog.
+
+**MRI.** With *TR* for the wait between two pushes and *TE* for the time until you listen, the signal of a tissue is
+
+<Math tex="S = \rho \left(1 - e^{-TR/T_1}\right) e^{-TE/T_2}" />
+
+*ρ* is the amount of hydrogen. *T*<sub>1</sub> says how fast the protons get ready, *T*<sub>2</sub> how fast they lose the step. In white matter, *T*<sub>1</sub> is about 0.7 seconds and in fluid 4 seconds. The first bracket is an old friend: a charging membrane follows the same curve (lesson 2.2).
+
+**DTI.** From at least six directions, one calculates an ellipsoid, a stretched ball. Its shape is often given as one number, the *fractional anisotropy*: 0 for a ball, close to 1 for a thin needle. A low value does not have to mean damage. It may just be a crossing.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+All heads on this page are slices of our own model brain with an invented skull around them. They have no eyes, no face and no blood vessels. The diseases are drawn, and real ones are rarely so clear. Please do not use this page to read your own scan.
+
+In the parcel, all rays run side by side. In a real scanner they come from one point like a fan, and the source turns around the head two or three times per second.
+
+The picture in the MRI lab is calculated from typical values for each tissue. We left out how the scanner knows *where* a signal comes from. (It makes the magnet slightly stronger on one side. Then each place answers with its own frequency.) “Without tricks” is meant seriously: with modern tricks, a T2 picture takes two or three minutes instead of twenty.
+
+In the night shift, the times are typical, but they depend on the hospital. Some start with MRI for every stroke.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why does a CT scanner take shadows from many directions?',
+      options: ['To make the X-rays weaker', 'Because one shadow does not tell at which depth something lies', 'Because the head moves'],
+      answer: 1,
+      explain: 'One shadow only gives the sum along each ray.',
+      objective: 3,
+    },
+    {
+      q: 'In a picture, the ventricles are white and white matter is dark. What is it?',
+      options: ['A CT', 'A T1 picture', 'A T2 picture'],
+      answer: 2,
+      explain: 'Fluid is only white in T2 pictures.',
+      objective: 3,
+    },
+    {
+      q: 'A man suddenly cannot move his arm. The CT after 40 minutes looks normal. What does this mean?',
+      options: ['He has no stroke', 'There is no bleeding, but an artery may well be blocked', 'The scanner is broken'],
+      answer: 1,
+      explain: 'A fresh clot does not show on CT. But you can now give the drug against clots, because there is no blood.',
+      objective: 3,
+    },
+    {
+      q: 'In one voxel, water moves the same distance in all directions of the slice. Which explanation is NOT possible?',
+      options: ['It is a ventricle', 'Two bundles cross there', 'All axons run from left to right'],
+      answer: 2,
+      explain: 'One clear bundle makes a long cloud. Free fluid and crossings both look round.',
+      objective: 3,
+    },
+    {
+      q: 'What does tractography show?',
+      options: ['How strongly two areas talk to each other', 'Probable paths of bundles of axons, calculated from the movement of water', 'The direction in which action potentials travel'],
+      answer: 1,
+      explain: 'It is about structure, it is calculated, and it can be wrong at crossings.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Why is an MRI so loud?">
+Coils in the machine switch a second magnetic field on and off very quickly. Each time, the wires are pulled a tiny bit, and the whole tube works like a loudspeaker. It can be as loud as a rock concert, so you get ear plugs.
+</Faq>
+
+<Faq q="Can I have an MRI with a tattoo, or with braces?">
+Usually yes. Tattoos with iron in the ink can get warm in rare cases. Braces are mostly safe, but they spoil the picture around the mouth. Always tell the staff about everything made of metal, also about things inside your body.
+</Faq>
+
+<Faq q="Can you see from an MRI how clever I am?">
+No. There is a weak connection between the size of the brain and the results of intelligence tests, over thousands of people. For one person it tells you nothing useful.
+</Faq>
+
+<Faq q="Can you diagnose depression or ADHD with a scan?">
+Not today. There are small average differences between large groups, but the groups overlap almost completely. If somebody offers you such a scan for money, think of lesson 5.1.
+</Faq>

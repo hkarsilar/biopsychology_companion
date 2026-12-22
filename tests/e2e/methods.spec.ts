@@ -75,3 +75,59 @@ test('inverse problem: a good fit in the wrong place', async ({ page }) => {
   await show.click();
   await expect(el.locator('.say')).toContainText('A whole strip of cortex');
 });
+
+test('parcel: enough shadows, the right guess opens it', async ({ page }) => {
+  await page.goto('lab/parcel-scan/');
+  const el = page.locator('nc-parcel-scan');
+  await expect(el.locator('.say')).toContainText('One shadow is an ordinary X-ray');
+  await el.getByRole('button', { name: 'A teapot' }).click();
+  await expect(el.locator('.say')).toContainText('No.');
+  await el.locator('.n').fill('8');
+  await el.getByRole('button', { name: 'A capybara' }).click();
+  await expect(el.locator('.say')).toContainText('orange on its head');
+  await el.getByText('A head', { exact: true }).click();
+  await el.getByRole('button', { name: 'Play' }).click();
+  await expect(el.locator('.say')).toContainText('Fresh blood is brighter', { timeout: 30000 });
+});
+
+test('two waiting times: T1, T2 and FLAIR can be reached', async ({ page }) => {
+  await page.goto('lab/two-clocks/');
+  const el = page.locator('nc-two-clocks');
+  await expect(el.locator('.say')).toContainText('nobody has lost the step yet');
+  await el.locator('.tr').fill('70');
+  await expect(el.locator('.say')).toContainText('A T1 picture');
+  await el.locator('.tr').fill('180');
+  await el.locator('.te').fill('140');
+  await expect(el.locator('.say')).toContainText('A T2 picture');
+  await el.getByText('A person with inflamed patches').click();
+  await el.getByText('Silence the fluid first').click();
+  await expect(el.locator('.say')).toContainText('FLAIR');
+  await expect(el.locator('.goals li.ok')).toHaveCount(3);
+});
+
+test('night shift: CT for Ria, no magnet for Tom, no scan for Aylin', async ({ page }) => {
+  await page.goto('lab/night-shift/');
+  const el = page.locator('nc-night-shift');
+  await el.locator('.s-ct').click();
+  await expect(el.locator('.clock')).toContainText('now 02:15');
+  await el.getByRole('button', { name: 'A blocked artery' }).click();
+  await expect(el.locator('.say')).toContainText('No. Look again');
+  await el.getByRole('button', { name: 'A bleeding' }).click();
+  await expect(el.locator('.say')).toContainText('fresh blood is bright');
+  await el.getByRole('button', { name: 'Tom' }).click();
+  await el.locator('.s-t2').click();
+  await expect(el.locator('.say')).toContainText('Stop!');
+  await el.getByRole('button', { name: 'Aylin' }).click();
+  await el.getByRole('button', { name: 'Nothing serious' }).click();
+  await expect(el.locator('.say')).toContainText('Well done');
+});
+
+test('water paths: the hand path gets lost, two directions repair it', async ({ page }) => {
+  await page.goto('lab/water-paths/?preset=hand');
+  const el = page.locator('nc-water-paths');
+  await expect(el.locator('.say')).toContainText('in the middle of nowhere');
+  await el.getByText('Allow two directions in one box').click();
+  await expect(el.locator('.say')).toContainText('down into the brainstem');
+  await el.getByRole('button', { name: 'A ventricle' }).click();
+  await expect(el.locator('.say')).toContainText('Nothing is in the way');
+});
