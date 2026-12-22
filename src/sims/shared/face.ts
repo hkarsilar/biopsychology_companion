@@ -26,7 +26,22 @@ export interface Face {
   beard?: string;
   glasses?: boolean;
   shirt: string;
+  /** What the muscles do right now. Without it, the face is at rest. */
+  muscles?: Muscles;
 }
+/** How strongly a few groups of muscles pull, 0 to 1; the corners of the mouth go from −1 (down) to 1 (up) */
+export interface Muscles {
+  inner: number;
+  outer: number;
+  lower: number;
+  wide: number;
+  cheeks: number;
+  wrinkle: number;
+  corners: number;
+  stretch: number;
+  open: number;
+}
+export const AT_REST: Muscles = { inner: 0, outer: 0, lower: 0, wide: 0, cheeks: 0, wrinkle: 0, corners: 0, stretch: 0, open: 0 };
 export const AVERAGE: Face = { skin: '#d8a582', hair: '#5a4030', iris: '#6a5a40', style: 'short', wide: 0, jaw: 0, apart: 0, eyes: 0, eyeSize: 0, brow: 0, browTilt: 0, thick: 0, nose: 0, noseWide: 0, mouth: 0, mouthWide: 0, lips: 0, smile: 0.1, shirt: '#5a6f94' };
 
 const SKINS = ['#f0cdb0', '#e3b594', '#cf9a74', '#b17c56', '#8a5b3e', '#6a4430'];
@@ -85,6 +100,8 @@ export function drawFace(c: CanvasRenderingContext2D, x: number, y: number, s: n
   };
   const { w } = g;
   const chin = 0.3 + 0.07 * f.jaw;
+  const e0 = f.muscles ?? AT_REST;
+  const low = 1 + 0.1 * e0.open;
   // Hair behind the head
   c.fillStyle = mix(f.hair, '#000000', 0.25);
   if (f.style === 'long') {
@@ -140,8 +157,8 @@ export function drawFace(c: CanvasRenderingContext2D, x: number, y: number, s: n
   c.beginPath();
   c.moveTo(0, -0.98);
   c.bezierCurveTo(w * 1.06, -0.98, w * 1.1, -0.2, w, 0.14);
-  c.bezierCurveTo(w * 0.93, 0.62, chin + 0.12, 1, 0, 1);
-  c.bezierCurveTo(-chin - 0.12, 1, -w * 0.93, 0.62, -w, 0.14);
+  c.bezierCurveTo(w * 0.93, 0.62, chin + 0.12, low, 0, low);
+  c.bezierCurveTo(-chin - 0.12, low, -w * 0.93, 0.62, -w, 0.14);
   c.bezierCurveTo(-w * 1.1, -0.2, -w * 1.06, -0.98, 0, -0.98);
   c.fill();
   c.save();
@@ -171,6 +188,47 @@ export function drawFace(c: CanvasRenderingContext2D, x: number, y: number, s: n
     c.fill();
   }
   c.restore();
+  // Lines that the muscles draw into the skin
+  if (f.muscles) {
+    const line = (a: number, wide: number, d: (m: number) => void) => {
+      if (a < 0.03) return;
+      c.strokeStyle = deep + Math.round(Math.min(1, a) * 170).toString(16).padStart(2, '0');
+      c.lineWidth = wide;
+      for (const m of [-1, 1]) {
+        c.beginPath();
+        d(m);
+        c.stroke();
+      }
+    };
+    const up = (e0.inner + e0.outer) / 2;
+    line(up * 0.8, 0.018, () => {
+      c.moveTo(-0.34, -0.5);
+      c.quadraticCurveTo(0, -0.53 - 0.03 * e0.inner, 0.34, -0.5);
+      c.moveTo(-0.28, -0.42);
+      c.quadraticCurveTo(0, -0.45 - 0.03 * e0.inner, 0.28, -0.42);
+    });
+    line(e0.lower, 0.024, (m) => {
+      c.moveTo(m * 0.045, g.ey - 0.26);
+      c.quadraticCurveTo(m * 0.025, g.ey - 0.19, m * 0.05, g.ey - 0.1);
+    });
+    line(e0.wrinkle, 0.018, (m) => {
+      for (let i = 0; i < 3; i++) {
+        c.moveTo(m * 0.015, g.ey + 0.02 + i * 0.045);
+        c.quadraticCurveTo(m * 0.05, g.ey + i * 0.045, m * 0.085, g.ey + 0.045 + i * 0.045);
+      }
+    });
+    line(Math.max(e0.wrinkle, e0.cheeks * 0.9, e0.stretch * 0.4), 0.022, (m) => {
+      c.moveTo(m * (g.nw + 0.025), g.ny - 0.04);
+      c.quadraticCurveTo(m * (g.mw + 0.06), g.ny + 0.06, m * (g.mw + 0.13), g.my - 0.02);
+    });
+    line(e0.cheeks * 0.9, 0.016, (m) => {
+      const x0 = m * (g.ex + g.es * 1.25);
+      for (const d of [-0.05, 0.01, 0.07]) {
+        c.moveTo(x0, g.ey + d * 0.6);
+        c.lineTo(x0 + m * 0.07, g.ey + d * 1.6);
+      }
+    });
+  }
   // Nose
   c.strokeStyle = `${deep}66`;
   c.lineWidth = 0.028;
@@ -193,11 +251,13 @@ export function drawFace(c: CanvasRenderingContext2D, x: number, y: number, s: n
     c.save();
     c.translate(m * g.ex, g.ey);
     c.scale(m, 1);
+    const hi = 1 + 0.62 * e0.wide - 0.24 * e0.cheeks - 0.16 * e0.wrinkle - 0.2 * e0.lower * (1 - e0.wide);
+    const lo = 1 + 0.3 * e0.wide - 0.95 * e0.cheeks - 0.5 * e0.wrinkle;
     const lid = () => {
       c.beginPath();
       c.moveTo(-e, 0.018);
-      c.bezierCurveTo(-e * 0.55, -e * 0.66, e * 0.45, -e * 0.7, e, -0.012);
-      c.bezierCurveTo(e * 0.5, e * 0.48, -e * 0.5, e * 0.48, -e, 0.018);
+      c.bezierCurveTo(-e * 0.55, -e * 0.66 * hi, e * 0.45, -e * 0.7 * hi, e, -0.012);
+      c.bezierCurveTo(e * 0.5, e * 0.48 * lo, -e * 0.5, e * 0.48 * lo, -e, 0.018);
     };
     lid();
     c.fillStyle = '#fbf8f3';
@@ -215,7 +275,7 @@ export function drawFace(c: CanvasRenderingContext2D, x: number, y: number, s: n
     c.fillStyle = '#0c0908';
     c.fill();
     c.fillStyle = 'rgba(30,15,10,0.22)';
-    c.fillRect(-e, -e, 2 * e, e * 0.62);
+    c.fillRect(-e, -e * (1 + 0.5 * e0.wide), 2 * e, e * 0.62);
     c.restore();
     oval(-m * 0.02 * m + 0.018, -0.04, 0.015, 0.015);
     c.fillStyle = '#ffffff';
@@ -224,45 +284,50 @@ export function drawFace(c: CanvasRenderingContext2D, x: number, y: number, s: n
     c.lineWidth = 0.032;
     c.beginPath();
     c.moveTo(-e, 0.018);
-    c.bezierCurveTo(-e * 0.55, -e * 0.66, e * 0.45, -e * 0.7, e * 1.06, -0.02);
+    c.bezierCurveTo(-e * 0.55, -e * 0.66 * hi, e * 0.45, -e * 0.7 * hi, e * 1.06, -0.02);
     c.stroke();
     c.strokeStyle = `${deep}aa`;
     c.lineWidth = 0.014;
     c.beginPath();
     c.moveTo(-e * 0.9, 0.03);
-    c.bezierCurveTo(-e * 0.5, e * 0.5, e * 0.5, e * 0.5, e, 0);
-    c.moveTo(-e * 0.8, -e * 0.42);
-    c.bezierCurveTo(-e * 0.4, -e * 0.95, e * 0.5, -e * 0.98, e * 1.04, -e * 0.34);
+    c.bezierCurveTo(-e * 0.5, e * 0.5 * lo, e * 0.5, e * 0.5 * lo, e, 0);
+    c.moveTo(-e * 0.8, -e * 0.42 * hi);
+    c.bezierCurveTo(-e * 0.4, -e * 0.95 * hi, e * 0.5, -e * 0.98 * hi, e * 1.04, -e * 0.34);
     c.stroke();
     const by = -0.185 - 0.025 * f.brow;
     const bt = 0.035 * f.browTilt;
     c.strokeStyle = f.style === 'bald' ? mix(f.hair, f.skin, 0.2) : mix(f.hair, '#000000', 0.15);
     c.lineWidth = 0.052 + 0.014 * f.thick;
     c.beginPath();
-    c.moveTo(-e * 1.02, by + 0.03 + bt);
-    c.quadraticCurveTo(e * 0.2, by - 0.05, e * 1.32, by + 0.035 - bt);
+    const bIn = -0.12 * e0.inner - 0.03 * e0.outer + 0.085 * e0.lower + 0.02 * e0.wrinkle;
+    const bOut = -0.1 * e0.outer + 0.015 * e0.inner + 0.02 * e0.lower;
+    c.moveTo(-e * 1.02 - 0.045 * e0.lower, by + 0.03 + bt + bIn);
+    c.quadraticCurveTo(e * 0.2, by - 0.05 + (bIn + bOut) * 0.62 - 0.03 * e0.outer, e * 1.32, by + 0.035 - bt + bOut);
     c.stroke();
     c.restore();
   }
   // Mouth
-  const up = -0.05 * f.smile;
-  const th = 0.055 + 0.014 * f.lips;
-  const lip = mix(f.skin, '#a02c34', 0.52);
-  c.fillStyle = lip;
-  c.beginPath();
-  c.moveTo(-g.mw, g.my + up);
-  c.quadraticCurveTo(-g.mw * 0.4, g.my - th, -0.035, g.my - th * 0.95);
-  c.quadraticCurveTo(0, g.my - th * 0.7, 0.035, g.my - th * 0.95);
-  c.quadraticCurveTo(g.mw * 0.4, g.my - th, g.mw, g.my + up);
-  c.quadraticCurveTo(0, g.my + th * 2.9 - up * 0.6, -g.mw, g.my + up);
-  c.fill();
-  c.strokeStyle = mix(lip, '#240a0c', 0.62);
-  c.lineWidth = 0.024;
-  c.beginPath();
-  c.moveTo(-g.mw * 1.04, g.my + up);
-  c.quadraticCurveTo(0, g.my + 0.018 - up * 1.1, g.mw * 1.04, g.my + up);
-  c.stroke();
-  spot(0, g.my + th * 0.85, 0.05, '#ffffff', 0.22);
+  if (f.muscles) movingMouth(c, f, e0, g, lipOf(f));
+  else {
+    const up = -0.05 * f.smile;
+    const th = 0.055 + 0.014 * f.lips;
+    const lip = lipOf(f);
+    c.fillStyle = lip;
+    c.beginPath();
+    c.moveTo(-g.mw, g.my + up);
+    c.quadraticCurveTo(-g.mw * 0.4, g.my - th, -0.035, g.my - th * 0.95);
+    c.quadraticCurveTo(0, g.my - th * 0.7, 0.035, g.my - th * 0.95);
+    c.quadraticCurveTo(g.mw * 0.4, g.my - th, g.mw, g.my + up);
+    c.quadraticCurveTo(0, g.my + th * 2.9 - up * 0.6, -g.mw, g.my + up);
+    c.fill();
+    c.strokeStyle = mix(lip, '#240a0c', 0.62);
+    c.lineWidth = 0.024;
+    c.beginPath();
+    c.moveTo(-g.mw * 1.04, g.my + up);
+    c.quadraticCurveTo(0, g.my + 0.018 - up * 1.1, g.mw * 1.04, g.my + up);
+    c.stroke();
+    spot(0, g.my + th * 0.85, 0.05, '#ffffff', 0.22);
+  }
   if (f.glasses) {
     c.strokeStyle = '#23262e';
     c.lineWidth = 0.032;
@@ -314,6 +379,68 @@ export function drawFace(c: CanvasRenderingContext2D, x: number, y: number, s: n
   }
   c.fill();
   c.restore();
+}
+
+const lipOf = (f: Face) => mix(f.skin, '#a02c34', 0.52);
+/** A mouth that can open, stretch, smile and be pressed together */
+function movingMouth(c: CanvasRenderingContext2D, f: Face, e: Muscles, g: ReturnType<typeof geometry>, lip: string): void {
+  const wide = g.mw * (1 + 0.32 * e.stretch + 0.22 * Math.max(0, e.corners) - 0.24 * e.open * (1 - e.stretch) * (1 - Math.max(0, e.corners)) - 0.1 * Math.max(0, -e.corners));
+  const cy = g.my - 0.05 * f.smile - 0.105 * e.corners + 0.05 * e.open * (1 - e.stretch);
+  // A mouth that is pressed together has thin lips
+  const thin = 1 - 0.55 * e.lower * (1 - e.open) - 0.3 * e.stretch;
+  const th = (0.055 + 0.014 * f.lips) * thin;
+  const top = g.my - 0.035 * e.open - 0.055 * e.wrinkle + 0.03 * Math.max(0, e.corners);
+  const low = g.my + 0.29 * e.open * (1 - 0.35 * e.stretch) + 0.045 * e.corners - 0.012 * e.wrinkle;
+  // Curves through a middle point: the control point lies twice as far away from the corners
+  const ctl = (mid: number) => 2 * mid - cy;
+  c.fillStyle = lip;
+  c.beginPath();
+  c.moveTo(-wide, cy);
+  c.quadraticCurveTo(-wide * 0.45, top - th * 1.15 - 0.02 * e.open, -0.035, top - th);
+  c.quadraticCurveTo(0, top - th * 0.72, 0.035, top - th);
+  c.quadraticCurveTo(wide * 0.45, top - th * 1.15 - 0.02 * e.open, wide, cy);
+  c.quadraticCurveTo(wide * 0.62, ctl(low + th * 1.45) * 0.72 + cy * 0.28, 0, low + th * 1.45);
+  c.quadraticCurveTo(-wide * 0.62, ctl(low + th * 1.45) * 0.72 + cy * 0.28, -wide, cy);
+  c.fill();
+  const gap = low - top;
+  const inner = () => {
+    c.beginPath();
+    c.moveTo(-wide * 0.94, cy);
+    c.quadraticCurveTo(0, ctl(top), wide * 0.94, cy);
+    c.quadraticCurveTo(0, ctl(low), -wide * 0.94, cy);
+  };
+  if (e.open > 0.02 || (e.wrinkle > 0.3 && gap > 0.02)) {
+    c.save();
+    inner();
+    c.clip();
+    c.fillStyle = '#3a0f14';
+    c.fillRect(-1, -1, 2, 3);
+    c.fillStyle = '#b8505a';
+    c.beginPath();
+    c.ellipse(0, low + 0.03, wide * 0.55, gap * 0.42, 0, 0, 7);
+    c.fill();
+    const teeth = Math.max(e.stretch, Math.max(0, e.corners), e.wrinkle, 0.35);
+    c.fillStyle = '#f7f3ea';
+    c.beginPath();
+    c.moveTo(-wide, cy - 0.05);
+    c.quadraticCurveTo(0, ctl(top) - 0.05, wide, cy - 0.05);
+    c.lineTo(wide * 0.9, cy + 0.02);
+    c.quadraticCurveTo(0, ctl(top + Math.min(gap * 0.55, 0.075) * teeth + 0.012), -wide * 0.9, cy + 0.02);
+    c.fill();
+    if (e.stretch > 0.4) {
+      c.beginPath();
+      c.moveTo(-wide * 0.8, low + 0.08);
+      c.quadraticCurveTo(0, low + 0.12, wide * 0.8, low + 0.08);
+      c.lineTo(wide * 0.7, low - 0.01);
+      c.quadraticCurveTo(0, low - 0.045 * e.stretch, -wide * 0.7, low - 0.01);
+      c.fill();
+    }
+    c.restore();
+  }
+  c.strokeStyle = mix(lip, '#240a0c', 0.62);
+  c.lineWidth = 0.02;
+  inner();
+  c.stroke();
 }
 
 /** The trick of Peter Thompson (1980): eyes and mouth are turned upside down inside the face. `cv` holds a face at (x, y) with size s. */

@@ -1559,6 +1559,48 @@ export const sims: SimInfo[] = [
       'See the distance between an event and its first record on a time line.',
     ],
   },
+  {
+    slug: 'three-theories',
+    title: 'Three theories on trial',
+    blurb: 'The same scene played by three theories of emotion. Four tests show where they say different things, and what was found.',
+    lessons: ['8.2'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'See what comes first in each theory: body, thought or feeling.',
+      'Cut the messages from the body, or give adrenaline without any reason.',
+      'Fill a table that shows which theory fits with which result.',
+    ],
+  },
+  {
+    slug: 'read-the-dials',
+    title: 'Read the dials',
+    blurb: 'Heart, breath, finger, sweat and pupil of a stranger. Can you read the emotion from the body alone?',
+    lessons: ['8.2'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Guess what a stranger feels from five numbers.',
+      'See how much easier it gets with the story.',
+      'Let a computer guess 600 people and look at its mistakes.',
+    ],
+  },
+  {
+    slug: 'the-face-between',
+    title: 'The face in between',
+    blurb: 'Pull nine groups of face muscles, or stop halfway between two emotions. See how six words and one map read the same face.',
+    lessons: ['8.2'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Build an expression muscle by muscle.',
+      'Mix two emotions and watch where the word jumps.',
+      'Test yourself: does your judgement change slowly or in a step?',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

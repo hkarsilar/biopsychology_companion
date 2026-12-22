@@ -53,3 +53,46 @@ test('how a story grows: sort all eight', async ({ page }) => {
   await expect(el.locator('.count')).toContainText('All eight sorted');
   await expect(el.locator('.say')).toContainText('of 8');
 });
+
+test('three theories: the needle, and a row of the table', async ({ page }) => {
+  await page.goto('lab/three-theories/?preset=needle');
+  const el = page.locator('nc-three-theories');
+  for (const n of ['James and Lange', 'Cannon and Bard', 'Schachter and Singer']) {
+    await el.getByText(n, { exact: true }).click();
+    await el.locator('.go').click();
+    await expect(el.locator('.say')).toContainText('What was found', { timeout: 15000 });
+  }
+  await expect(el.locator('tbody tr').nth(2)).toContainText('does not fit');
+  await expect(el.locator('tbody tr').nth(2).locator('.yes')).toHaveCount(2);
+});
+
+test('read the dials: guess, take the story, and the computer', async ({ page }) => {
+  await page.goto('lab/read-the-dials/');
+  const el = page.locator('nc-read-the-dials');
+  await el.getByRole('button', { name: '1. Anger' }).click();
+  await expect(el.locator('.scores')).toContainText('of 1');
+  await el.getByRole('button', { name: 'Next person' }).click();
+  await el.locator('input.told').check();
+  await expect(el.locator('.scene')).not.toContainText('you do not know');
+  await el.getByRole('button', { name: 'Let a computer guess 600 people' }).click();
+  await expect(el.locator('.grid td')).toHaveCount(36);
+});
+
+test('the face in between: a muscle, a mixture, and the test', async ({ page }) => {
+  await page.goto('lab/the-face-between/');
+  const el = page.locator('nc-the-face-between');
+  await el.getByRole('button', { name: 'Anger', exact: true }).click();
+  await expect(el.locator('.say')).toContainText('the word “anger”');
+  await el.locator('input.m-corners').fill('100');
+  await expect(el.locator('.o-m-corners')).toContainText('100 up');
+  await el.getByText('Mix two faces', { exact: true }).click();
+  await el.locator('input.mix').fill('100');
+  await expect(el.locator('.say')).toContainText('Surprise, in its purest form');
+  await el.getByText('Test yourself', { exact: true }).click();
+  for (let i = 0; i < 14; i++) {
+    await expect(el.locator('.count')).toContainText(`Face ${i + 1} of 14`);
+    await page.waitForTimeout(450);
+    await el.locator(i % 2 ? '.say-a' : '.say-b').click();
+  }
+  await expect(el.locator('.count')).toContainText('Finished');
+});

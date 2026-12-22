@@ -42,6 +42,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['7.2'],
   },
   {
+    id: 'affective-circumplex',
+    term: 'Affective circumplex',
+    definition: 'A map of feelings with two directions: how pleasant (valence) and how excited (arousal).',
+    lessons: ['8.2'],
+  },
+  {
     id: 'afferent',
     term: 'Afferent',
     definition: 'Going towards the brain or the spinal cord. Afferent nerve fibres bring news from the senses.',
@@ -99,7 +105,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Amygdala',
     definition: 'A small group of nuclei in front of the hippocampus. It notices what is important, above all danger, and learns to fear.',
     roots: 'Greek amygdale, almond',
-    lessons: ['4.7', '8.1'],
+    lessons: ['4.7', '8.1', '8.2'],
   },
   {
     id: 'antagonist',
@@ -137,6 +143,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.6'],
   },
   {
+    id: 'appraisal',
+    term: 'Appraisal',
+    definition: 'The judgement of what a situation means for you: good or bad, my fault or not, can I handle it? Different appraisals of the same event lead to different emotions.',
+    lessons: ['8.2'],
+  },
+  {
     id: 'arachnoid-mater',
     term: 'Arachnoid mater',
     definition: 'The middle layer of the meninges. Fine threads run from it to the pia, through a space filled with cerebrospinal fluid.',
@@ -149,6 +161,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A bundle of axons in the shape of an arch that connects the language areas of the temporal and the frontal lobe. After damage, repeating words is hard: conduction aphasia.',
     roots: 'Latin arcuatus, curved like a bow, and fasciculus, small bundle',
     lessons: ['4.6'],
+  },
+  {
+    id: 'arousal',
+    term: 'Arousal',
+    definition: 'How awake and excited body and mind are, from asleep to very tense. It says nothing about whether this is pleasant.',
+    lessons: ['8.2'],
   },
   {
     id: 'artefact',
@@ -226,6 +244,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7'],
   },
   {
+    id: 'basic-emotions',
+    term: 'Basic emotions',
+    definition: 'A small number of emotions that are thought to have the same face everywhere. Ekman’s six are happiness, surprise, fear, sadness, disgust and anger. How universal they are is still discussed.',
+    lessons: ['8.2'],
+  },
+  {
     id: 'bipolar-cell',
     term: 'Bipolar cell',
     definition: 'A cell in the middle of the retina that passes the signal from the receptors to the ganglion cells.',
@@ -292,6 +316,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'C fibre',
     definition: 'A very thin nerve fibre without myelin, about 1 metre per second. It carries the second, dull pain, warmth and itch.',
     lessons: ['7.4'],
+  },
+  {
+    id: 'cannon-bard-theory',
+    term: 'Cannon–Bard theory',
+    definition: 'The idea that the brain starts the reaction of the body and the feeling at the same time, and that neither causes the other.',
+    lessons: ['8.2'],
   },
   {
     id: 'caudal',
@@ -980,7 +1010,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Insula',
     definition: 'A part of the cortex hidden in the depth of the lateral fissure. It has to do with the state of your own body: pain, warmth, disgust, hunger, heartbeat.',
     roots: 'Latin insula, island',
-    lessons: ['7.7'],
+    lessons: ['7.7', '8.2'],
   },
   {
     id: 'interneuron',
@@ -992,7 +1022,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'interoception',
     term: 'Interoception',
     definition: 'The sense of what goes on inside the body: hunger, heartbeat, a full bladder.',
-    lessons: ['7.1'],
+    lessons: ['7.1', '8.2'],
   },
   {
     id: 'interpreter',
@@ -1038,6 +1068,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'Inhibitory postsynaptic potential: a small change in the postsynaptic membrane, usually a hyperpolarisation, that makes the cell less likely to fire.',
     lessons: ['2.5', '2.6'],
+  },
+  {
+    id: 'james-lange-theory',
+    term: 'James–Lange theory',
+    definition: 'The idea that a feeling is what the brain notices in the body: we are afraid because we tremble, and not the other way round.',
+    lessons: ['8.2'],
   },
   {
     id: 'lateral',
@@ -2169,6 +2205,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.2', '3.3'],
   },
   {
+    id: 'two-factor-theory',
+    term: 'Two-factor theory (Schachter–Singer)',
+    definition: 'The idea that an emotion needs two things: excitement in the body, which gives the strength, and an explanation taken from the situation, which gives the name.',
+    lessons: ['8.2'],
+  },
+  {
     id: 'two-point-threshold',
     term: 'Two-point threshold',
     definition: 'The smallest distance between two needles on the skin that is still felt as two. It is about 2 to 3 mm on a fingertip and more than 4 cm on the leg.',
@@ -2200,6 +2242,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The tenth cranial nerve. It runs from the brainstem to the throat, heart, lungs, stomach and gut, and carries most of the parasympathetic traffic. About 80% of its fibres are afferent.',
     roots: 'vagus: wandering.',
     lessons: ['4.3'],
+  },
+  {
+    id: 'valence',
+    term: 'Valence',
+    definition: 'How pleasant or unpleasant something feels.',
+    roots: 'Latin valentia, strength or worth',
+    lessons: ['8.2'],
   },
   {
     id: 'ventral',
