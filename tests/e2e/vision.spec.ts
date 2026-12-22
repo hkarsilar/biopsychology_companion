@@ -329,3 +329,54 @@ test('two roads: guess, watch, block', async ({ page }) => {
   await el.getByRole('button', { name: 'Take the upper road' }).click();
   await expect(el.locator('.say')).toContainText('But it is blocked', { timeout: 15000 });
 });
+
+test('take one area out, then find it by asking', async ({ page }) => {
+  await page.goto('lab/unplugged/?preset=v4');
+  const el = page.locator('nc-unplugged');
+  await expect(el.locator('.say')).toContainText('Achromatopsia');
+  await el.getByRole('button', { name: 'Which strawberries are ripe?' }).click();
+  await expect(el.locator('.ans[data-for="colour"]')).toContainText('dark grey');
+  await el.getByText('Find the area', { exact: true }).click();
+  for (const q of ['Which strawberries', 'Can we cross', 'Which of the three', 'What is this', 'What do you see', 'A dot moved']) await el.getByRole('button', { name: q }).click();
+  await expect(el.locator('.say')).toContainText('enough for an answer');
+  for (const a of ['V1 on the right', 'V4 on both sides', 'MT on both sides', 'LOC on both sides', 'FFA', 'The lower parietal lobe']) {
+    if ((await el.locator('.say').textContent())?.includes('Found.')) break;
+    await el.getByRole('button', { name: a }).click();
+  }
+  await expect(el.locator('.say')).toContainText('Found.');
+  await expect(el.locator('.tally')).toContainText('1 found');
+});
+
+test('faces upside down: turn, then a whole round', async ({ page }) => {
+  await page.goto('lab/upside-down/');
+  const el = page.locator('nc-upside-down');
+  await el.locator('input.angle').fill('90');
+  await el.getByRole('button', { name: 'Now it looks strange' }).click();
+  await el.locator('input.angle').fill('0');
+  await expect(el.locator('.say')).toContainText('upside down');
+  await expect(el.locator('.say')).toContainText('at 90°');
+  await el.getByText('Which one did you see?', { exact: true }).click();
+  await el.getByRole('button', { name: 'Start', exact: true }).click();
+  await expect(el.locator('.say')).toContainText('1 of 12. Which one', { timeout: 10000 });
+  await el.getByRole('button', { name: 'The left one' }).click();
+  await expect(el.locator('.say')).toContainText('2 of 12', { timeout: 10000 });
+});
+
+test('half a page: you, and somebody with neglect', async ({ page }) => {
+  await page.goto('lab/half-a-page/');
+  const el = page.locator('nc-half-a-page');
+  const cv = el.locator('.c-page');
+  await cv.focus();
+  await page.keyboard.press('ArrowUp');
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(el.locator('.say')).toContainText('1 of 8 done');
+  await el.getByText('Somebody with neglect', { exact: true }).click();
+  await expect(el.locator('.say')).toContainText('Much too far to the right', { timeout: 20000 });
+  await expect(el.locator('tbody')).toContainText('too far right');
+  await el.getByText('The square in the head', { exact: true }).click();
+  await el.getByRole('button', { name: 'Let them do it' }).click();
+  await expect(el.locator('.say')).toContainText('Only the houses on the right, seen from the church', { timeout: 15000 });
+  await el.getByRole('button', { name: 'Go to the other side' }).click();
+  await expect(el.locator('.say')).toContainText('exactly the houses that were missing', { timeout: 15000 });
+});

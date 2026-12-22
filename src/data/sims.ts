@@ -1271,6 +1271,48 @@ export const sims: SimInfo[] = [
       'Find the request that takes the road you do not expect.',
     ],
   },
+  {
+    slug: 'unplugged',
+    title: 'Take one area out',
+    blurb: 'A market square, seen with one area of the cortex switched off: no colour, no movement, no faces, no left side. Then find the area in somebody else, only by asking.',
+    lessons: ['6.9'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset', 'area'],
+    youCan: [
+      'Switch off six places in the brain and look at the same square.',
+      'Ask six questions, and find out which place is missing.',
+      'See why blindsight and neglect are not the same.',
+    ],
+  },
+  {
+    slug: 'upside-down',
+    title: 'Faces upside down',
+    blurb: 'Two faces that look fine, until you turn them. Then a memory test with faces and houses, upright and upside down.',
+    lessons: ['6.9'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Turn two faces, and find the moment when one of them becomes strange.',
+      'Test your memory for faces and for houses, upright and turned.',
+      'See why faces are more than the sum of their parts.',
+    ],
+  },
+  {
+    slug: 'half-a-page',
+    title: 'Half a page',
+    blurb: 'Halve lines, cross out stars, draw a clock. First you, then somebody with neglect, then somebody who is blind on the left. And a town square that exists only in the head.',
+    lessons: ['6.9'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Do the paper tests that are used at the bedside.',
+      'Compare neglect with a blind half of the view.',
+      'Walk around a square in somebody’s memory.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

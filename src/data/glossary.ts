@@ -22,6 +22,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.1'],
   },
   {
+    id: 'achromatopsia',
+    term: 'Achromatopsia (cerebral)',
+    definition: 'Loss of colour after damage to V4 and its neighbours. The eyes and cones are healthy.',
+    roots: 'Greek a, without, and chroma, colour',
+    lessons: ['6.9'],
+  },
+  {
     id: 'action-potential',
     term: 'Action potential',
     definition: 'A brief, all-or-none reversal of the voltage across a neuron’s membrane that travels down the axon. Also called a spike.',
@@ -46,6 +53,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A drug that boosts the action of a neurotransmitter. In the narrow sense, one that binds to a receptor and activates it, as nicotine does at nicotinic acetylcholine receptors.',
     lessons: ['2.7'],
+  },
+  {
+    id: 'akinetopsia',
+    term: 'Akinetopsia',
+    definition: 'Loss of the ability to see movement, after damage to the area MT on both sides.',
+    roots: 'Greek a, without, and kinesis, movement',
+    lessons: ['6.9'],
   },
   {
     id: 'algorithmic-level',
@@ -209,6 +223,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Blind spot',
     definition: 'The place in the retina where the axons and blood vessels leave the eye. There are no receptors, so you see nothing there.',
     lessons: ['6.2'],
+  },
+  {
+    id: 'blindsight',
+    term: 'Blindsight',
+    definition: 'After damage to V1, some people can point at things or avoid them although they say that they see nothing.',
+    lessons: ['6.9'],
   },
   {
     id: 'blood-brain-barrier',
@@ -673,6 +693,18 @@ export const glossary: GlossaryEntry[] = [
       'Release of a vesicle’s contents by fusing the vesicle with the cell membrane, so that its contents spill outside the cell.',
     roots: 'exo- (outside) + cyto- (cell)',
     lessons: ['2.5'],
+  },
+  {
+    id: 'extinction',
+    term: 'Extinction',
+    definition: 'A touch or a light on one side is noticed when it comes alone, but not when there is another one on the other side at the same time. Often a mild form of neglect.',
+    lessons: ['6.9'],
+  },
+  {
+    id: 'face-inversion-effect',
+    term: 'Face inversion effect',
+    definition: 'Turning a picture upside down makes it harder to recognise, and for faces much more than for other things.',
+    lessons: ['6.9'],
   },
   {
     id: 'feature-detector',
@@ -1146,7 +1178,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'neglect',
     term: 'Neglect',
     definition: 'Failure to notice one side of the world, usually the left after damage to the right parietal cortex, although the eyes work.',
-    lessons: ['4.4', '4.6'],
+    lessons: ['4.4', '4.6', '6.9'],
   },
   {
     id: 'neighbourhood',
@@ -1245,7 +1277,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Optic ataxia',
     definition: 'Things are seen and named correctly, but the hand misses them when the eyes have to guide it. It follows damage high in the parietal lobe.',
     roots: 'Greek ataxia, disorder',
-    lessons: ['6.8'],
+    lessons: ['6.8', '6.9'],
   },
   {
     id: 'optic-chiasm',
@@ -1434,6 +1466,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Procedural memory',
     definition: 'Memory for skills and habits: what you can do. It needs the basal ganglia and the cerebellum.',
     lessons: ['4.7', '4.8'],
+  },
+  {
+    id: 'prosopagnosia',
+    term: 'Prosopagnosia',
+    definition: 'Faces are seen but do not tell who it is. It can be there from birth or follow damage to the fusiform gyrus, above all on the right.',
+    roots: 'Greek prosopon, face, and agnosia, not knowing',
+    lessons: ['6.9'],
   },
   {
     id: 'protanopia',
@@ -1710,7 +1749,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Superior colliculus',
     definition: 'A part of the roof of the midbrain that turns the eyes and the head towards something new.',
     roots: 'Latin colliculus: little hill',
-    lessons: ['6.6'],
+    lessons: ['6.6', '6.9'],
   },
   {
     id: 'supervised-learning',
@@ -1929,6 +1968,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'How fine the smallest detail is that an eye can see.',
     roots: 'Latin acutus, sharp',
     lessons: ['6.2'],
+  },
+  {
+    id: 'visual-agnosia',
+    term: 'Visual agnosia',
+    definition: 'Things are seen but not recognised, although eyes and memory are fine. Either the parts do not form a shape (apperceptive), or the shape has no meaning (associative).',
+    roots: 'Greek agnosia, not knowing',
+    lessons: ['6.9'],
   },
   {
     id: 'visual-field',

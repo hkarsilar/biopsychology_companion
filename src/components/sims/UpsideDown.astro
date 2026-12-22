@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'upside-down-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-upside-down id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/upside-down/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-upside-down>
+
+<script>
+  import '../../sims/upside-down/element';
+</script>

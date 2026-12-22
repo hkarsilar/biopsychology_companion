@@ -1,6 +1,7 @@
 import { SimElement } from '../shared/sim-element';
 import { footer, head, seg } from '../shared/kit';
 import { fitCanvas, readPalette, smoothstep, withAlpha } from '../shared/canvas';
+import { blur } from '../shared/blur';
 import { BrainPicture } from '../shared/brain/picture';
 import { idOf } from '../shared/brain/regions';
 import { PLAIN } from '../shared/brain/palette';
@@ -59,7 +60,7 @@ export class TwoRoadsElement extends SimElement {
             <div class="bar"><h4 class="ask"></h4></div>
             <div class="bar"><button type="button" class="low">Take the lower road</button><button type="button" class="up">Take the upper road</button><span class="wait score"></span></div>
           </div>
-          <figure><canvas class="c-brain" role="img"></canvas><figcaption>The right half of the brain. The numbers are thousandths of a second after the light has reached the eye.</figcaption></figure>
+          <figure><canvas class="c-brain" role="img"></canvas><figcaption>The brain from the left. The numbers are thousandths of a second after the light has reached the eye.</figcaption></figure>
         </div>
         <div class="caption say" aria-live="polite"></div>
         ${footer([['1–8', 'choose a request'], ['L', 'lower road'], ['U', 'upper road'], ['R', 'start again']])}
@@ -145,7 +146,7 @@ export class TwoRoadsElement extends SimElement {
     this.text('.score', this.done.size ? `${n} of ${this.done.size} right at first` : '');
     const ok = works(q, this.road);
     let s: string;
-    if (this.ms === null) s = `${this.road === 'upper' ? '<strong>The lower road is blocked, as in D.F.</strong> On the left, you see the kitchen as she does: colours and light, but no shapes. ' : this.road === 'lower' ? '<strong>The upper road is blocked.</strong> The kitchen looks as it always does. ' : ''}Which road does the news have to take, so that this works? Decide first.`;
+    if (this.ms === null) s = `${this.road === 'upper' ? '<strong>The lower road is blocked, as in D.F.</strong> The kitchen is now an impression of what is left for her: colours and light, but no shapes. ' : this.road === 'lower' ? '<strong>The upper road is blocked.</strong> The kitchen looks as it always does. ' : ''}Which road does the news have to take, so that this works? Decide first.`;
     else if (!this.finished) s = 'From the eye to the thalamus, and on to V1 …';
     else s = `<strong>${this.guess === q.road ? 'Yes' : 'No'}, the ${q.road} road.</strong> ${ok ? q.good : `<strong>But it is blocked.</strong> ${q.bad}`} ${q.why}`;
     const el = this.$('.say');
@@ -176,14 +177,14 @@ export class TwoRoadsElement extends SimElement {
     if (this.road === 'upper') {
       // No shapes: only colour and light
       this.blurred ??= Object.assign(document.createElement('canvas'), { width: KW / 4, height: Math.round(KH / 4) });
-      const b = this.blurred.getContext('2d')!;
+      const b = this.blurred.getContext('2d', { willReadFrequently: true })!;
       b.save();
       b.scale(0.25, 0.25);
       kitchen(b, o);
       b.restore();
-      c.filter = `blur(${13 * z}px)`;
-      c.drawImage(this.blurred, -14 * z, -14 * z, (KW + 28) * z, (KH + 28) * z);
-      c.filter = 'none';
+      b.putImageData(blur(b.getImageData(0, 0, this.blurred.width, this.blurred.height), 6), 0, 0);
+      c.imageSmoothingQuality = 'high';
+      c.drawImage(this.blurred, 0, 0, KW * z, KH * z);
       c.scale(z, z);
     } else {
       c.scale(z, z);
