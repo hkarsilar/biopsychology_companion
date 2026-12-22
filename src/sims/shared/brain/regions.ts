@@ -60,6 +60,53 @@ export const PARTS: Part[] = [
   'periaqueductal-grey', 'substantia-nigra', 'red-nucleus', 'colliculi', 'midbrain', 'pontine-nuclei', 'pons', 'olive',
   'medulla', 'spinal-cord', 'dentate', 'cerebellum',
 ];
+
+/** The five divisions of the brain, front to back, and the spinal cord behind them. */
+export type Division = 'telencephalon' | 'diencephalon' | 'mesencephalon' | 'metencephalon' | 'myelencephalon' | 'spinal cord';
+
+export interface PartInfo {
+  name: string;
+  division: Division;
+  /** What it is for, in one line */
+  job: string;
+}
+export const PART_INFO: Record<Part, PartInfo> = {
+  'lateral-ventricle': { name: 'Lateral ventricle', division: 'telencephalon', job: 'A chamber filled with cerebrospinal fluid. There is one in each hemisphere.' },
+  'third-ventricle': { name: 'Third ventricle', division: 'diencephalon', job: 'A thin chamber with fluid, between the left and the right thalamus.' },
+  aqueduct: { name: 'Cerebral aqueduct', division: 'mesencephalon', job: 'The narrow channel that carries fluid through the midbrain. It is easily blocked.' },
+  'fourth-ventricle': { name: 'Fourth ventricle', division: 'metencephalon', job: 'The chamber between brainstem and cerebellum. From here the fluid flows around the brain.' },
+  fornix: { name: 'Fornix', division: 'telencephalon', job: 'The bundle that leads out of the hippocampus.' },
+  'corpus-callosum': { name: 'Corpus callosum', division: 'telencephalon', job: 'About 200 million axons that connect the left and the right hemisphere.' },
+  septum: { name: 'Septum', division: 'telencephalon', job: 'The thin wall between the two lateral ventricles, with a few nuclei at its base.' },
+  accumbens: { name: 'Nucleus accumbens', division: 'telencephalon', job: 'Wanting: it helps to turn a possible reward into effort.' },
+  caudate: { name: 'Caudate nucleus', division: 'telencephalon', job: 'Part of the basal ganglia: helps to choose what to do next, and to learn habits.' },
+  putamen: { name: 'Putamen', division: 'telencephalon', job: 'Part of the basal ganglia: helps to start the movement you want and to hold back the others.' },
+  pallidum: { name: 'Globus pallidus', division: 'telencephalon', job: 'The exit of the basal ganglia: it holds movements back until they are allowed.' },
+  amygdala: { name: 'Amygdala', division: 'telencephalon', job: 'Notices what matters, above all danger, and learns to be afraid of it.' },
+  hippocampus: { name: 'Hippocampus', division: 'telencephalon', job: 'Makes new memories of facts and events, and knows your way around.' },
+  'lateral-geniculate': { name: 'Lateral geniculate nucleus', division: 'diencephalon', job: 'The part of the thalamus that passes on what the eyes see.' },
+  'medial-geniculate': { name: 'Medial geniculate nucleus', division: 'diencephalon', job: 'The part of the thalamus that passes on what the ears hear.' },
+  thalamus: { name: 'Thalamus', division: 'diencephalon', job: 'The hub: nearly everything that goes to the cortex passes through here.' },
+  hypothalamus: { name: 'Hypothalamus', division: 'diencephalon', job: 'Keeps the body in balance: temperature, hunger, thirst, sleep, stress and hormones.' },
+  pituitary: { name: 'Pituitary gland', division: 'diencephalon', job: 'A gland the size of a pea. On orders of the hypothalamus it sends hormones into the blood.' },
+  pineal: { name: 'Pineal gland', division: 'diencephalon', job: 'Makes melatonin at night. Descartes thought that the soul meets the body here.' },
+  optic: { name: 'Optic nerve and chiasm', division: 'diencephalon', job: 'The axons from the eyes. Half of them cross to the other side.' },
+  'olfactory-bulb': { name: 'Olfactory bulb', division: 'telencephalon', job: 'The first stop for smells.' },
+  'anterior-commissure': { name: 'Anterior commissure', division: 'telencephalon', job: 'A small second bridge between the hemispheres.' },
+  'periaqueductal-grey': { name: 'Periaqueductal grey', division: 'mesencephalon', job: 'Turns pain down, and starts freezing or flight.' },
+  'substantia-nigra': { name: 'Substantia nigra', division: 'mesencephalon', job: 'Makes dopamine for the basal ganglia. In Parkinson’s disease its cells die.' },
+  'red-nucleus': { name: 'Red nucleus', division: 'mesencephalon', job: 'Helps the cerebellum to steer the limbs.' },
+  colliculi: { name: 'Superior and inferior colliculi', division: 'mesencephalon', job: 'Four small hills. The upper two turn your eyes to what is new, the lower two are part of hearing.' },
+  midbrain: { name: 'Midbrain', division: 'mesencephalon', job: 'The top of the brainstem: turning eyes and head, being awake, moving.' },
+  'pontine-nuclei': { name: 'Nuclei of the pons', division: 'metencephalon', job: 'Pass on the plans of the cortex to the cerebellum.' },
+  pons: { name: 'Pons', division: 'metencephalon', job: 'The bridge between cortex and cerebellum. It also takes part in sleep, breathing and facial expression.' },
+  olive: { name: 'Olive', division: 'myelencephalon', job: 'Tells the cerebellum about mistakes.' },
+  medulla: { name: 'Medulla', division: 'myelencephalon', job: 'Heartbeat, breathing, blood pressure, swallowing, vomiting. Without it, life stops.' },
+  'spinal-cord': { name: 'Spinal cord', division: 'spinal cord', job: 'Carries messages between brain and body, and has reflexes of its own.' },
+  dentate: { name: 'Dentate nucleus', division: 'metencephalon', job: 'Deep inside the cerebellum: the exit for most of its answers.' },
+  cerebellum: { name: 'Cerebellum', division: 'metencephalon', job: 'Smooth, well-timed movement and balance, and learning from small mistakes.' },
+};
+
 export const WHITE = 63;
 export const codeOf = (id: string): number => {
   const r = REGIONS.findIndex((x) => x.id === id);
@@ -70,6 +117,16 @@ export const codeOf = (id: string): number => {
 };
 export const idOf = (code: number): string | null => (code >= 64 ? (PARTS[code - 64] ?? null) : (REGIONS[code - 1]?.id ?? null));
 export const regionOf = (id: string): Region | undefined => REGIONS.find((r) => r.id === id);
+
+/** Name and job of whatever has this number. */
+export function infoOf(code: number): { id: string; name: string; job: string } | null {
+  if (code === WHITE) return { id: 'white', name: 'White matter', job: 'Bundles of axons with myelin: the cables between the parts.' };
+  const id = idOf(code);
+  if (!id) return null;
+  const r = regionOf(id);
+  const i = r ?? PART_INFO[id as Part];
+  return { id, name: i.name, job: i.job };
+}
 
 export type Artery = 'anterior' | 'middle' | 'posterior';
 export const ARTERIES: Artery[] = ['anterior', 'middle', 'posterior'];

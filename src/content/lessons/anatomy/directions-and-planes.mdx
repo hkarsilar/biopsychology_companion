@@ -1,0 +1,173 @@
+---
+title: Directions and planes
+number: '4.2'
+chapter: anatomy
+slug: directions-and-planes
+summary: Ten words are enough to find any place in any brain. The only trap is that you once got up from all fours.
+objectives: [1]
+minutes: 30
+sims: [stand-up, brain-slicer]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Anatomical Terminology”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+
+import StandUp from '../../../components/sims/StandUp.astro';
+import BrainSlicer from '../../../components/sims/BrainSlicer.astro';
+
+<Hook title="A little to the left, please">
+A surgeon wants to place a thin electrode deep in the brain of a person with Parkinson's disease. The target is as big as a bean. "Somewhere below the middle" will not do. "Eleven millimetres lateral, three posterior, four ventral" will. Anatomists have a language for places. It looks like Latin homework, but it has only about ten words.
+</Hook>
+
+## Words for directions
+
+"Above", "in front" and "behind" depend on how you stand. Anatomy uses words that belong to the *animal*, and it does not matter whether the animal walks, swims or hangs from a branch.
+
+| Word | Means | Remember |
+| :--- | :--- | :--- |
+| <Term id="rostral">**Rostral**</Term> | towards the nose | A rostrum is a beak. |
+| <Term id="caudal">**Caudal**</Term> | towards the tail | The caudal fin of a fish is its tail. |
+| <Term id="dorsal">**Dorsal**</Term> | on the side of the back | The dorsal fin of a shark. |
+| <Term id="ventral">**Ventral**</Term> | on the side of the belly | A ventriloquist seems to speak from the belly. |
+| <Term id="medial">**Medial**</Term> | near the middle | medium |
+| <Term id="lateral">**Lateral**</Term> | near the side | Lateral inhibition goes sideways. |
+
+They always compare two things. Your nose is medial to your ears, and your ears are lateral to your nose. Your elbow is not "lateral" by itself.
+
+The words also combine. *Dorsolateral* means "at the top and to the side", and the *ventromedial* prefrontal cortex lies at the bottom, near the middle.
+
+<Predict
+  question="In a capybara, the dorsal side of the spinal cord points to the sky. Where does it point in a person who is standing?"
+  options={['Still to the sky', 'Backwards', 'To the front']}
+  answer={1}
+  explain="Dorsal means the side of the back, and when you stand, your back faces backwards. And in your brain? That is the interesting part."
+  sim="stand-up-sim"
+/>
+
+## Try it: stand up!
+
+<StandUp id="stand-up-sim" preset="start" />
+
+<TryIt sim="stand-up-sim" preset="person" title="1. Get up">
+Watch the arrows. In the back they turn by 90 degrees. Why do the arrows in the head stay as they are?
+</TryIt>
+
+<TryIt sim="stand-up-sim" preset="body" title="2. The other set of words">
+Doctors look at people who stand or lie, not at capybaras. Their words are anterior, posterior, superior and inferior. Compare them with the first set, in the back and in the brain.
+</TryIt>
+
+<TryIt sim="stand-up-sim" preset="quiz" title="3. No more labels">
+An arrow without a name. Go on until you have five right in a row.
+</TryIt>
+
+<Notice>
+
+1. **The words follow the nervous system.** The line from the front of the brain to the tip of the cord is called the <Term id="neuraxis">**neuraxis**</Term>. In a fish or a rat, it is nearly straight.
+2. **You have a bend.** When our ancestors got up, the eyes still had to look ahead. So the neuraxis turns by about 90 degrees where the brain meets the brainstem.
+3. **Therefore dorsal has two directions in you:** the top of the head, but the back of the body.
+
+</Notice>
+
+In human brains you will mostly read <Term id="anterior">**anterior**</Term> (front) and <Term id="posterior">**posterior**</Term> (back). For the brain itself, anterior is the same as rostral. For the spinal cord it is the same as ventral.
+
+## Same side or other side
+
+Two more words tell you about left and right.
+
+- <Term id="ipsilateral">**Ipsilateral**</Term>: on the same side. The left half of your nose reports to the left half of your brain.
+- <Term id="contralateral">**Contralateral**</Term>: on the opposite side. The left half of your brain moves your right hand, and it feels what your right hand touches.
+
+Most of the big pathways between body and brain cross over somewhere. So a stroke in the right hemisphere usually weakens the *left* arm. Nobody knows for certain why evolution built it like this.
+
+<Sorter id="sides" mode="categories" title="Same side or other side?"
+  prompt="Where is the second thing, seen from the first?"
+  bins={[{ id: 'ipsi', label: 'Ipsilateral' }, { id: 'contra', label: 'Contralateral' }]}
+  items={[
+    { text: 'Your left ear and your left knee', bin: 'ipsi', explain: 'Both are on the left. How far they are apart does not matter.' },
+    { text: 'The left motor cortex and the hand that it moves', bin: 'contra', explain: 'The pathway crosses in the medulla. The left cortex moves the right hand.' },
+    { text: 'The left side of the nose and the part of the brain that gets its smells', bin: 'ipsi', explain: 'Smell is the great exception among the senses: it stays on its side.' },
+    { text: 'A stroke in the right parietal lobe and the arm that no longer feels', bin: 'contra', explain: 'Touch crosses too. The left arm is numb.' },
+    { text: 'The right half of the cerebellum and the hand that it steers', bin: 'ipsi', explain: 'The cerebellum works for its own side. Its pathways cross twice, and two crossings cancel each other.' },
+  ]} />
+
+## Ways to cut a brain
+
+You cannot see much from the outside. To look in, you have to slice, with a knife or with a scanner. There are three standard cuts, and each has its own name.
+
+- A <Term id="coronal-section">**coronal**</Term> section is like a slice of bread, if the nose points along the loaf. It is also called *frontal*.
+- A <Term id="horizontal-section">**horizontal**</Term> section is like a burger bun. In a hospital it is called *axial*.
+- A <Term id="sagittal-section">**sagittal**</Term> section separates left from right. The cut exactly through the middle is *midsagittal*. It is the one that you see in most textbooks.
+
+For the spinal cord, a <Term id="cross-section">**cross section**</Term> is the most useful one: a slice like a piece of sausage.
+
+<BrainSlicer id="brain-slicer-sim" preset="start" />
+
+<TryIt sim="brain-slicer-sim" preset="coronal" title="1. Slice the bread">
+Start at the front and move slowly backwards. First you see only cortex and white matter. Then the chambers with fluid open, and the grey islands in the depth appear.
+</TryIt>
+
+<TryIt sim="brain-slicer-sim" preset="sagittal" title="2. From the side to the middle">
+Move from right to left. What shows up only close to the midline? Stop at 0 mm.
+</TryIt>
+
+<TryIt sim="brain-slicer-sim" preset="parts" title="3. In colour">
+The hippocampus is yellow. Look at it in all three cuts. Which one shows how long it is, and in which one is it only a small round spot?
+</TryIt>
+
+<TryIt sim="brain-slicer-sim" preset="find" title="4. Hide and seek">
+The game names a part and you go there. If you are lost, ask "Which way?". The answer is given in anatomy, of course.
+</TryIt>
+
+<Notice>
+
+1. **One cut is never enough.** A tail, a ball and a sheet can all look like a round spot. Only together do the three pictures show the shape.
+2. **Every place has an address.** Three numbers and three words, counted from a point in the middle of the brain. Researchers use such coordinates to say where they found something.
+3. **Grey and white are different tissue.** The cortex is a thin grey sheet of cell bodies. Below it are the white cables.
+
+</Notice>
+
+<UnderTheHood title="Under the hood: where this brain comes from">
+
+The brain in this lab is not a scan of a person, and it is not copied from an atlas. We grew it. The outer shape is described by formulas. The folds come from an equation that makes patterns of stripes, a relative of the one behind spots and stripes in lesson 1.4, guided by the places of the large furrows that all human brains share. The deep parts are built from simple shapes, put where they are in an average adult brain.
+
+The coordinates use the same directions as the standard system for brain scans: x from left to right, y from back to front, z from bottom to top. Zero lies at a small bundle called the anterior commissure, close to the centre.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **It is an average.** Your own brain has folds that nobody else has, and a structure can easily lie 5 mm away from the average. Surgeons never use average coordinates alone.
+- **Left and right in a hospital.** Radiologists usually look at slices as if they stand at the foot of the bed. Then the left side of the patient is on the *right* side of the picture. In our lab, left is left. Always look for the label.
+- **The colours are nicer than the truth.** Fresh brain is soft, pinkish and slippery. The famous grey appears only after the tissue has been in formaldehyde.
+- **Superior is not better.** In anatomy, superior means above and inferior means below.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself questions={[
+  { q: 'Compared with your eyes, your nose is …', options: ['medial', 'lateral', 'caudal'], answer: 0, explain: 'The nose is on the midline, and the eyes are on both sides of it.', objective: 1 },
+  { q: 'In a standing person, the ventral side of the spinal cord points …', options: ['to the floor', 'backwards', 'forwards, to the belly'], answer: 2, explain: 'Ventral is the side of the belly. In a capybara that would be downwards.', objective: 1 },
+  { q: 'One picture shows the frontal lobes, the thalamus and the visual cortex, each of them on the left and on the right. In which plane was it cut?', options: ['Coronal', 'Horizontal', 'Sagittal'], answer: 1, explain: 'You see front and back, left and right. What is missing is top and bottom, so the cut was horizontal (axial).', objective: 1 },
+  { q: 'After a stroke, a woman cannot move her right hand. The damage is most likely in the hemisphere that is … to the hand.', options: ['ipsilateral', 'contralateral', 'dorsal'], answer: 1, explain: 'The motor pathway crosses. The damage is in the left hemisphere.', objective: 1 },
+  { q: 'What does “dorsolateral prefrontal cortex” tell you about its place?', options: ['At the bottom of the frontal lobe, near the middle', 'At the top and side of the front part of the frontal lobe', 'At the back of the brain'], answer: 1, explain: 'Dorsal: the top in the human head. Lateral: at the side. Prefrontal: the front part of the frontal lobe.', objective: 1 },
+]} />
+
+## Common questions
+
+<Faq q="Why do anatomists not simply say top and bottom?">
+Because then the same place would have different names in different animals, and even in the same person lying in bed. Much of what we know about the brain comes from rats, cats and monkeys. With *dorsal* and *ventral*, results can be compared between them.
+</Faq>
+
+<Faq q="What about arms and legs?">
+There the words are **proximal** (close to the body) and **distal** (far from it). The elbow is proximal to the hand. The same words are used for a neuron: the proximal part of a dendrite is the part close to the cell body.
+</Faq>
+
+<Faq q="How do I remember coronal and sagittal?">
+*Corona* means crown: a coronal cut goes where a hairband sits, from ear to ear. *Sagitta* means arrow: the arrow of an archer who stands in front of you would cut you in this plane.
+</Faq>

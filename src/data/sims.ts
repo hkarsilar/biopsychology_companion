@@ -431,6 +431,34 @@ export const sims: SimInfo[] = [
       'See why a raven is cleverer than its 14 grams suggest',
     ],
   },
+  {
+    slug: 'brain-slicer',
+    title: 'Slice the brain',
+    blurb: 'One point in a model brain and three cuts through it. Move around, look at tissue or scan, and play hide and seek with fourteen parts.',
+    lessons: ['4.2'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'view', 'look', 'x', 'y', 'z'],
+    youCan: [
+      'Cut a whole brain in three directions, millimetre by millimetre',
+      'Click on any place and learn its name and its job',
+      'Find fourteen parts with nothing but words like medial and posterior',
+    ],
+  },
+  {
+    slug: 'stand-up',
+    title: 'Stand up!',
+    blurb: 'A capybara gets up on two legs. Its brain keeps looking ahead, its spinal cord turns, and so do the words dorsal and ventral.',
+    lessons: ['4.2'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 't', 'words'],
+    youCan: [
+      'Turn an animal on four legs into a person on two',
+      'See which directions turn with the body and which stay',
+      'Test yourself on arrows without labels',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

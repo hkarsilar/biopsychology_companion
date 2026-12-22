@@ -102,7 +102,7 @@ export class BrainSizesElement extends SimElement {
     this.$('.list').innerHTML = rows
       .map((a) => {
         const v = value(a, this.by);
-        return `<li class="${v ? '' : 'none'}"${a.id === 'human' ? ' data-me' : ''}${a.id === 'capybara' ? ' data-pet' : ''}><b>${a.name}</b><span class="track">${open ? `<span class="fill" style="width: ${(width(v) * 68).toFixed(1)}%"></span><span class="num">${write(v, this.by)}</span>` : '<span class="num">?</span>'}</span></li>`;
+        return `<li class="${v ? '' : 'none'}"${a.id === 'human' ? ' data-me' : ''}${a.id === 'capybara' ? ' data-pet' : ''}><b>${a.name}</b><span class="track">${open ? `<span class="fill"${v ? '' : ' hidden'} style="width: ${(width(v) * 68).toFixed(1)}%"></span><span class="num">${write(v, this.by)}</span>` : '<span class="num">?</span>'}</span></li>`;
       })
       .join('');
   }

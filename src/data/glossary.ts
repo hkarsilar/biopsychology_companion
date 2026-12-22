@@ -55,6 +55,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.7'],
   },
   {
+    id: 'anterior',
+    term: 'anterior',
+    definition: 'At the front of the body or the brain. The opposite of posterior.',
+    roots: 'ante: before.',
+    lessons: ['4.2'],
+  },
+  {
     id: 'astrocyte',
     term: 'astrocyte',
     definition:
@@ -89,6 +96,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'bipolar neuron',
     definition: 'A neuron with one dendrite and one axon on opposite sides of the cell body, such as the smell neurons in the nose.',
     lessons: ['2.1'],
+  },
+  {
+    id: 'caudal',
+    term: 'caudal',
+    definition: 'Towards the tail, along the neuraxis. The opposite of rostral.',
+    roots: 'cauda: tail.',
+    lessons: ['4.2'],
   },
   {
     id: 'cellular-automaton',
@@ -149,10 +163,30 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.6'],
   },
   {
+    id: 'contralateral',
+    term: 'contralateral',
+    definition: 'On the opposite side of the body. The left motor cortex moves the right hand.',
+    roots: 'contra: against; latus: side.',
+    lessons: ['4.2'],
+  },
+  {
+    id: 'coronal-section',
+    term: 'coronal section',
+    definition: 'A cut from left to right and from top to bottom, which divides the front of the brain from the back. Also called a frontal section.',
+    roots: 'corona: crown.',
+    lessons: ['4.2'],
+  },
+  {
     id: 'critical-period',
     term: 'critical period',
     definition: 'A stretch of early life in which experience can easily and lastingly change certain connections in the brain.',
     lessons: ['1.4'],
+  },
+  {
+    id: 'cross-section',
+    term: 'cross section',
+    definition: 'A cut at a right angle to the long axis, like a slice of sausage. The spinal cord is usually shown in cross section.',
+    lessons: ['4.2'],
   },
   {
     id: 'dendrite',
@@ -193,6 +227,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Distributed code',
     definition: 'A way to store things as patterns across many neurons, in which every neuron takes part in many patterns. The opposite is a local code, with one cell for one thing.',
     lessons: ['3.5'],
+  },
+  {
+    id: 'dorsal',
+    term: 'dorsal',
+    definition: 'On the side of the back. In the human head this is the top. The opposite of ventral.',
+    roots: 'dorsum: back.',
+    lessons: ['4.2'],
   },
   {
     id: 'dualism',
@@ -302,6 +343,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.3'],
   },
   {
+    id: 'horizontal-section',
+    term: 'horizontal section',
+    definition: 'A cut parallel to the floor, which divides the top of the brain from the bottom. Also called an axial section.',
+    lessons: ['4.2'],
+  },
+  {
     id: 'hyperpolarisation',
     term: 'hyperpolarisation',
     definition: 'A change in membrane voltage that makes the inside more negative than at rest.',
@@ -341,11 +388,25 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5', '2.7'],
   },
   {
+    id: 'ipsilateral',
+    term: 'ipsilateral',
+    definition: 'On the same side of the body. The left half of the nose, for example, is connected to the left half of the brain.',
+    roots: 'ipse: the same; latus: side.',
+    lessons: ['4.2'],
+  },
+  {
     id: 'ipsp',
     term: 'IPSP',
     definition:
       'Inhibitory postsynaptic potential: a small change in the postsynaptic membrane, usually a hyperpolarisation, that makes the cell less likely to fire.',
     lessons: ['2.5', '2.6'],
+  },
+  {
+    id: 'lateral',
+    term: 'lateral',
+    definition: 'Away from the middle, towards the side. The opposite of medial.',
+    roots: 'latus: side.',
+    lessons: ['4.2'],
   },
   {
     id: 'lateral-inhibition',
@@ -393,6 +454,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'Light and dark stripes that we see at the edges of a brightness ramp although they are not in the image. Named after Ernst Mach, who described them in 1865.',
     lessons: ['6.4'],
+  },
+  {
+    id: 'medial',
+    term: 'medial',
+    definition: 'Close to the middle, or on the side that faces the middle. The opposite of lateral.',
+    roots: 'medius: middle.',
+    lessons: ['4.2'],
   },
   {
     id: 'membrane-potential',
@@ -473,6 +541,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.1'],
   },
   {
+    id: 'neuraxis',
+    term: 'neuraxis',
+    definition: 'The line through the middle of the nervous system, from the front of the brain to the end of the spinal cord. It is straight in a fish and bent by about 90 degrees in a standing person.',
+    lessons: ['4.2'],
+  },
+  {
     id: 'neuron',
     term: 'neuron',
     definition:
@@ -547,6 +621,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.1'],
   },
   {
+    id: 'posterior',
+    term: 'posterior',
+    definition: 'At the back of the body or the brain. The opposite of anterior.',
+    roots: 'post: after.',
+    lessons: ['4.2'],
+  },
+  {
     id: 'postsynaptic',
     term: 'postsynaptic',
     definition: 'On the receiving side of a synapse.',
@@ -612,6 +693,20 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'Clearing a neurotransmitter from the synaptic cleft by carrying it back into the terminal, or into a glial cell, through transporter proteins.',
     lessons: ['2.5', '2.7'],
+  },
+  {
+    id: 'rostral',
+    term: 'rostral',
+    definition: 'Towards the nose, along the neuraxis. The opposite of caudal.',
+    roots: 'rostrum: beak.',
+    lessons: ['4.2'],
+  },
+  {
+    id: 'sagittal-section',
+    term: 'sagittal section',
+    definition: 'A cut from front to back and from top to bottom, which divides left from right. If it runs exactly through the middle it is called midsagittal.',
+    roots: 'sagitta: arrow, like one that flies straight towards you.',
+    lessons: ['4.2'],
   },
   {
     id: 'saltatory-conduction',
@@ -752,6 +847,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A neuron with one stalk that splits into two branches, one from the skin and one into the spinal cord. Touch and pain neurons have this shape. Also called pseudo-unipolar.',
     lessons: ['2.1'],
+  },
+  {
+    id: 'ventral',
+    term: 'ventral',
+    definition: 'On the side of the belly. In the human head this is the bottom. The opposite of dorsal.',
+    roots: 'venter: belly.',
+    lessons: ['4.2'],
   },
   {
     id: 'voltage-gated-channel',

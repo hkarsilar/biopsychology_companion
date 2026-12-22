@@ -57,7 +57,7 @@ export function write(v: number | null, m: Measure): string {
   if (m === 'share') return `${n(v * 100)}%`;
   if (m === 'expected') return `${n(v)} ×`;
   if (v === 0) return 'has none';
-  return v >= 1e9 ? `${n(v / 1e9)} billion` : `${n(v / 1e6)} million`;
+  return v >= 1e9 ? `${n(v / 1e9)} billion` : v >= 1e6 ? `${n(v / 1e6)} million` : v.toLocaleString('en-GB');
 }
 
 export function ranked(m: Measure): Animal[] {

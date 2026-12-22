@@ -39,3 +39,31 @@ test('brain sizes: every measure asks for a guess first', async ({ page }) => {
   await el.getByRole('button', { name: 'Show me' }).click();
   await expect(el.locator('.why')).toContainText('You were right');
 });
+
+test('stand up: dorsal turns in the back, and the quiz keeps score', async ({ page }) => {
+  await page.goto('lab/stand-up/?t=100');
+  const el = page.locator('nc-stand-up');
+  await expect(el.locator('.say')).toContainText('dorsal now points backwards');
+  await el.getByRole('button', { name: 'Test yourself' }).click();
+  await expect(el.locator('.ask')).toContainText('points towards');
+  await el.getByRole('button', { name: 'ventral', exact: true }).click();
+  await expect(el.locator('.why')).toContainText(/Yes\.|Not quite\./);
+  await expect(el.locator('.score')).toContainText('of 1 right');
+  await el.getByText('Words for a standing person').click();
+  await expect(el.locator('.say')).toContainText('anterior is the same as ventral');
+});
+
+test('brain slicer: names the place, and hide and seek gives directions', async ({ page }) => {
+  await page.goto('lab/brain-slicer/');
+  const el = page.locator('nc-brain-slicer');
+  await expect(el.locator('.here')).toContainText('Thalamus');
+  await el.getByRole('slider', { name: /Coronal cut/ }).fill('60');
+  await expect(el.locator('.here')).toContainText('60 mm anterior');
+  await el.getByRole('button', { name: 'Play hide and seek' }).click();
+  await expect(el.locator('.ask')).toContainText('Find: the cerebellum');
+  await el.getByRole('button', { name: 'Which way?' }).click();
+  await expect(el.locator('.ask')).toContainText('posterior');
+  await el.getByRole('slider', { name: /Coronal cut/ }).fill('-60');
+  await el.getByRole('slider', { name: /Horizontal cut/ }).fill('-35');
+  await expect(el.locator('.ask')).toContainText('Found: the cerebellum');
+});

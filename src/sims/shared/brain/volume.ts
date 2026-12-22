@@ -54,6 +54,35 @@ export class BrainVolume {
   }
 }
 
+const near: number[] = new Array(8).fill(0);
+const share: number[] = new Array(8).fill(0);
+/** Like codeAt, but the eight neighbours vote, so that borders in a picture are smooth. */
+export function smoothCode(vol: BrainVolume, x: number, y: number, z: number): number {
+  const a = Math.abs(x);
+  if (x < 0) [y, z] = leftBend(a, y, z);
+  const i = Math.max(0, (a - vol.lo[0]) / vol.step);
+  const j = (y - vol.lo[1]) / vol.step;
+  const k = (z - vol.lo[2]) / vol.step;
+  const [i0, j0, k0] = [Math.floor(i), Math.floor(j), Math.floor(k)];
+  if (i0 + 1 >= vol.nx || j0 < 0 || j0 + 1 >= vol.ny || k0 < 0 || k0 + 1 >= vol.nz) return 0;
+  const [u, v, w] = [i - i0, j - j0, k - k0];
+  let kinds = 0;
+  let best = 0;
+  for (let c = 0; c < 8; c++) {
+    const code = vol.code[i0 + (c & 1) + vol.nx * (j0 + ((c >> 1) & 1) + vol.ny * (k0 + (c >> 2)))];
+    const s = (c & 1 ? u : 1 - u) * (c & 2 ? v : 1 - v) * (c & 4 ? w : 1 - w);
+    let q = 0;
+    while (q < kinds && near[q] !== code) q++;
+    if (q === kinds) {
+      near[kinds] = code;
+      share[kinds++] = 0;
+    }
+    share[q] += s;
+  }
+  for (let q = 1; q < kinds; q++) if (share[q] > share[best]) best = q;
+  return near[best];
+}
+
 /** The window of a slice in mm: [left, right, bottom, top]. Your left is the brain's left; in a sagittal cut the front is on the left. */
 export const WINDOW: Record<Plane, [number, number, number, number]> = {
   coronal: [-78, 78, -76, 84],
@@ -76,7 +105,7 @@ export function slice(vol: BrainVolume, plane: Plane, at: number, im: ImageData,
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
       const p = pointIn(plane, at, (x + 0.5) / w, (y + 0.5) / h);
-      ink(vol.toneAt(p[0], p[1], p[2]), codes ? vol.codeAt(p[0], p[1], p[2]) : 0, data, (y * w + x) * 4);
+      ink(vol.toneAt(p[0], p[1], p[2]), codes ? smoothCode(vol, p[0], p[1], p[2]) : 0, data, (y * w + x) * 4);
     }
 }
 export const aspectOf = (plane: Plane): number => {

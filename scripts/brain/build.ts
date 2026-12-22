@@ -235,7 +235,9 @@ if (what === 'volume') {
         const q = i + nx * (j + ny * k);
         // 48 steps of grey are plenty, and they pack better.
         tone[q] = Math.round((sum / count) * 48) * 5;
-        code[q] = [...votes].sort((p, r) => r[1] - p[1])[0][0];
+        // Where half of the block is tissue, that half decides what it is.
+        if (sum / count >= 0.25) votes.delete(0);
+        code[q] = [...votes].sort((p, r) => r[1] - p[1])[0]?.[0] ?? 0;
       }
   save('volume.bin', { nx, ny, nz, step: fine * 2, lo: [fine / 2, v.lo[1] + fine / 2, v.lo[2] + fine / 2] }, [tone, code]);
   lap('packed');

@@ -57,7 +57,10 @@ export function fill(m: Mesh, f: Folds, step: number): Volume {
         if (done) continue;
         const v = vertex[q];
         if (v < 0) continue;
-        const depth = Math.hypot(p[0] - m.pos[v * 3], p[1] - m.pos[v * 3 + 1], p[2] - m.pos[v * 3 + 2]);
+        const away: V3 = [p[0] - m.pos[v * 3], p[1] - m.pos[v * 3 + 1], p[2] - m.pos[v * 3 + 2]];
+        const direct = Math.hypot(...away);
+        // Close to the surface, measure straight down: the nearest vertex may lie a little to the side.
+        const depth = direct < 3 ? Math.abs(away[0] * m.nor[v * 3] + away[1] * m.nor[v * 3 + 1] + away[2] * m.nor[v * 3 + 2]) : direct;
         if (inHole(p[1], p[2]) && p[0] < 14) {
           // The middle, below the corpus callosum: fluid around the structures.
           tone[q] = (p[0] < 7 && p[1] < 1) || p[2] < -10 ? TONE.csf : TONE.white;
