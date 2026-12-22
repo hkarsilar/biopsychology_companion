@@ -1,5 +1,5 @@
 /** Colours for the parts of the model brain. The same part has the same colour in every lab of chapters 4 and 5. */
-import { idOf, regionOf, WHITE, type Lobe } from './regions';
+import { idOf, regionOf, WHITE, type Division, type Lobe } from './regions';
 
 export const LOBE_COLOR: Record<Lobe, string> = {
   frontal: '#6fb1e8',
@@ -57,3 +57,13 @@ export function colorOf(code: number): string | null {
   const r = regionOf(id);
   return r ? LOBE_COLOR[r.lobe] : (PART_COLOR[id] ?? null);
 }
+
+/** The five divisions that grow from the neural tube, and the spinal cord. */
+export const DIVISION_COLOR: Record<Division, string> = {
+  telencephalon: '#efb155',
+  diencephalon: '#a583ea',
+  mesencephalon: '#ea5f6c',
+  metencephalon: '#5fc08e',
+  myelencephalon: '#4b93e6',
+  'spinal cord': '#b7b3c9',
+};

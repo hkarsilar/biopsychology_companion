@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'tube-to-brain-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-tube-to-brain id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/tube-to-brain/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-tube-to-brain>
+
+<script>
+  import '../../sims/tube-to-brain/element';
+</script>

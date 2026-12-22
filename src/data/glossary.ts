@@ -125,6 +125,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'brainstem',
+    term: 'Brainstem',
+    definition: 'Midbrain, pons and medulla together: the stalk between the spinal cord and the rest of the brain.',
+    lessons: ['4.5', '4.8'],
+  },
+  {
     id: 'caudal',
     term: 'caudal',
     definition: 'Towards the tail, along the neuraxis. The opposite of rostral.',
@@ -277,6 +283,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.3'],
   },
   {
+    id: 'diencephalon',
+    term: 'Diencephalon',
+    definition: 'The division between the hemispheres: thalamus and hypothalamus, around the third ventricle.',
+    roots: 'Greek dia: between, enkephalos: brain',
+    lessons: ['4.5', '4.7'],
+  },
+  {
     id: 'diffusion',
     term: 'diffusion',
     definition: 'The spreading of particles from where they are crowded to where they are scarce, driven by their random jiggling.',
@@ -378,6 +391,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.1', '3.5'],
   },
   {
+    id: 'forebrain',
+    term: 'Forebrain',
+    definition: 'Telencephalon and diencephalon together. Also called prosencephalon.',
+    lessons: ['4.5'],
+  },
+  {
     id: 'functional-explanation',
     term: 'functional explanation',
     definition: 'An answer to “why” that points to what a behaviour is good for here and now, such as getting food.',
@@ -428,6 +447,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hidden layer',
     definition: 'A group of neurons between input and output. They listen only to other neurons and talk only to other neurons, and they describe the input in a new way for the next layer.',
     lessons: ['3.3'],
+  },
+  {
+    id: 'hindbrain',
+    term: 'Hindbrain',
+    definition: 'Metencephalon and myelencephalon together: pons, cerebellum and medulla. Also called rhombencephalon.',
+    lessons: ['4.5'],
   },
   {
     id: 'horizontal-section',
@@ -570,11 +595,25 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'mesencephalon',
+    term: 'Mesencephalon (midbrain)',
+    definition: 'The middle division: tectum (roof) and tegmentum (floor), around the cerebral aqueduct.',
+    roots: 'Greek mesos: middle, enkephalos: brain',
+    lessons: ['4.5', '4.8'],
+  },
+  {
     id: 'metabotropic-receptor',
     term: 'metabotropic receptor',
     definition:
       'A receptor that is not a channel. It switches on a G protein inside the cell, which then opens or closes channels or changes the cell’s chemistry. Slower than an ionotropic receptor, and longer lasting.',
     lessons: ['2.5', '2.7'],
+  },
+  {
+    id: 'metencephalon',
+    term: 'Metencephalon',
+    definition: 'The division with the pons in front of the fourth ventricle and the cerebellum behind it.',
+    roots: 'Greek meta: after, enkephalos: brain',
+    lessons: ['4.5', '4.8'],
   },
   {
     id: 'microglia',
@@ -615,6 +654,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'myelencephalon',
+    term: 'Myelencephalon',
+    definition: 'The last division of the brain: the medulla, which continues into the spinal cord.',
+    roots: 'Greek myelos: marrow, enkephalos: brain',
+    lessons: ['4.5', '4.8'],
+  },
+  {
     id: 'myelin',
     term: 'myelin',
     definition:
@@ -646,6 +692,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'nerve net',
     definition: 'The simplest kind of nervous system: neurons spread evenly through the body and connected with their neighbours, without a centre. Hydras and jellyfish have one.',
     lessons: ['4.1'],
+  },
+  {
+    id: 'neural-tube',
+    term: 'Neural tube',
+    definition: 'The hollow tube on the back of the embryo, closed in week four, from which the brain and the spinal cord grow. Its hollow becomes the ventricles.',
+    lessons: ['4.5'],
   },
   {
     id: 'neuraxis',
@@ -940,6 +992,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'synaptic vesicle',
     definition: 'A tiny bubble of membrane in the terminal, filled with thousands of neurotransmitter molecules.',
     lessons: ['2.5'],
+  },
+  {
+    id: 'telencephalon',
+    term: 'Telencephalon',
+    definition: 'The front division of the brain: cerebral cortex, white matter, basal ganglia, hippocampus and amygdala. Its hollow spaces are the lateral ventricles.',
+    roots: 'Greek telos: end, enkephalos: brain',
+    lessons: ['4.5', '4.6', '4.7'],
   },
   {
     id: 'temporal-summation',

@@ -113,6 +113,11 @@ export class BrainPicture {
     ctx.restore();
   }
 
+  /** The painted picture itself, to use as a surface somewhere else. */
+  get image(): HTMLCanvasElement {
+    return this.out;
+  }
+
   /** The part under a point of the picture; u and v run from 0 to 1. Looks around a little, so that edges are easy to hit. */
   codeAt(u: number, v: number, reach = 2): number {
     const cx = Math.floor(u * this.w);

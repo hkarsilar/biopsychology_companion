@@ -129,3 +129,39 @@ test('stroke: symptoms follow the artery, and an early opening brings the arm ba
   await expect(el.getByRole('row', { name: /Noticing the left side/ })).toBeVisible();
   await expect(el.getByRole('row', { name: /Finding words/ })).toHaveCount(0);
 });
+
+test('from a tube to a brain: the family appears week by week', async ({ page }) => {
+  await page.goto('lab/tube-to-brain/?week=4.2');
+  const el = page.locator('nc-tube-to-brain');
+  await expect(el.locator('.say')).toContainText('Three swellings');
+  await expect(el.getByText('Forebrain (prosencephalon)')).toBeVisible();
+  await expect(el.getByRole('button', { name: 'Diencephalon' })).toBeHidden();
+  await el.getByRole('slider', { name: 'Week' }).fill('20');
+  await expect(el.locator('.say')).toContainText('Smooth as an egg');
+  await el.getByRole('button', { name: 'Diencephalon' }).click();
+  await expect(el.getByRole('button', { name: 'Diencephalon' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(el.getByText('Third ventricle')).toBeVisible();
+});
+
+test('brain explorer: click on the model, choose from the list, answer the quiz', async ({ page }) => {
+  await page.goto('lab/brain-explorer/');
+  const el = page.locator('nc-brain-explorer');
+  await expect(el.locator('.wait')).toBeHidden({ timeout: 20000 });
+  await el.getByRole('button', { name: 'Left', exact: true }).click();
+  const model = el.locator('.c-3d');
+  await page.waitForTimeout(1500);
+  const box = (await model.boundingBox())!;
+  // The front of the left hemisphere is on the left of the picture
+  await model.click({ position: { x: box.width * 0.25, y: box.height * 0.42 } });
+  await expect(el.locator('.card')).toContainText('It belongs to the frontal lobe');
+  await el.getByRole('button', { name: 'Hippocampus' }).click();
+  await expect(el.locator('.card')).toContainText('Makes new memories');
+  await expect(el.getByRole('radio', { name: 'Glass' })).toBeChecked();
+  await el.getByText('Quiz me').click();
+  await expect(el.locator('.card')).toContainText('Click on the cerebellum');
+  await page.waitForTimeout(1500);
+  await model.click({ position: { x: box.width * 0.25, y: box.height * 0.42 } });
+  await expect(el.locator('.card')).toContainText('No, that is the frontal lobe');
+  await model.click({ position: { x: box.width * 0.7, y: box.height * 0.69 } });
+  await expect(el.locator('.card')).toContainText('Yes, the cerebellum');
+});
