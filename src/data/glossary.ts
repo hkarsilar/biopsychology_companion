@@ -16,20 +16,20 @@ export interface GlossaryEntry {
 export const glossary: GlossaryEntry[] = [
   {
     id: 'action-potential',
-    term: 'action potential',
+    term: 'Action potential',
     definition: 'A brief, all-or-none reversal of the voltage across a neuron’s membrane that travels down the axon. Also called a spike.',
     lessons: ['2.3'],
   },
   {
     id: 'afferent',
-    term: 'afferent',
+    term: 'Afferent',
     definition: 'Going towards the brain or the spinal cord. Afferent nerve fibres bring news from the senses.',
     roots: 'ad: towards; ferre: to carry. Afferent arrives.',
-    lessons: ['4.3'],
+    lessons: ['4.3', '4.8'],
   },
   {
     id: 'agonist',
-    term: 'agonist',
+    term: 'Agonist',
     definition:
       'A drug that boosts the action of a neurotransmitter. In the narrow sense, one that binds to a receptor and activates it, as nicotine does at nicotinic acetylcholine receptors.',
     lessons: ['2.7'],
@@ -42,14 +42,14 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'all-or-none',
-    term: 'all-or-none',
+    term: 'All-or-none',
     definition:
       'A stimulus that reaches threshold produces a full-sized action potential; one that falls short produces none. A stronger stimulus raises the firing rate, not the size of each spike.',
     lessons: ['2.3'],
   },
   {
     id: 'amblyopia',
-    term: 'amblyopia',
+    term: 'Amblyopia',
     definition: 'Poor vision in one eye that comes from the brain, not from the eye, usually because the eyes did not get equal or matching input in childhood. Also called a lazy eye.',
     roots: 'Greek amblys, dull + ops, eye.',
     lessons: ['1.4'],
@@ -63,14 +63,14 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'antagonist',
-    term: 'antagonist',
+    term: 'Antagonist',
     definition:
       'A drug that blocks the action of a neurotransmitter. A receptor antagonist sits on the receptor without activating it, as curare does at nicotinic receptors.',
     lessons: ['2.7'],
   },
   {
     id: 'anterior',
-    term: 'anterior',
+    term: 'Anterior',
     definition: 'At the front of the body or the brain. The opposite of posterior.',
     roots: 'ante: before.',
     lessons: ['4.2'],
@@ -111,22 +111,29 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'astrocyte',
-    term: 'astrocyte',
+    term: 'Astrocyte',
     definition:
       'A star-shaped glial cell of the brain and spinal cord. It links neurons to blood vessels, clears spare potassium and neurotransmitter, wraps synapses and helps clean up debris.',
     roots: 'Greek astron, star + kytos, cell.',
     lessons: ['2.1'],
   },
   {
+    id: 'ataxia',
+    term: 'Ataxia',
+    definition: 'Clumsy, badly measured and badly timed movements without paralysis, typical for damage to the cerebellum.',
+    roots: 'Greek ataxia, disorder',
+    lessons: ['4.8'],
+  },
+  {
     id: 'autonomic-nervous-system',
-    term: 'autonomic nervous system',
+    term: 'Autonomic nervous system',
     definition: 'The part of the peripheral nervous system that looks after the inner organs, without asking you: heart, smooth muscle and glands. It has a sympathetic and a parasympathetic division, and the enteric nervous system is often counted as a third.',
     roots: 'autos: self; nomos: law.',
     lessons: ['4.3'],
   },
   {
     id: 'autoreceptor',
-    term: 'autoreceptor',
+    term: 'Autoreceptor',
     definition:
       'A receptor on a neuron’s own terminal that detects the transmitter it has just released and usually turns further release down.',
     roots: 'auto- (self) + receptor',
@@ -134,14 +141,14 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'axon',
-    term: 'axon',
+    term: 'Axon',
     definition:
       'The single long extension that carries action potentials away from a neuron’s cell body to its terminal buttons. It can be shorter than a millimetre or about a metre long.',
     lessons: ['2.1', '2.4'],
   },
   {
     id: 'axon-hillock',
-    term: 'axon hillock',
+    term: 'Axon hillock',
     definition: 'The cone-shaped region where the axon leaves the cell body; spikes usually start just beyond it.',
     roots: 'hillock: a small hill.',
     lessons: ['2.1', '2.6'],
@@ -154,7 +161,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'bipolar-neuron',
-    term: 'bipolar neuron',
+    term: 'Bipolar neuron',
     definition: 'A neuron with one dendrite and one axon on opposite sides of the cell body, such as the smell neurons in the nose.',
     lessons: ['2.1'],
   },
@@ -177,22 +184,29 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.6'],
   },
   {
+    id: 'brown-sequard-syndrome',
+    term: 'Brown-Séquard syndrome',
+    definition: 'The result of an injury to one half of the spinal cord: movement and fine touch are lost on the same side, pain and temperature on the other side.',
+    roots: 'after Charles-Édouard Brown-Séquard, who described it around 1850',
+    lessons: ['4.8'],
+  },
+  {
     id: 'caudal',
-    term: 'caudal',
+    term: 'Caudal',
     definition: 'Towards the tail, along the neuraxis. The opposite of rostral.',
     roots: 'cauda: tail.',
     lessons: ['4.2'],
   },
   {
     id: 'cellular-automaton',
-    term: 'cellular automaton',
+    term: 'Cellular automaton',
     definition: 'A set of cells that all follow the same simple rule: at every step, each cell looks at its neighbours and decides its next state. The plural is cellular automata.',
     roots: 'Greek automatos, acting by itself.',
     lessons: ['1.3'],
   },
   {
     id: 'central-nervous-system',
-    term: 'central nervous system (CNS)',
+    term: 'Central nervous system (CNS)',
     definition: 'The brain and the spinal cord: the parts of the nervous system enclosed by the skull and the spine.',
     lessons: ['2.1', '4.3'],
   },
@@ -204,10 +218,17 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'cephalization',
-    term: 'cephalization',
+    term: 'Cephalization',
     definition: 'The gathering of sense organs and neurons at the front end of the body during evolution: the origin of the head and the brain.',
     roots: 'Greek kephale, head.',
     lessons: ['4.1'],
+  },
+  {
+    id: 'cerebellum',
+    term: 'Cerebellum',
+    definition: 'The folded structure behind the brainstem. It makes movements smooth, well timed and exact, keeps balance and learns from errors. It holds about four out of five neurons of the brain.',
+    roots: 'Latin cerebellum, little brain',
+    lessons: ['4.8'],
   },
   {
     id: 'cerebrospinal-fluid',
@@ -229,8 +250,15 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'colliculi',
+    term: 'Colliculi',
+    definition: 'Four small hills on the back of the midbrain. The superior colliculi turn eyes and head to a target; the inferior colliculi are a stop on the way of sound.',
+    roots: 'Latin colliculus, small hill',
+    lessons: ['4.8'],
+  },
+  {
     id: 'complex-cell',
-    term: 'complex cell',
+    term: 'Complex cell',
     definition: 'A cell in the visual cortex that responds to a bar or edge with a certain angle anywhere within an area, often best when it moves.',
     lessons: ['3.1'],
   },
@@ -242,20 +270,20 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'concentration-gradient',
-    term: 'concentration gradient',
+    term: 'Concentration gradient',
     definition:
       'A difference in how crowded a substance is between two places, such as inside and outside a cell. Diffusion pushes particles down the gradient.',
     lessons: ['2.2'],
   },
   {
     id: 'conductance',
-    term: 'conductance',
+    term: 'Conductance',
     definition: 'How easily an ion can cross the membrane, set by how many of its channels are open. The opposite of resistance.',
     lessons: ['2.3'],
   },
   {
     id: 'conduction-velocity',
-    term: 'conduction velocity',
+    term: 'Conduction velocity',
     definition:
       'How fast an action potential travels along an axon, from under 1 m/s in thin bare axons to over 100 m/s in thick myelinated ones.',
     lessons: ['2.4'],
@@ -274,34 +302,40 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'contralateral',
-    term: 'contralateral',
+    term: 'Contralateral',
     definition: 'On the opposite side of the body. The left motor cortex moves the right hand.',
     roots: 'contra: against; latus: side.',
     lessons: ['4.2'],
   },
   {
     id: 'coronal-section',
-    term: 'coronal section',
+    term: 'Coronal section',
     definition: 'A cut from left to right and from top to bottom, which divides the front of the brain from the back. Also called a frontal section.',
     roots: 'corona: crown.',
     lessons: ['4.2'],
   },
   {
+    id: 'corticospinal-tract',
+    term: 'Corticospinal tract',
+    definition: 'The cable from the motor cortex to the motor neurons of the spinal cord. Most of its fibres cross to the other side in the medulla.',
+    lessons: ['4.8'],
+  },
+  {
     id: 'cranial-nerve',
-    term: 'cranial nerve',
+    term: 'Cranial nerve',
     definition: 'One of the twelve pairs of nerves that leave the brain directly and not through the spinal cord. Most of them serve the head and the neck.',
     roots: 'cranium: skull.',
     lessons: ['4.3'],
   },
   {
     id: 'critical-period',
-    term: 'critical period',
+    term: 'Critical period',
     definition: 'A stretch of early life in which experience can easily and lastingly change certain connections in the brain.',
     lessons: ['1.4'],
   },
   {
     id: 'cross-section',
-    term: 'cross section',
+    term: 'Cross section',
     definition: 'A cut at a right angle to the long axis, like a slice of sausage. The spinal cord is usually shown in cross section.',
     lessons: ['4.2'],
   },
@@ -313,7 +347,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'dendrite',
-    term: 'dendrite',
+    term: 'Dendrite',
     definition:
       'A branched extension of a neuron that receives messages from other neurons at synapses and carries them towards the cell body.',
     roots: 'Greek dendron, tree.',
@@ -321,28 +355,28 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'dendritic-spine',
-    term: 'dendritic spine',
+    term: 'Dendritic spine',
     definition:
       'A tiny knob on a dendrite where a synapse is made. In the brain most excitatory synapses land on spines, which change shape and number with learning.',
     lessons: ['2.1'],
   },
   {
     id: 'depolarisation',
-    term: 'depolarisation',
+    term: 'Depolarisation',
     definition: 'A change in membrane voltage towards zero or above, making the inside less negative.',
     roots: 'de- (away from) + polarisation: the membrane loses some of its charge difference.',
     lessons: ['2.2', '2.3'],
   },
   {
     id: 'dermatome',
-    term: 'dermatome',
+    term: 'Dermatome',
     definition: 'The strip of skin whose feeling reaches the spinal cord through one pair of spinal nerves. The muscles of one pair are called a myotome.',
     roots: 'derma: skin; tome: cut.',
     lessons: ['4.3'],
   },
   {
     id: 'deterministic',
-    term: 'deterministic',
+    term: 'Deterministic',
     definition: 'Fully fixed by the rules and the starting state, with no chance involved. A deterministic system can still be impossible to predict in practice.',
     lessons: ['1.3'],
   },
@@ -355,7 +389,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'diffusion',
-    term: 'diffusion',
+    term: 'Diffusion',
     definition: 'The spreading of particles from where they are crowded to where they are scarce, driven by their random jiggling.',
     lessons: ['2.2'],
   },
@@ -367,14 +401,20 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'dorsal',
-    term: 'dorsal',
+    term: 'Dorsal',
     definition: 'On the side of the back. In the human head this is the top. The opposite of ventral.',
     roots: 'dorsum: back.',
     lessons: ['4.2'],
   },
   {
+    id: 'dorsal-columns',
+    term: 'Dorsal columns',
+    definition: 'The cables at the back of the spinal cord. They carry fine touch and the position of the limbs, and cross in the medulla.',
+    lessons: ['4.8'],
+  },
+  {
     id: 'dualism',
-    term: 'dualism',
+    term: 'Dualism',
     definition: 'The idea that mind and body are two different kinds of thing.',
     lessons: ['4.1'],
   },
@@ -387,41 +427,41 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'effector',
-    term: 'effector',
+    term: 'Effector',
     definition: 'A part of the body that can do something when a nerve tells it to: a muscle or a gland.',
     lessons: ['4.1'],
   },
   {
     id: 'efferent',
-    term: 'efferent',
+    term: 'Efferent',
     definition: 'Going away from the brain or the spinal cord. Efferent nerve fibres carry commands to muscles and glands.',
     roots: 'ex: out; ferre: to carry. Efferent exits.',
-    lessons: ['4.3'],
+    lessons: ['4.3', '4.8'],
   },
   {
     id: 'electrostatic-pressure',
-    term: 'electrostatic pressure',
+    term: 'Electrostatic pressure',
     definition:
       'The pull between opposite charges and the push between like charges. A negative inside attracts positive ions and repels negative ones.',
     lessons: ['2.2'],
   },
   {
     id: 'emergence',
-    term: 'emergence',
+    term: 'Emergence',
     definition: 'When a whole shows patterns or abilities that none of its parts has alone, because of how the parts interact.',
     roots: 'Latin emergere, to rise up out of.',
     lessons: ['1.2', '1.3', '1.4'],
   },
   {
     id: 'encephalisation-quotient',
-    term: 'encephalisation quotient',
+    term: 'Encephalisation quotient',
     definition: 'The weight of a brain divided by the weight that you would expect for a mammal of that size. For humans it is about 7.',
     roots: 'Greek enkephalos, what is inside the head.',
     lessons: ['4.1'],
   },
   {
     id: 'enteric-nervous-system',
-    term: 'enteric nervous system',
+    term: 'Enteric nervous system',
     definition: 'The network of a hundred million neurons or more in the wall of the gut. It can run digestion without orders from the brain.',
     roots: 'enteron: gut.',
     lessons: ['4.3'],
@@ -435,14 +475,14 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'equilibrium-potential',
-    term: 'equilibrium potential',
+    term: 'Equilibrium potential',
     definition:
       'The voltage at which an ion’s electrical pull exactly balances its concentration push, so it has no net flow. About +50 mV for sodium and −77 mV for potassium in the squid axon model.',
     lessons: ['2.2', '2.3'],
   },
   {
     id: 'exocytosis',
-    term: 'exocytosis',
+    term: 'Exocytosis',
     definition:
       'Release of a vesicle’s contents by fusing the vesicle with the cell membrane, so that its contents spill outside the cell.',
     roots: 'exo- (outside) + cyto- (cell)',
@@ -450,7 +490,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'feature-detector',
-    term: 'feature detector',
+    term: 'Feature detector',
     definition: 'A neuron that responds best to one feature of the outside world, such as an edge with a certain angle or movement in a certain direction.',
     lessons: ['3.1', '3.5'],
   },
@@ -462,20 +502,20 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'functional-explanation',
-    term: 'functional explanation',
+    term: 'Functional explanation',
     definition: 'An answer to “why” that points to what a behaviour is good for here and now, such as getting food.',
     lessons: ['1.1'],
   },
   {
     id: 'ganglion',
-    term: 'ganglion',
+    term: 'Ganglion',
     definition: 'A group of nerve cell bodies that lie together outside the brain and spinal cord. In animals such as insects and leeches, every body segment has its own.',
     roots: 'Greek ganglion, a knot or swelling.',
     lessons: ['4.1', '4.3'],
   },
   {
     id: 'glia',
-    term: 'glia',
+    term: 'Glia',
     definition:
       'The non-neuronal cells of the nervous system. They make myelin, look after the fluid around neurons, defend against infection and help synapses work. There are roughly as many glia as neurons.',
     roots: 'Greek glia, glue: they were once thought to simply hold neurons together.',
@@ -483,7 +523,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'glider',
-    term: 'glider',
+    term: 'Glider',
     definition: 'A pattern of five living cells in the Game of Life that rebuilds itself one cell further along a diagonal every four steps, so it appears to move.',
     lessons: ['1.3'],
   },
@@ -509,7 +549,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'heart-rate-variability',
-    term: 'heart rate variability',
+    term: 'Heart rate variability',
     definition: 'How much the time between two heartbeats changes from one beat to the next. A high value is a sign of an active parasympathetic nervous system.',
     lessons: ['4.3'],
   },
@@ -541,7 +581,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'horizontal-section',
-    term: 'horizontal section',
+    term: 'Horizontal section',
     definition: 'A cut parallel to the floor, which divides the top of the brain from the bottom. Also called an axial section.',
     lessons: ['4.2'],
   },
@@ -560,7 +600,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'hyperpolarisation',
-    term: 'hyperpolarisation',
+    term: 'Hyperpolarisation',
     definition: 'A change in membrane voltage that makes the inside more negative than at rest.',
     roots: 'hyper- (beyond) + polarisation.',
     lessons: ['2.3'],
@@ -580,33 +620,33 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'inactivation',
-    term: 'inactivation',
+    term: 'Inactivation',
     definition:
       'A second gate on the voltage-gated sodium channel that plugs it shortly after it opens, and stays shut until the membrane repolarises.',
     lessons: ['2.3'],
   },
   {
     id: 'interneuron',
-    term: 'interneuron',
+    term: 'Interneuron',
     definition: 'A neuron that connects other neurons within the brain or spinal cord. Most neurons are interneurons.',
     lessons: ['2.1'],
   },
   {
     id: 'ion',
-    term: 'ion',
+    term: 'Ion',
     definition:
       'An atom or molecule with an electric charge. Positive ions are cations (such as Na⁺ and K⁺); negative ions are anions (such as Cl⁻).',
     lessons: ['2.2'],
   },
   {
     id: 'ionotropic-receptor',
-    term: 'ionotropic receptor',
+    term: 'Ionotropic receptor',
     definition: 'A receptor that is itself an ion channel. When transmitter binds, it opens within a fraction of a millisecond.',
     lessons: ['2.5', '2.7'],
   },
   {
     id: 'ipsilateral',
-    term: 'ipsilateral',
+    term: 'Ipsilateral',
     definition: 'On the same side of the body. The left half of the nose, for example, is connected to the left half of the brain.',
     roots: 'ipse: the same; latus: side.',
     lessons: ['4.2'],
@@ -620,7 +660,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'lateral',
-    term: 'lateral',
+    term: 'Lateral',
     definition: 'Away from the middle, towards the side. The opposite of medial.',
     roots: 'latus: side.',
     lessons: ['4.2'],
@@ -633,7 +673,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'lateral-inhibition',
-    term: 'lateral inhibition',
+    term: 'Lateral inhibition',
     definition:
       'Neighbouring cells suppressing each other’s activity, so differences between neighbours are exaggerated and edges stand out.',
     roots: 'lateral: sideways.',
@@ -641,33 +681,39 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'leak-channel',
-    term: 'leak channel',
+    term: 'Leak channel',
     definition:
       'An ion channel that stays open at rest. Potassium leak channels are the main reason the resting membrane is inside-negative.',
     lessons: ['2.2'],
   },
   {
     id: 'length-constant',
-    term: 'length constant',
+    term: 'Length constant',
     definition:
       'The distance along an axon or dendrite over which a passive voltage change shrinks to about 37 percent (roughly a third) of its size. Thicker and better-insulated axons have longer length constants. Written λ (lambda).',
     lessons: ['2.4', '2.6'],
   },
   {
     id: 'level-of-analysis',
-    term: 'level of analysis',
+    term: 'Level of analysis',
     definition: 'The scale at which something is described and explained, for example molecule, neuron, circuit, brain, person or society. One event can be described correctly at several levels.',
     lessons: ['1.2'],
   },
   {
     id: 'linearly-separable',
-    term: 'linearly separable',
+    term: 'Linearly separable',
     definition: 'Said of two groups of points that can be kept apart by one straight line, or by one flat surface if there are more than two inputs. A single threshold unit can only solve problems of this kind.',
     lessons: ['3.2', '3.3', '3.4'],
   },
   {
+    id: 'locked-in-syndrome',
+    term: 'Locked-in syndrome',
+    definition: 'A person is awake and understands everything, but can move only the eyes. The usual cause is a stroke in the front of the pons.',
+    lessons: ['4.8'],
+  },
+  {
     id: 'long-range-inhibition',
-    term: 'long-range inhibition',
+    term: 'Long-range inhibition',
     definition: 'When active cells hold back cells at some distance, while helping the ones close by. Together, the two make regular spots and stripes.',
     lessons: ['1.4'],
   },
@@ -680,14 +726,21 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'medial',
-    term: 'medial',
+    term: 'Medial',
     definition: 'Close to the middle, or on the side that faces the middle. The opposite of lateral.',
     roots: 'medius: middle.',
     lessons: ['4.2'],
   },
   {
+    id: 'medulla',
+    term: 'Medulla',
+    definition: 'The lowest part of the brainstem. It makes the rhythm of breathing and controls blood pressure, swallowing and vomiting. Most motor fibres cross here. Full name: medulla oblongata.',
+    roots: 'Latin medulla, marrow',
+    lessons: ['4.8'],
+  },
+  {
     id: 'membrane-potential',
-    term: 'membrane potential',
+    term: 'Membrane potential',
     definition: 'The voltage across a cell’s membrane: the inside measured relative to the outside, in millivolts.',
     lessons: ['2.2'],
   },
@@ -707,7 +760,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'metabotropic-receptor',
-    term: 'metabotropic receptor',
+    term: 'Metabotropic receptor',
     definition:
       'A receptor that is not a channel. It switches on a G protein inside the cell, which then opens or closes channels or changes the cell’s chemistry. Slower than an ionotropic receptor, and longer lasting.',
     lessons: ['2.5', '2.7'],
@@ -721,39 +774,39 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'microglia',
-    term: 'microglia',
+    term: 'Microglia',
     definition:
       'The smallest glial cells and the immune cells of the brain and spinal cord. They swallow debris and microbes and trigger inflammation after damage.',
     lessons: ['2.1'],
   },
   {
     id: 'molecular-explanation',
-    term: 'molecular explanation',
+    term: 'Molecular explanation',
     definition: 'An answer to “why” that points to molecules and what they do, such as actin and myosin in a muscle.',
     lessons: ['1.1'],
   },
   {
     id: 'monism',
-    term: 'monism',
+    term: 'Monism',
     definition: 'The idea that there is only one kind of thing. In neuroscience: the mind is something that the brain does.',
     lessons: ['4.1'],
   },
   {
     id: 'motor-neuron',
-    term: 'motor neuron',
+    term: 'Motor neuron',
     definition: 'A neuron that carries commands from the brain and spinal cord to muscles or glands.',
     lessons: ['2.1'],
   },
   {
     id: 'multiple-sclerosis',
-    term: 'multiple sclerosis (MS)',
+    term: 'Multiple sclerosis (MS)',
     definition:
       'A disease in which the immune system attacks myelin in the brain and spinal cord. Signals slow down or fail, causing symptoms such as blurred vision, numbness, weakness and fatigue.',
     lessons: ['2.4'],
   },
   {
     id: 'multipolar-neuron',
-    term: 'multipolar neuron',
+    term: 'Multipolar neuron',
     definition: 'A neuron with one axon and many dendrites. The most common shape, including motor neurons and most interneurons.',
     lessons: ['2.1'],
   },
@@ -766,7 +819,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'myelin',
-    term: 'myelin',
+    term: 'Myelin',
     definition:
       'Layers of fatty membrane wrapped around an axon by glial cells. It insulates the axon so that action potentials travel much faster.',
     lessons: ['2.1', '2.4'],
@@ -779,7 +832,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'neighbourhood',
-    term: 'neighbourhood',
+    term: 'Neighbourhood',
     definition: 'The cells that one cell can “see” when it decides its next state. In a one-dimensional cellular automaton that is usually its left neighbour, itself and its right neighbour.',
     lessons: ['1.3'],
   },
@@ -793,7 +846,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'nerve-net',
-    term: 'nerve net',
+    term: 'Nerve net',
     definition: 'The simplest kind of nervous system: neurons spread evenly through the body and connected with their neighbours, without a centre. Hydras and jellyfish have one.',
     lessons: ['4.1'],
   },
@@ -805,26 +858,26 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'neuraxis',
-    term: 'neuraxis',
+    term: 'Neuraxis',
     definition: 'The line through the middle of the nervous system, from the front of the brain to the end of the spinal cord. It is straight in a fish and bent by about 90 degrees in a standing person.',
     lessons: ['4.2'],
   },
   {
     id: 'neuron',
-    term: 'neuron',
+    term: 'Neuron',
     definition:
       'A nerve cell: the cell type that receives, combines and sends electrical and chemical signals. The human brain has about 86 billion of them.',
     lessons: ['2.1'],
   },
   {
     id: 'neurotransmitter',
-    term: 'neurotransmitter',
+    term: 'Neurotransmitter',
     definition: 'A chemical that a neuron releases at a synapse to pass a signal to another cell.',
     lessons: ['2.5', '2.7'],
   },
   {
     id: 'node-of-ranvier',
-    term: 'node of Ranvier',
+    term: 'Node of Ranvier',
     definition:
       'A short bare gap between two myelin segments, crowded with voltage-gated sodium channels. The action potential is rebuilt at each node.',
     roots: 'Named after Louis-Antoine Ranvier, who described the gaps in 1878.',
@@ -838,28 +891,28 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'ocular-dominance',
-    term: 'ocular dominance',
+    term: 'Ocular dominance',
     definition: 'The preference of a cell in the visual cortex for signals from one eye. Cells with the same preference form stripes or columns.',
     roots: 'Latin oculus, eye.',
     lessons: ['1.4'],
   },
   {
     id: 'oligodendrocyte',
-    term: 'oligodendrocyte',
+    term: 'Oligodendrocyte',
     definition: 'A glial cell of the brain and spinal cord that makes myelin. One oligodendrocyte wraps segments of many different axons.',
     roots: 'Greek oligos, few + dendron, tree + kytos, cell: a cell with a few branches.',
     lessons: ['2.1', '2.4'],
   },
   {
     id: 'ontogeny',
-    term: 'ontogeny',
+    term: 'Ontogeny',
     definition: 'The development of one individual, from egg to adult. A developmental, or ontogenetic, explanation points to growth and learning during a life.',
     roots: 'Greek on, being, and genesis, origin',
     lessons: ['1.1'],
   },
   {
     id: 'parasympathetic',
-    term: 'parasympathetic nervous system',
+    term: 'Parasympathetic nervous system',
     definition: 'The division of the autonomic nervous system that lets the body recover: rest and digest. Its nerves leave the brainstem and the lowest part of the spinal cord.',
     roots: 'para: beside.',
     lessons: ['4.3'],
@@ -884,28 +937,34 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.4'],
   },
   {
+    id: 'periaqueductal-grey',
+    term: 'Periaqueductal grey',
+    definition: 'Grey matter around the narrow canal of the midbrain. It turns pain down and takes part in defence, for example freezing.',
+    lessons: ['4.8'],
+  },
+  {
     id: 'peripheral-nervous-system',
-    term: 'peripheral nervous system (PNS)',
+    term: 'Peripheral nervous system (PNS)',
     definition:
       'All the nerves outside the brain and spinal cord, which carry signals between the central nervous system and the rest of the body.',
     lessons: ['2.1', '4.3'],
   },
   {
     id: 'permeability',
-    term: 'permeability',
+    term: 'Permeability',
     definition: 'How easily an ion can cross a membrane. It depends on how many open channels there are for that ion.',
     lessons: ['2.2'],
   },
   {
     id: 'phylogeny',
-    term: 'phylogeny',
+    term: 'Phylogeny',
     definition: 'The evolutionary history of a species. An evolutionary, or phylogenetic, explanation points to what happened to its ancestors.',
     roots: 'Greek phylon, tribe, and genesis, origin',
     lessons: ['1.1'],
   },
   {
     id: 'physiological-explanation',
-    term: 'physiological explanation',
+    term: 'Physiological explanation',
     definition: 'An answer to “why” that points to what happened in the body just before, such as spikes that travel from the eye to the brain to a muscle.',
     lessons: ['1.1'],
   },
@@ -923,22 +982,29 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7'],
   },
   {
+    id: 'pons',
+    term: 'Pons',
+    definition: 'The bulge in the middle of the brainstem. It connects the cortex with the cerebellum and takes part in sleep, breathing and movements of the face.',
+    roots: 'Latin pons, bridge',
+    lessons: ['4.8'],
+  },
+  {
     id: 'posterior',
-    term: 'posterior',
+    term: 'Posterior',
     definition: 'At the back of the body or the brain. The opposite of anterior.',
     roots: 'post: after.',
     lessons: ['4.2'],
   },
   {
     id: 'postsynaptic',
-    term: 'postsynaptic',
+    term: 'Postsynaptic',
     definition: 'On the receiving side of a synapse.',
     roots: 'post- (after) + synapse',
     lessons: ['2.5'],
   },
   {
     id: 'presynaptic',
-    term: 'presynaptic',
+    term: 'Presynaptic',
     definition: 'On the sending side of a synapse.',
     roots: 'pre- (before) + synapse',
     lessons: ['2.5'],
@@ -957,7 +1023,7 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'primary-visual-cortex',
-    term: 'primary visual cortex',
+    term: 'Primary visual cortex',
     definition: 'The first part of the cortex to receive signals from the eyes, at the back of the occipital lobe. Also called V1 or striate cortex.',
     lessons: ['1.4', '4.6'],
   },
@@ -965,31 +1031,31 @@ export const glossary: GlossaryEntry[] = [
     id: 'procedural-memory',
     term: 'Procedural memory',
     definition: 'Memory for skills and habits: what you can do. It needs the basal ganglia and the cerebellum.',
-    lessons: ['4.7'],
+    lessons: ['4.7', '4.8'],
   },
   {
     id: 'receptive-field',
-    term: 'receptive field',
+    term: 'Receptive field',
     definition: 'The region of the sensory surface (for example, a patch of retina) where a stimulus changes a neuron’s firing.',
     lessons: ['6.4'],
   },
   {
     id: 'reductionism',
-    term: 'reductionism',
+    term: 'Reductionism',
     definition: 'The strategy of explaining a whole by its parts, such as explaining an action potential by the ion channels in the membrane.',
     roots: 'Latin reducere, to lead back',
     lessons: ['1.2'],
   },
   {
     id: 'reflex',
-    term: 'reflex',
+    term: 'Reflex',
     definition: 'A fast, automatic answer to a stimulus over a short path of neurons, without waiting for the brain.',
     roots: 'Latin reflectere, to bend back.',
     lessons: ['4.1', '4.8'],
   },
   {
     id: 'refractory-period',
-    term: 'refractory period',
+    term: 'Refractory period',
     definition:
       'The time after a spike when a second spike is impossible (absolute) or needs a stronger stimulus (relative), because sodium channels are still inactivated and potassium channels still open.',
     roots: 'Latin refractarius, stubborn.',
@@ -997,15 +1063,22 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'repolarisation',
-    term: 'repolarisation',
+    term: 'Repolarisation',
     definition: 'The return of the membrane voltage towards its negative resting value after a depolarisation.',
     lessons: ['2.3'],
   },
   {
     id: 'resting-potential',
-    term: 'resting potential',
+    term: 'Resting potential',
     definition: 'The membrane potential of a neuron that is not being stimulated, typically about −70 millivolts (inside negative).',
     lessons: ['2.2'],
+  },
+  {
+    id: 'reticular-formation',
+    term: 'Reticular formation',
+    definition: 'A net of cells through the middle of the brainstem. Its upper part keeps the cortex awake; its lower part takes care of breathing, posture and muscle tone.',
+    roots: 'Latin reticulum, small net',
+    lessons: ['4.8'],
   },
   {
     id: 'retrograde-amnesia',
@@ -1016,28 +1089,28 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'reuptake',
-    term: 'reuptake',
+    term: 'Reuptake',
     definition:
       'Clearing a neurotransmitter from the synaptic cleft by carrying it back into the terminal, or into a glial cell, through transporter proteins.',
     lessons: ['2.5', '2.7'],
   },
   {
     id: 'rostral',
-    term: 'rostral',
+    term: 'Rostral',
     definition: 'Towards the nose, along the neuraxis. The opposite of caudal.',
     roots: 'rostrum: beak.',
     lessons: ['4.2'],
   },
   {
     id: 'sagittal-section',
-    term: 'sagittal section',
+    term: 'Sagittal section',
     definition: 'A cut from front to back and from top to bottom, which divides left from right. If it runs exactly through the middle it is called midsagittal.',
     roots: 'sagitta: arrow, like one that flies straight towards you.',
     lessons: ['4.2'],
   },
   {
     id: 'saltatory-conduction',
-    term: 'saltatory conduction',
+    term: 'Saltatory conduction',
     definition:
       'The way an action potential travels along a myelinated axon: rebuilt at each node of Ranvier, it seems to jump from node to node, which is much faster than in a bare axon.',
     roots: 'Latin saltare, to jump.',
@@ -1052,32 +1125,32 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'sensory-neuron',
-    term: 'sensory neuron',
+    term: 'Sensory neuron',
     definition: 'A neuron that carries information from the senses into the brain and spinal cord.',
     lessons: ['2.1'],
   },
   {
     id: 'sensory-receptor',
-    term: 'sensory receptor',
+    term: 'Sensory receptor',
     definition: 'A cell that turns something in the world or in the body, such as light, touch or a chemical, into an electrical signal. Not to be confused with a receptor protein, to which a transmitter binds.',
     lessons: ['4.1'],
   },
   {
     id: 'simple-cell',
-    term: 'simple cell',
+    term: 'Simple cell',
     definition: 'A cell in the primary visual cortex that responds best to a bar or edge with a certain angle at one exact place.',
     lessons: ['3.1'],
   },
   {
     id: 'sodium-potassium-pump',
-    term: 'sodium-potassium pump',
+    term: 'Sodium-potassium pump',
     definition:
       'A membrane protein that uses energy from ATP to move 3 Na⁺ out of the cell and 2 K⁺ in. It keeps the concentration gradients that the resting potential depends on.',
     lessons: ['2.2'],
   },
   {
     id: 'soma',
-    term: 'soma (cell body)',
+    term: 'Soma (cell body)',
     definition:
       'The part of a neuron that holds the nucleus and makes the proteins the whole cell needs. Inputs from the dendrites add up here.',
     roots: 'Greek soma, body.',
@@ -1085,22 +1158,28 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'somatic-nervous-system',
-    term: 'somatic nervous system',
+    term: 'Somatic nervous system',
     definition: 'The part of the peripheral nervous system that deals with the outside world: it brings news from the skin, the muscles and the senses, and it moves the skeletal muscles.',
     roots: 'soma: body.',
     lessons: ['4.3'],
   },
   {
     id: 'spatial-summation',
-    term: 'spatial summation',
+    term: 'Spatial summation',
     definition: 'Adding up postsynaptic potentials from different synapses that are active at about the same time.',
     lessons: ['2.6'],
   },
   {
     id: 'spinal-nerve',
-    term: 'spinal nerve',
+    term: 'Spinal nerve',
     definition: 'One of the 31 pairs of nerves that leave the spinal cord, each with afferent and efferent fibres.',
-    lessons: ['4.3'],
+    lessons: ['4.3', '4.8'],
+  },
+  {
+    id: 'spinothalamic-tract',
+    term: 'Spinothalamic tract',
+    definition: 'The cable for pain and temperature. Its fibres cross to the other side of the spinal cord soon after they enter it.',
+    lessons: ['4.8'],
   },
   {
     id: 'stroke',
@@ -1113,7 +1192,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Substantia nigra',
     definition: 'A dark nucleus in the midbrain. Its cells send dopamine to the striatum.',
     roots: 'Latin, black substance',
-    lessons: ['4.7'],
+    lessons: ['4.7', '4.8'],
   },
   {
     id: 'sulcus',
@@ -1130,13 +1209,13 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'sympathetic',
-    term: 'sympathetic nervous system',
+    term: 'Sympathetic nervous system',
     definition: 'The division of the autonomic nervous system that prepares the body for effort: fight, flight or freeze. Its nerves leave the middle of the spinal cord.',
     lessons: ['4.3'],
   },
   {
     id: 'synapse',
-    term: 'synapse',
+    term: 'Synapse',
     definition:
       'A junction where a neuron passes a signal to another cell. At a chemical synapse, the signal crosses as a neurotransmitter.',
     roots: 'Greek syn (together) + haptein (to fasten)',
@@ -1144,13 +1223,13 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'synaptic-cleft',
-    term: 'synaptic cleft',
+    term: 'Synaptic cleft',
     definition: 'The narrow gap, about 20 to 40 nanometres wide, between the presynaptic terminal and the postsynaptic membrane.',
     lessons: ['2.5'],
   },
   {
     id: 'synaptic-vesicle',
-    term: 'synaptic vesicle',
+    term: 'Synaptic vesicle',
     definition: 'A tiny bubble of membrane in the terminal, filled with thousands of neurotransmitter molecules.',
     lessons: ['2.5'],
   },
@@ -1163,26 +1242,26 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'temporal-summation',
-    term: 'temporal summation',
+    term: 'Temporal summation',
     definition: 'Adding up postsynaptic potentials that arrive in quick succession, before the earlier ones have faded.',
     lessons: ['2.6'],
   },
   {
     id: 'terminal-button',
-    term: 'terminal button',
+    term: 'Terminal button',
     definition:
       'The swelling at the end of an axon branch that releases neurotransmitter at a synapse. Also called an axon terminal or synaptic bouton.',
     lessons: ['2.1'],
   },
   {
     id: 'tetraethylammonium',
-    term: 'tetraethylammonium (TEA)',
+    term: 'Tetraethylammonium (TEA)',
     definition: 'A laboratory chemical that blocks many voltage-gated potassium channels.',
     lessons: ['2.3'],
   },
   {
     id: 'tetrodotoxin',
-    term: 'tetrodotoxin (TTX)',
+    term: 'Tetrodotoxin (TTX)',
     definition: 'A toxin from pufferfish and some other animals that blocks voltage-gated sodium channels from the outside.',
     roots: 'Tetraodontiformes, the order of fish that includes pufferfish.',
     lessons: ['2.3'],
@@ -1196,48 +1275,48 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'threshold',
-    term: 'threshold',
+    term: 'Threshold',
     definition:
       'The membrane voltage at which enough voltage-gated sodium channels open for the depolarisation to feed itself and an action potential to follow.',
     lessons: ['2.3'],
   },
   {
     id: 'time-constant',
-    term: 'time constant',
+    term: 'Time constant',
     definition:
       'How quickly a membrane’s voltage settles after a change: the time it takes to get about 63 percent of the way to its new level. Written τ (tau).',
     lessons: ['2.6'],
   },
   {
     id: 'truth-table',
-    term: 'truth table',
+    term: 'Truth table',
     definition: 'A list of all combinations of yes-or-no inputs, with the right output for each.',
     lessons: ['3.2', '3.3'],
   },
   {
     id: 'undershoot',
-    term: 'undershoot',
+    term: 'Undershoot',
     definition:
       'The short dip below the resting potential at the end of a spike, caused by potassium channels that are slow to close. Also called the after-hyperpolarisation.',
     lessons: ['2.3'],
   },
   {
     id: 'unipolar-neuron',
-    term: 'unipolar neuron',
+    term: 'Unipolar neuron',
     definition:
       'A neuron with one stalk that splits into two branches, one from the skin and one into the spinal cord. Touch and pain neurons have this shape. Also called pseudo-unipolar.',
     lessons: ['2.1'],
   },
   {
     id: 'vagus-nerve',
-    term: 'vagus nerve',
+    term: 'Vagus nerve',
     definition: 'The tenth cranial nerve. It runs from the brainstem to the throat, heart, lungs, stomach and gut, and carries most of the parasympathetic traffic. About 80% of its fibres are afferent.',
     roots: 'vagus: wandering.',
     lessons: ['4.3'],
   },
   {
     id: 'ventral',
-    term: 'ventral',
+    term: 'Ventral',
     definition: 'On the side of the belly. In the human head this is the bottom. The opposite of dorsal.',
     roots: 'venter: belly.',
     lessons: ['4.2'],
@@ -1251,13 +1330,13 @@ export const glossary: GlossaryEntry[] = [
   },
   {
     id: 'voltage-gated-channel',
-    term: 'voltage-gated channel',
+    term: 'Voltage-gated channel',
     definition: 'A protein pore in the membrane that opens or closes when the voltage across the membrane changes.',
     lessons: ['2.3'],
   },
   {
     id: 'weight',
-    term: 'weight',
+    term: 'Weight',
     definition: 'A number that says how strongly one unit affects another. Positive weights excite, negative weights inhibit. In the brain, the strength of a synapse plays this role.',
     lessons: ['3.1', '3.2', '3.4'],
   },

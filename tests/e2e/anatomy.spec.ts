@@ -240,3 +240,40 @@ test('lesion lab: predict, run, and diagnose', async ({ page }) => {
   await el.getByRole('button', { name: 'Basal ganglia' }).click();
   await expect(el.locator('.say')).toContainText('Right: the basal ganglia');
 });
+
+test('one cut: the height decides about sleep and breathing', async ({ page }) => {
+  await page.goto('lab/brainstem-cut/');
+  const el = page.locator('nc-brainstem-cut');
+  await expect(el.locator('.c-stem')).toBeVisible();
+  await el.getByText('Midbrain', { exact: true }).click();
+  await expect(el.locator('.say')).toContainText('it sleeps and nothing wakes it');
+  await expect(el.locator('.limbs')).toHaveText('✗ no');
+  await el.getByText('Only the front half').click();
+  await el.getByText('Middle of the pons').click();
+  await expect(el.locator('.say')).toContainText('locked-in syndrome');
+  await expect(el.locator('.eyes')).toHaveText('~ a little');
+});
+
+test('crooked throw: a throw from the keyboard, and the volunteer', async ({ page }) => {
+  await page.goto('lab/crooked-throw/');
+  const el = page.locator('nc-crooked-throw');
+  const before = await el.locator('.say').textContent();
+  await el.locator('.c-room').focus();
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(700);
+  }
+  await expect(el.locator('.say')).not.toHaveText(before!);
+  await el.getByText('A healthy volunteer').click();
+  await expect(el.locator('.say')).not.toHaveText('');
+});
+
+test('cut the cord: half an injury, and a level in the neck', async ({ page }) => {
+  await page.goto('lab/cut-the-cord/');
+  const el = page.locator('nc-cut-the-cord');
+  await el.getByText('Left half').click();
+  await expect(el.locator('.say')).toContainText('Brown-Séquard');
+  await el.getByText('All of it').click();
+  await el.locator('input[type=range]').fill('2');
+  await expect(el.locator('.say')).toContainText(/breath/i);
+});

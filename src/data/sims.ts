@@ -608,6 +608,49 @@ export const sims: SimInfo[] = [
       'Diagnose unknown patients from their results',
     ],
   },
+  {
+    slug: 'cut-the-cord',
+    title: 'Cut the cord',
+    blurb: 'Paint an injury on a cross section of the spinal cord. Three figures show who loses movement, touch and pain, and on which side.',
+    lessons: ['4.8'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'level', 'injury'],
+    youCan: [
+      'Draw your own injury with a brush',
+      'Find out why half a cut splits the senses',
+      'Move the injury from the neck to the tail',
+      'Test every place of the body',
+    ],
+  },
+  {
+    slug: 'crooked-throw',
+    title: 'The crooked throw',
+    blurb: 'Throw paint at a target, put on glasses that shift the world, and take them off again. Your cerebellum will surprise you.',
+    lessons: ['4.8'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'who'],
+    youCan: [
+      'Measure how fast your own arm learns',
+      'Feel the after-effect when the glasses come off',
+      'Compare yourself with a patient whose cerebellum is damaged',
+    ],
+  },
+  {
+    slug: 'brainstem-cut',
+    title: 'One cut',
+    blurb: 'Cut the brainstem at four heights and read three recordings. Where does waking up live, and where does breathing?',
+    lessons: ['4.8'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'cut', 'front'],
+    youCan: [
+      'Find the cut that puts a healthy cortex to sleep',
+      'Find the one that stops the breathing',
+      'See why a person can be awake and unable to move',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

@@ -36,6 +36,8 @@ export class LesionLabElement extends SimElement {
   private ran = false;
   private turn = 125;
   private tilt = 12;
+  private last = 0;
+  private slow = 0;
   private atlas: BrainAtlas | null = null;
 
   protected build(): void {
@@ -141,12 +143,20 @@ export class LesionLabElement extends SimElement {
     if (this.reducedMotion) {
       this.k = 1;
       this.ran = true;
-    } else this.play();
+    } else {
+      this.last = performance.now();
+      this.play();
+    }
     this.sync();
   }
   protected tick(dt: number): void {
+    // By the clock, so that the tests take equally long on a slow computer
+    const now = performance.now();
+    const real = Math.min(1, Math.max(dt, (now - this.last) / 1000));
+    this.last = now;
+    this.slow = real > 0.15 ? this.slow + 1 : 0;
     this.turn += dt * 8;
-    this.k = Math.min(1, this.k + dt / TIME);
+    this.k = Math.min(1, this.k + real / TIME);
     if (this.k >= 1 && !this.ran) {
       this.ran = true;
       this.pause();
@@ -212,7 +222,8 @@ export class LesionLabElement extends SimElement {
     for (const t of TESTS) this.chart(t, pal);
     const cv = this.$('.c-3d') as HTMLCanvasElement;
     const a = this.atlas;
-    if (!a || !cv.clientWidth) return;
+    // The brain stands still while the tests run on a computer that cannot turn it quickly
+    if (!a || !cv.clientWidth || (this.playing && this.slow > 2)) return;
     const known = !this.quiz || this.guess !== null;
     const gone = known ? PARTS_OF[this.lesion] : [];
     a.background = pal.bg;

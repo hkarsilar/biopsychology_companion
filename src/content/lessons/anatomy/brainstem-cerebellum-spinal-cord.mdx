@@ -1,0 +1,275 @@
+---
+title: Brainstem, cerebellum and spinal cord
+number: '4.8'
+chapter: anatomy
+slug: brainstem-cerebellum-spinal-cord
+summary: The stalk that keeps you awake and breathing, the little brain that corrects every throw, and the cable that carries it all. Make one cut and read off what is left.
+objectives: [1, 2, 5]
+minutes: 60
+sims: [brainstem-cut, crooked-throw, cut-the-cord]
+readings:
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters “Brain Anatomy” and “Spinal Cord Structure”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+
+import BrainstemCut from '../../../components/sims/BrainstemCut.astro';
+import CrookedThrow from '../../../components/sims/CrookedThrow.astro';
+import CutTheCord from '../../../components/sims/CutTheCord.astro';
+import { url as siteUrl } from '../../../lib/url';
+
+<Hook title="The chicken that did not notice">
+In September 1945 a farmer in Colorado cut off the head of a chicken. The next morning it was still walking around. Mike, as he was called, lived for another eighteen months. He was fed with a dropper, he grew fat, and he balanced on a high perch. The axe had missed most of his brainstem. How much of a life is in this small stalk?
+</Hook>
+
+## The stalk
+
+The <Term id="brainstem">**brainstem**</Term> is as long as your thumb. Every signal between the brain and the body below the head goes through it, and it also has work of its own. It has three storeys.
+
+| Storey | What to look for | What it does |
+| --- | --- | --- |
+| **Midbrain** | four small hills on the back, the <Term id="colliculi">**colliculi**</Term> | The upper two turn your eyes and head to something that moves. The lower two are a stop on the way of sound. The <Term id="periaqueductal-grey">**periaqueductal grey**</Term> turns pain down. The substantia nigra makes dopamine. The red nucleus helps to move the arms. |
+| <Term id="pons">**Pons**</Term> | a thick bulge at the front | A bridge: it passes messages from the cortex to the cerebellum. It takes part in sleep and in breathing. Several nerves of the face start here. |
+| <Term id="medulla">**Medulla**</Term> | the lowest part, which becomes the spinal cord | Breathing, heart rate, blood pressure, swallowing, coughing, vomiting. Here most motor fibres cross to the other side. |
+
+Through the middle of all three runs a net of cells without clear borders, the <Term id="reticular-formation">**reticular formation**</Term>. It sends fibres up to the thalamus and to the whole cortex. You will see in a moment what they are for. Turn the <a href={siteUrl('/lab/brain-explorer/') + '?preset=glass'}>glass brain</a> to see where the stalk sits.
+
+## One cut
+
+In 1935 the Belgian physiologist Frédéric Bremer cut through the brainstem of cats at different heights and recorded the waves of the cortex, the EEG. (A cortex that is awake shows small, fast waves. A sleeping one shows large, slow waves. More about this in lesson 5.2.) Nothing in the cortex itself was touched. All arteries stayed open.
+
+<Predict
+  question="You cut through the midbrain, just below the thalamus. The cortex is complete and gets its blood. What does its EEG show?"
+  options={['It stays awake, because nothing in it is damaged', 'It sleeps, and it does not wake up', 'It becomes silent']}
+  answer={1}
+  explain="A cortex cannot wake itself. It needs a steady signal from the reticular formation, and that signal has just been cut."
+  sim="stem-sim"
+/>
+
+## Try it: move the cut
+
+<BrainstemCut id="stem-sim" preset="start" />
+
+<TryIt sim="stem-sim" preset="midbrain" title="1. High">
+Which recording changes, and which two do not care?
+</TryIt>
+
+<TryIt sim="stem-sim" preset="pons" title="2. A little lower">
+Only two centimetres down, and the cortex does the opposite. What must lie between the two cuts?
+</TryIt>
+
+<TryIt sim="stem-sim" preset="medulla" title="3. Lower still">
+Look at the breathing. The rhythm is still there, but something is missing.
+</TryIt>
+
+<TryIt sim="stem-sim" preset="neck" title="4. Below everything">
+This is what a broken neck near the skull does. Which recordings are normal? Why does the person die without help?
+</TryIt>
+
+<TryIt sim="stem-sim" preset="locked" title="5. Only the front">
+A stroke in the pons can destroy the front half and spare the back. Compare the EEG with the table of what still moves.
+</TryIt>
+
+<Notice>
+
+1. **Being awake is something that is done to the cortex.** The cells that do it sit in the upper pons and the midbrain. When they are lost on both sides, the result is a **coma**, even when the cortex is intact.
+2. **Sleep is not just the absence of being awake.** Below the middle of the pons there are cells that help to fall asleep. Without them the cortex is awake for most of the day.
+3. **Breathing is made in the medulla.** The pons gives it a smooth rhythm. The heart has its own pacemaker, and the brain only makes it faster or slower.
+4. **Awake and able to move are two different things.** In <Term id="locked-in-syndrome">**locked-in syndrome**</Term> a person hears and understands everything, and can only move the eyes up and down. It is easy to mistake for a coma.
+
+</Notice>
+
+Do you now see what happened to Mike? A chicken needs its medulla to breathe and swallow, and its brainstem and cerebellum to stand and walk. All of this lies low at the back of the head, and the axe came down too high.
+
+## The little brain
+
+<Term id="cerebellum">**Cerebellum**</Term> means little brain. It has a tenth of the weight of the brain and four out of five of all its neurons. Yet a person with a damaged cerebellum is not paralysed and has no problem with thinking up a movement. The movement just comes out wrong: too far, too short, too late, with a shake that gets worse close to the target. The gait is wide and unsteady, and the speech sounds slurred. This is called <Term id="ataxia">**ataxia**</Term>.
+
+So the cerebellum does not start movements. It makes them **smooth, well timed and exact**, and it keeps you in balance. It does so by comparing two things: the movement that was planned, of which it gets a copy from the cortex through the pons, and the movement that really happens, which is reported by the muscles, the eyes and the organ of balance. The difference between the two is an **error**. And errors are what it learns from.
+
+<Predict
+  question="You throw balls at a target. Then you put on glasses that shift everything to the right, and practise until you hit again. Now you take the glasses off and throw. Where does the first ball land?"
+  options={['On the target, because you see normally again', 'Too far to the left', 'Too far to the right']}
+  answer={1}
+  explain="Your cerebellum has learned to add a correction to the left, and it does not know that the glasses are gone. This after-effect proves that something was really learned, and not just thought out."
+  sim="throw-sim"
+/>
+
+## Try it: throw with crooked eyes
+
+<CrookedThrow id="throw-sim" preset="start" />
+
+<TryIt sim="throw-sim" preset="start" title="1. Your cerebellum">
+Six normal throws, sixteen with glasses, eight without. The rule: always throw straight at the target that you see. Do not cheat by aiming beside it, because then your cortex does the work.
+</TryIt>
+
+<TryIt sim="throw-sim" preset="cerebellum" title="2. A patient">
+Compare three things: the first throw with glasses, the last throw with glasses, and the first throw without.
+</TryIt>
+
+<Notice>
+
+1. **Learning from errors is fast at first and slow later**, because every step corrects a part of the error that is left. You saw the same curve in lesson 3.4, when a network learned.
+2. **You did not decide to learn it.** The after-effect appears against your will. This is procedural memory, which Henry from lesson 4.7 still had.
+3. **The patient sees the error as well as you do.** But the error does not change the next movement.
+
+</Notice>
+
+One more surprise: the cerebellum is wired on the **same side** as the body, not crossed over. Damage on the left makes the left hand clumsy. The reason is that its fibres cross twice.
+
+## The cable
+
+The **spinal cord** is about 45 centimetres long and as thick as a finger. In the brain, the grey matter with the cell bodies lies outside and the white matter inside. In the cord it is the other way round: a **grey butterfly in the middle, white cables around it**.
+
+- News from the body comes in at the **back**, through the **dorsal roots**. These fibres are <Term id="afferent">afferent</Term>. Their cell bodies lie just outside the cord, in the **dorsal root ganglia**.
+- Commands go out at the **front**, through the **ventral roots**. These fibres are <Term id="efferent">efferent</Term>. Their cell bodies are the motor neurons in the front wings of the butterfly.
+- Behind every vertebra a pair of <Term id="spinal-nerve">spinal nerves</Term> leaves. There are **31 pairs**: 8 in the neck (C), 12 in the chest (T), 5 in the lower back (L), 5 in the sacrum (S) and 1 at the tailbone. But only **24 vertebrae** can move. The lowest ones have grown together.
+
+The cord also answers by itself. When you step on a nail, your leg is up before you feel any pain. The shortest path goes in at the back, over one or two synapses, and out at the front. This is a <Term id="reflex">**reflex**</Term>. The brain hears about it later.
+
+### Three cables, two of them crossed late
+
+| Cable | Carries | Crosses to the other side |
+| --- | --- | --- |
+| <Term id="corticospinal-tract">**Corticospinal tract**</Term> | commands to the muscles, down | in the medulla |
+| <Term id="dorsal-columns">**Dorsal columns**</Term> | fine touch and the position of the limbs, up | in the medulla |
+| <Term id="spinothalamic-tract">**Spinothalamic tract**</Term> | pain, warm and cold, up | at once, in the cord |
+
+It looks like a detail for an exam. For a doctor it is a map: the pattern of what is lost tells where the injury is, before any scan is made.
+
+<Predict
+  question="A knife cuts through the left half of the cord in the middle of the back. What does the person lose in the legs?"
+  options={['Everything in the left leg, nothing in the right leg', 'Movement and fine touch in the left leg, pain and temperature in the right leg', 'Everything in the right leg, nothing in the left leg']}
+  answer={1}
+  explain="Pain fibres have already crossed when they go up. So the left half of the cord carries the pain of the right leg. This picture is called Brown-Séquard syndrome."
+  sim="cord-sim"
+/>
+
+## Try it: cut the cord
+
+<CutTheCord id="cord-sim" preset="start" />
+
+<TryIt sim="cord-sim" preset="half" title="1. Half a cut">
+Check your prediction. Then paint more damage on the other side, and watch which colour goes first.
+</TryIt>
+
+<TryIt sim="cord-sim" preset="all" title="2. Everything, low">
+All three figures lose the same part. Move the injury up with the slider. When are the hands gone?
+</TryIt>
+
+<TryIt sim="cord-sim" preset="high" title="3. Everything, high">
+The nerves C3, C4 and C5 drive the diaphragm. What does that mean for an injury above them, and for one at C6?
+</TryIt>
+
+<TryIt sim="cord-sim" preset="centre" title="4. A hole in the middle">
+Something grows in the centre of the cord, in the neck. This patient burns their hands without noticing it, but can feel a feather. Find the reason in the cross section.
+</TryIt>
+
+<TryIt sim="cord-sim" preset="back" title="5. Only the back">
+Movement is there and pain is there. Would you walk well in the dark?
+</TryIt>
+
+The pattern of the first card has a name, <Term id="brown-sequard-syndrome">**Brown-Séquard syndrome**</Term>, after a doctor who also tested many things on himself. When both legs are paralysed we speak of **paraplegia**, when all four limbs are, of **tetraplegia**. The cord does not repair itself: axons in the central nervous system hardly grow back, unlike those in a finger. But few injuries are complete, and the fibres that are left can be trained. In some patients, weak electric pulses to the cord below the injury brought back a few steps.
+
+<Sorter
+  id="stem-sorter"
+  mode="categories"
+  title="Where is the damage?"
+  prompt="Seven patients. Which part do you suspect?"
+  bins={[
+    { id: 'stem', label: 'Brainstem' },
+    { id: 'cereb', label: 'Cerebellum' },
+    { id: 'cord', label: 'Spinal cord' },
+  ]}
+  items={[
+    { text: 'Reaches for a cup, overshoots, and corrects too much', bin: 'cereb', explain: 'The movement starts fine, but its size is wrong.' },
+    { text: 'Cannot feel cold water on the right leg, and the left leg is weak', bin: 'cord', explain: 'Half of the cord, on the left.' },
+    { text: 'Cannot be woken, although the scan shows a perfect cortex', bin: 'stem', explain: 'The arousal system in the midbrain and upper pons.' },
+    { text: 'Can answer only by looking up and down', bin: 'stem', explain: 'The front of the pons: locked-in syndrome.' },
+    { text: 'Cannot clap in a steady rhythm', bin: 'cereb', explain: 'Timing is one of its specialities.' },
+    { text: 'Moves the arms well, and feels nothing below the navel', bin: 'cord', explain: 'The navel belongs to T10.' },
+    { text: 'Swallows badly and often chokes', bin: 'stem', explain: 'Swallowing is organised in the medulla.' },
+  ]}
+/>
+
+<UnderTheHood title="How a cell can learn from an error">
+
+The big cells of the cerebellum are the **Purkinje cells**. Each one has a flat tree of dendrites, like a pressed fern, with up to 200,000 synapses. They come from tiny granule cells, which tell it everything about the situation: what you see, where your arm is, what the cortex plans.
+
+And then there is one single fibre that winds around the Purkinje cell like ivy, the **climbing fibre**. It fires only about once per second, and it fires when something went wrong. The synapses that were active just before then become weaker. Step by step, the wrong command is removed.
+
+David Marr and James Albus worked out this idea around 1970. It is supervised learning, as in lesson 3.4, with the climbing fibre as the teacher. In the lab, the volunteer corrects a fixed share of the last error with every throw. The patient corrects almost nothing. That one number makes the difference between the two curves.
+
+</UnderTheHood>
+
+<FinePrint title="What the cuts do not show">
+
+The brainstem lab puts together results from animals and from patients. The effect of a cut on breathing also depends on the vagus nerve, and a sleeping cortex above a high cut recovers some waking after days or weeks. There is not one single wake-up centre either: cells with noradrenaline, serotonin, acetylcholine and other messengers share the work, and some of them lie in front of the brainstem.
+
+In the cord, the borders between the cables are not as sharp as in the drawing, and pain fibres climb one or two levels before they cross. That is why the loss of pain begins a little below the injury.
+
+The cerebellum is not only for movement. Patients with damage at the back of it can also have problems with planning, language and mood. What exactly it adds to them is still an open question.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'A small stroke destroys the reticular formation of the midbrain on both sides. The cortex is not touched. What do you expect?',
+      options: ['Blindness', 'A coma', 'Ataxia', 'Locked-in syndrome'],
+      answer: 1,
+      explain: 'Without the signal from the reticular formation, the cortex does not wake up.',
+      objective: 1,
+    },
+    {
+      q: 'Why is damage to the medulla so often deadly?',
+      options: ['It contains most neurons of the brain', 'It makes the rhythm of breathing and controls blood pressure', 'It stops the pacemaker of the heart'],
+      answer: 1,
+      explain: 'The heart would go on beating by itself for a while. But without breathing it runs out of oxygen.',
+      objective: 1,
+    },
+    {
+      q: 'After practice with prism glasses, a volunteer takes them off and misses to the other side. A patient hits the target at once. What does this say about the patient?',
+      options: ['The patient learned better', 'The patient did not adapt, because the cerebellum does not use the error', 'The patient cannot see the target'],
+      answer: 1,
+      explain: 'No after-effect means that there was no adaptation that had to be undone.',
+      objective: 2,
+    },
+    {
+      q: 'Which fibres enter the spinal cord through the dorsal roots?',
+      options: ['Afferent fibres, with news from the body', 'Efferent fibres, with commands to the muscles', 'Both'],
+      answer: 0,
+      explain: 'In at the back, out at the front. Just outside the cord both join and form a spinal nerve.',
+      objective: 5,
+    },
+    {
+      q: 'A person cannot feel heat in the left foot, and the right foot does not feel in which direction a toe is bent. Where is the injury?',
+      options: ['In the left half of the cord', 'In the right half of the cord', 'In the centre of the cord'],
+      answer: 1,
+      explain: 'Position is lost on the side of the injury: right. Pain and temperature are lost on the other side: left.',
+      objective: 5,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="What is the difference between a coma and brain death?">
+In a coma the person cannot be woken, but parts of the brainstem work: the pupils react, and many patients breathe by themselves. In brain death the whole brain, with the brainstem, has stopped for good. Doctors test this with reflexes of the brainstem and by checking that no breath comes when the machine pauses.
+</Faq>
+
+<Faq q="Why can I not hold my breath until I die?">
+The medulla measures carbon dioxide in the blood. When it gets too high, the drive to breathe becomes stronger than your will. You may faint, and then the medulla simply takes over.
+</Faq>
+
+<Faq q="Why do drunk people walk like that?">
+The cerebellum is one of the parts that alcohol disturbs early. Balance, timing and smooth speech suffer first, and this is why the police let you walk along a line.
+</Faq>
+
+<Faq q="Is it dangerous when a doctor puts a needle in my lower back?">
+The cord ends at about the first or second lumbar vertebra, because the spine grows longer than the cord. Below that there are only loose nerve roots that float away from the needle. This is where doctors take cerebrospinal fluid.
+</Faq>
