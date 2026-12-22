@@ -485,13 +485,19 @@ export const glossary: GlossaryEntry[] = [
     id: 'critical-period',
     term: 'Critical period',
     definition: 'A stretch of early life in which experience can easily and lastingly change certain connections in the brain.',
-    lessons: ['1.4'],
+    lessons: ['1.4', '7.6'],
   },
   {
     id: 'cross-section',
     term: 'Cross section',
     definition: 'A cut at a right angle to the long axis, like a slice of sausage. The spinal cord is usually shown in cross section.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'cross-modal-plasticity',
+    term: 'Cross-modal plasticity',
+    definition: 'A part of the cortex that has lost its own sense takes over work for another one, as the visual cortex of blind people does in Braille reading.',
+    lessons: ['7.6'],
   },
   {
     id: 'ct',
@@ -695,6 +701,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The weight of a brain divided by the weight that you would expect for a mammal of that size. For humans it is about 7.',
     roots: 'Greek enkephalos, what is inside the head.',
     lessons: ['4.1'],
+  },
+  {
+    id: 'enriched-environment',
+    term: 'Enriched environment',
+    definition: 'In animal research: a large cage with company, tunnels and things that change. Compared to an empty cage, it leads to more dendrites and synapses.',
+    lessons: ['7.6'],
   },
   {
     id: 'enteric-nervous-system',
@@ -1302,6 +1314,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'neuroplasticity',
+    term: 'Neuroplasticity',
+    definition: 'The ability of the brain to change its connections, and with them its maps, through use, learning and injury.',
+    roots: 'Greek plastikos, that can be formed',
+    lessons: ['7.6'],
+  },
+  {
     id: 'neurotransmitter',
     term: 'Neurotransmitter',
     definition: 'A chemical that a neuron releases at a synapse to pass a signal to another cell.',
@@ -1458,6 +1477,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.2'],
   },
   {
+    id: 'phantom-limb',
+    term: 'Phantom limb',
+    definition: 'The feeling that a lost arm or leg is still there. It often has a position and can move, itch or hurt.',
+    lessons: ['7.6'],
+  },
+  {
     id: 'phosphene',
     term: 'Phosphene',
     definition: 'A flash or spot of light that you see although no light falls into the eye, for example after pressure on the eye or a pulse on the visual cortex.',
@@ -1601,7 +1626,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'receptive-field',
     term: 'Receptive field',
     definition: 'The region of the sensory surface (for example, a patch of retina) where a stimulus changes a neuron’s firing.',
-    lessons: ['6.4', '6.7', '7.3'],
+    lessons: ['6.4', '6.7', '7.3', '7.6'],
   },
   {
     id: 'receptor-potential',
@@ -1702,6 +1727,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'Towards the nose, along the neuraxis. The opposite of caudal.',
     roots: 'rostrum: beak.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'rubber-hand-illusion',
+    term: 'Rubber hand illusion',
+    definition: 'The feeling that a rubber hand is your own. It comes when you see it stroked at the same moment as you feel strokes on your hidden hand.',
+    lessons: ['7.6'],
   },
   {
     id: 'ruffini',

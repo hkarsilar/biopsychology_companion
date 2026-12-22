@@ -145,3 +145,39 @@ test('in the bag: feel, ask, and find it', async ({ page }) => {
   await el.getByRole('button', { name: 'Look into the bag' }).click();
   await expect(el.locator('.say')).toContainText('One look is enough');
 });
+
+test('a map that learns: ask a cell, sew two fingers together', async ({ page }) => {
+  await page.goto('lab/a-map-that-learns/');
+  const el = page.locator('nc-a-map-that-learns');
+  await el.locator('.c-cortex').focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(el.locator('.say')).toContainText('This cell listens to');
+  await el.locator('.speed').selectOption('3');
+  await el.getByText('Two fingers sewn together', { exact: true }).click();
+  await expect(el.locator('.say')).toContainText('the border is falling', { timeout: 20000 });
+  await el.getByRole('button', { name: 'Pause' }).click();
+});
+
+test('the missing hand: a chin, some weeks, and a mirror', async ({ page }) => {
+  await page.goto('lab/the-missing-hand/');
+  const el = page.locator('nc-the-missing-hand');
+  await el.getByRole('button', { name: 'Chin' }).click();
+  await expect(el.locator('.s-map')).toContainText('One place, as it should be');
+  await el.locator('input.weeks').fill('12');
+  await expect(el.locator('.s-map')).toContainText('left index finger');
+  await el.getByText('The mirror', { exact: true }).click();
+  await el.locator('input.glass').check();
+  await el.locator('input.good').fill('0.95');
+  await expect(el.locator('.s-mirror')).toContainText('It opens!', { timeout: 10000 });
+});
+
+test('the rubber hand: together, then the hammer', async ({ page }) => {
+  await page.goto('lab/rubber-hand/');
+  const el = page.locator('nc-rubber-hand');
+  await el.locator('.speed').selectOption('10');
+  await el.getByRole('button', { name: 'Play' }).click();
+  await expect(el.locator('.say')).toContainText('This is my hand', { timeout: 20000 });
+  await el.getByRole('button', { name: 'The hammer!' }).click();
+  await expect(el.locator('.say')).toContainText('You jump!', { timeout: 10000 });
+  await expect(el.locator('tbody tr').first()).toContainText('big');
+});

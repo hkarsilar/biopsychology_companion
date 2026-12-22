@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'a-map-that-learns-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-a-map-that-learns id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/a-map-that-learns/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-a-map-that-learns>
+
+<script>
+  import '../../sims/a-map-that-learns/element';
+</script>

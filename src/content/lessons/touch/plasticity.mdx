@@ -1,0 +1,243 @@
+---
+title: Maps that change
+number: '7.6'
+chapter: touch
+slug: plasticity
+summary: The map of your hand is not printed. It is made by touches, every day, and it changes when your hand or your life changes. Sometimes it even keeps a hand that is gone, or adopts one of rubber.
+objectives: [1, 5]
+minutes: 60
+sims: [a-map-that-learns, the-missing-hand, rubber-hand]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Feeling the world: our sense of touch”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on touch, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import AMapThatLearns from '../../../components/sims/AMapThatLearns.astro';
+import TheMissingHand from '../../../components/sims/TheMissingHand.astro';
+import RubberHand from '../../../components/sims/RubberHand.astro';
+
+<Hook title="An itch without a finger">
+A man lost his hand in an accident some months ago. He knows this, of course. And still, the hand is there. It has a place in space, he can feel each finger, and sometimes it itches. There is nothing to scratch. Then one morning, while he shaves, he feels the razor on his chin, and at the same time on his missing index finger. Has he lost his mind? No. He has found out something about the map in his head.
+</Hook>
+
+## Who draws the map?
+
+In the last lesson, S1 looked like a finished picture. For a long time, people thought it was one: made before birth and in the first years, and then fixed for life. In the 1980s, Michael Merzenich and his colleagues measured the hand maps of monkeys, cell by cell, for months. They found that the maps never stood still.
+
+The rule behind it is short, and you know it from chapter 3: **cells that are active together connect more strongly.** Skin that is touched together comes to lie together. And who gets more messages gets more space.
+
+In the first lab, there is a small sheet of cortex that knows only this rule. Nobody tells it that there are five fingers.
+
+<Predict
+  question="A monkey loses its middle finger. What happens to the piece of cortex that belonged to it?"
+  options={['The cells die, because nobody needs them', 'It stays empty and silent', 'After some weeks, it answers to the neighbouring fingers']}
+  answer={2}
+  explain="The cells are healthy, and they still get weak messages from next door. Without the strong one, the weak ones win."
+  sim="map-sim"
+/>
+
+<AMapThatLearns id="map-sim" preset="start" />
+
+<TryIt sim="map-sim" preset="start" title="1. Ask some cells">
+Tap cells in the middle of a colour and at its border. How does the receptive field change? Then press Play and watch a normal life.
+</TryIt>
+
+<TryIt sim="map-sim" preset="lost" title="2. A finger is lost">
+Press Play. Who takes over first? Afterwards, give the finger back with "Normal life", as when a cut nerve grows again.
+</TryIt>
+
+<TryIt sim="map-sim" preset="sewn" title="3. Two fingers sewn together">
+Nobody has lost anything here. So why does the border fall?
+</TryIt>
+
+<TryIt sim="map-sim" preset="trained" title="4. One hard-working fingertip">
+Somebody has to pay for the new space. Find out who.
+</TryIt>
+
+<Notice>
+
+- **A map is a competition.** Each piece of skin fights for cortex with its messages. If one stops, the others move in.
+- **A border means: not at the same time.** Two fingers have separate places because they are usually touched at different moments. When they are always touched together, there is no reason for a border.
+- **The way back is open.** If the fingers are separated again, the map becomes nearly the old one.
+
+</Notice>
+
+All three experiments were really done with monkeys. And there is a version of the third one in people. Some are born with two fingers grown together. Before the operation, both fingers share one place in S1. A few weeks after it, there are two.
+
+The general word for all this is <Term id="neuroplasticity">**neuroplasticity**</Term>. It is strongest in childhood, in the <Term id="critical-period">critical periods</Term> of lesson 6.7. But it never ends completely.
+
+## The label does not change
+
+Now back to the man with the razor. The place of his hand in S1 lies between the face and the arm. When the messages from the hand stop, the neighbours get their chance. But here comes the strange part. The cells that now get messages from the chin have been "index finger" for thirty years. And everything behind them still reads them as "index finger".
+
+<TheMissingHand id="miss-sim" preset="start" />
+
+<TryIt sim="miss-sim" preset="start" title="1. The day after">
+Touch the person at some places. Then move the weeks, and touch the same places again. Which ones begin to speak for two?
+</TryIt>
+
+<TryIt sim="miss-sim" preset="later" title="2. After twelve weeks">
+Find all five fingers. Why is there none on the forehead?
+</TryIt>
+
+<TryIt sim="miss-sim" preset="mirror" title="3. The mirror">
+First move the right hand without the mirror, then with it.
+</TryIt>
+
+The feeling of a lost hand is a <Term id="phantom-limb">**phantom limb**</Term>. Nearly everybody who loses an arm or a leg knows it, and for more than half of them it hurts. V.S. Ramachandran described people like this man in the 1990s, and he also had the idea with the mirror. It costs almost nothing. For some patients, it was the first help in years.
+
+<Notice>
+
+- **Where you feel something is decided in the cortex.** The brain does not know which nerve has called. It only knows which cells are active. You have met this before: press on your eye, and you see light.
+- **The brain compares what it commands, what it feels and what it sees.** If only the command is there, something is wrong. The mirror gives it the missing answer.
+
+</Notice>
+
+## A hand of rubber
+
+You need no accident to confuse this system. You need a rubber hand, two brushes and a friend.
+
+<RubberHand id="rub-sim" preset="start" />
+
+<TryIt sim="rub-sim" preset="start" title="1. Together">
+Let it run for a minute. Then the hammer.
+</TryIt>
+
+<TryIt sim="rub-sim" preset="late" title="2. Too late">
+The same strokes, with less than a second between them. And the hammer again.
+</TryIt>
+
+<TryIt sim="rub-sim" preset="turned" title="3. The wrong way round">
+Now the strokes are together again. What is still missing?
+</TryIt>
+
+This is the <Term id="rubber-hand-illusion">**rubber hand illusion**</Term>, first described in 1998. It needs three things: you see and feel the strokes at the same moment, the thing looks like a hand, and it lies as your hand could lie. Then the brain takes the simplest explanation. *One* stroke, *one* hand: this one. So the feeling "this is my body" is not simply there. The parietal cortex and the premotor cortex work it out again and again, from what your eyes, your skin and your muscles report.
+
+## When a whole sense is missing
+
+Fingers can take over from fingers. Can they also take over from the eyes?
+
+**Blind readers.** When people who are blind from birth read Braille, their visual cortex is active, V1 too. Is it really doing something there? You know from lesson 5.5 how one can test this. A magnetic pulse over the visual cortex makes blind readers miss letters. Sighted people who feel raised letters do not care about the same pulse. One woman who had been blind from birth read Braille for a living. After a stroke in both visual cortices, she could still feel the dots well, but she could not read them any more. This is called <Term id="cross-modal-plasticity">**cross-modal plasticity**</Term>.
+
+**Five days in the dark.** Sighted volunteers wore a blindfold for five days and learned Braille all day long. After these five days, their visual cortex answered to touch, and a pulse there disturbed their reading. One day after the blindfold was taken off, it was over. This was too fast for new nerve fibres. So the connections must have been there before, only silent.
+
+**Musicians.** In violin players, the fingers of the left hand have more space in S1 than in other people. The earlier in life they started, the more. The thumb, which only holds the violin, does not have much more.
+
+**Too much of it.** Some musicians practise two fingers so fast and so often together that the border between them becomes weak, as in the lab with the sewn fingers. Then one finger moves when the other one should. This *focal dystonia* has ended some careers. Plasticity is not always your friend.
+
+**A rich life.** Rats that live in a large group with tunnels, ladders and new things every few days have a thicker cortex with more dendrites and more synapses than rats in an empty cage. This is what is meant by an <Term id="enriched-environment">**enriched environment**</Term>. To be honest, it may be better to say it the other way round: the rats in the empty cage have *less*. No wild rat ever lived like that.
+
+<Sorter
+  id="what-changed"
+  mode="categories"
+  title="What did the map learn from?"
+  prompt="Three reasons why a map can change. Which one is it here?"
+  bins={[
+    { id: 'silent', label: 'A message stopped' },
+    { id: 'more', label: 'One place was used more' },
+    { id: 'same', label: 'Two places were used together' },
+  ]}
+  items={[
+    { text: 'A finger is lost, and the neighbours take its place', bin: 'silent' },
+    { text: 'A violin player has a large map of the left hand', bin: 'more' },
+    { text: 'Two fingers are sewn together, and the border disappears', bin: 'same' },
+    { text: 'The visual cortex of a blind reader answers to touch', bin: 'silent', explain: 'The messages from the eyes never came.' },
+    { text: 'A guitar player cannot move two fingers separately any more', bin: 'same', explain: 'Focal dystonia.' },
+    { text: 'A touch on the chin is felt in a hand that is gone', bin: 'silent' },
+    { text: 'A Braille reader has a large map of the reading finger', bin: 'more' },
+  ]}
+/>
+
+<UnderTheHood title="The rule in the first lab">
+
+The sheet has 676 cells. Each of them has a weight for each of 52 patches of skin. For every touch, the same three steps happen:
+
+1. **Compete.** Each cell adds up its messages times its weights. The one with the largest sum wins.
+2. **Learn.** The winner makes its weights a little more similar to this touch: <Math tex="w \leftarrow w + \eta\,(x - w)" />. Then the weights are scaled, so that no cell can grow without limit.
+3. **Take the neighbours along.** The cells around the winner learn the same, only less. This is why neighbours end up with similar jobs.
+
+This is called a self-organising map, and the Finnish engineer Teuvo Kohonen described it in 1982. It needs no teacher. Compare it with the perceptron in lesson 3.4, where somebody had to tell the network the right answer each time.
+
+One more thing helps: cells that never win slowly become more sensitive. Real neurons do this as well. Without it, the cells of the lost finger would often stay silent for good.
+
+</UnderTheHood>
+
+<Yourself title="The third hand">
+
+You can do the real rubber hand experiment at home. Take a household glove, fill it with paper or rice, and put it on the table in front of you. Hide your own hand next to it behind a pile of books. A friend strokes both at the same time with two brushes, on the same finger and in the same direction, for one or two minutes. You look only at the glove. About two of three people feel it.
+
+Then it should stop fitting: the friend strokes one of them half a second late. How long does it take until the glove is only a glove again?
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**Does the map really change so much?** This is one of the most interesting debates at the moment. In 2025, a group followed three people who were going to lose a hand, with scans before the operation and up to five years after it. When these people moved their phantom fingers, the hand map was still there, and nearly the same as before. The lips had not moved in. Perhaps the old picture of a hostile takeover is too strong, and messages from the face reach a hand area that keeps its own order. Our lab shows the classic view.
+
+**Touches on the face** that are felt in the phantom were reported by some patients, and not by most of them. The clean list in the lab, with one finger for each place, is a teaching version.
+
+**The mirror** has helped some patients a lot, but the careful studies are mixed. It is cheap and has few risks, so it is often tried.
+
+**In the first lab,** one week is about 500 touches. Real monkeys needed weeks to months. For very quick changes, as in the five days with the blindfold, old connections are uncovered. For large ones, new branches grow.
+
+**Not everything can change.** An adult who gets eyesight after many years of blindness from birth learns colours and movement, but often never learns to recognise faces well.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Two fingers are sewn together for some months. What happens to their map, and why?',
+      options: ['It gets smaller, because they move less', 'The border disappears, because they are always touched together', 'Nothing, because both nerves are healthy', 'The other fingers take it over'],
+      answer: 1,
+      explain: 'Activity at the same time connects. A border needs different moments.',
+      objective: 5,
+    },
+    {
+      q: 'Why does somebody feel a touch on the chin in a missing finger?',
+      options: ['The nerves of the chin have grown into the arm', 'He imagines it, because he misses the hand', 'The message reaches cells in S1 that have always meant this finger', 'The end of the cut nerve sends random spikes'],
+      answer: 2,
+      explain: 'The place of a feeling is given by the cortex cells that are active, not by the skin that has called.',
+      objective: 5,
+    },
+    {
+      q: 'A magnetic pulse over the visual cortex disturbs Braille reading in people who are blind from birth. What does this show that a brain scan alone cannot?',
+      options: ['That the visual cortex is active', 'That the visual cortex is needed for the reading', 'That the people can see a little', 'That S1 is damaged'],
+      answer: 1,
+      explain: 'Activity alone could be a side effect. If a disturbance changes the behaviour, the area takes part in it (lesson 5.5).',
+      objective: 5,
+    },
+    {
+      q: 'What breaks the rubber hand illusion most reliably?',
+      options: ['A rubber hand with another skin colour', 'Strokes on the two hands at different moments', 'A brush with hard hairs', 'Knowing that it is rubber'],
+      answer: 1,
+      explain: 'Knowing does not help at all, and the colour hardly matters. The timing does.',
+      objective: 5,
+    },
+    {
+      q: 'The visual cortex answers to touch after only five days with a blindfold. What is the best explanation?',
+      options: ['New axons have grown from S1 to V1', 'New neurons were born', 'Connections that were already there became stronger', 'The retina has learned to feel'],
+      answer: 2,
+      explain: 'Five days are too short to grow long axons, and the effect was gone after one day of seeing.',
+      objective: 5,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is it true that we use only 10% of our brain?">
+No, and now you can say why. A piece of cortex without a job does not stay without one. Its neighbours take it. If 90% of your brain had nothing to do, it would not be waiting for you to become a genius. It would have been taken long ago.
+</Faq>
+
+<Faq q="Do I have to start before the age of seven to become good at something?">
+For a few things, the first years matter a lot: to see with two eyes, or to speak a language without an accent. For most others, an early start helps, but it is not a condition. The adult monkeys in Merzenich's lab changed their maps in some weeks, and the volunteers with the blindfold were adults too. What helps most is to do the thing often, and to care about it. A map changes much less when you are touched while you think of something else.
+</Faq>
+
+<Faq q="Can I train my whole brain with a computer game?">
+You will become better at this game. The map follows the thing that you practise, and it does not know that you wanted to become cleverer in general. If you want to play the violin, play the violin.
+</Faq>

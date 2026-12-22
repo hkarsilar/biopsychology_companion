@@ -1447,6 +1447,49 @@ export const sims: SimInfo[] = [
       'Find out what areas 3b, 1, 2 and S2 are good for.',
     ],
   },
+  {
+    slug: 'a-map-that-learns',
+    title: 'A map that learns',
+    blurb: 'A sheet of cortex makes a map of the hand from nothing but touches. Take a finger away, sew two together, or train one, and watch the borders move.',
+    lessons: ['7.6'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Tap a cell of the cortex and see what it listens to.',
+      'Remove a finger and watch its neighbours move in.',
+      'Sew two fingers together, and separate them again.',
+      'Give one fingertip a lot of work.',
+    ],
+  },
+  {
+    slug: 'the-missing-hand',
+    title: 'The missing hand',
+    blurb: 'Touch a lip, and a finger that does not exist feels it too. Then open a painful phantom fist with nothing but a mirror.',
+    lessons: ['7.6'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Touch eight places on a person who has lost a hand, and ask what they feel.',
+      'Watch the weeks go by in the cortex.',
+      'Put a mirror on the table and move the healthy hand.',
+    ],
+  },
+  {
+    slug: 'rubber-hand',
+    title: 'The rubber hand',
+    blurb: 'Two brushes, one hidden hand and one of rubber. Find out when the brain takes the wrong one, and then use the hammer.',
+    lessons: ['7.6'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Stroke both hands together, or one a little later.',
+      'Turn the rubber hand round, or replace it by a block of wood.',
+      'Test with a hammer whose hand it is.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */
