@@ -1419,6 +1419,34 @@ export const sims: SimInfo[] = [
       'Learn why somebody can lose the pain in the right half of the face and in the left half of the body.',
     ],
   },
+  {
+    slug: 'homunculus-builder',
+    title: 'The homunculus builder',
+    blurb: 'Make every part of a body as large as its piece of the cortex. And then guess an animal from its map.',
+    lessons: ['7.5'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Build a person as S1 sees it, and check how far away you are.',
+      'Watch the mirror image turn into the homunculus.',
+      'Recognise six animals only by the size of their cortex.',
+    ],
+  },
+  {
+    slug: 'in-the-bag',
+    title: 'What is in the bag?',
+    blurb: 'Find out what you hold, only with your fingertips. Then damage one area of the cortex and try again.',
+    lessons: ['7.5'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Follow the edges of eight things that you cannot see.',
+      'Rub, squeeze, hold and lift them, as your hand does on its own.',
+      'Find out what areas 3b, 1, 2 and S2 are good for.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

@@ -111,3 +111,37 @@ test('cotton and pin: damage the medulla, then find a patient', async ({ page })
   await expect(el.locator('.say')).toContainText('Yes:');
   await expect(el.getByRole('button', { name: 'Next patient' })).toBeVisible();
 });
+
+test('homunculus builder: check, reveal, and find an animal', async ({ page }) => {
+  await page.goto('lab/homunculus-builder/');
+  const el = page.locator('nc-homunculus-builder');
+  await el.locator('input.z-trunk').fill('1.35');
+  await expect(el.locator('.say')).toContainText('Trunk: 36% of the skin');
+  await el.getByRole('button', { name: 'Check my person' }).click();
+  await expect(el.locator('.say')).toContainText('times too big or too small');
+  await el.getByRole('button', { name: 'Show the real one' }).click();
+  await expect(el.locator('.n-lips')).toContainText('14% S1');
+  await el.getByText('Whose map is it?', { exact: true }).click();
+  for (const n of ['Rat', 'Raccoon', 'Naked mole-rat', 'Star-nosed mole', 'Platypus', 'Pig']) {
+    if ((await el.locator('.say').textContent())?.startsWith('Yes')) break;
+    await el.getByRole('button', { name: n, exact: true }).click();
+  }
+  await expect(el.locator('.say')).toContainText('Yes, a');
+  await expect(el.locator('.tally')).toContainText('1 found');
+});
+
+test('in the bag: feel, ask, and find it', async ({ page }) => {
+  await page.goto('lab/in-the-bag/');
+  const el = page.locator('nc-in-the-bag');
+  await el.locator('.c-bag').focus();
+  for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowRight');
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowUp');
+  await expect(el.locator('.now')).toContainText('Under your fingers');
+  await el.getByRole('button', { name: 'Squeeze it' }).click();
+  await expect(el.locator('.say')).toContainText('Squeeze it:');
+  await el.getByText('Area 3b', { exact: true }).click();
+  await el.getByRole('button', { name: 'Rub it' }).click();
+  await expect(el.locator('.say')).toContainText('Nothing that you could describe');
+  await el.getByRole('button', { name: 'Look into the bag' }).click();
+  await expect(el.locator('.say')).toContainText('One look is enough');
+});

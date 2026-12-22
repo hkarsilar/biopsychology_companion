@@ -1,0 +1,219 @@
+---
+title: S1, S2 and the homunculus
+number: '7.5'
+chapter: touch
+slug: homunculus
+summary: Your cortex has its own opinion of how large your lips are. Build a body as S1 sees it, and then find out what happens when your hand feels everything and recognises nothing.
+objectives: [1, 5]
+minutes: 45
+sims: [homunculus-builder, in-the-bag]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Feeling the world: our sense of touch”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on touch, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import HomunculusBuilder from '../../../components/sims/HomunculusBuilder.astro';
+import InTheBag from '../../../components/sims/InTheBag.astro';
+
+<Hook title="The key at the bottom of the bag">
+You stand at the door with your hand in your bag. Your fingers meet a phone, a pen, something sticky that you will think about later, and then: the key. You did not look. You did not even think much. In about two seconds, your hand has told you what each of these things is. A few square centimetres of cortex did this for you, and you can lose them.
+</Hook>
+
+## A strip behind the groove
+
+The third neuron of lesson 7.4 ends in the <Term id="primary-somatosensory-cortex">**primary somatosensory cortex**</Term>, or **S1**. It is a strip right behind the central sulcus, in the parietal lobe. In front of the same sulcus lies the motor cortex. So the part that moves your hand and the part that feels it look at each other across a narrow valley.
+
+S1 is a map of the body. Neighbours on the skin are mostly neighbours in the cortex. This order is called <Term id="somatotopy">**somatotopy**</Term>. The feet lie deep between the two hemispheres, the legs and the trunk at the top, then the arm and the hand, and further down at the side the face, the lips and the tongue. In lesson 4.6, you were allowed to touch it with an electrode.
+
+But a map can be right about the order and very unfair about the size.
+
+<Predict
+  question="Your back and your belly are more than a third of your skin. How much of S1 do they get?"
+  options={['About a third', 'About a tenth', 'More than half, because they are so important']}
+  answer={1}
+  explain="Less than a tenth, in fact. The lips, with less than half a percent of the skin, get more."
+  sim="hom-sim"
+/>
+
+<HomunculusBuilder id="hom-sim" preset="start" />
+
+<TryIt sim="hom-sim" preset="start" title="1. Build yourself">
+Make each part as large as you think its piece of cortex is. Then check it. Most people make the hands large enough and forget the lips.
+</TryIt>
+
+<TryIt sim="hom-sim" preset="answer" title="2. The real one">
+Watch the mirror image change. Tap the parts to see the numbers.
+</TryIt>
+
+<TryIt sim="hom-sim" preset="animals" title="3. Whose map is it?">
+Six animals as they see themselves. What does each of them need to do well?
+</TryIt>
+
+<Notice>
+
+- **The size follows the receptors, not the skin.** Where you feel finely (lesson 7.3), there are many receptors with small receptive fields. They all need their own neurons in the cortex.
+- **You know this principle.** The fovea does the same with V1. It is called <Term id="cortical-magnification">cortical magnification</Term>.
+- **Every animal has its own favourite part.** Whiskers, a star, a bill, a tooth: the cortex goes to the part that does the work.
+
+</Notice>
+
+The strange person is called the <Term id="homunculus">**homunculus**</Term>, the little human. The neurosurgeon Wilder Penfield and his colleagues first drew one in 1937. They had touched the cortex of many awake patients with a weak current, and wrote down what each of them felt. For a long time, it was a homunculus and nothing else. The numbers for women came decades later, because hardly anybody had noticed that they were missing.
+
+## Four strips, not one
+
+S1 is not one map. It has four thin strips side by side, and each of them has its own map of the body.
+
+| Area | What it gets | What is lost without it |
+| --- | --- | --- |
+| **3a** | muscles and joints | the position of the fingers |
+| **3b** | the skin, straight from the thalamus | nearly everything about touch |
+| **1** | from 3b | rough or smooth |
+| **2** | from 3a and 3b | shape and size |
+
+Area 3b is the entrance. If you have read lesson 6.8, you can guess what comes next: from strip to strip, the receptive fields get larger and the questions get harder. A neuron in 3b answers to a point on one fingertip. One in area 1 likes an edge that moves over the finger in one direction. And one in area 2 may want a certain shape in several fingers at once. For this, it has to know what the skin feels *and* how the fingers are bent. This is why it gets both.
+
+## And then S2
+
+From S1, the way goes on to the <Term id="secondary-somatosensory-cortex">**secondary somatosensory cortex**</Term>, **S2**. It lies a little lower, hidden in the upper wall of the lateral fissure. Two things are different there:
+
+- **Both sides.** S1 has to do with the other half of the body. A neuron in S2 often has a receptive field on both hands. This is useful if you hold a ball with two hands and want to feel *one* ball.
+- **What you are doing counts.** When you attend to the thing in your hand, neurons in S2 change their activity much more than those in S1.
+
+From here, one way leads to the insula and the temporal lobe. It answers the question *what is it?*. Another one goes from S1 to the back of the parietal lobe and to the motor areas, and answers *where is it, and how do I take it?*. You have seen this division before, in lesson 6.8.
+
+<InTheBag id="bag-sim" preset="start" />
+
+<TryIt sim="bag-sim" preset="start" title="1. A dark bag">
+Find three things. Observe yourself: do you follow the edge, or do you search everywhere?
+</TryIt>
+
+<TryIt sim="bag-sim" preset="finger" title="2. With one finger">
+The same task, much slower. What do five fingers have that one does not?
+</TryIt>
+
+<TryIt sim="bag-sim" preset="area-2" title="3. Without area 2">
+Something is there, and you can say how it feels. But try to find out the shape.
+</TryIt>
+
+<TryIt sim="bag-sim" preset="s2" title="4. Without S2">
+Now each finger works very well. Why is it still so hard?
+</TryIt>
+
+<Notice>
+
+- **Touch needs movement.** A hand that lies still on a thing learns little. Your hand uses typical movements, one for each question: it rubs for the texture, squeezes for the hardness, holds still for the temperature, lifts for the weight and follows the edge for the shape. These are called <Term id="exploratory-procedure">exploratory procedures</Term>.
+- **Cold survives.** Even without area 3b, the thing is still cold. Temperature takes the other way (lesson 7.4), and it does not end in 3b.
+- **S2 puts the pieces together.** Without it, you get one clue after the other, but no key.
+
+</Notice>
+
+A patient of this last kind has <Term id="tactile-agnosia">**tactile agnosia**</Term>. She takes a key into her hand and says: "Something hard, cold, long, with a hole." She does not say: "A key." When she looks at it, or hears it jingle, she knows at once. This is the same pattern as in the visual agnosia of lesson 6.9. The parts are there, and the thing is not.
+
+<Sorter
+  id="s1-s2"
+  mode="categories"
+  title="S1 or S2?"
+  prompt="Where does each sentence belong?"
+  bins={[{ id: 's1', label: 'S1' }, { id: 's2', label: 'S2' }]}
+  items={[
+    { text: 'A strip right behind the central sulcus', bin: 's1', explain: 'In the parietal lobe, opposite the motor cortex.' },
+    { text: 'Gets most of its messages from the thalamus', bin: 's1', explain: 'Above all area 3b.' },
+    { text: 'Many receptive fields are on both hands', bin: 's2', explain: 'Messages from both hemispheres come together here.' },
+    { text: 'Has four strips, each with its own map', bin: 's1', explain: '3a, 3b, 1 and 2.' },
+    { text: 'Damaged: "It is hard and cold, but I do not know what it is"', bin: 's2', explain: 'Tactile agnosia. The single pieces are still felt.' },
+    { text: 'Damaged: the other hand does not notice the thing at all', bin: 's1', explain: 'If area 3b is missing, nothing arrives.' },
+    { text: 'Hidden in the lateral fissure', bin: 's2', explain: 'In its upper wall.' },
+  ]}
+/>
+
+<UnderTheHood title="How large is a piece of cortex?">
+
+Magnification can be written as a number: how many square millimetres of cortex does one square centimetre of skin get?
+
+For a rough idea, take an S1 of about 20 cm² for each side, and half a body with about 9,000 cm² of skin. On average, one square centimetre of skin gets
+
+<Math tex="\frac{2000 \text{ mm}^2}{9000 \text{ cm}^2} \approx 0.2 \text{ mm}^2 \text{ per cm}^2" display />
+
+But one hand has about 5% of the skin and 30% of the cortex, so six times this average. The lips have 0.4% and 14%, which is 35 times the average. The trunk has 36% and 8%, less than a quarter of it. So one square centimetre of lip has more than 150 times as much cortex as one square centimetre of back.
+
+In the picture, this number becomes a length. An area that is 35 times as large has sides that are only about six times as long, because <Math tex="\sqrt{35} \approx 5.9" />. This is still enough.
+
+</UnderTheHood>
+
+<Yourself title="Two seconds">
+
+You need a friend, a scarf and ten small things from a kitchen drawer. Cover your friend's eyes and put the things into the hand, one after the other. Most of them are named within two or three seconds.
+
+Now a second round with other things. This time, the hand must stay flat and still, and you move the thing over it. The same skin, the same things, and suddenly it is difficult.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The numbers are rough.** Maps differ between people and between methods. We used rounded shares from the old maps and from newer brain scans. Trust the order, not the second digit. This is even more true for the animals.
+
+**The map is not one connected person.** The face lies next to the hand and not next to the neck, and each of the four strips has its own copy. In 2023, a group with a very good scanner found something new in the motor cortex: between the areas for foot, hand and mouth, there are places that do not belong to one part, but to plans for the whole body. So also this famous picture is still being corrected.
+
+**Single areas** are hardly ever damaged alone in a person. The clean differences between 3b, 1 and 2 come from experiments with monkeys in the 1970s. In the lab, you get them in a pure form that no patient has.
+
+**The face** has two halves, and the lips, the tongue and the middle of the body are represented in both hemispheres.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why are the lips so large in the homunculus?',
+      options: ['Because they move a lot', 'Because they have many receptors with small receptive fields', 'Because their skin is thin', 'Because they are close to the brain'],
+      answer: 1,
+      explain: 'The size of the map follows the number of fibres that arrive, and not the area of the skin.',
+      objective: 5,
+    },
+    {
+      q: 'A small tumour lies in S1 between the two hemispheres, right at the midline. Which part of the body will tingle?',
+      options: ['The lips', 'The hand', 'The foot', 'The whole other side'],
+      answer: 2,
+      explain: 'The foot lies deep in the middle, the face far down at the side.',
+      objective: 1,
+    },
+    {
+      q: 'Which area gets the messages from the skin straight from the thalamus?',
+      options: ['Area 3b', 'Area 1', 'Area 2', 'S2'],
+      answer: 0,
+      explain: 'Without 3b, the others have little to work with.',
+      objective: 1,
+    },
+    {
+      q: 'Somebody holds a corkscrew with closed eyes, and describes its parts correctly, but cannot say what it is. With open eyes, it takes a second. What is it called?',
+      options: ['Neglect', 'Loss of the dorsal columns', 'Tactile agnosia', 'Aphasia'],
+      answer: 2,
+      explain: 'The parts are felt and the word is known. Only the way from feeling to knowing is interrupted.',
+      objective: 5,
+    },
+    {
+      q: 'What is new in S2, compared to S1?',
+      options: ['Many neurons react to both sides of the body', 'It has a better map with smaller receptive fields', 'It moves the hand', 'It gets only pain and temperature'],
+      answer: 0,
+      explain: 'Later stations have larger receptive fields. In S2, they often include both hands.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Can I make my homunculus larger somewhere?">
+Yes, by using a part a lot. The left hand of violin players has more space than that of other people, above all if they started as children. And after the loss of a finger, its neighbours take over the free space. This is the whole next lesson.
+</Faq>
+
+<Faq q="Why can I not tickle myself?">
+When you move your own finger, your brain knows in advance what you are going to feel, and it turns down exactly this message. The cerebellum makes the prediction, and S2 gets quieter. If a robot does it for you with a short delay, the prediction is wrong, and it tickles.
+</Faq>
+
+<Faq q="Is there a homunculus inside my head who feels all this?">
+No, and this is a good trap. If a little person had to look at the map, then who would look at the map in the little person's head? Nobody looks at it. The map *is* the work. The neurons that lie side by side do not make a picture, they do a part of the feeling.
+</Faq>

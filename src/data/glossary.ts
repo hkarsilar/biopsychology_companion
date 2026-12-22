@@ -466,7 +466,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'cortical-magnification',
     term: 'Cortical magnification',
     definition: 'In the maps of the brain, important parts get more room than others. In V1, the centre of the view gets most of it.',
-    lessons: ['6.7'],
+    lessons: ['6.7', '7.5'],
   },
   {
     id: 'corticospinal-tract',
@@ -732,6 +732,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5'],
   },
   {
+    id: 'exploratory-procedure',
+    term: 'Exploratory procedure',
+    definition: 'A typical movement of the hand that finds out one property of a thing, for example rubbing for its texture and lifting for its weight.',
+    lessons: ['7.5'],
+  },
+  {
     id: 'extinction',
     term: 'Extinction',
     definition: 'A touch or a light on one side is noticed when it comes alone, but not when there is another one on the other side at the same time. Often a mild form of neglect.',
@@ -871,7 +877,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Homunculus',
     definition: 'The picture of a body in which every part is as large as its piece of the motor or somatosensory cortex.',
     roots: 'Latin homunculus, little human',
-    lessons: ['4.6'],
+    lessons: ['4.6', '7.5'],
   },
   {
     id: 'horizontal-cell',
@@ -1543,7 +1549,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'primary-somatosensory-cortex',
     term: 'Primary somatosensory cortex',
     definition: 'The postcentral gyrus, where touch from the opposite side of the body arrives. It is laid out as a map of the body.',
-    lessons: ['4.6'],
+    lessons: ['4.6', '7.5'],
   },
   {
     id: 'primary-visual-cortex',
@@ -1734,6 +1740,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.4'],
   },
   {
+    id: 'secondary-somatosensory-cortex',
+    term: 'Secondary somatosensory cortex (S2)',
+    definition: 'An area in the upper wall of the lateral fissure. It gets its messages from S1, has to do with both sides of the body, and puts single pieces of touch together to things that you can recognise.',
+    lessons: ['7.5'],
+  },
+  {
     id: 'sensory-neuron',
     term: 'Sensory neuron',
     definition: 'A neuron that carries information from the senses into the brain and spinal cord.',
@@ -1797,6 +1809,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'All senses of the body together: touch, position, temperature, pain, itch, and the news from the organs.',
     roots: 'Greek soma, body',
     lessons: ['7.1'],
+  },
+  {
+    id: 'somatotopy',
+    term: 'Somatotopy',
+    definition: 'The order of a map in which neighbours on the body are, for the most part, also neighbours in the brain.',
+    roots: 'Greek soma, body, and topos, place',
+    lessons: ['7.5'],
   },
   {
     id: 'spatial-resolution',
@@ -1893,6 +1912,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Synaptic vesicle',
     definition: 'A tiny bubble of membrane in the terminal, filled with thousands of neurotransmitter molecules.',
     lessons: ['2.5'],
+  },
+  {
+    id: 'tactile-agnosia',
+    term: 'Tactile agnosia',
+    definition: 'To feel with a hand, but not to recognise things with it. Without shape recognition, it is also called astereognosis.',
+    roots: 'Greek a-, without, and gnosis, knowledge',
+    lessons: ['7.5'],
   },
   {
     id: 'telencephalon',
