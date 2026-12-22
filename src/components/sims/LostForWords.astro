@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'lost-for-words-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-lost-for-words id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/lost-for-words/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-lost-for-words>
+
+<script>
+  import '../../sims/lost-for-words/element';
+</script>

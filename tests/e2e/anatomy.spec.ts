@@ -165,3 +165,36 @@ test('brain explorer: click on the model, choose from the list, answer the quiz'
   await model.click({ position: { x: box.width * 0.7, y: box.height * 0.69 } });
   await expect(el.locator('.card')).toContainText('Yes, the cerebellum');
 });
+
+test('touch the cortex: the patient answers on the other side', async ({ page }) => {
+  await page.goto('lab/touch-the-cortex/');
+  const el = page.locator('nc-touch-the-cortex');
+  const brain = el.locator('.c-brain');
+  await expect(brain).toBeVisible({ timeout: 15000 });
+  const box = (await brain.boundingBox())!;
+  await brain.click({ position: { x: box.width * 0.5, y: box.height * 0.25 } });
+  await expect(el.locator('.said')).toContainText('Primary motor cortex, left side');
+  await expect(el.locator('.log')).toContainText('right hand moves');
+  await el.getByText('Right', { exact: true }).click();
+  await brain.click({ position: { x: box.width * 0.5, y: box.height * 0.25 } });
+  await expect(el.locator('.log')).toContainText('left hand moves');
+  await brain.click({ position: { x: box.width * 0.88, y: box.height * 0.4 } });
+  await expect(el.locator('.log')).toContainText('nothing');
+});
+
+test('lost for words: three tests tell the aphasias apart', async ({ page }) => {
+  await page.goto('lab/lost-for-words/?damage=bundle');
+  const el = page.locator('nc-lost-for-words');
+  await expect(el.locator('.c-brain')).toBeVisible({ timeout: 15000 });
+  const row = (name: RegExp) => el.getByRole('row', { name });
+  await el.getByRole('button', { name: 'Let the patient tell this' }).click();
+  await expect(row(/Speaks freely/)).toContainText('✓');
+  await el.getByRole('button', { name: 'Let the patient repeat it' }).click();
+  await expect(row(/Repeats/)).toContainText('✗');
+  await el.getByRole('button', { name: 'Give the order' }).click();
+  await expect(row(/Understands/)).toContainText('✓');
+  await el.getByText('Hide the damage').click();
+  await expect(el.locator('.said')).toContainText('do not know yet');
+  await el.locator('.quizbox').getByRole('button', { name: 'Broca’s area' }).click();
+  await expect(el.locator('.quizbox')).toContainText('Not this time. Wernicke’s aphasia');
+});

@@ -69,11 +69,31 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'aphasia',
+    term: 'Aphasia',
+    definition: 'A loss of language through brain damage. The ears and the mouth still work.',
+    roots: 'Greek a-, without, and phasis, speech',
+    lessons: ['4.6'],
+  },
+  {
     id: 'arachnoid-mater',
     term: 'Arachnoid mater',
     definition: 'The middle layer of the meninges. Fine threads run from it to the pia, through a space filled with cerebrospinal fluid.',
     roots: 'Greek arachne: spider',
     lessons: ['4.4'],
+  },
+  {
+    id: 'arcuate-fasciculus',
+    term: 'Arcuate fasciculus',
+    definition: 'A bundle of axons in the shape of an arch that connects the language areas of the temporal and the frontal lobe. After damage, repeating words is hard: conduction aphasia.',
+    roots: 'Latin arcuatus, curved like a bow, and fasciculus, small bundle',
+    lessons: ['4.6'],
+  },
+  {
+    id: 'association-cortex',
+    term: 'Association cortex',
+    definition: 'All cortex that is not primary. It combines and interprets signals, stores what we know, and plans.',
+    lessons: ['4.6'],
   },
   {
     id: 'astrocyte',
@@ -131,6 +151,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.5', '4.8'],
   },
   {
+    id: 'broca-area',
+    term: 'Broca’s area',
+    definition: 'A part of the inferior frontal gyrus, usually on the left, that is needed to produce speech and grammar. After damage, speech is slow and has few small words, but it makes sense.',
+    lessons: ['4.6'],
+  },
+  {
     id: 'caudal',
     term: 'caudal',
     definition: 'Towards the tail, along the neuraxis. The opposite of rostral.',
@@ -149,6 +175,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'central nervous system (CNS)',
     definition: 'The brain and the spinal cord: the parts of the nervous system enclosed by the skull and the spine.',
     lessons: ['2.1', '4.3'],
+  },
+  {
+    id: 'central-sulcus',
+    term: 'Central sulcus',
+    definition: 'The groove between the frontal and the parietal lobe. In front of it is the primary motor cortex, behind it the primary somatosensory cortex.',
+    lessons: ['4.6'],
   },
   {
     id: 'cephalization',
@@ -437,6 +469,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.5'],
   },
   {
+    id: 'gyrus',
+    term: 'Gyrus',
+    definition: 'A hill on the surface of the cortex. Plural: gyri.',
+    roots: 'Greek gyros, ring or circle',
+    lessons: ['4.6'],
+  },
+  {
     id: 'heart-rate-variability',
     term: 'heart rate variability',
     definition: 'How much the time between two heartbeats changes from one beat to the next. A high value is a sign of an active parasympathetic nervous system.',
@@ -453,6 +492,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hindbrain',
     definition: 'Metencephalon and myelencephalon together: pons, cerebellum and medulla. Also called rhombencephalon.',
     lessons: ['4.5'],
+  },
+  {
+    id: 'homunculus',
+    term: 'Homunculus',
+    definition: 'The picture of a body in which every part is as large as its piece of the motor or somatosensory cortex.',
+    roots: 'Latin homunculus, little human',
+    lessons: ['4.6'],
   },
   {
     id: 'horizontal-section',
@@ -526,6 +572,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'Away from the middle, towards the side. The opposite of medial.',
     roots: 'latus: side.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'lateral-fissure',
+    term: 'Lateral fissure',
+    definition: 'The deep groove above the temporal lobe. Also called the Sylvian fissure.',
+    lessons: ['4.6'],
   },
   {
     id: 'lateral-inhibition',
@@ -822,10 +874,22 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5'],
   },
   {
+    id: 'primary-motor-cortex',
+    term: 'Primary motor cortex',
+    definition: 'The precentral gyrus. It sends commands to the muscles of the opposite side of the body, and is laid out as a map of the body.',
+    lessons: ['4.6'],
+  },
+  {
+    id: 'primary-somatosensory-cortex',
+    term: 'Primary somatosensory cortex',
+    definition: 'The postcentral gyrus, where touch from the opposite side of the body arrives. It is laid out as a map of the body.',
+    lessons: ['4.6'],
+  },
+  {
     id: 'primary-visual-cortex',
     term: 'primary visual cortex',
     definition: 'The first part of the cortex to receive signals from the eyes, at the back of the occipital lobe. Also called V1 or striate cortex.',
-    lessons: ['1.4'],
+    lessons: ['1.4', '4.6'],
   },
   {
     id: 'receptive-field',
@@ -962,6 +1026,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'sulcus',
+    term: 'Sulcus',
+    definition: 'A groove between two gyri. Plural: sulci. A very deep one is called a fissure.',
+    roots: 'Latin sulcus, the furrow of a plough',
+    lessons: ['4.6'],
+  },
+  {
     id: 'supervised-learning',
     term: 'Supervised learning',
     definition: 'Learning with a teacher: after every example, the learner is told what the right answer would have been and corrects itself.',
@@ -1092,6 +1163,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'weight',
     definition: 'A number that says how strongly one unit affects another. Positive weights excite, negative weights inhibit. In the brain, the strength of a synapse plays this role.',
     lessons: ['3.1', '3.2', '3.4'],
+  },
+  {
+    id: 'wernicke-area',
+    term: 'Wernicke’s area',
+    definition: 'The back of the superior temporal gyrus, usually on the left, that is needed to understand language. After damage, speech is fluent but full of wrong and invented words.',
+    lessons: ['4.6'],
   },
   {
     id: 'xor',

@@ -536,6 +536,35 @@ export const sims: SimInfo[] = [
       'Find out why the ventricles have such strange shapes',
     ],
   },
+  {
+    slug: 'touch-the-cortex',
+    title: 'Touch the cortex',
+    blurb: 'An awake patient, an electrode, and a brain without a manual. Find the hand, stop the speech, change a face.',
+    lessons: ['4.6'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'view', 'side'],
+    youCan: [
+      'Find the map of the body along the central sulcus',
+      'See which side answers when you touch the other',
+      'Notice how much of the cortex says nothing',
+      'Solve eight tasks of a brain surgeon',
+    ],
+  },
+  {
+    slug: 'lost-for-words',
+    title: 'Lost for words',
+    blurb: 'Damage Broca’s area, Wernicke’s area or the bundle between them, then examine the patient at the bedside.',
+    lessons: ['4.6'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'damage', 'quiz'],
+    youCan: [
+      'Type your own sentence and hear what becomes of it',
+      'Compare speaking, repeating and understanding',
+      'Find out what is damaged in eight unknown patients',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

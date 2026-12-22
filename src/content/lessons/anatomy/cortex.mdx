@@ -1,0 +1,246 @@
+---
+title: 'The cortex: lobes, maps and language'
+number: '4.6'
+chapter: anatomy
+slug: cortex
+summary: Two millimetres of grey matter do most of what you call "me". Touch it with an electrode, find the map of the body, and talk with patients who have lost their words.
+objectives: [1, 2]
+minutes: 50
+sims: [touch-the-cortex, lost-for-words]
+readings:
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Brain Anatomy”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+
+import TouchTheCortex from '../../../components/sims/TouchTheCortex.astro';
+import LostForWords from '../../../components/sims/LostForWords.astro';
+import { url as siteUrl } from '../../../lib/url';
+
+<Hook title="What do you feel now?">
+Montreal, the 1930s. A woman lies on the operating table. Her skull is open, and she is awake. The surgeon, Wilder Penfield, touches her brain with a small electrode. "My hand moved," she says. "I did not do that. You did." He puts a paper number on the spot and moves on. A few hundred patients later he had a map.
+</Hook>
+
+## Four sheets of paper in a small box
+
+The cortex is a sheet of grey matter, 2 to 4 mm thick. Unfold it and you get about 2400 cm², nearly four sheets of A4. How do you put four sheets of paper into a box as small as a skull? You crumple them. That is why your brain has folds: about two thirds of your cortex lie hidden in the grooves.
+
+A hill is called a <Term id="gyrus">**gyrus**</Term>. A groove is a <Term id="sulcus">**sulcus**</Term>, and a very deep one is a fissure. The folds of two people are never exactly the same, but three grooves are in everybody, and they are enough to find your way:
+
+- the **longitudinal fissure** separates the left from the right hemisphere,
+- the <Term id="central-sulcus">**central sulcus**</Term> separates the frontal from the parietal lobe,
+- the <Term id="lateral-fissure">**lateral fissure**</Term> lies above the temporal lobe, like the gap between a thumb and a fist.
+
+| Lobe | Where | Known for |
+| --- | --- | --- |
+| **Frontal** | in front of the central sulcus | planning, choosing, moving, speaking |
+| **Parietal** | behind the central sulcus | touch, position of the body, space, attention |
+| **Temporal** | below the lateral fissure | hearing, understanding language, recognising things and faces |
+| **Occipital** | at the very back | seeing |
+
+Turn the <a href={siteUrl('/lab/brain-explorer/') + '?preset=lobes'}>model brain with coloured lobes</a> if you want to see them from every side.
+
+<Predict
+  question="You touch the right hemisphere, just in front of the central sulcus. What will the patient do?"
+  options={['Move something on the right side', 'Move something on the left side', 'Say that the skin on the left tingles']}
+  answer={1}
+  explain="In front of the central sulcus is the primary motor cortex, and it controls the opposite side of the body. The tingling comes from the other bank of the same groove."
+  sim="touch-sim"
+/>
+
+## Try it: be the surgeon
+
+The brain feels no pain, so patients can be awake during such an operation. They tell the surgeon what must not be cut. Click anywhere.
+
+<TouchTheCortex id="touch-sim" preset="start" />
+
+<TryIt sim="touch-sim" preset="strip" title="1. The body map">
+Go down along the central sulcus, first on the orange side and then on the blue side. In which order do the parts of the body come? Which parts get the most room?
+</TryIt>
+
+<TryIt sim="touch-sim" preset="speech" title="2. Stop the counting">
+The patient counts aloud. Find the place where the counting stops. Then try the same place on the right hemisphere.
+</TryIt>
+
+<TryIt sim="touch-sim" preset="silent" title="3. The silent cortex">
+Touch the front half of the frontal lobe, ten times if you like. What does the patient say?
+</TryIt>
+
+<TryIt sim="touch-sim" preset="faces" title="4. From below">
+There is a place on the underside of the temporal lobe that changes one thing only: faces. Can you find it?
+</TryIt>
+
+<TryIt sim="touch-sim" preset="tasks" title="5. Eight tasks">
+Now without a map. The surgeon needs eight places from you.
+</TryIt>
+
+<Notice>
+
+1. **The map stands on its head.** Toes at the top, tongue at the bottom, and the feet even hang over the edge into the midline.
+2. **Size on the map is not size of the body.** Hands and lips get far more cortex than the back. You need fine control there and you feel more there.
+3. **Two maps lie side by side.** In front of the central sulcus is the map for moving, behind it the map for feeling. This is dorsal and ventral from lesson 4.2 again: motor in front, sensory behind.
+4. **Most of the cortex keeps quiet.** That does not mean that it does nothing.
+
+</Notice>
+
+## Primary and association cortex
+
+The places that answer clearly are the **primary areas**. Here signals arrive from the senses, or leave for the muscles:
+
+- <Term id="primary-motor-cortex">**primary motor cortex**</Term>, the precentral gyrus,
+- <Term id="primary-somatosensory-cortex">**primary somatosensory cortex**</Term>, the postcentral gyrus,
+- **primary auditory cortex**, on the upper side of the temporal lobe, mostly hidden in the lateral fissure,
+- <Term id="primary-visual-cortex">**primary visual cortex**</Term>, at the back, mostly on the inner side.
+
+Together they are only a small part of the sheet. The rest is <Term id="association-cortex">**association cortex**</Term>. It takes what the primary areas deliver and makes something of it: a face, a word, a plan.
+
+The strange little person that you get when you draw every part of the body as large as its piece of cortex is called the <Term id="homunculus">**homunculus**</Term>. In a rat, by the way, it would be mostly whiskers.
+
+Next to the primary areas are specialists, and damage shows how special they are. Without **V4** on both sides, a person sees the world in shades of grey. Without **MT** on both sides, a person sees no motion: one patient, L.M., could not pour tea, because the tea seemed frozen in the air and then the cup was suddenly full. Everything else that she saw was normal.
+
+At the other end of the brain, the **prefrontal cortex** has the longest list of jobs: keeping a goal in mind, planning the steps, holding back the first impulse, choosing. A single touch of an electrode does not show any of this. There is no muscle for a plan.
+
+## Try it: lost for words
+
+In 1861 the Paris doctor Paul Broca met a man who understood nearly everything and could say only one syllable: "tan". After the man had died, Broca found the damage in the left frontal lobe. Thirteen years later Carl Wernicke described patients with the opposite problem. They spoke without a pause, but it made no sense. Their damage was in the back of the left temporal lobe.
+
+A loss of language through brain damage is called <Term id="aphasia">**aphasia**</Term>. Pay a visit to the ward. Three tests are enough: let the patients tell you something, let them repeat a sentence, and give them an order.
+
+<LostForWords id="words-sim" preset="start" />
+
+<TryIt sim="words-sim" preset="broca" title="1. Broca's aphasia">
+Which words are missing, and which are still there? Then use the order about the lion and the goat.
+</TryIt>
+
+<TryIt sim="words-sim" preset="wernicke" title="2. Wernicke's aphasia">
+Listen to the melody of the sentence. It sounds like English. Which words survive here?
+</TryIt>
+
+<TryIt sim="words-sim" preset="bundle" title="3. Only the connection">
+Both areas are healthy. Only the bundle of axons between them is cut. Compare all three tests.
+</TryIt>
+
+<TryIt sim="words-sim" preset="quiz" title="4. Eight patients">
+Now the damage is hidden. Which two tests tell you the most?
+</TryIt>
+
+| | Speech | Understanding | Repeating |
+| --- | --- | --- | --- |
+| <Term id="broca-area">**Broca's aphasia**</Term> | slow, few small words, makes sense | mostly good, trouble with grammar | poor |
+| <Term id="wernicke-area">**Wernicke's aphasia**</Term> | fluent, wrong and invented words | poor | poor |
+| <Term id="arcuate-fasciculus">**Conduction aphasia**</Term> | fluent, some slips | good | **very poor** |
+| **Global aphasia** | nearly none | very poor | none |
+
+<Sorter
+  id="lobes-sorter"
+  mode="categories"
+  title="Which lobe?"
+  prompt="Put every job into the lobe that is best known for it."
+  bins={[
+    { id: 'f', label: 'Frontal' },
+    { id: 'p', label: 'Parietal' },
+    { id: 't', label: 'Temporal' },
+    { id: 'o', label: 'Occipital' },
+  ]}
+  items={[
+    { text: 'Feel that your sock is wet', bin: 'p', explain: 'Touch arrives in the postcentral gyrus. The foot lies at the top, near the midline.' },
+    { text: 'Hear that the kettle whistles', bin: 't' },
+    { text: 'Wiggle one finger', bin: 'f', explain: 'The primary motor cortex is the last strip of the frontal lobe.' },
+    { text: 'See the edges of these letters', bin: 'o' },
+    { text: 'Not say what you just wanted to say', bin: 'f', explain: 'Holding back is a job of the prefrontal cortex.' },
+    { text: 'Know whose face this is', bin: 't', explain: 'The fusiform gyrus lies on the underside of the temporal lobe. The first steps of seeing are occipital, of course.' },
+    { text: 'Turn your attention to the left side of the room', bin: 'p', explain: 'Think of neglect in lesson 4.4.' },
+    { text: 'Understand a spoken question', bin: 't', explain: 'Wernicke’s area, usually on the left.' },
+    { text: 'Reach for a cup without knocking it over', bin: 'p', explain: 'The parietal lobe works out where the cup is compared to your hand. The frontal lobe then moves it, so this is teamwork.' },
+    { text: 'Put the words of a sentence into the right order', bin: 'f', explain: 'Broca’s area, usually on the left.' },
+  ]}
+/>
+
+<UnderTheHood title="Six layers and fifty numbers">
+
+Put a slice of cortex under a microscope and you see six layers. Each has its own traffic. Signals from the thalamus arrive in layer IV. Layers II and III talk with other parts of the cortex. Layer V sends the long axons down to the brainstem and the spinal cord, and layer VI answers the thalamus.
+
+The layers are not equally thick everywhere. The primary visual cortex has a fat layer IV, because so much comes in. The primary motor cortex has hardly any layer IV and a fat layer V, with some of the largest neurons of the brain, because so much goes out.
+
+In 1909 Korbinian Brodmann used such differences to divide the cortex into about fifty areas, and he gave them numbers in the order in which he looked at them. His numbers are still used: area 4 is the primary motor cortex, area 17 is V1, and areas 44 and 45 are Broca's area.
+
+</UnderTheHood>
+
+<FinePrint title="The story of the two language areas is too simple">
+
+Broca's area, Wernicke's area and a cable between them: this model is about 150 years old. It is a good start, and doctors still use its names. But it leaves out a lot.
+
+- Damage to Broca's area **alone** usually causes trouble for some weeks only. Lasting Broca's aphasia needs a larger lesion around it. The brain of Broca's first patient was scanned in our time, and the damage was much larger and deeper than Broca could see.
+- Nobody agrees on the exact borders of Wernicke's area.
+- Language uses many more places, also in the right hemisphere, which helps with melody, jokes and tone of voice.
+- Real patients are rarely as clear as the ones in the lab above. Most have a mixture.
+
+Today many researchers think of two streams instead of two areas: an upper one from sound to movement, which you need for repeating, and a lower one from sound to meaning.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'A patient speaks easily and understands you. But when you say "no ifs, ands or buts" and ask for a repetition, only broken pieces come out. What is probably damaged?',
+      options: ['Broca’s area', 'Wernicke’s area', 'The arcuate fasciculus'],
+      answer: 2,
+      explain: 'Speaking and understanding work, so both areas do their job. The way from one to the other is broken. This is conduction aphasia.',
+      objective: 2,
+    },
+    {
+      q: 'Why does the hand have a larger piece of the motor cortex than the back?',
+      options: ['The hand has bigger muscles', 'The hand makes finer movements', 'The hand is closer to the brain'],
+      answer: 1,
+      explain: 'The map follows the precision of control, not the size of the muscles.',
+      objective: 1,
+    },
+    {
+      q: 'A small tumour grows in the longitudinal fissure and presses on the upper edge of the left precentral gyrus. Where do you expect the first weakness?',
+      options: ['In the right hand', 'In the right foot', 'In the left foot'],
+      answer: 1,
+      explain: 'The foot lies at the top of the map and in the midline. Left cortex, right side of the body.',
+      objective: 1,
+    },
+    {
+      q: 'What is true for association cortex?',
+      options: ['It gets its input straight from the senses', 'It is most of the human cortex', 'It is found only in the frontal lobe'],
+      answer: 1,
+      explain: 'The primary areas are a small part. Association cortex is found in all four lobes.',
+      objective: 1,
+    },
+    {
+      q: 'Fluent speech with invented words, and the patient does not follow orders. Which gyrus do you suspect?',
+      options: ['The back of the left superior temporal gyrus', 'The left precentral gyrus', 'The left inferior frontal gyrus'],
+      answer: 0,
+      explain: 'This is Wernicke’s aphasia. The inferior frontal gyrus is the home of Broca’s area.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is language always on the left?">
+In about 95 percent of right-handed people, and in about 70 percent of left-handed people. The others have it on the right or on both sides. Before a brain operation, doctors check this.
+</Faq>
+
+<Faq q="Do more folds make you smarter?">
+Between species, big brains have more folds. Dolphins have more than we do. Between people, the number of folds tells you next to nothing about how clever somebody is.
+</Faq>
+
+<Faq q="Do deaf people who use sign language get aphasia too?">
+Yes, and the pattern is the same. Damage near Broca's area makes signing slow and halting. Damage near Wernicke's area makes it fluent but confused. So these areas are for language, not for sound or for the mouth.
+</Faq>
+
+<Faq q="Do we really use only 10 percent of the brain?">
+No. The silent cortex may be one of the reasons for this myth: touch it, and nothing seems to happen. But scans show activity everywhere, and there is hardly any place where damage has no consequences.
+</Faq>
+
+<Faq q="Can people with aphasia recover?">
+Many get better, most of all in the first months. Neighbouring tissue and sometimes the right hemisphere take over a part of the work, and speech therapy helps. Some people with Broca's aphasia can sing words that they cannot say, and there is a therapy that uses this.
+</Faq>
