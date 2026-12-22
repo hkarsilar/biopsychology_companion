@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'four-decks-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-four-decks id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/four-decks/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-four-decks>
+
+<script>
+  import '../../sims/four-decks/element';
+</script>

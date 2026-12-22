@@ -1,0 +1,249 @@
+---
+title: Emotion and decisions
+number: '8.5'
+chapter: emotion
+slug: decisions
+summary: Why people with a perfect IQ cannot choose a restaurant, what the body knows about a pack of cards, and which voice speaks when a choice is about life and death.
+objectives: [1, 3, 6]
+minutes: 60
+sims: [no-gut-feeling, four-decks, lever-and-push]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on emotions and reward, in the part “Behavior”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Motivated behaviour”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+import NoGutFeeling from '../../../components/sims/NoGutFeeling.astro';
+import FourDecks from '../../../components/sims/FourDecks.astro';
+import LeverAndPush from '../../../components/sims/LeverAndPush.astro';
+
+<Hook title="Tuesday or Thursday?">
+A doctor offers a patient two dates for his next visit, only a few days apart. The patient opens his calendar and begins to compare. There is another appointment that day. The weather might be bad. The traffic is different on a Thursday. He goes on like this, calmly and very sensibly, for nearly half an hour. Everybody in the room is close to screaming. At last the doctor says: come on the second day. "That's fine", says the patient, and puts the calendar away.
+</Hook>
+
+The doctor was Antonio Damasio, and he had several patients like this. The most famous one he called Elliot. Elliot had been a good husband and a good businessman. Then a tumour as big as a small orange grew above his nose, between the two frontal lobes. It was removed, and he recovered. His IQ was still far above average. His memory was fine. He could even list, better than most of us, what one can do in a difficult social situation and what would happen next.
+
+And his life fell to pieces. At work, he could spend a whole afternoon on the question of how to sort some papers. He lost his job, then the next one, then his savings in a deal that all his friends had warned him about. He was divorced twice.
+
+Damasio needed a long time to see what was missing, because it was something that Elliot did *not* do. He told the story of his disaster without any sign of sadness. He looked at pictures of burning houses and of people in floods, and said that he knew how he would have felt about them before. Now he felt nothing.
+
+What the surgeons had to take away with the tumour was the lower and middle part of the frontal lobes, the <Term id="vmpfc">**vmPFC**</Term>. The reason in his head was intact. The feeling was gone. And without it, the reason did not get anywhere.
+
+## Can you choose a lunch without a feeling?
+
+This goes against everything that we learned as children. Feelings disturb good decisions, don't they? So let us build a student who decides by facts alone. There are four dishes on the menu. For each of them, there are good and bad facts.
+
+<Predict
+  question="One student has a clear feeling for one of the dishes. Another student feels nothing, but knows all the same facts. Both want to be equally sure. What happens to the second one?"
+  options={['The choice is faster, because no feeling disturbs it', 'The choice takes much longer, and on some days there is none', 'Nothing changes: facts are facts']}
+  answer={1}
+  explain="Facts speak for all four dishes and against all four. Something has to say that ‘warm’ counts more than ‘one euro more’. Watch it below."
+  sim="lunch-sim"
+/>
+
+<NoGutFeeling id="lunch-sim" preset="start" />
+
+<TryIt sim="lunch-sim" preset="start" title="1. An ordinary lunch">
+Press play a few times. The dish that is far enough ahead of all others wins.
+</TryIt>
+
+<TryIt sim="lunch-sim" preset="numb" title="2. Elliot's lunch">
+The same facts, and no feeling. Look at the red bar.
+</TryIt>
+
+<TryIt sim="lunch-sim" preset="hasty" title="3. Then just be quick">
+Still no feeling, but the first small advantage is enough. What does this student get for lunch?
+</TryIt>
+
+<TryIt sim="lunch-sim" preset="careful" title="4. Too careful">
+A clear feeling, and the wish to be completely sure. Do you know somebody like this?
+</TryIt>
+
+<Notice>
+
+- **The feeling is small, but it always pushes in the same direction.** Facts push to and fro. Over ten seconds, a small steady push beats a large one that keeps changing.
+- **Without a feeling, you can be quick or you can be careful, and neither helps.** Quick means any dish. Careful means no dish.
+
+</Notice>
+
+So the feeling is not the opposite of thinking. It is what tells thinking *what matters*, and *when to stop*.
+
+## The body has a memory for good and bad
+
+Where does the feeling come from? Damasio calls his answer the **<Term id="somatic-marker">somatic marker</Term> hypothesis**. *Soma* is Greek for body. When a choice ends badly, your body reacts: the stomach tightens, the hands sweat. The brain stores the choice together with this reaction. The next time, the vmPFC calls up a small copy of it *before* you choose. The option comes to you already marked, with a red or a green flag.
+
+Put the steps in order.
+
+<Sorter
+  id="marker-sorter"
+  mode="order"
+  title="How an option gets its flag"
+  prompt="Somebody plays a card game. Put the steps in the right order."
+  items={[
+    { text: 'You take a card from a deck and lose a lot', explain: 'It begins with an event that counts.' },
+    { text: 'Your heart jumps and your hands sweat', explain: 'The amygdala and the hypothalamus are quick. Lessons 8.3 and 8.4.' },
+    { text: 'This deck is stored together with the state of the body', explain: 'This connection needs the vmPFC.' },
+    { text: 'Later, your hand moves towards the same deck', explain: 'Nothing has happened yet.' },
+    { text: 'A weak copy of the bad feeling returns', explain: 'This is the marker. You may not even notice it.' },
+    { text: 'You take a card from another deck', explain: 'And only then, perhaps, you find a reason for it.' },
+  ]}
+/>
+
+It sounds nice. Can it be tested? Damasio's colleague Antoine Bechara invented a game for it, the <Term id="iowa-gambling-task">**Iowa Gambling Task**</Term>. Do not read on. Play it first.
+
+<FourDecks id="decks-sim" preset="start" />
+
+In the original experiment, the players had electrodes on their fingers. Healthy players took about ten cards, lost some money, and then something strange happened. *Before* they reached for a bad deck, their hands began to sweat. If you had asked them, they would have said that they had no idea what was going on. After about fifty cards, they had a feeling, and only after about eighty could most of them explain the game. The hand was avoiding the bad decks long before the head knew why.
+
+People with damage to the vmPFC took cards from the bad decks until the end. Their hands did sweat *after* a loss. So they felt the punishment. But before the next bad card, there was nothing. Some of them could even explain exactly which decks were bad, and went on taking them.
+
+<TryIt sim="decks-sim" preset="healthy" title="1. A player who learns">
+Compare the two pictures. What comes first, the warning or the good decks?
+</TryIt>
+
+<TryIt sim="decks-sim" preset="patient" title="2. A damaged vmPFC">
+In this model, only one thing has been changed. Which one?
+</TryIt>
+
+<TryIt sim="decks-sim" preset="forgetful" title="3. Hurt, and forgotten">
+A loss hurts as much as in anybody else. Three cards later, half of it is forgotten.
+</TryIt>
+
+<Notice>
+
+- **To know and to feel are two things.** "This deck is bad" can be stored as a sentence, and still not move the hand.
+- **The bad decks look better at first.** Each card pays double. A person who only sees the next card takes them. Damasio's group speaks of being short-sighted for the future.
+
+</Notice>
+
+You know healthy versions of this. Everybody *knows* about cigarettes. The knowledge is in the head, and the hand is already on the lighter.
+
+## When a feeling says no
+
+So far, feelings look like helpers. But are they still right when the question is a moral one? Philosophers have an old thought experiment for this, the <Term id="trolley-problem">**trolley problem**</Term>. Its questions are about life and death. They are invented, nobody has to answer them, and there is no right answer.
+
+<LeverAndPush id="push-sim" preset="start" />
+
+When the number is the same, only the arithmetic is the same. Most people pull the lever and do not push. Joshua Greene and his colleagues took the cases apart, just as you did in the lab. It is not the bridge, and it is not only the hands. The strongest no comes when your own muscles *use* a person as a tool. In the scanner, such cases make the vmPFC, the amygdala and other emotional areas more active. The cases with a lever look more like a calculation in the <Term id="dlpfc">dorsolateral prefrontal cortex</Term>.
+
+But a scanner only shows what goes together (lesson 5.1). For a cause, we need a lesion. In 2007, Michael Koenigs, Damasio and others asked six people with damage to the vmPFC on both sides. In the cases without strong feelings, they answered like everybody else. In the cases where the feeling shouts no, they said yes about twice as often.
+
+<TryIt sim="push-sim" preset="voices" title="1. Two voices">
+One voice counts, and one rings an alarm. Move the alarm slowly to zero, and watch the lowest row.
+</TryIt>
+
+<TryIt sim="push-sim" preset="quiet" title="2. A quiet alarm">
+This is close to the patients. In which row do they differ least from most people? Then change the number of people.
+</TryIt>
+
+Who is right, the counting voice or the alarm? Biology cannot tell you. It can only show that there are two voices, and that you hear both of them.
+
+## So, should I trust my gut?
+
+Sometimes. A marker is a summary of your own experience, and it is as good as this experience:
+
+- **It is good** when you have made many similar choices and always saw how they ended. An experienced nurse feels that something is wrong with a baby before the monitor does.
+- **It is bad** when the feeling comes from somewhere else. Advertising puts green flags on things that never did you any good. A plane crash on television puts a red flag on a safe plane, and you take the car, which is far more dangerous. And if all you ever heard about a group of people was bad, your body will warn you about people who have done nothing.
+
+In lesson 8.1, a rider sat on a horse, and we were glad that there was a rider. Now you know the other half. The horse knows where the grass is, and it remembers where it once got hurt. The rider can read the map. Gage had lost much of the rider, people say. Elliot had lost the horse, and he sat there with a perfect map and did not move.
+
+<UnderTheHood title="A choice as a race">
+
+The lunch lab is a version of a model that psychologists use for all kinds of choices, from "which of these two lines is longer?" to "which chocolate do you want?".
+
+For each option *i*, evidence *x* is added up in small steps of time:
+
+<Math display label="One step of the race" tex="x_i(t + \Delta t) = x_i(t) + v_i \, \Delta t + \sigma \sqrt{\Delta t} \; \varepsilon" />
+
+*v* is the steady push, here the feeling. The last part is chance, here the facts that come to mind just now: *ε* is a random number, and *σ* says how strong the noise is. The first option that is a certain distance ahead of the second one wins. In the lab, old evidence also fades slowly.
+
+Two results fall out of these few lines, and both are found in real people:
+
+**The longer, the wider.** Most choices are quick, and a few take very long. The curve of the times has a long tail on the right. Look at the bars.
+
+**Speed costs accuracy.** If you move the finish line closer, you become faster and make more mistakes. If you move it away, you get better and slower. In a hurry, your brain seems to do exactly this.
+
+There are neurons that behave like the bars of the race. In the parietal cortex of a monkey that decides whether dots move to the left or to the right, some neurons fire faster and faster, and when they reach a certain rate, the monkey moves its eyes. And in the <Term id="orbitofrontal-cortex">orbitofrontal cortex</Term>, some neurons fire for how much a monkey *wants* what it is offered, no matter if it is apple juice or grape juice. This is what *v* needs: one currency for things that cannot be compared.
+
+</UnderTheHood>
+
+<Yourself title="The coin that knows">
+
+Think of a choice that you have been putting off, a small one: which course, which film, which weekend. Give one option heads and the other one tails, and throw a coin.
+
+Now watch closely, because the experiment takes only a second. While the coin is in the air, or when you see the result, is there a small jump, "oh good" or "oh no"? You do not have to obey the coin. You only wanted to hear what your body had to say.
+
+If there was no jump at all, that is an answer, too. Then the options are about equally good for you, and more thinking will not help. Take the coin's advice, and go for lunch.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The card game is disputed.** When researchers asked healthy players with better questions, many knew quite early which decks were bad. So perhaps the hand is not that far ahead of the head. Also, about one healthy player in five never finds the good decks.
+
+**There is another explanation for the patients.** In the original game, the bad decks begin with several good cards. So you first learn "this is good", and then you have to change your mind. Changing your mind is hard after damage to the orbitofrontal cortex. When Lesley Fellows and Martha Farah shuffled the cards so that the losses came early, their patients played as well as everybody else.
+
+**Does the marker have to come from the body?** People whose brain gets no messages from the body because of damage to the spinal cord still play quite well. As in lesson 8.2, the brain can perhaps play the body's part itself.
+
+**The bars of "people with a damaged vmPFC" in the third lab** show the direction of the result. The study had only six patients, and the exact numbers depend on the stories.
+
+**Elliot is one person,** and so is every other famous patient. But unlike Gage, he was scanned and tested for years, and there are now groups of patients with similar damage and similar problems.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What was the main problem of the patient called Elliot?',
+      options: ['He had forgotten his past', 'He could no longer calculate', 'He knew and could explain everything, but he felt nothing about it, and he could not decide well', 'He had become violent'],
+      answer: 2,
+      explain: 'IQ and memory were intact. The value of things was missing.',
+      objective: 6,
+    },
+    {
+      q: 'What is a somatic marker?',
+      options: ['A small copy of an earlier reaction of the body that comes back when you think of an option', 'A scar in the vmPFC', 'A place on the skin where stress can be measured', 'A sentence that describes a danger'],
+      answer: 0,
+      explain: 'It marks an option as good or bad before you have found reasons.',
+      objective: 6,
+    },
+    {
+      q: 'In the card game, what is different in people with a damaged vmPFC?',
+      options: ['Their hands never sweat', 'Their hands do not sweat before they take a card from a bad deck', 'They do not notice that they lose money', 'They always take the same deck'],
+      answer: 1,
+      explain: 'They react to the loss itself. What is missing is the warning in advance.',
+      objective: 3,
+    },
+    {
+      q: 'Scans show that the vmPFC is active in cases like the push. Why did the study with patients add something new?',
+      options: ['Patients answer more honestly', 'A scan is not allowed in moral questions', 'It has more people', 'If the answers change when the area is damaged, the area is needed for these answers'],
+      answer: 3,
+      explain: 'Activity goes together with a task. A lesion can show that a region matters for it.',
+      objective: 3,
+    },
+    {
+      q: 'When is a gut feeling a poor adviser?',
+      options: ['When you have made the same choice many times', 'When it comes from pictures and stories, and not from similar choices of your own', 'When it is weak', 'When it comes quickly'],
+      answer: 1,
+      explain: 'A marker sums up what you have learned. If the lesson was wrong, the flag has the wrong colour.',
+      objective: 6,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is the vmPFC the same as the orbitofrontal cortex?">
+They overlap. The orbitofrontal cortex lies just above the eyes, and the vmPFC is the lower and middle part of the frontal lobe, so its underside belongs to both. In patients, a tumour or an accident rarely follows the borders on our maps, and so many papers use the two names for nearly the same thing. If you want a rule of thumb: orbitofrontal for "what is this worth just now?", ventromedial for "and how do I feel about it?".
+</Faq>
+
+<Faq q="Are people with a damaged vmPFC dangerous, or psychopaths?">
+No. Most of them do not hurt anybody. They are often described as rude, careless with money and hard to plan with, and they usually suffer from the consequences themselves. Damasio's group once used the term "acquired sociopathy", but the comparison is weak: psychopathy begins in childhood and often includes using other people on purpose. If the damage happens very early in life, however, the problems are clearly more serious.
+</Faq>
+
+<Faq q="Why do I decide so badly when I am tired, in love or angry?">
+Your body colours every option that you look at, also if the colour comes from something else. After an argument, all menus look bad. That is why "sleep on it" is good advice for large decisions. The feeling that belongs to the option is still there the next morning, and the one that only belonged to the evening is gone.
+</Faq>

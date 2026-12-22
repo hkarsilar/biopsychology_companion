@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'no-gut-feeling-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-no-gut-feeling id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/no-gut-feeling/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-no-gut-feeling>
+
+<script>
+  import '../../sims/no-gut-feeling/element';
+</script>

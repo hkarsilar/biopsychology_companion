@@ -1671,6 +1671,48 @@ export const sims: SimInfo[] = [
       'Compare an animal with both roads to an animal with only one.',
     ],
   },
+  {
+    slug: 'four-decks',
+    title: 'Four decks',
+    blurb: 'A card game in which the body notices a bad deck before the head does. Play sixty cards, then build a player who does not feel a loss.',
+    lessons: ['8.5'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Play sixty cards and say when you have a feeling and when you know.',
+      'Compare your line with healthy players and with people whose vmPFC is damaged.',
+      'Build a player: how much a loss hurts, and how long it is remembered.',
+    ],
+  },
+  {
+    slug: 'no-gut-feeling',
+    title: 'No gut feeling',
+    blurb: 'Four dishes and one lunch break. Turn the feeling down and watch how long a clever person can think about a sandwich.',
+    lessons: ['8.5'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset', 'feeling', 'care'],
+    youCan: [
+      'Watch one choice as a race between four dishes.',
+      'Turn the feeling down to zero and see what 300 lunch breaks look like.',
+      'Find out whether being quick, or being careful, can replace a feeling.',
+    ],
+  },
+  {
+    slug: 'lever-and-push',
+    title: 'The lever and the push',
+    blurb: 'Twelve short dilemmas with the same arithmetic. Find out what really moved your answers, and what happens when the alarm of the feeling is quiet.',
+    lessons: ['8.5'],
+    chapter: 'emotion',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Answer twelve questions, and see which small change moved you.',
+      'Compare your answers with most people and with people whose vmPFC is damaged.',
+      'Mix two voices yourself: one that counts, and one that rings an alarm.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

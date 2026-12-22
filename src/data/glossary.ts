@@ -727,7 +727,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'dlpfc',
     term: 'Dorsolateral prefrontal cortex (dlPFC)',
     definition: 'The upper and outer part of the prefrontal cortex. It is needed for working memory, planning and changing from one rule to another.',
-    lessons: ['8.1'],
+    lessons: ['8.1', '8.5'],
   },
   {
     id: 'double-dissociation',
@@ -1137,6 +1137,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Ionotropic receptor',
     definition: 'A receptor that is itself an ion channel. When transmitter binds, it opens within a fraction of a millisecond.',
     lessons: ['2.5', '2.7'],
+  },
+  {
+    id: 'iowa-gambling-task',
+    term: 'Iowa Gambling Task',
+    definition: 'A card game with four decks, two of which pay well but cost more in the long run. People with damage to the vmPFC keep choosing the bad decks.',
+    lessons: ['8.5'],
   },
   {
     id: 'ipsilateral',
@@ -1587,7 +1593,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'orbitofrontal-cortex',
     term: 'Orbitofrontal cortex (OFC)',
     definition: 'The part of the prefrontal cortex just above the eyes. It keeps track of what something is worth to you, and notices when this changes.',
-    lessons: ['8.1'],
+    lessons: ['8.1', '8.5'],
   },
   {
     id: 'orientation-column',
@@ -2049,6 +2055,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'somatic-marker',
+    term: 'Somatic marker',
+    definition: 'In Damasio’s theory, a weak copy of an earlier reaction of the body that returns when you think of an option, and marks it as good or bad before you decide.',
+    roots: 'soma: body.',
+    lessons: ['8.5'],
+  },
+  {
     id: 'somatic-nervous-system',
     term: 'Somatic nervous system',
     definition: 'The part of the peripheral nervous system that deals with the outside world: it brings news from the skin, the muscles and the senses, and it moves the skeletal muscles.',
@@ -2306,6 +2319,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.5'],
   },
   {
+    id: 'trolley-problem',
+    term: 'Trolley problem',
+    definition: 'A thought experiment: is it right to let one person die in order to save several? Small changes in the story change the answers of most people.',
+    lessons: ['8.5'],
+  },
+  {
     id: 'truth-table',
     term: 'Truth table',
     definition: 'A list of all combinations of yes-or-no inputs, with the right output for each.',
@@ -2389,7 +2408,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Ventromedial prefrontal cortex (vmPFC)',
     definition: 'The lower, middle part of the prefrontal cortex. It brings feelings into decisions and can calm down the amygdala. People with damage here have a normal IQ and make bad decisions.',
     roots: 'Latin venter, belly + medius, in the middle',
-    lessons: ['8.1', '8.4'],
+    lessons: ['8.1', '8.4', '8.5'],
   },
   {
     id: 'vergence',

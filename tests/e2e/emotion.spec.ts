@@ -179,3 +179,45 @@ test('snake or stick: a few steps, then the alarm', async ({ page }) => {
   await el.getByText('Only the slow road', { exact: true }).click();
   await expect(el.locator('.s-say')).toContainText('4 of 10 snakes bite');
 });
+
+test('no gut feeling: one lunch, and three hundred', async ({ page }) => {
+  await page.goto('lab/no-gut-feeling/');
+  const el = page.locator('nc-no-gut-feeling');
+  await el.locator('.step').click();
+  await expect(el.locator('.say')).toContainText('The feeling is a small push');
+  await el.locator('input.feeling').fill('0');
+  await expect(el.locator('.say')).toContainText('no lunch at all');
+  await el.locator('input.care').fill('0');
+  await expect(el.locator('.say')).toContainText('like throwing dice');
+});
+
+test('four decks: sixty cards, three questions, then a player', async ({ page }) => {
+  await page.goto('lab/four-decks/');
+  const el = page.locator('nc-four-decks');
+  const say = ['I have no idea', 'I have a feeling', 'I know it'];
+  for (let k = 0; k < 3; k++) {
+    for (let i = 0; i < 20; i++) await el.locator('.deck').nth(i % 4).click();
+    await expect(el.locator('.deck').first()).toBeDisabled();
+    await el.getByRole('button', { name: say[k] }).click();
+  }
+  await expect(el.locator('.count')).toHaveText('60 of 60 cards');
+  await expect(el.locator('.say')).toContainText('back and forth');
+  await expect(el.locator('.deck').first()).toContainText('10 cards:');
+  await el.getByText('Build a player', { exact: true }).click();
+  await expect(el.locator('.say')).toContainText('This player learns');
+  await el.getByRole('button', { name: 'A player with a damaged vmPFC' }).click();
+  await expect(el.locator('.say')).toContainText('A loss does not hurt this player');
+});
+
+test('the lever and the push: twelve answers, then two voices', async ({ page }) => {
+  await page.goto('lab/lever-and-push/');
+  const el = page.locator('nc-lever-and-push');
+  for (let i = 0; i < 12; i++) {
+    const uses = /backpack/.test((await el.locator('.tale').textContent()) ?? '');
+    await el.getByRole('button', { name: uses ? 'No, I would not' : 'Yes, I would' }).click();
+  }
+  await expect(el.locator('.say')).toContainText('What stopped you is using a person');
+  await el.getByRole('button', { name: 'Now mix two voices' }).click();
+  await el.locator('input.alarm').fill('0');
+  await expect(el.locator('.say')).toContainText('The alarm is off');
+});
