@@ -163,3 +163,64 @@ test('what the eye sends: the light changes, the message does not', async ({ pag
   await expect(el.locator('.ab0')).toContainText('the same');
   await expect(el.locator('.ab2')).toContainText('times as bright', { timeout: 15000 });
 });
+
+test('make this colour: a match for three cones, for two, and the trick with the red lamp', async ({ page }) => {
+  await page.goto('lab/colour-match/');
+  const el = page.locator('nc-colour-match');
+  await expect(el.locator('.say')).toContainText('S cones get too much');
+  await el.locator('.l0').fill('46');
+  await el.locator('.l1').fill('26');
+  await el.locator('.l2').fill('0');
+  await expect(el.locator('.say')).toContainText('cannot see the border');
+  await el.getByText('No L cones').click();
+  await el.getByRole('button', { name: 'Do it for me' }).click();
+  await expect(el.locator('.say')).toContainText('For this person, there is no difference');
+  await el.getByText('All three cones').click();
+  await el.getByText('A pure blue-green').click();
+  await el.getByRole('button', { name: 'Do it for me' }).click();
+  await expect(el.locator('.say')).toContainText('with a trick');
+});
+
+test('opponent cells: orange exists, reddish green does not', async ({ page }) => {
+  await page.goto('lab/opponent/');
+  const el = page.locator('nc-opponent');
+  const plane = el.locator('.c-plane');
+  await plane.focus();
+  for (let i = 0; i < 7; i++) {
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowUp');
+  }
+  await expect(el.locator('.say')).toContainText('Orange');
+  await el.getByText('a reddish green', { exact: true }).click();
+  await plane.focus();
+  for (let i = 0; i < 30; i++) await page.keyboard.press(i < 15 ? 'ArrowLeft' : 'ArrowRight');
+  await expect(el.locator('.say')).toContainText('You can search all day');
+});
+
+test('afterimages: stare, then a grey picture', async ({ page }) => {
+  await page.goto('lab/afterimage/');
+  const el = page.locator('nc-afterimage');
+  await el.getByText('5 seconds').click();
+  await el.getByRole('button', { name: 'Start staring' }).click();
+  await expect(el.locator('.say')).toContainText('Do not move your eyes');
+  await expect(el.locator('.say')).toContainText('no colours at all', { timeout: 10000 });
+  await el.getByRole('button', { name: 'Stop' }).click();
+  await expect(el.getByRole('button', { name: 'Start staring' })).toBeVisible();
+});
+
+test('ripe berries: three cones find them, two do not', async ({ page }) => {
+  await page.goto('lab/ripe-berries/');
+  const el = page.locator('nc-ripe-berries');
+  const score = async () => {
+    await el.getByRole('button', { name: 'Let a capybara pick' }).click();
+    await expect(el.locator('.say')).toContainText('of 12', { timeout: 12000 });
+    await expect(el.locator('tr.now')).toContainText('of 12', { timeout: 12000 });
+    return Number((await el.locator('tr.now td').nth(1).textContent())!.match(/(\d+) of/)![1]);
+  };
+  expect(await score()).toBeGreaterThan(10);
+  await el.getByText('No M cones').first().click();
+  expect(await score()).toBeLessThan(10);
+  await el.getByText('A plate of dots').click();
+  await el.getByRole('button', { name: 'Only dots' }).click();
+  await expect(el.locator('.say')).toContainText('no message at all');
+});

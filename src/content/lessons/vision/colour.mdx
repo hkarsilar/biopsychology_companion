@@ -1,0 +1,277 @@
+---
+title: Colour vision
+number: '6.5'
+chapter: vision
+slug: colour
+summary: Copy a street lamp with three other lamps, search for a reddish green, colour a black-and-white photo with your own eyes, and pick berries without one kind of cone.
+objectives: [1, 4]
+minutes: 65
+sims: [colour-match, opponent, afterimage, ripe-berries]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on the retina and on central visual processing, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import ColourMatch from '../../../components/sims/ColourMatch.astro';
+import Opponent from '../../../components/sims/Opponent.astro';
+import Afterimage from '../../../components/sims/Afterimage.astro';
+import RipeBerries from '../../../components/sims/RipeBerries.astro';
+
+<Hook title="Your screen has never shown you yellow">
+Look at something yellow on this page. No yellow light is coming out of it. If you put a drop of water on a phone, you can see through this small lens what is really there: tiny lamps in red, green and blue, and nothing else. Your eye is being cheated, and so well that you will never notice it. Engineers can do this because a psychologist’s question was answered two hundred years ago: how many different lamps does it take to make *every* colour?
+</Hook>
+
+## A light has millions of numbers, and you keep three
+
+Light from a lemon is a mixture of all wavelengths, a little more of these and a little less of those. To describe it completely, you would need a long list of numbers. Your eye does not keep this list. It has three kinds of <Term id="cone">cones</Term>, and each kind gives only one answer: *how much did I catch?*
+
+| Cones | Catch most at about | Share of all cones |
+| --- | --- | --- |
+| **S** (short wavelengths) | 440 nm | about 5 to 10 % |
+| **M** (middle) | 535 nm | about 30 % |
+| **L** (long) | 565 nm | about 60 %, but very different from person to person |
+
+A single cone knows nothing about colour. When it is half active, there may be a little light of its favourite wavelength or a lot of another one. It cannot tell. Only the *comparison* of the three tells you anything.
+
+This has a strange consequence, and you can try it yourself. In a famous experiment of the nineteenth century, a person looks at a round field with two halves. On the left is some light. On the right are three lamps with knobs.
+
+<Predict
+  question="The left half is a street lamp with one single wavelength of 589 nm. The right half is a mix of a red and a green lamp. Can you make the two halves look exactly the same?"
+  options={['No, a mixture always looks different from a pure light', 'Yes, but only if a yellow lamp is added', 'Yes, exactly the same']}
+  answer={2}
+  explain="If L, M and S cones give the same three answers, there is nothing left in your head that could be different."
+  sim="match-sim"
+/>
+
+<ColourMatch id="match-sim" preset="street" />
+
+<TryIt sim="match-sim" preset="street" title="1. The street lamp">
+Set the three lamps until the border in the middle disappears. The text tells you which cones are not content yet. Then compare the two spectra at the bottom.
+</TryIt>
+
+<TryIt sim="match-sim" preset="sun" title="2. White">
+Sunlight on paper contains every wavelength. How many do you need to make white?
+</TryIt>
+
+<TryIt sim="match-sim" preset="plum" title="3. A colour that is not in the rainbow">
+Which two lamps do most of the work for the plum? No single wavelength looks like this. Why not?
+</TryIt>
+
+<TryIt sim="match-sim" preset="sea" title="4. The impossible one">
+Go as far as you can. Then use the trick: shine the red lamp on the *left* half.
+</TryIt>
+
+<Notice>
+
+1. **Two lights can be completely different and look exactly the same.** They are called <Term id="metamers">**metamers**</Term>. A screen, a printer and a photo are nothing but metamers of the world.
+2. **Three lamps are enough, because there are three kinds of cones.** Thomas Young had this idea in 1802, and Hermann von Helmholtz worked it out: the <Term id="trichromacy">**trichromatic theory**</Term>. They needed no microscope for it. They only counted lamps.
+3. **You cannot hear like this.** In a chord, you hear every note. In a colour, all notes melt into one. A yellow does not tell you what it is made of.
+
+</Notice>
+
+## But why is there no reddish green?
+
+The three cones explain the lamps. They do not explain what colours *look* like. Ewald Hering was not content with that. In 1878, he pointed out things that everybody can see:
+
+- Orange looks reddish and yellowish. Purple looks reddish and bluish. Yellow does not look like a mixture of anything.
+- Nobody has ever seen a reddish green or a bluish yellow.
+
+<Opponent id="opp-sim" preset="start" />
+
+<TryIt sim="opp-sim" preset="start" title="1. Four easy wishes">
+Find the first four colours. Watch both cells each time. Which of them moves, and in which direction?
+</TryIt>
+
+<TryIt sim="opp-sim" preset="reddish-green" title="2. The fifth wish">
+Now a reddish green. Take your time.
+</TryIt>
+
+<TryIt sim="opp-sim" preset="red" title="3. Follow the wires">
+Start at red and go to green, slowly. What do the L cones do to the upper cell, and what do the M cones do?
+</TryIt>
+
+The answer is the wiring. The cones do not have their own lines to the brain. Behind them sit cells that **subtract** one kind of cone from another. A cell that fires faster for red fires slower for green. It has only one rate, so it can say one or the other, never both. This is the <Term id="opponent-process">**opponent-process theory**</Term>, and today we can record such cells in the retina and in the thalamus.
+
+Why subtract? Because L and M cones nearly always say the same. Look at the lab again: even for a strong red, their answers are not very different. If you want to know the small difference between two large numbers, it is wise to send the difference and not the numbers. You know this idea already. The surround of a receptive field does the same with places (lesson 6.4), and here it is done with colours.
+
+<Sorter
+  id="theories"
+  mode="categories"
+  title="Which theory explains it?"
+  prompt="For a hundred years, people argued about who was right. Both were, about different cells. Which part of the system explains each fact best?"
+  bins={[
+    { id: 'three', label: 'Three kinds of cones' },
+    { id: 'opp', label: 'Opponent cells behind them' },
+  ]}
+  items={[
+    { text: 'A screen needs only three kinds of tiny lamps', bin: 'three', explain: 'One lamp for each number that the eye keeps.' },
+    { text: 'There is no reddish green', bin: 'opp', explain: 'One cell cannot fire faster and slower at the same time.' },
+    { text: 'After staring at red, a white wall looks greenish', bin: 'opp', explain: 'The red–green cell has got used to red, and now white pushes it to the other side.' },
+    { text: 'Two different lights can look exactly the same', bin: 'three', explain: 'The difference is lost in the cones, and nobody can bring it back later.' },
+    { text: 'Yellow does not look like a mixture', bin: 'opp', explain: 'It is one end of a channel, just like red, green and blue.' },
+    { text: 'Somebody without M cones can match every colour with two lamps', bin: 'three', explain: 'Two kinds of cones, two numbers, two lamps.' },
+  ]}
+/>
+
+## The colours after the colours
+
+If one cell stands for red *and* for green, you can play a trick on it. Let it look at red for a long time. It gets used to it, and its zero moves. Then show it something grey.
+
+<Afterimage id="after-sim" preset="friend" />
+
+<TryIt sim="after-sim" preset="friend" title="1. A strange friend">
+Press Start and look at the cross for the whole time. This is the hardest part. The second picture has no colours, and you may not believe it.
+</TryIt>
+
+<TryIt sim="after-sim" preset="spots" title="2. Four spots">
+First predict: which colour will appear at which place?
+</TryIt>
+
+<TryIt sim="after-sim" preset="chase" title="3. A green that runs">
+There are only lilac spots, and one is always missing. Look at the cross and wait. After some time, the lilac disappears as well. (Then move your eyes.)
+</TryIt>
+
+<Notice>
+
+1. **A negative <Term id="afterimage">afterimage</Term> has the opposite colour:** green after red, blue after yellow. It is never yellow after red. The pairs are the pairs of Hering.
+2. **It moves with your eyes.** So it sits in your eyes, and not out there.
+3. **Things that stay still disappear.** If your eyes really stood still, the whole world would fade like the lilac spots. Tiny movements of the eyes prevent it, all day long.
+
+</Notice>
+
+<Yourself title="Which eye?">
+Stare at one of the four spots with your left eye while the right one is covered. Then look at the wall, first with the left eye and then with the right. Do you see the afterimage with both? What does that tell you about the place where most of it is made?
+</Yourself>
+
+## When one kind of cone is missing
+
+About one man in twelve and one woman in two hundred have only two kinds of cones, or a third one that is a little unusual. Most of them see colours, only fewer of them. The word *colour blind* is too strong.
+
+- <Term id="protanopia">**Protanopia**</Term>: no L cones
+- <Term id="deuteranopia">**Deuteranopia**</Term>: no M cones
+- <Term id="tritanopia">**Tritanopia**</Term>: no S cones (very rare)
+
+The genes for L and M cones lie next to each other on the X chromosome. A man has only one of these. If something is wrong with it, there is no second copy. A woman has two, so she usually sees well and can pass it on.
+
+<Predict
+  question="Which cones do you need to find a red berry among green leaves?"
+  options={['L cones are enough, because they catch red light', 'L cones and M cones, because you have to compare them', 'S cones, because berries are not blue']}
+  answer={1}
+  explain="An L cone alone cannot tell a red berry from a bright leaf. Only the difference between L and M can."
+  sim="berry-sim"
+/>
+
+<RipeBerries id="berry-sim" preset="bush" />
+
+<TryIt sim="berry-sim" preset="bush" title="1. With all three">
+Pick the twelve ripe berries as fast as you can.
+</TryIt>
+
+<TryIt sim="berry-sim" preset="without-m" title="2. Without M cones">
+Again twelve. Then look at the small graph. Where are the ripe ones now?
+</TryIt>
+
+<TryIt sim="berry-sim" preset="without-s" title="3. Without S cones">
+Why is this so easy?
+</TryIt>
+
+<TryIt sim="berry-sim" preset="plate" title="4. How a test works">
+What is hidden in the dots? Look at the same plate with other eyes. Why are the dots of different brightness?
+</TryIt>
+
+Most mammals live with two kinds of cones: dogs, horses, and capybaras too. Our own ancestors did as well. Then, some thirty million years ago, a gene for the long wavelengths was copied by accident. The copy changed a little, and suddenly there was something to compare. Ripe fruit, young red leaves and a blushing face all became easier to see. Which of them mattered most is still being discussed.
+
+<UnderTheHood title="How the colour of a light is calculated">
+
+Let *P*(λ) be the light at each wavelength λ, and let *l*(λ), *m*(λ) and *s*(λ) say how well the three cones catch it. Each cone adds up what it gets:
+
+<Math tex="L = \sum_\lambda P(\lambda)\,l(\lambda), \qquad M = \sum_\lambda P(\lambda)\,m(\lambda), \qquad S = \sum_\lambda P(\lambda)\,s(\lambda)" />
+
+Two lights look the same when all three sums are the same. That is the whole theory of colour matching. To find the lamps, the button “Do it for me” solves three equations with three unknowns. For the pure blue-green, the solution for the red lamp is *negative*. A lamp cannot shine less than nothing. But you can add it on the other side of the equation, and that means: on the other side of the field.
+
+The opponent cells then calculate roughly this:
+
+<Math tex="\text{red–green} = L - M, \qquad \text{yellow–blue} = (L + M) - S, \qquad \text{light–dark} = L + M" />
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+Your screen cannot show pure lights, so the colours in the first lab are the nearest ones that it can make. The three curves for the cones come from measurements with many people. Yours may be a little different, and that is one reason why two people can disagree about a match.
+
+Cells in the thalamus really compare L with M, and S with L + M. But their two axes are not exactly red–green and yellow–blue. They are closer to “pinkish or bluish green” and “violet or lime”. The pure red, green, yellow and blue that people name must be put together later, somewhere in the cortex. Nobody has found the place yet.
+
+Afterimages begin in the retina, but not all of them can be explained there. And in some unusual experiments, in which the border between a red and a green stripe is held still on the retina, a few people did report a reddish green. They had no word for it.
+
+The pictures for missing cones show what information is lost. They do not show what it *feels* like. For this, we rely on the few people who are colour blind in only one eye.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Two lights have different wavelengths but look exactly the same to you. What must be true?',
+      options: ['They have the same energy', 'L, M and S cones each give the same answer to both', 'They are both mixtures of three lamps', 'You are colour blind'],
+      answer: 1,
+      explain: 'After the cones, only three numbers are left. If they agree, nothing can tell the lights apart. Such lights are metamers.',
+      objective: 4,
+    },
+    {
+      q: 'You stare at a blue spot and then look at a white wall. What do you see?',
+      options: ['A blue spot', 'A green spot', 'A yellowish spot', 'A red spot'],
+      answer: 2,
+      explain: 'Blue and yellow are the two ends of one channel.',
+      objective: 4,
+    },
+    {
+      q: 'Why can a single cone not tell you the colour of a light?',
+      options: ['It is too slow', 'It has no colours in its pigment', 'Its answer mixes up two things: which wavelength it is, and how much of it there is'],
+      answer: 2,
+      explain: 'A little light of the best wavelength and a lot of another one give the same answer. You need at least two kinds of cones to compare.',
+      objective: 1,
+    },
+    {
+      q: 'Why are there more men than women with red–green colour blindness?',
+      options: ['The genes for L and M cones are on the X chromosome, and men have only one', 'Men have fewer cones', 'Boys learn colour names later'],
+      answer: 0,
+      explain: 'In women, the second X chromosome usually has a working copy.',
+      objective: 4,
+    },
+    {
+      q: 'Somebody has no S cones. Which pair is most difficult?',
+      options: ['Red and green', 'Blue and green', 'Black and white'],
+      answer: 1,
+      explain: 'The red–green channel works. The yellow–blue channel has nothing to subtract.',
+      objective: 4,
+    },
+    {
+      q: 'Trichromatic theory or opponent-process theory: who was right?',
+      options: ['Trichromatic theory', 'Opponent-process theory', 'Both: three kinds of cones, and opponent cells behind them'],
+      answer: 2,
+      explain: 'They describe two steps of the same system.',
+      objective: 4,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is my red the same as your red?">
+Nobody can know what red *feels* like for somebody else. But the question is smaller than it looks. We can find out whether two people see the same *differences*, for example whether they accept the same match. And there we know the answer: nearly the same, but not quite.
+</Faq>
+
+<Faq q="Where is purple in the rainbow?">
+Nowhere. Violet is there, at the short end. But purple and pink need light from *both* ends, and no single wavelength does that. The colour circle is closed only in your head. In the rainbow, it is a line with two ends.
+</Faq>
+
+<Faq q="Why does my white shirt not look yellow in the evening?">
+Lamps in the evening send much more long wavelengths than the sky at noon, so the shirt really sends yellowish light into your eye. But everything around it is yellowish too. The brain takes the common part away. This is <Term id="colour-constancy">**colour constancy**</Term>. When it is not clear what kind of light falls on something, people can disagree strongly. In 2015, half of the internet saw a dress as blue and black, and the other half as white and gold.
+</Faq>
+
+<Faq q="Do some animals see more colours than we do?">
+Many do. Most birds, reptiles and fish have four kinds of cones, and bees see ultraviolet (lesson 6.1). The mantis shrimp has twelve kinds or more, and one might expect a firework. But when it was tested, it was *worse* than we are at telling similar colours apart. It probably does not compare its receptors as we do. Receptors alone do not make colours. Comparing does.
+</Faq>

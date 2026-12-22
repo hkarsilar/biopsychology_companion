@@ -35,6 +35,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3', '4.8'],
   },
   {
+    id: 'afterimage',
+    term: 'Afterimage',
+    definition: 'What you still see when the picture has gone. A negative afterimage has the opposite colours.',
+    lessons: ['6.5'],
+  },
+  {
     id: 'agonist',
     term: 'Agonist',
     definition:
@@ -314,6 +320,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'colour-constancy',
+    term: 'Colour constancy',
+    definition: 'Things keep their colour although the light that falls on them changes, for example from morning to evening.',
+    lessons: ['6.5'],
+  },
+  {
     id: 'complex-cell',
     term: 'Complex cell',
     definition: 'A cell in the visual cortex that responds to a bar or edge with a certain angle anywhere within an area, often best when it moves.',
@@ -488,6 +500,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Deterministic',
     definition: 'Fully fixed by the rules and the starting state, with no chance involved. A deterministic system can still be impossible to predict in practice.',
     lessons: ['1.3'],
+  },
+  {
+    id: 'deuteranopia',
+    term: 'Deuteranopia',
+    definition: 'Colour blindness without working M cones. Red and green are easily confused.',
+    roots: 'Greek deuteros, second.',
+    lessons: ['6.5'],
   },
   {
     id: 'diencephalon',
@@ -989,6 +1008,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5', '2.7', '6.3'],
   },
   {
+    id: 'metamers',
+    term: 'Metamers',
+    definition: 'Two lights that are physically different and look exactly the same, because all three kinds of cones answer to both in the same way.',
+    lessons: ['6.5'],
+  },
+  {
     id: 'metencephalon',
     term: 'Metencephalon',
     definition: 'The division with the pons in front of the fourth ventricle and the cerebellum behind it.',
@@ -1152,6 +1177,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.1'],
   },
   {
+    id: 'opponent-process',
+    term: 'Opponent-process theory',
+    definition: 'The idea that colours come in pairs that exclude each other: red or green, yellow or blue. It describes the cells behind the cones.',
+    lessons: ['6.5'],
+  },
+  {
     id: 'p300',
     term: 'P300 (P3)',
     definition: 'A positive wave in the ERP about 300 ms or more after something rare that matters to the person.',
@@ -1307,6 +1338,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Procedural memory',
     definition: 'Memory for skills and habits: what you can do. It needs the basal ganglia and the cerebellum.',
     lessons: ['4.7', '4.8'],
+  },
+  {
+    id: 'protanopia',
+    term: 'Protanopia',
+    definition: 'Colour blindness without working L cones. Red looks dark, and red and green are easily confused.',
+    roots: 'Greek protos, first: the first kind of cone.',
+    lessons: ['6.5'],
   },
   {
     id: 'pupil',
@@ -1689,6 +1727,20 @@ export const glossary: GlossaryEntry[] = [
     definition: 'Turning energy from the world (light, pressure, heat, a molecule) into a change of a receptor’s membrane potential. Every sense starts with it.',
     roots: 'Latin trans-, across + ducere, to lead',
     lessons: ['6.1'],
+  },
+  {
+    id: 'trichromacy',
+    term: 'Trichromatic theory',
+    definition: 'The idea that all colours that we can see come from three kinds of receptors. Today we know them as L, M and S cones.',
+    roots: 'Greek treis, three, and chroma, colour.',
+    lessons: ['6.5'],
+  },
+  {
+    id: 'tritanopia',
+    term: 'Tritanopia',
+    definition: 'A rare colour blindness without working S cones. Blue and green, and yellow and pink, are easily confused.',
+    roots: 'Greek tritos, third.',
+    lessons: ['6.5'],
   },
   {
     id: 'truth-table',
