@@ -1390,6 +1390,35 @@ export const sims: SimInfo[] = [
       'Read a word in Braille with the alphabet next to it.',
     ],
   },
+  {
+    slug: 'stub-your-toe',
+    title: 'Stub your toe',
+    blurb: 'Touch, sharp pain and dull pain start at the same moment and arrive one after the other. Follow them up two different ways to the cortex.',
+    lessons: ['7.4'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Watch the first and the second pain travel, up to twenty times slower than in life.',
+      'Start at the toe, the finger or the lip.',
+      'Make the body as long as a blue whale.',
+      'See where touch crosses to the other side, and where pain does.',
+    ],
+  },
+  {
+    slug: 'cotton-and-pin',
+    title: 'Cotton and pin',
+    blurb: 'Test a patient with some cotton and a pin. The pattern of what is felt and what is not tells you where the way to the brain is interrupted.',
+    lessons: ['7.4'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Damage the nerves, the cord, the medulla, the thalamus or the cortex, and see what is lost.',
+      'Find the damage in seven patients.',
+      'Learn why somebody can lose the pain in the right half of the face and in the left half of the body.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

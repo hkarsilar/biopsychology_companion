@@ -82,3 +82,32 @@ test('read with one fibre: a word, then in Braille', async ({ page }) => {
   await el.getByText('Braille', { exact: true }).click();
   await expect(el.locator('.abc')).toBeVisible();
 });
+
+test('stub your toe: three messages, one after the other', async ({ page }) => {
+  await page.goto('lab/stub-your-toe/');
+  const el = page.locator('nc-stub-your-toe');
+  await el.getByRole('button', { name: 'Play' }).click();
+  await expect(el.locator('.say')).toContainText('First the touch, then a sharp pain', { timeout: 20000 });
+  await expect(el.locator('ol li').nth(0)).toContainText('32 ms');
+  await expect(el.locator('ol li').nth(2)).toContainText('1.1 s');
+  await el.getByText('Lip', { exact: true }).click();
+  await el.getByRole('button', { name: 'Play' }).click();
+  await expect(el.locator('.say')).toContainText('nearly together', { timeout: 20000 });
+});
+
+test('cotton and pin: damage the medulla, then find a patient', async ({ page }) => {
+  await page.goto('lab/cotton-and-pin/');
+  const el = page.locator('nc-cotton-and-pin');
+  await el.getByRole('button', { name: 'One side of the medulla' }).click();
+  await expect(el.getByRole('button', { name: 'not sharp: pin, right face' })).toBeVisible();
+  await expect(el.getByRole('button', { name: 'not sharp: pin, left foot' })).toBeVisible();
+  await expect(el.getByRole('button', { name: 'sharp: pin, right foot', exact: true })).toBeVisible();
+  await el.getByText('Find the damage', { exact: true }).click();
+  await el.getByRole('button', { name: 'Test everything' }).click();
+  for (const b of await el.locator('.sites button').all()) {
+    if ((await el.locator('.say').textContent())?.startsWith('Yes')) break;
+    await b.click();
+  }
+  await expect(el.locator('.say')).toContainText('Yes:');
+  await expect(el.getByRole('button', { name: 'Next patient' })).toBeVisible();
+});

@@ -201,6 +201,18 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.6'],
   },
   {
+    id: 'a-beta',
+    term: 'Aβ fibre',
+    definition: 'A thick nerve fibre with myelin, 35 to 75 metres per second. It carries touch from the skin.',
+    lessons: ['7.4'],
+  },
+  {
+    id: 'a-delta',
+    term: 'Aδ fibre',
+    definition: 'A thin nerve fibre with a little myelin, 5 to 30 metres per second. It carries the first, sharp pain, and cold.',
+    lessons: ['7.4'],
+  },
+  {
     id: 'basal-ganglia',
     term: 'Basal ganglia',
     definition: 'A group of nuclei deep in the hemispheres, mainly caudate nucleus, putamen and globus pallidus. They choose which movement may start, and learn skills and habits.',
@@ -267,6 +279,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The result of an injury to one half of the spinal cord: movement and fine touch are lost on the same side, pain and temperature on the other side.',
     roots: 'after Charles-Édouard Brown-Séquard, who described it around 1850',
     lessons: ['4.8'],
+  },
+  {
+    id: 'c-fibre',
+    term: 'C fibre',
+    definition: 'A very thin nerve fibre without myelin, about 1 metre per second. It carries the second, dull pain, warmth and itch.',
+    lessons: ['7.4'],
   },
   {
     id: 'caudal',
@@ -579,6 +597,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'On the side of the back. In the human head this is the top. The opposite of ventral.',
     roots: 'dorsum: back.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'dorsal-column-pathway',
+    term: 'Dorsal column pathway',
+    definition: 'The way of touch, vibration and position to the brain. It goes up the back of the cord on the same side and crosses in the medulla.',
+    lessons: ['7.4'],
   },
   {
     id: 'dorsal-columns',
@@ -1796,7 +1820,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'spinothalamic-tract',
     term: 'Spinothalamic tract',
     definition: 'The cable for pain and temperature. Its fibres cross to the other side of the spinal cord soon after they enter it.',
-    lessons: ['4.8'],
+    lessons: ['4.8', '7.4'],
   },
   {
     id: 'stereopsis',
@@ -1982,6 +2006,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The idea that all colours that we can see come from three kinds of receptors. Today we know them as L, M and S cones.',
     roots: 'Greek treis, three, and chroma, colour.',
     lessons: ['6.5'],
+  },
+  {
+    id: 'trigeminal-nerve',
+    term: 'Trigeminal nerve',
+    definition: 'The fifth cranial nerve. It carries touch, pain and temperature from the face, and moves the muscles for chewing.',
+    roots: 'Latin trigeminus, born as one of three',
+    lessons: ['7.4'],
   },
   {
     id: 'tritanopia',
