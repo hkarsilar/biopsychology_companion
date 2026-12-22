@@ -154,7 +154,8 @@ export abstract class SimElement extends HTMLElement {
     if (shouldRun && !this.raf) {
       this.lastFrame = performance.now();
       const frame = (now: number) => {
-        const dt = Math.min(0.1, (now - this.lastFrame) / 1000);
+        // The first frame can carry a time stamp from just before the start
+        const dt = Math.max(0, Math.min(0.1, (now - this.lastFrame) / 1000));
         this.lastFrame = now;
         this.tick(dt);
         this.render();

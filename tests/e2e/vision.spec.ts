@@ -224,3 +224,40 @@ test('ripe berries: three cones find them, two do not', async ({ page }) => {
   await el.getByRole('button', { name: 'Only dots' }).click();
   await expect(el.locator('.say')).toContainText('no message at all');
 });
+
+test('cut the pathway: every cut has its own hole', async ({ page }) => {
+  await page.goto('lab/cut-the-pathway/');
+  const el = page.locator('nc-cut-the-pathway');
+  await expect(el.locator('.say')).toContainText('Nothing is missing');
+  await el.getByRole('button', { name: 'Middle of the chiasm' }).click();
+  await expect(el.locator('.say')).toContainText('bitemporal hemianopia');
+  await expect(el.locator('.say')).toContainText('the scooter that overtakes you and the car door');
+  await el.getByText('Only the left').click();
+  await expect(el.locator('.say')).toContainText('the capybara');
+  await el.getByRole('button', { name: 'Heal everything' }).click();
+  await el.getByText('Both eyes open').click();
+  await el.getByRole('button', { name: 'Right visual cortex' }).click();
+  await expect(el.locator('.say')).toContainText('the pupils get small');
+  await el.locator('.c-street').focus();
+  for (let i = 0; i < 20; i++) await page.keyboard.press('ArrowRight');
+  await expect(el.locator('.say')).toContainText('it arrives in the left half');
+});
+
+test('field test: from the lights to the place of the damage', async ({ page }) => {
+  await page.goto('lab/field-test/?preset=reading');
+  const el = page.locator('nc-field-test');
+  await el.getByRole('button', { name: 'Let the machine test both eyes' }).click();
+  await expect(el.locator('.said')).toContainText('Done.', { timeout: 20000 });
+  await el.getByRole('button', { name: 'Test the pupils' }).click();
+  await expect(el.locator('.said')).toContainText('the pupils stay wide');
+  await el.getByRole('button', { name: 'Left visual cortex' }).click();
+  await el.getByRole('button', { name: 'This is my diagnosis' }).click();
+  await expect(el.locator('.end')).toContainText('Nearly');
+  await el.getByRole('button', { name: 'Left optic tract' }).click();
+  await el.getByRole('button', { name: 'This is my diagnosis' }).click();
+  await expect(el.locator('.end')).toContainText('Right homonymous hemianopia');
+  await el.getByRole('button', { name: 'Next patient' }).click();
+  await el.locator('.c-L').focus();
+  await page.keyboard.press('Enter');
+  await expect(el.locator('.said')).toContainText('Yes!');
+});

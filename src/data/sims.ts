@@ -1173,6 +1173,34 @@ export const sims: SimInfo[] = [
       'Find a hidden shape in a plate of dots.',
     ],
   },
+  {
+    slug: 'cut-the-pathway',
+    title: 'Cut the pathway',
+    blurb: 'Follow a light from the street to the cortex, through two eyes and one crossing. Then cut a nerve, the chiasm or the cortex, and look at the street again.',
+    lessons: ['6.6'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset', 'cuts', 'x', 'y'],
+    youCan: [
+      'Drag a light around and see which half of which brain gets it.',
+      'Cut at eleven places and see what the person loses.',
+      'Close one eye and find out why a loss can stay hidden.',
+    ],
+  },
+  {
+    slug: 'field-test',
+    title: 'Where is the damage?',
+    blurb: 'Seven patients with strange complaints. Show each eye small lights, draw the map of what is missing, and say where the pathway is damaged.',
+    lessons: ['6.6'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Test each eye alone, light by light or with the machine.',
+      'Test the pupils, which tell you more than you think.',
+      'Choose the place of the damage and find out what caused it.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

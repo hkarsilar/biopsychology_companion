@@ -198,6 +198,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'bitemporal-hemianopia',
+    term: 'Bitemporal hemianopia',
+    definition: 'Loss of the outer half of the visual field in each eye, usually because something presses on the optic chiasm.',
+    roots: 'Greek hemi: half, an-: not, ops: eye',
+    lessons: ['6.6'],
+  },
+  {
     id: 'blind-spot',
     term: 'Blind spot',
     definition: 'The place in the retina where the axons and blood vessels leave the eye. There are no receptors, so you see nothing there.',
@@ -765,6 +772,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7'],
   },
   {
+    id: 'homonymous-hemianopia',
+    term: 'Homonymous hemianopia',
+    definition: 'Loss of the same half of the visual field in both eyes. The damage is behind the chiasm, on the other side of the brain.',
+    roots: 'Greek homonymos: with the same name',
+    lessons: ['6.6'],
+  },
+  {
     id: 'homunculus',
     term: 'Homunculus',
     definition: 'The picture of a body in which every part is as large as its piece of the motor or somatosensory cortex.',
@@ -880,6 +894,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Lateral fissure',
     definition: 'The deep groove above the temporal lobe. Also called the Sylvian fissure.',
     lessons: ['4.6'],
+  },
+  {
+    id: 'lgn',
+    term: 'Lateral geniculate nucleus (LGN)',
+    definition: 'The part of the thalamus where most fibres from the eyes end. It has six layers, and it sends the signals on to V1.',
+    roots: 'Latin geniculum: little knee, because it is bent',
+    lessons: ['6.6'],
   },
   {
     id: 'lateral-inhibition',
@@ -1183,6 +1204,25 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.5'],
   },
   {
+    id: 'optic-chiasm',
+    term: 'Optic chiasm',
+    definition: 'The place under the brain where the two optic nerves meet and about half of their fibres cross to the other side.',
+    roots: 'Greek chiasma: a cross, like the letter X (chi)',
+    lessons: ['6.6'],
+  },
+  {
+    id: 'optic-radiation',
+    term: 'Optic radiation',
+    definition: 'The fibres from the thalamus to V1. Those for the upper half of the view make a loop through the temporal lobe.',
+    lessons: ['6.6'],
+  },
+  {
+    id: 'optic-tract',
+    term: 'Optic tract',
+    definition: 'The fibres from the eyes after the chiasm. Each tract carries one half of the visual field, from both eyes.',
+    lessons: ['6.6'],
+  },
+  {
     id: 'p300',
     term: 'P300 (P3)',
     definition: 'A positive wave in the ERP about 300 ms or more after something rare that matters to the person.',
@@ -1352,6 +1392,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The hole in the iris through which light enters the eye. It gets wide in the dark and when you are excited.',
     roots: 'Latin pupilla, little doll: the small picture of yourself that you see in someone’s eye',
     lessons: ['6.1'],
+  },
+  {
+    id: 'quadrantanopia',
+    term: 'Quadrantanopia',
+    definition: 'Loss of the same quarter of the visual field in both eyes.',
+    lessons: ['6.6'],
   },
   {
     id: 'receptive-field',
@@ -1604,6 +1650,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.6'],
   },
   {
+    id: 'superior-colliculus',
+    term: 'Superior colliculus',
+    definition: 'A part of the roof of the midbrain that turns the eyes and the head towards something new.',
+    roots: 'Latin colliculus: little hill',
+    lessons: ['6.6'],
+  },
+  {
     id: 'supervised-learning',
     term: 'Supervised learning',
     definition: 'Learning with a teacher: after every example, the learner is told what the right answer would have been and corrects itself.',
@@ -1679,7 +1732,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Thalamus',
     definition: 'A pair of egg-shaped structures in the middle of the brain. Nearly all signals from the senses stop here before they reach the cortex.',
     roots: 'Greek thalamos, inner room',
-    lessons: ['4.7'],
+    lessons: ['4.7', '6.6'],
   },
   {
     id: 'threshold',
@@ -1801,6 +1854,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'How fine the smallest detail is that an eye can see.',
     roots: 'Latin acutus, sharp',
     lessons: ['6.2'],
+  },
+  {
+    id: 'visual-field',
+    term: 'Visual field',
+    definition: 'Everything that can be seen while the eyes do not move. Its left half goes to the right side of the brain and its right half to the left side.',
+    lessons: ['6.6'],
   },
   {
     id: 'voltage-gated-channel',

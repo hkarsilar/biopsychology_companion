@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'cut-the-pathway-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-cut-the-pathway id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/cut-the-pathway/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-cut-the-pathway>
+
+<script>
+  import '../../sims/cut-the-pathway/element';
+</script>
