@@ -1341,6 +1341,34 @@ export const sims: SimInfo[] = [
       'Compare how far you are off in all four cases.',
     ],
   },
+  {
+    slug: 'press-the-skin',
+    title: 'Four receptors in the skin',
+    blurb: 'Press, stroke, stretch and vibrate a patch of fingertip. Four kinds of receptors sit in it, and each one listens to something else.',
+    lessons: ['7.2'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Press the skin with your own hand, slowly and quickly.',
+      'Vibrate it by less than the length of a bacterium, and see who still notices.',
+      'Put an electrode into one unknown fibre, and find out where it comes from.',
+    ],
+  },
+  {
+    slug: 'peel-the-onion',
+    title: 'Peel the onion',
+    blurb: 'A Pacinian corpuscle has thirty layers and forgets a steady pressure within a few thousandths of a second. Take the layers away and find out what they are for.',
+    lessons: ['7.2'],
+    chapter: 'touch',
+    status: 'ready',
+    params: ['preset'],
+    youCan: [
+      'Press, wait and let go, fifty times slower than in life.',
+      'Watch the channels in the membrane open when they are pulled.',
+      'Find the vibrations that make one spike for each wave, with and without the layers.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

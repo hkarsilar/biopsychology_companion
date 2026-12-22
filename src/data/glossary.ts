@@ -35,6 +35,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.3'],
   },
   {
+    id: 'adaptation-receptor',
+    term: 'Adaptation (of a receptor)',
+    definition: 'The answer of a receptor gets weaker although the stimulus stays the same. Some receptors adapt quickly, others slowly.',
+    roots: 'Latin adaptare, to make fit',
+    lessons: ['7.2'],
+  },
+  {
     id: 'afferent',
     term: 'Afferent',
     definition: 'Going towards the brain or the spinal cord. Afferent nerve fibres bring news from the senses.',
@@ -580,6 +587,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'dorsal-root-ganglion',
+    term: 'Dorsal root ganglion',
+    definition: 'A small knot next to the spinal cord that contains the cell bodies of the sensory neurons from the body.',
+    lessons: ['7.2'],
+  },
+  {
     id: 'dorsal-stream',
     term: 'Dorsal stream',
     definition: 'The upper road from V1 into the parietal lobe. It works out where something is and how to act on it, moment by moment.',
@@ -1057,6 +1070,19 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.2', '5.6'],
   },
   {
+    id: 'mechanically-gated',
+    term: 'Mechanically gated channel',
+    definition: 'An ion channel that opens when the membrane is pulled or bent. PIEZO2 is the most important one for touch.',
+    lessons: ['7.2'],
+  },
+  {
+    id: 'mechanoreceptor',
+    term: 'Mechanoreceptor',
+    definition: 'A nerve ending, usually with a special packing, that turns pressure, vibration or stretching into spikes.',
+    roots: 'Greek mechane, machine',
+    lessons: ['7.2'],
+  },
+  {
     id: 'medial',
     term: 'Medial',
     definition: 'Close to the middle, or on the side that faces the middle. The opposite of lateral.',
@@ -1071,6 +1097,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'meissner',
+    term: 'Meissner corpuscle',
+    definition: 'A quickly adapting receptor near the surface of the skin. It answers to stroking, slow flutter and small slips.',
+    roots: 'Georg Meissner, German anatomist',
+    lessons: ['7.2'],
+  },
+  {
     id: 'membrane-potential',
     term: 'Membrane potential',
     definition: 'The voltage across a cell’s membrane: the inside measured relative to the outside, in millivolts.',
@@ -1082,6 +1115,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'Three skins around the brain and the spinal cord: dura mater, arachnoid mater and pia mater, from outside to inside.',
     roots: 'Greek meninx: membrane',
     lessons: ['4.4'],
+  },
+  {
+    id: 'merkel',
+    term: 'Merkel ending',
+    definition: 'A slowly adapting receptor near the surface of the skin, with a small field. It answers to pressure, edges and fine shapes.',
+    roots: 'Friedrich Merkel, German anatomist',
+    lessons: ['7.2'],
   },
   {
     id: 'mesencephalon',
@@ -1330,6 +1370,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.2'],
   },
   {
+    id: 'pacinian',
+    term: 'Pacinian corpuscle',
+    definition: 'A quickly adapting receptor deep in the skin, with many layers like an onion. It notices the finest vibration, best at about 250 waves per second.',
+    roots: 'Filippo Pacini, Italian anatomist',
+    lessons: ['7.2'],
+  },
+  {
     id: 'parahippocampal-place-area',
     term: 'Parahippocampal place area (PPA)',
     definition: 'An area next to the hippocampus that answers to rooms, streets and landscapes more than to things or faces.',
@@ -1530,7 +1577,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'receptor-potential',
     term: 'Receptor potential',
     definition: 'The change in membrane potential with which a sensory receptor answers. It is graded: a stronger stimulus makes a larger change.',
-    lessons: ['6.1'],
+    lessons: ['6.1', '7.2'],
   },
   {
     id: 'reductionism',
@@ -1625,6 +1672,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'Towards the nose, along the neuraxis. The opposite of caudal.',
     roots: 'rostrum: beak.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'ruffini',
+    term: 'Ruffini ending',
+    definition: 'A slowly adapting receptor deep in the skin that answers when the skin is stretched.',
+    roots: 'Angelo Ruffini, Italian anatomist',
+    lessons: ['7.2'],
   },
   {
     id: 'saccade',
@@ -1954,7 +2008,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Unipolar neuron',
     definition:
       'A neuron with one stalk that splits into two branches, one from the skin and one into the spinal cord. Touch and pain neurons have this shape. Also called pseudo-unipolar.',
-    lessons: ['2.1'],
+    lessons: ['2.1', '7.2'],
   },
   {
     id: 'v4',

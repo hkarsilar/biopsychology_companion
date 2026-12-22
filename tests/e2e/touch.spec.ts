@@ -24,3 +24,35 @@ test('an arm in the dark: five lights with the keys', async ({ page }) => {
   await el.getByText('Light off', { exact: true }).click();
   await expect(el.locator('.say')).toContainText('The room is dark');
 });
+
+test('press the skin: hold, then find an unknown fibre', async ({ page }) => {
+  await page.goto('lab/press-the-skin/');
+  const el = page.locator('nc-press-the-skin');
+  await el.getByRole('button', { name: 'Press and hold' }).click();
+  await expect(el.locator('.say')).toContainText('Merkel goes on');
+  await el.locator('.c-skin').focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await expect(el.locator('.say')).toContainText('your hand now');
+  await el.getByText('Which one is it?', { exact: true }).click();
+  await el.getByRole('button', { name: 'Vibrate' }).click();
+  for (const n of ['Meissner', 'Merkel', 'Ruffini', 'Pacinian']) {
+    if ((await el.locator('.say').textContent())?.includes('Yes,')) break;
+    await el.getByRole('button', { name: n }).click();
+  }
+  await expect(el.locator('.say')).toContainText('Yes,');
+  await expect(el.locator('.tally')).toContainText('1 found');
+});
+
+test('peel the onion: press and let go, then a fast wave', async ({ page }) => {
+  await page.goto('lab/peel-the-onion/');
+  const el = page.locator('nc-peel-the-onion');
+  await el.getByRole('button', { name: 'Press', exact: true }).click();
+  await expect(el.locator('.say')).toContainText('feels nothing any more', { timeout: 10000 });
+  await el.getByRole('button', { name: 'Let go' }).click();
+  await expect(el.locator('.say')).toContainText('Two spikes', { timeout: 10000 });
+  await el.getByRole('button', { name: '200', exact: true }).click();
+  await expect(el.locator('.say')).toContainText('One spike for each wave', { timeout: 20000 });
+  await expect(el.locator('tbody tr').first()).toContainText('1');
+});
