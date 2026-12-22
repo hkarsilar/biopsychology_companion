@@ -241,3 +241,49 @@ test('right moment: a hole around 100 ms, and none on the top of the head', asyn
   await expect(el.locator('.say')).toContainText('No hole');
   await expect(el.locator('.goals .won')).toHaveCount(2);
 });
+
+test('which film: fMRI cannot tell the order, EEG can', async ({ page }) => {
+  await page.goto('lab/which-film/?preset=slow');
+  const el = page.locator('nc-which-film');
+  await el.getByRole('button', { name: 'I cannot tell' }).click();
+  await expect(el.locator('.say')).toContainText('Right, nobody can tell');
+  await expect(el.locator('.k-fmri-order')).toHaveText('cannot');
+  for (let i = 0; i < 11; i++) {
+    await el.getByRole('button', { name: 'Next', exact: true }).click();
+    await el.getByRole('button', { name: 'It was film A' }).click();
+  }
+  await expect(el.locator('.say')).toContainText('Your table is complete');
+  await expect(el.locator('.k-eeg-order')).toHaveText('can tell');
+  await expect(el.locator('.k-wire-far')).toHaveText('cannot');
+});
+
+test('method map: events, rules and the gap', async ({ page }) => {
+  await page.goto('lab/method-map/');
+  const el = page.locator('nc-method-map');
+  await el.getByRole('button', { name: 'one action potential' }).click();
+  await expect(el.locator('.count')).toHaveText('1 method reaches this point');
+  await el.getByText('Healthy volunteers only').click();
+  await expect(el.locator('.count')).toHaveText('No method reaches this point');
+  await expect(el.locator('.say')).toContainText('Without them you could use: Electrode at one cell');
+  await el.getByRole('button', { name: 'growing up' }).click();
+  await expect(el.locator('.count')).toHaveText('1 method reaches this point');
+  await el.locator('.c-map').focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(el.locator('.say')).toContainText('Something that takes');
+});
+
+test('committee: a bad plan is criticised, a good one gets the money', async ({ page }) => {
+  await page.goto('lab/grant/');
+  const el = page.locator('nc-grant');
+  await el.getByRole('button', { name: 'PET' }).click();
+  await el.getByRole('button', { name: 'Melody against silence' }).click();
+  await el.getByRole('button', { name: 'Send it to the committee' }).click();
+  await expect(el.locator('.says')).toContainText('far too slow');
+  await expect(el.locator('.says')).toContainText('babies can hear');
+  await el.getByRole('button', { name: 'EEG' }).click();
+  await el.getByRole('button', { name: 'The same last note' }).click();
+  await el.getByRole('button', { name: 'Send it to the committee' }).click();
+  await expect(el.locator('.says')).toContainText('You get the money');
+  await el.getByRole('button', { name: 'Next question' }).click();
+  await expect(el.locator('.what')).toContainText('tablet');
+});

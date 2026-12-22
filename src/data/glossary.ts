@@ -827,6 +827,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.4'],
   },
   {
+    id: 'meg',
+    term: 'Magnetoencephalography (MEG)',
+    definition: 'A method that measures the very weak magnetic fields of active cells outside the head. As fast as EEG, somewhat better at finding the place, and much more expensive.',
+    lessons: ['5.2', '5.6'],
+  },
+  {
     id: 'medial',
     term: 'Medial',
     definition: 'Close to the middle, or on the side that faces the middle. The opposite of lateral.',
@@ -1317,6 +1323,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'spatial-resolution',
+    term: 'Spatial resolution',
+    definition: 'How close together in space two places can be before a method sees them as one. fMRI: two or three millimetres. EEG: some centimetres.',
+    lessons: ['5.6'],
+  },
+  {
     id: 'spatial-summation',
     term: 'Spatial summation',
     definition: 'Adding up postsynaptic potentials from different synapses that are active at about the same time.',
@@ -1398,6 +1410,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The front division of the brain: cerebral cortex, white matter, basal ganglia, hippocampus and amygdala. Its hollow spaces are the lateral ventricles.',
     roots: 'Greek telos: end, enkephalos: brain',
     lessons: ['4.5', '4.6', '4.7'],
+  },
+  {
+    id: 'temporal-resolution',
+    term: 'Temporal resolution',
+    definition: 'How close together in time two events can be before a method sees them as one. EEG: a few milliseconds. fMRI: a few seconds.',
+    lessons: ['5.6'],
   },
   {
     id: 'temporal-summation',

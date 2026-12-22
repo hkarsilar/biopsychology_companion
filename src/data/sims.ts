@@ -917,6 +917,48 @@ export const sims: SimInfo[] = [
       'Show that MT is needed for movement and not for letters',
     ],
   },
+  {
+    slug: 'which-film',
+    title: 'Which film was it?',
+    blurb: 'Two films of a brain, and one method that saw one of them. Decide which it was, or admit that nobody can know.',
+    lessons: ['5.6'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'pair', 'camera'],
+    youCan: [
+      'Look at the same second through EEG, fMRI, PET and an electrode',
+      'Fill in the table of what each method can tell apart',
+      'Find the blind spot of every method',
+    ],
+  },
+  {
+    slug: 'method-map',
+    title: 'The map of methods',
+    blurb: 'Time from left to right, size from bottom to top. Put your question on the map and see which methods can reach it.',
+    lessons: ['5.6'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'event', 't', 's', 'healthy', 'cause'],
+    youCan: [
+      'See which method can catch an action potential, a face or a childhood',
+      'Find the gap that no method fills',
+      'Restrict the map to healthy volunteers, or to proof of a cause',
+    ],
+  },
+  {
+    slug: 'grant',
+    title: 'The committee',
+    blurb: 'Seven people want to know something about the brain. Choose a method and a comparison, and convince three capybaras.',
+    lessons: ['5.6'],
+    chapter: 'methods',
+    status: 'ready',
+    params: ['preset', 'q'],
+    youCan: [
+      'Match real questions with eight methods',
+      'Find the comparison that makes a study worth something',
+      'Read what a critical reader would say about your plan',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */
