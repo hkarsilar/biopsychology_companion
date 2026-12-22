@@ -560,10 +560,17 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'dorsal-stream',
+    term: 'Dorsal stream',
+    definition: 'The upper road from V1 into the parietal lobe. It works out where something is and how to act on it, moment by moment.',
+    roots: 'Latin dorsum, back',
+    lessons: ['6.8'],
+  },
+  {
     id: 'double-dissociation',
     term: 'Double dissociation',
     definition: 'One patient fails in test A but not in test B, another one fails in test B but not in test A. One shared system cannot explain this.',
-    lessons: ['5.1', '4.7'],
+    lessons: ['4.7', '5.1', '6.8'],
   },
   {
     id: 'dti',
@@ -703,6 +710,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Functional MRI (fMRI)',
     definition: 'A series of MRI pictures that shows where the blood carries more oxygen than a moment ago. It tells us indirectly where cells have been busy.',
     lessons: ['5.4'],
+  },
+  {
+    id: 'fusiform-face-area',
+    term: 'Fusiform face area (FFA)',
+    definition: 'A part of the fusiform gyrus, below the temporal lobe, that answers much more to faces than to other things. Usually larger on the right side.',
+    lessons: ['6.8'],
   },
   {
     id: 'ganglion',
@@ -856,6 +869,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.9'],
   },
   {
+    id: 'intraparietal-sulcus',
+    term: 'Intraparietal sulcus',
+    definition: 'A long groove across the parietal lobe. Areas in it plan where to look, where to reach and how to open the hand.',
+    lessons: ['6.8'],
+  },
+  {
     id: 'inverse-problem',
     term: 'Inverse problem',
     definition: 'Working back from the voltage on the scalp to the sources in the brain. It has no single solution, because different sources can give the same voltage.',
@@ -915,6 +934,12 @@ export const glossary: GlossaryEntry[] = [
       'Neighbouring cells suppressing each other’s activity, so differences between neighbours are exaggerated and edges stand out.',
     roots: 'lateral: sideways.',
     lessons: ['6.4'],
+  },
+  {
+    id: 'lateral-occipital-complex',
+    term: 'Lateral occipital complex (LOC)',
+    definition: 'An area on the ventral stream that answers to the shapes of things, whatever these shapes are made of. It was destroyed on both sides in the patient D.F.',
+    lessons: ['6.8'],
   },
   {
     id: 'lateralisation',
@@ -1079,6 +1104,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.3'],
   },
   {
+    id: 'mt',
+    term: 'MT (V5)',
+    definition: 'The middle temporal area. Most of its cells fire for movement in one direction. Without it, the world falls apart into still pictures.',
+    lessons: ['6.8'],
+  },
+  {
     id: 'multiple-comparisons',
     term: 'Multiple comparisons',
     definition: 'The problem that many tests give many false alarms. If you test thousands of voxels, some look active by luck alone, unless you ask for stronger proof.',
@@ -1210,6 +1241,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.5'],
   },
   {
+    id: 'optic-ataxia',
+    term: 'Optic ataxia',
+    definition: 'Things are seen and named correctly, but the hand misses them when the eyes have to guide it. It follows damage high in the parietal lobe.',
+    roots: 'Greek ataxia, disorder',
+    lessons: ['6.8'],
+  },
+  {
     id: 'optic-chiasm',
     term: 'Optic chiasm',
     definition: 'The place under the brain where the two optic nerves meet and about half of their fibres cross to the other side.',
@@ -1239,6 +1277,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'P300 (P3)',
     definition: 'A positive wave in the ERP about 300 ms or more after something rare that matters to the person.',
     lessons: ['5.2'],
+  },
+  {
+    id: 'parahippocampal-place-area',
+    term: 'Parahippocampal place area (PPA)',
+    definition: 'An area next to the hippocampus that answers to rooms, streets and landscapes more than to things or faces.',
+    lessons: ['6.8'],
   },
   {
     id: 'parasympathetic',
@@ -1834,6 +1878,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'v4',
+    term: 'V4',
+    definition: 'An area on the ventral stream. Its cells care about colour and curved lines.',
+    lessons: ['6.8'],
+  },
+  {
     id: 'vagus-nerve',
     term: 'Vagus nerve',
     definition: 'The tenth cranial nerve. It runs from the brainstem to the throat, heart, lungs, stomach and gut, and carries most of the parasympathetic traffic. About 80% of its fibres are afferent.',
@@ -1846,6 +1896,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'On the side of the belly. In the human head this is the bottom. The opposite of dorsal.',
     roots: 'venter: belly.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'ventral-stream',
+    term: 'Ventral stream',
+    definition: 'The lower road from V1 into the temporal lobe. It finds out what something is.',
+    roots: 'Latin venter, belly',
+    lessons: ['6.8'],
   },
   {
     id: 'ventricle',

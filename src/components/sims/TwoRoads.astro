@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'two-roads-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-two-roads id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/two-roads/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-two-roads>
+
+<script>
+  import '../../sims/two-roads/element';
+</script>

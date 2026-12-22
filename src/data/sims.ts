@@ -1243,6 +1243,34 @@ export const sims: SimInfo[] = [
       'Show which eye the cells listen to.',
     ],
   },
+  {
+    slug: 'post-a-letter',
+    title: 'Post the letter',
+    blurb: 'Show the angle of a slot, then put a card through it. For you it is one thing. For D.F. it is two, and one of them is impossible.',
+    lessons: ['6.8'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset', 'who', 'job'],
+    youCan: [
+      'Do both tasks with your own brain, with the brain of D.F., and with optic ataxia.',
+      'Watch the hand turn the card without being asked.',
+      'Collect a double dissociation, card by card.',
+    ],
+  },
+  {
+    slug: 'two-roads',
+    title: 'Two roads out of V1',
+    blurb: 'Eight requests in a kitchen. Decide which road through the brain each of them has to take, then block one road and see what still works.',
+    lessons: ['6.8'],
+    chapter: 'vision',
+    status: 'ready',
+    params: ['preset', 'ask', 'open'],
+    youCan: [
+      'Send the news from the eye along the lower or the upper road.',
+      'See the kitchen without shapes, as D.F. did.',
+      'Find the request that takes the road you do not expect.',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

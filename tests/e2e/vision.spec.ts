@@ -305,3 +305,27 @@ test('tilt: measure, stare, measure again', async ({ page }) => {
   await eye.press('Enter');
   await expect(el.locator('.say')).toContainText('line 1 of 4');
 });
+
+test('post a letter: two tasks, three people', async ({ page }) => {
+  await page.goto('lab/post-a-letter/?preset=all');
+  const el = page.locator('nc-post-a-letter');
+  await expect(el.locator('.say')).not.toBeEmpty();
+  await el.getByText('Post the card', { exact: true }).click();
+  await el.getByText('You', { exact: true }).first().click();
+  await expect(el.locator('.say')).not.toBeEmpty();
+});
+
+test('two roads: guess, watch, block', async ({ page }) => {
+  await page.goto('lab/two-roads/');
+  const el = page.locator('nc-two-roads');
+  await el.getByRole('button', { name: 'Take the lower road' }).click();
+  await expect(el.locator('.say')).toContainText('Yes, the lower road', { timeout: 15000 });
+  await el.getByRole('button', { name: 'Close your eyes, count to two' }).click();
+  await el.getByRole('button', { name: 'Take the upper road' }).click();
+  await expect(el.locator('.say')).toContainText('No, the lower road', { timeout: 15000 });
+  await expect(el.locator('.score')).toHaveText('1 of 2 right at first');
+  await el.getByText('The upper road is blocked').click();
+  await el.getByRole('button', { name: 'Pick it up.' }).click();
+  await el.getByRole('button', { name: 'Take the upper road' }).click();
+  await expect(el.locator('.say')).toContainText('But it is blocked', { timeout: 15000 });
+});
