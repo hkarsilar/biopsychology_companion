@@ -277,3 +277,28 @@ test('cut the cord: half an injury, and a level in the neck', async ({ page }) =
   await el.locator('input[type=range]').fill('2');
   await expect(el.locator('.say')).toContainText(/breath/i);
 });
+
+test('split brain: the voice and the left hand know different things', async ({ page }) => {
+  await page.goto('lab/split-brain/');
+  const el = page.locator('nc-split-brain');
+  const say = el.locator('.say');
+  await el.getByText('Corpus callosum cut').click();
+  await el.getByRole('button', { name: 'What did you see?' }).click();
+  await expect(say).toContainText('“Fish.”', { timeout: 20000 });
+  await el.getByRole('button', { name: 'Point with your left hand' }).click();
+  await expect(say).toContainText('The left hand takes the star.', { timeout: 20000 });
+  await el.getByRole('button', { name: 'Why did your left hand take that?' }).click();
+  await expect(say).toContainText('Fishing under the stars');
+  await el.getByText('Healthy brain').click();
+  await el.getByRole('button', { name: 'What did you see?' }).click();
+  await expect(say).toContainText('“Starfish!”', { timeout: 20000 });
+});
+
+test('half a smile: twelve choices give a result', async ({ page }) => {
+  await page.goto('lab/half-a-smile/');
+  const el = page.locator('nc-half-a-smile');
+  for (let i = 0; i < 12; i++) await el.getByRole('button', { name: 'Upper face' }).click();
+  // The smile is on the left in half of the upper faces
+  await expect(el.locator('.say')).toContainText('6 of 12 times you chose the smile on your left');
+  await expect(el.locator('.c-chart')).toBeVisible();
+});

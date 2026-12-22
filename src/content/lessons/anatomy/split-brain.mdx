@@ -1,0 +1,228 @@
+---
+title: The split brain
+number: '4.9'
+chapter: anatomy
+slug: split-brain
+summary: Cut the bridge between the two halves and ask each of them what it has seen. One half answers with words, the other with a hand, and one of them makes up stories.
+objectives: [1, 2, 3]
+minutes: 50
+sims: [split-brain, half-a-smile]
+readings:
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Brain Structure Differentiation”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+
+import SplitBrain from '../../../components/sims/SplitBrain.astro';
+import HalfASmile from '../../../components/sims/HalfASmile.astro';
+import { url as siteUrl } from '../../../lib/url';
+
+<Hook title="One hand says yes, the other says no">
+In the first weeks after his operation, a patient buttoned his shirt with his right hand, and his left hand followed and opened the buttons again. He laughed about it. In every other way he was himself: the same jokes, the same memory, the same intelligence. You could have had dinner with him and noticed nothing. Then a psychologist asked him to look at a dot.
+</Hook>
+
+## The bridge
+
+The two hemispheres are connected by a thick, white band, the <Term id="corpus-callosum">**corpus callosum**</Term>. About 200 million axons run through it. Most of them connect a place on the left with the same place on the right. You can see it best from the midline, in the <a href={siteUrl('/lab/brain-explorer/')}>model brain</a>: a large arch above the thalamus.
+
+In some people with severe epilepsy, a seizure starts in one hemisphere and runs across this bridge until the whole brain is in a storm. When no drug helps, surgeons can cut the bridge. The operation is called a **callosotomy**. The seizures become fewer and stay on one side. And nobody saw what else had changed, until Roger Sperry and his student Michael Gazzaniga invented the right test in the 1960s.
+
+## Three facts that you need
+
+You know all of them already. Together they make the test possible.
+
+1. **Vision crosses.** Everything to the left of the point you look at goes to the right hemisphere, and everything to the right goes to the left hemisphere. This is true for *both* eyes. (More in lesson 6.5.)
+2. **The hands cross.** The left hand is moved and felt by the right hemisphere, and the right hand by the left one. This was in lesson 4.6.
+3. **Speech does not cross.** In about 95 of 100 right-handed people, and in about 70 of 100 left-handed people, speech sits in the left hemisphere. When one hemisphere does more of a job than the other, we call this <Term id="lateralisation">**lateralisation**</Term>.
+
+There is one more trick. The word must disappear within about 200 milliseconds. That is how long your eyes need to jump to something new. If it stays longer, the person looks at it, and then it falls on both halves.
+
+<Predict
+  question="The bridge is cut. The word TOOTH flashes on the left side of the dot. You ask: “What did you see?” What does the patient say?"
+  options={['“Tooth.”', '“Nothing.”', '“Something, but I cannot find the word for it.”']}
+  answer={1}
+  explain="The word went to the right hemisphere, and that one cannot speak. The left one can, but it has seen nothing, and so it says honestly: nothing. But try what happens if you ask the left hand."
+  sim="table-sim"
+/>
+
+## Try it: ask both halves
+
+<SplitBrain id="table-sim" preset="start" />
+
+<TryIt sim="table-sim" preset="healthy" title="1. A healthy brain">
+Star on the left, fish on the right. What does the person say? Watch the two halves tell each other.
+</TryIt>
+
+<TryIt sim="table-sim" preset="voice" title="2. Now cut the bridge">
+The same words. What does the voice say now, and which word is missing?
+</TryIt>
+
+<TryIt sim="table-sim" preset="hand" title="3. The left hand knows">
+Then ask the right hand as well. Will the starfish ever be chosen?
+</TryIt>
+
+<TryIt sim="table-sim" preset="silent" title="4. “I saw nothing”">
+Listen to the voice first. Then ask the left hand.
+</TryIt>
+
+<TryIt sim="table-sim" preset="long" title="5. A little more time">
+Now the words stay for 800 milliseconds. Move the slider down and find out where the cut begins to show.
+</TryIt>
+
+<TryIt sim="table-sim" preset="quiz" title="6. Predict eight answers">
+Use the three facts: which side, which half, who can speak?
+</TryIt>
+
+<Notice>
+
+1. **Each half knew something that the other did not know.** Not half a word and half a feeling, but two complete minds, each with its own answer.
+2. **“I saw nothing” was not a lie.** It was true for the half that spoke. When we ask people what they are aware of, we only hear the half that can talk.
+3. **The right half can read a little.** In some patients it understands simple words such as *star* or *key*. It fails with long sentences and with grammar.
+
+</Notice>
+
+## The storyteller
+
+Butter goes to the right half, star to the left half. The left hand takes the butter. Now ask the patient *why*.
+
+<TryIt sim="table-sim" preset="why" title="7. Why did you do that?">
+Read the answer. Then choose other pairs of words, let the left hand point, and ask again.
+</TryIt>
+
+The left hemisphere sees its own body do something and does not know the reason. It could say “I do not know”. Instead it finds a reason that fits everything it can see, and it is sure of it. Gazzaniga called this system the <Term id="interpreter">**interpreter**</Term>.
+
+Now think of yourself. Your actions, too, start in many places that cannot speak. How often does your voice find out afterwards what you did, and then explain it? Split-brain patients did not get a storyteller through the operation. They only made it visible.
+
+## Left brain, right brain
+
+So are the two halves different? Yes, but less than the internet says.
+
+| | More on the left | More on the right |
+| --- | --- | --- |
+| Language | speaking, grammar, reading | melody of speech, jokes, the point of a story |
+| Seeing | details | faces, space, the whole picture |
+| Movement | skilled movements of both hands | attention to both sides of the world |
+
+The word *more* matters. Nearly every task uses both halves, and they talk to each other all the time. A study with more than a thousand brain scans found no people who used one half more than the other in general. There are no left-brained accountants and no right-brained artists.
+
+But small differences are real, and you can measure one in yourself.
+
+<Predict
+  question="Two faces are exact mirror images. One smiles on your left side, the other on your right side. Which one do most right-handed people find happier?"
+  options={['The one with the smile on their left', 'The one with the smile on their right', 'Neither, because they are the same face']}
+  answer={0}
+  explain="What is on your left goes to the right hemisphere first, and in most people this one is better at faces. The difference is small, and with a healthy bridge you do not notice anything."
+  sim="smile-sim"
+/>
+
+<HalfASmile id="smile-sim" preset="start" />
+
+<TryIt sim="smile-sim" preset="start" title="8. Your own right hemisphere">
+Twelve quick choices. Compare your result with the grey bars. Could you have got it by guessing?
+</TryIt>
+
+<TryIt sim="smile-sim" preset="turned" title="9. Upside down">
+Do it again with the faces turned. Why should the preference become smaller?
+</TryIt>
+
+<Sorter
+  id="split-sorter"
+  mode="categories"
+  title="Who can do it?"
+  prompt="The bridge is cut. The patient looks at the dot, and every picture is gone after 100 ms. What works?"
+  bins={[
+    { id: 'yes', label: 'Works' },
+    { id: 'no', label: 'Does not work' },
+  ]}
+  items={[
+    { text: 'Name a picture on the right', bin: 'yes', explain: 'Right side, left half, and there is the speech.' },
+    { text: 'Name a picture on the left', bin: 'no' },
+    { text: 'Draw a picture on the left with the left hand', bin: 'yes', explain: 'Right half for both. The voice will wonder what the hand is drawing.' },
+    { text: 'Say if the pictures on the left and on the right are the same', bin: 'no', explain: 'No half has seen both.' },
+    { text: 'Name a key that lies in the left hand, behind a curtain', bin: 'no', explain: 'Touch crosses too. The right half feels the key and cannot say it.' },
+    { text: 'Find the same key again with the left hand', bin: 'yes' },
+    { text: 'Find it with the right hand', bin: 'no' },
+  ]}
+/>
+
+<UnderTheHood title="Why the test works although the eyes are not split">
+
+It would be easy if each eye went to one hemisphere. Then you could simply cover an eye. But each eye sees both sides of the world, and its axons split up: those from the inner half of the retina cross to the other side at the **optic chiasm**, and those from the outer half stay. The result is that the left halves of both pictures end up on the right.
+
+So the only way to reach one hemisphere is to control *where the person looks*, and to be faster than the eyes. A jump of the eyes needs about 200 milliseconds to start. Modern studies use a camera that follows the eyes and moves the picture with them, and then it can stay for longer.
+
+In everyday life none of this happens. A person with a split brain moves the eyes three times per second, and both halves see everything. They also hear the same things, share one body and share the older, deeper parts of the brain. That is why the dinner was so normal.
+
+</UnderTheHood>
+
+<FinePrint title="Two minds in one head?">
+
+There are not many patients: most of what we know comes from about ten people who took part in research for decades, and they were not all the same. All of them had epilepsy for years, so their brains may have been unusual before the operation. In some patients, a few fibres were left.
+
+The patients also find ways round the cut. When the right half hears the voice give a wrong answer, it can shake the head, and the left half notices this and corrects itself. This is called **cross-cueing**.
+
+Whether there are two *conscious* minds after the operation is an open question. In newer tests, some patients could point with either hand to a dot anywhere in view, and yet could not compare two pictures across the middle. So perception may be split while the person who acts is still one. In the lab above the cut is always perfect, and the rules are always the same. Real patients are less tidy.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why do surgeons cut the corpus callosum?',
+      options: ['To treat problems with language', 'To stop seizures from spreading to the other hemisphere', 'To separate two personalities'],
+      answer: 1,
+      explain: 'It is a last resort for severe epilepsy. The strange effects were discovered later.',
+      objective: 1,
+    },
+    {
+      q: 'After a callosotomy, HAT is flashed on the left and BAND on the right. What does the patient say?',
+      options: ['Hat', 'Band', 'Hatband', 'Nothing'],
+      answer: 1,
+      explain: 'The voice belongs to the left hemisphere, which has seen only the right side.',
+      objective: 2,
+    },
+    {
+      q: 'And what does the left hand draw?',
+      options: ['A hat', 'A band', 'A hat with a band'],
+      answer: 0,
+      explain: 'The left hand obeys the right hemisphere, which has seen only the left side.',
+      objective: 2,
+    },
+    {
+      q: 'Why must the words be shown for less than about 200 ms?',
+      options: ['Longer words would hurt the patient', 'Otherwise the eyes move, and both hemispheres see both words', 'The right hemisphere reads faster than the left one'],
+      answer: 1,
+      explain: 'This is the clever part of the method. It gives each hemisphere its own information.',
+      objective: 3,
+    },
+    {
+      q: 'A friend says: “I am right-brained, so I am creative.” What is wrong with this?',
+      options: ['Creativity sits in the left hemisphere', 'The hemispheres are exactly the same', 'Some tasks lean to one side, but people do not use one half more than the other'],
+      answer: 2,
+      explain: 'Lateralisation is about functions, not about types of people.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is this operation still done?">
+Rarely. Today there are better drugs, and small devices can calm a seizure with electric pulses. When surgeons do cut, they often cut only the front two thirds. With the back part left, words and pictures can still cross, and the tests at the table look normal.
+</Faq>
+
+<Faq q="Do the two hands really fight?">
+Sometimes, mostly in the first weeks after the operation. One hand closes a door and the other opens it. It is called alien hand or intermanual conflict. It usually goes away, but the results at the table with the dot stay for life.
+</Faq>
+
+<Faq q="Are left-handed people wired the other way round?">
+Most are not. About 70 of 100 have speech on the left, like right-handers. The others have it on the right or on both sides. Before an operation near language areas, doctors test it for each patient.
+</Faq>
+
+<Faq q="Why do we have two halves at all?">
+Almost all animals that move forwards have a left and a right side, and the nervous system is built in the same way. With two halves, evolution could also let them specialise. A chick uses one eye more to look for grain and the other to watch for hawks.
+</Faq>

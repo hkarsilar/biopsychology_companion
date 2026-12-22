@@ -651,6 +651,34 @@ export const sims: SimInfo[] = [
       'See why a person can be awake and unable to move',
     ],
   },
+  {
+    slug: 'split-brain',
+    title: 'Two halves at one table',
+    blurb: 'Flash two words beside a dot. Then ask the voice, the left hand and the right hand of a split-brain patient what was there.',
+    lessons: ['4.9'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'left', 'right', 'cut', 'ms'],
+    youCan: [
+      'Find a word that the voice denies and the left hand knows',
+      'Hear the left half invent a reason',
+      'Predict eight answers before you see them',
+    ],
+  },
+  {
+    slug: 'half-a-smile',
+    title: 'Which face is happier?',
+    blurb: 'Two mirror-image faces, each with half a smile. Twelve quick choices show which half of your brain likes to look at faces.',
+    lessons: ['4.9'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'turned'],
+    youCan: [
+      'Measure a small difference between the two halves of your own brain',
+      'Compare your result with pure guessing',
+      'Turn the faces upside down and try again',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */

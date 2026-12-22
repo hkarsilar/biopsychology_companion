@@ -305,7 +305,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Contralateral',
     definition: 'On the opposite side of the body. The left motor cortex moves the right hand.',
     roots: 'contra: against; latus: side.',
-    lessons: ['4.2'],
+    lessons: ['4.2', '4.9'],
   },
   {
     id: 'coronal-section',
@@ -313,6 +313,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A cut from left to right and from top to bottom, which divides the front of the brain from the back. Also called a frontal section.',
     roots: 'corona: crown.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'corpus-callosum',
+    term: 'Corpus callosum',
+    definition: 'The thick band of about 200 million axons that connects the two hemispheres. When it is cut, each half knows only what reaches it directly.',
+    roots: 'Latin corpus callosum, tough body',
+    lessons: ['4.9'],
   },
   {
     id: 'corticospinal-tract',
@@ -632,6 +639,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'interpreter',
+    term: 'Interpreter',
+    definition: 'Gazzaniga’s name for a system in the left hemisphere that finds reasons for what the person does, even when it does not know the real reason.',
+    lessons: ['4.9'],
+  },
+  {
     id: 'ion',
     term: 'Ion',
     definition:
@@ -678,6 +691,13 @@ export const glossary: GlossaryEntry[] = [
       'Neighbouring cells suppressing each other’s activity, so differences between neighbours are exaggerated and edges stand out.',
     roots: 'lateral: sideways.',
     lessons: ['6.4'],
+  },
+  {
+    id: 'lateralisation',
+    term: 'Lateralisation',
+    definition: 'One hemisphere does more of a job than the other. Speech, for example, sits on the left in most people.',
+    roots: 'Latin latus, side',
+    lessons: ['4.9'],
   },
   {
     id: 'leak-channel',
