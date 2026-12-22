@@ -1,0 +1,243 @@
+---
+title: Mood disorders
+number: '9.1'
+chapter: depression
+slug: mood-disorders
+summary: What a depression is, and what it is not. Why two people with the same diagnosis may have almost nothing in common, and why “one in twenty” and “one in six” are both true.
+objectives: [3, 6]
+minutes: 55
+sims: [one-diagnosis, how-long, hundred-lives]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Affective disorders”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+import OneDiagnosis from '../../../components/sims/OneDiagnosis.astro';
+import HowLong from '../../../components/sims/HowLong.astro';
+import HundredLives from '../../../components/sims/HundredLives.astro';
+
+<Support />
+
+<Hook title="One word, two weeks">
+"My train is late again, I'm so depressed." Two people hear this sentence on the platform. One of them smiles. The other one has been awake since three in the morning, as on every day of the last five weeks. She stopped cooking, then she stopped answering messages, and today she needed an hour to put on her shoes. She does not say anything. She would like to use the same word, but it seems to be taken.
+</Hook>
+
+Everybody knows sadness. It has a reason, it comes and goes, and a good friend can make it lighter for an evening. A <Term id="depressive-episode">**depressive episode**</Term> is something else. It stays, day after day, and it takes away exactly the things that would help: energy, hope, appetite, and the wish to see that friend.
+
+Depression belongs to the <Term id="mood-disorder">**mood disorders**</Term>, which are also called affective disorders. In this lesson, we only describe: what is it, how long does it last, and how many people have it? The question of what happens in the brain begins in the next lesson.
+
+## Nine symptoms and a counting rule
+
+There is no blood test for depression, and no scan. A doctor or a psychologist listens, asks and counts. The most widely used rule comes from the manual DSM-5, and it goes like this. A person has at least **five of nine** symptoms. One of them must be low mood, or the loss of interest and pleasure, which is called <Term id="anhedonia">**anhedonia**</Term>. It has been like this nearly every day for at least **two weeks**. And the person suffers from it, or cannot do what the day demands.
+
+If this has happened, and if there has never been a time of unusually *high* mood, the diagnosis is <Term id="major-depression">**major depressive disorder**</Term>, or MDD.
+
+It sounds precise. Try what the rule allows.
+
+<Predict
+  question="Two people both have the diagnosis of major depression, with five of the nine symptoms each. What is the smallest number of symptoms that they can have in common?"
+  options={['Five: it is the same illness', 'Three', 'One', 'None']}
+  answer={2}
+  explain="Five and five are ten, but there are only nine symptoms. So at least one must appear twice. Now build these two people."
+  sim="pair-sim"
+/>
+
+<OneDiagnosis id="pair-sim" preset="start" />
+
+<TryIt sim="pair-sim" preset="start" title="1. As different as possible">
+Noor has her diagnosis. Give Daan the same one, with as little in common as you can.
+</TryIt>
+
+<TryIt sim="pair-sim" preset="far" title="2. A solution">
+Look at the one word that both have in their file. Then press "Somebody else with the same diagnosis" ten times. How many symptoms do two people usually share?
+</TryIt>
+
+<Notice>
+
+- **227 different patterns have one name.** Most pairs share three or four symptoms. Some share one, and even that one may be its own opposite.
+- **A diagnosis is a name for a pattern, not for a cause.** A broken leg has one cause and one picture. Depression is more like "fever": a real and serious state that can be reached on many roads.
+
+</Notice>
+
+Keep this in mind for the rest of the chapter. If a study compares "the brain of depressed people" with "the brain of healthy people", then the first group is a very mixed one. If you ever wonder why the results are so often weak, this is one of the reasons.
+
+## A photo is not a film
+
+Now look at time. Seven people have an appointment with you today, and all of them say: "I do not feel well." You may ask as far back as you like.
+
+<HowLong id="long-sim" preset="start" />
+
+<TryIt sim="long-sim" preset="start" title="1. Seven people">
+Try to decide as early as possible. Then compare: whose line surprised you?
+</TryIt>
+
+<TryIt sim="long-sim" preset="short" title="2. Milan, two weeks">
+Two very bad weeks, clearly a depressive episode. Go back one year. Then go back all six.
+</TryIt>
+
+You have just met the main mood disorders:
+
+| | What the years look like |
+|---|---|
+| **Major depressive disorder** | One or more depressive episodes, with ordinary times between them |
+| <Term id="persistent-depression">**Persistent depressive disorder**</Term> | A low mood on most days for two years or more, often not as deep. The older name is *dysthymia* |
+| <Term id="bipolar-disorder">**Bipolar I disorder**</Term> | At least one <Term id="mania">**mania**</Term>: a week or more with far too much energy, hardly any sleep, and plans that end badly. Nearly always there are depressions, too |
+| **Bipolar II disorder** | Depressions, and highs that are shorter and milder. They are called *hypomania* |
+
+<Notice>
+
+- **On the day of the visit, four of the seven look the same.** Only the years behind them are different.
+- **The highs are easy to miss.** Nobody goes to a doctor and complains about feeling wonderful. It often takes years until a bipolar disorder gets its right name, and this matters, because it is treated in another way.
+- **Grief moves in waves.** A depression is more like a floor.
+
+</Notice>
+
+Without treatment, a depressive episode lasts about five to ten months. This number has two sides. It is a terribly long time for the person who is in it. And it means that nearly every episode *ends*. Somebody in the middle of it cannot believe this. It is one of the symptoms.
+
+After a first episode, about half of the people never have another one. After the second and the third, a next one becomes more and more likely. We will come back to this in lesson 9.4.
+
+## One in twenty, or one in six?
+
+In one newspaper you read that 5 of 100 adults have depression. In another one, it is 17 of 100. Who is wrong?
+
+<HundredLives id="town-sim" preset="start" />
+
+<TryIt sim="town-sim" preset="start" title="1. Who is ill today?">
+Count. Then change the question three times, without changing the people.
+</TryIt>
+
+<TryIt sim="town-sim" preset="year" title="2. Other towns">
+Press "Another town" ten times and write down the ten numbers. What would a newspaper make of your highest one?
+</TryIt>
+
+<TryIt sim="town-sim" preset="sexes" title="3. Women and men">
+Compare the two numbers in this town, and then in three others.
+</TryIt>
+
+Epidemiologists call these numbers <Term id="prevalence">**prevalence**</Term>, and they always say for which time:
+
+- **12-month prevalence** in Europe: about 5 to 7 of 100 adults.
+- **Lifetime prevalence**, so far: about 14 to 20 of 100.
+
+So in a lecture room with a hundred students, there are a few who had an episode this year, and they usually sit there very quietly. Bipolar disorder is much rarer, about 1 or 2 of 100 people.
+
+Two more facts belong here. Depression is about **twice as common in women** as in men. And it rarely comes alone: about half of the people with a depression also have an <Term id="anxiety-disorder">anxiety disorder</Term>, now or at another time in their life. When two disorders come together more often than by chance, this is called <Term id="comorbidity">**comorbidity**</Term>.
+
+## Where does it come from?
+
+"It is the genes." "It is the childhood." "It is the job." All three sentences are true, and none of them is enough. Here are eight findings. Most textbooks sort them into three drawers.
+
+<Sorter
+  id="factor-sorter"
+  mode="categories"
+  title="Three drawers"
+  prompt="Into which drawer would a textbook put these risk factors?"
+  bins={[
+    { id: 'bio', label: 'Biological' },
+    { id: 'psy', label: 'Psychological' },
+    { id: 'soc', label: 'Social and cultural' },
+  ]}
+  items={[
+    { text: 'A parent, a brother or a sister had a depression', bin: 'bio', explain: 'The risk is about two to three times as high. But families share more than genes.' },
+    { text: 'The brake of the HPA axis is weak', bin: 'bio', explain: 'Lesson 8.3. This is where the next lesson begins.' },
+    { text: 'The months after a birth', bin: 'bio', explain: 'Hormones fall steeply. But the parents also sleep little and carry a new responsibility, so the drawer is not quite closed.' },
+    { text: 'The habit of going over the same worry again and again', bin: 'psy', explain: 'This is called rumination. You will meet it again in lesson 9.4.' },
+    { text: 'The thought “it is always my fault, and it will never change”', bin: 'psy', explain: 'Aaron Beck built a whole therapy on such thoughts. See lesson 9.5.' },
+    { text: 'Losing a job and not finding a new one', bin: 'soc', explain: 'Money, structure, friends and respect go at the same time.' },
+    { text: 'Having nobody to talk to', bin: 'soc', explain: 'Loneliness can be a cause of depression, and also its result.' },
+    { text: 'Discrimination, or violence at home', bin: 'soc', explain: 'It is one of several possible reasons for the difference between women and men.' },
+  ]}
+/>
+
+The drawers are useful for an exam. But look what happens in a real life. Somebody loses a job (social). She lies awake and goes over it all night (psychological). After weeks of bad sleep, her cortisol is high in the evening (biological), and so she sleeps even less. In which drawer is this depression? You know from lesson 1.2 that this is the wrong question. The levels do not compete. They are the same story, told at different sizes.
+
+<UnderTheHood title="How can you measure “genetic”?">
+
+Identical twins share all of their genes, and fraternal twins about half, just like other brothers and sisters. Both kinds of twins share a home. So if identical twins are *more alike* than fraternal twins, genes are the likely reason. From the two correlations *r*, one gets a rough number for the <Term id="heritability">heritability</Term>:
+
+<Math display label="Falconer's formula" tex="h^2 = 2\,(r_{\text{identical}} - r_{\text{fraternal}})" />
+
+For the risk of major depression, typical values are 0.38 and 0.19. This gives *h²* = 2 × 0.19 = 0.38, so nearly 40%. For bipolar disorder, the twin studies give between 60 and 85%. This is among the highest numbers for any mental disorder.
+
+What does 40% *not* mean? It does not mean that 40% of your depression comes from your genes. It says something about the differences in a group: about 40% of the differences in risk go together with differences in genes, in this population and at this time. If life became equally hard for everybody, the number would go up, without any change in the genes.
+
+And there is no "depression gene". The largest studies compare hundreds of thousands of people. They find hundreds of places in the genome, and each of them changes the risk by a tiny step.
+
+</UnderTheHood>
+
+<Yourself title="What do you remember of two weeks?">
+
+Take a sheet of paper and draw a line for your mood in the last 14 days, from memory. Then put the sheet away. For the next 14 evenings, write down one number from 0 to 10, without looking at the days before.
+
+At the end, draw the second line, and compare it with your first one. Most people find that memory is a bad reporter: it keeps the worst day, the best one and the last one, and forgets the ordinary days. This is why good studies, and good therapists, ask you to write things down on the same day.
+
+(If your numbers are very low on nearly all days, do not only look at the line. Show it to your general practitioner.)
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The symptoms are in our own words, and shorter than in the manual.** The full rule has more conditions, for example that the symptoms do not come from a drug or from another illness, such as a slow thyroid gland. Please do not use the lab to give a diagnosis to yourself or to anybody else. That is what professionals are for.
+
+**The seven lines are drawn by a computer program.** Real lines are less tidy, and between grief and depression there is no clean border. Somebody who grieves can also become depressed.
+
+**The hundred lives follow the numbers of large surveys, but only roughly.** When you ask people about their whole life, many have forgotten an episode of twenty years ago. So the true lifetime number is probably higher than the one that surveys find.
+
+**The two-week rule is a decision, not a law of nature.** Thirteen days can be as bad as fourteen.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Which of these is necessary for the diagnosis of a depressive episode?',
+      options: ['Bad sleep', 'Low mood, or the loss of interest and pleasure', 'A sad event', 'Thoughts of death'],
+      answer: 1,
+      explain: 'One of these two must be among the five symptoms. All others can be missing.',
+      objective: 6,
+    },
+    {
+      q: 'A woman has her third depressive episode. As a student, she once slept three hours a night for ten days, bought a boat and felt fantastic. What does this change?',
+      options: ['Nothing, that was long ago', 'She has persistent depressive disorder', 'It was probably a mania, so the diagnosis is bipolar I disorder', 'It shows that she is not really depressed'],
+      answer: 2,
+      explain: 'One mania in a life is enough to change the name, and also the treatment.',
+      objective: 6,
+    },
+    {
+      q: '“6 of 100 people are depressed”, says one report. “18 of 100”, says another. Both studied the same country. What is the most likely reason?',
+      options: ['One counted the last 12 months, the other one the whole life so far', 'One of them made a mistake', 'Depression has tripled', 'One only asked women'],
+      answer: 0,
+      explain: 'A prevalence without a time is a number without a meaning.',
+      objective: 3,
+    },
+    {
+      q: 'Why do brain studies on depression often find only small differences?',
+      options: ['Depression has nothing to do with the brain', 'Scanners are too old', 'Patients do not lie still', 'A group with the same diagnosis can contain very different patterns of symptoms'],
+      answer: 3,
+      explain: 'There are 227 patterns, and probably many causes. An average over all of them hides a lot.',
+      objective: 3,
+    },
+    {
+      q: 'The heritability of major depression is about 40%. What does this tell you?',
+      options: ['40% of all people have the gene', 'If your mother is ill, your risk is 40%', 'About 40% of the differences in risk between people go together with differences in their genes', '40% of every depression is caused by genes'],
+      answer: 2,
+      explain: 'Heritability is about differences in a group, never about one person.',
+      objective: 3,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="How can I help a friend who is depressed?">
+Stay in contact, also when no answer comes. Listen more than you advise, because "just go outside" sounds like "it is your own fault". Offer something small and concrete: "I am going shopping, shall I bring you something?" Offer to come along to the general practitioner. And if you are worried, ask directly: "Do you sometimes think about suicide?" Research is clear that this question does not plant the idea. For most people, it is a relief that somebody asks. If the answer is yes, do not keep it to yourself, and call 113 together. You are a friend, not a therapist, and you do not have to carry this alone.
+</Faq>
+
+<Faq q="Why do more women than men have a depression?">
+There is no single reason. Women more often experience sexual violence, poverty and the double load of job and family. The difference begins in puberty, so hormones may play a part. And some of it may lie in the counting: men more often show anger, or drink, or do not go to a doctor at all, and so they are missed. That three men die by suicide for every woman in many countries tells us that men are not the happier half.
+</Faq>
+
+<Faq q="Is depression an illness of our time?">
+No. Doctors in ancient Greece described it, and they called it melancholia, "black bile". It exists in every culture that has been studied, although people talk about it in different ways. In some places they mention a heavy heart or a tired body first, and sadness only when they are asked. What has changed is that we have a name for it, that we count it, and that more people dare to speak.
+</Faq>

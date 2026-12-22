@@ -134,6 +134,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7', '8.1', '8.2', '8.4'],
   },
   {
+    id: 'anhedonia',
+    term: 'Anhedonia',
+    definition: 'The loss of interest and pleasure: things that used to give joy leave a person cold.',
+    roots: 'an: without; hedone: pleasure.',
+    lessons: ['9.1'],
+  },
+  {
     id: 'antagonist',
     term: 'Antagonist',
     definition:
@@ -160,6 +167,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'New facts and events after the damage are not kept.',
     roots: 'Latin ante, before, and gradi, to go: forwards',
     lessons: ['4.7'],
+  },
+  {
+    id: 'anxiety-disorder',
+    term: 'Anxiety disorder',
+    definition: 'A group of disorders in which fear or worry is much stronger than the situation asks for, and makes daily life hard.',
+    lessons: ['9.1'],
   },
   {
     id: 'aphasia',
@@ -280,6 +293,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Bipolar cell',
     definition: 'A cell in the middle of the retina that passes the signal from the receptors to the ganglion cells.',
     lessons: ['6.2'],
+  },
+  {
+    id: 'bipolar-disorder',
+    term: 'Bipolar disorder',
+    definition: 'A mood disorder with highs as well. Bipolar I has at least one mania, bipolar II has depressions and milder highs, called hypomania.',
+    roots: 'bi: two; polus: end of an axis.',
+    lessons: ['9.1'],
   },
   {
     id: 'bipolar-neuron',
@@ -445,6 +465,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Colour constancy',
     definition: 'Things keep their colour although the light that falls on them changes, for example from morning to evening.',
     lessons: ['6.5'],
+  },
+  {
+    id: 'comorbidity',
+    term: 'Comorbidity',
+    definition: 'Two disorders in the same person, more often than chance would bring them together. Depression and anxiety are a common pair.',
+    lessons: ['9.1'],
   },
   {
     id: 'complex-cell',
@@ -639,6 +665,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A change in membrane voltage towards zero or above, making the inside less negative.',
     roots: 'de- (away from) + polarisation: the membrane loses some of its charge difference.',
     lessons: ['2.2', '2.3'],
+  },
+  {
+    id: 'depressive-episode',
+    term: 'Depressive episode',
+    definition: 'At least two weeks with five or more of nine symptoms nearly every day. One of them must be low mood or the loss of interest.',
+    lessons: ['9.1'],
   },
   {
     id: 'dermatome',
@@ -983,6 +1015,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'heritability',
+    term: 'Heritability',
+    definition: 'The part of the differences between people in a group that goes together with differences in their genes. It says nothing about one single person.',
+    lessons: ['9.1'],
+  },
+  {
     id: 'hermann-grid',
     term: 'Hermann grid',
     definition: 'Black squares with white streets between them. At the crossings that you do not look at, grey spots appear.',
@@ -1289,6 +1327,18 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.2', '5.6'],
   },
   {
+    id: 'major-depression',
+    term: 'Major depressive disorder',
+    definition: 'One or more depressive episodes in a person who has never had a mania or hypomania. Short: MDD.',
+    lessons: ['9.1'],
+  },
+  {
+    id: 'mania',
+    term: 'Mania',
+    definition: 'A week or more of unusually high or irritable mood, with a lot of energy, hardly any need for sleep, and actions that end badly.',
+    lessons: ['9.1'],
+  },
+  {
     id: 'mechanically-gated',
     term: 'Mechanically gated channel',
     definition: 'An ion channel that opens when the membrane is pulled or bent. PIEZO2 is the most important one for touch.',
@@ -1387,6 +1437,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Monism',
     definition: 'The idea that there is only one kind of thing. In neuroscience: the mind is something that the brain does.',
     lessons: ['4.1'],
+  },
+  {
+    id: 'mood-disorder',
+    term: 'Mood disorder',
+    definition: 'A disorder in which the mood is far too low, or far too high, for weeks or longer. Also called affective disorder. Depression and bipolar disorder are the best known ones.',
+    lessons: ['9.1'],
   },
   {
     id: 'motor-neuron',
@@ -1679,6 +1735,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['8.1'],
   },
   {
+    id: 'persistent-depression',
+    term: 'Persistent depressive disorder',
+    definition: 'A low mood on most days for two years or more. The older name is dysthymia.',
+    lessons: ['9.1'],
+  },
+  {
     id: 'phantom-limb',
     term: 'Phantom limb',
     definition: 'The feeling that a lost arm or leg is still there. It often has a position and can move, itch or hurt.',
@@ -1784,6 +1846,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'On the sending side of a synapse.',
     roots: 'pre- (before) + synapse',
     lessons: ['2.5'],
+  },
+  {
+    id: 'prevalence',
+    term: 'Prevalence',
+    definition: 'The share of people who have a disorder, always for a stated time: today, in the last 12 months, or at any time in life so far.',
+    lessons: ['9.1'],
   },
   {
     id: 'primary-motor-cortex',
