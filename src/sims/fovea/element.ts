@@ -1,6 +1,7 @@
 import { SimElement } from '../shared/sim-element';
 import { blur } from '../shared/blur';
 import { click } from '../shared/audio';
+import { soundOn } from '../shared/settings';
 import { clamp, footer, head, seg, slider, toggle, transport } from '../shared/kit';
 import { fitCanvas, readPalette, rng, withAlpha } from '../shared/canvas';
 import { bathers, HIGH, paintBath, WIDE, type Bather } from './scene';
@@ -123,7 +124,7 @@ export class FoveaElement extends SimElement {
     if (!this.found && Math.hypot(this.gaze[0] - this.berry.x, this.gaze[1] - this.berry.y + 0.5) < 1.5) {
       this.found = true;
       this.pause();
-      click(1.6);
+      if (soundOn()) click(1.6);
     }
     this.sync();
   }

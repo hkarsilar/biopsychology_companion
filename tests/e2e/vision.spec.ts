@@ -126,3 +126,40 @@ test('wait for the stars: a phone costs minutes, a red lamp hardly anything', as
   await el.getByText('Keep one eye closed whenever').click();
   await expect(el.locator('.say')).toContainText('One eye is ready at once');
 });
+
+test('receptive fields: an ON cell likes the middle size, a mystery can be solved', async ({ page }) => {
+  await page.goto('lab/receptive-fields/?preset=size');
+  const el = page.locator('nc-receptive-fields');
+  await expect(el.locator('.say')).toContainText(/Best at (1\.7|2)/, { timeout: 15000 });
+  await el.getByRole('button', { name: 'Let a robot search' }).click();
+  await expect(el.locator('.say')).toContainText('a ring around it', { timeout: 15000 });
+  await el.getByText('Simple cell', { exact: true }).first().click();
+  await el.getByText('Spot', { exact: true }).click();
+  await expect(el.locator('.say')).toContainText('Try a bar');
+  await el.locator('.c-screen').focus();
+  await page.keyboard.press('ArrowRight');
+  await el.getByText('A mystery cell').click();
+  await expect(el.locator('.say')).toContainText('What does it want?');
+  for (const b of await el.locator('.quiz button').all()) {
+    await b.click();
+    if ((await el.locator('.say').textContent())!.includes('Right')) break;
+  }
+  await expect(el.locator('.say')).toContainText('Right, it is an example of');
+});
+
+test('what the eye sends: the light changes, the message does not', async ({ page }) => {
+  await page.goto('lab/eye-sends/');
+  const el = page.locator('nc-eye-sends');
+  const busy = async () => Number((await el.locator('.c1').getAttribute('aria-label'))!.match(/(\d+) percent/)![1]);
+  const before = await busy();
+  expect(before).toBeLessThan(35);
+  await el.locator('.level').fill('2');
+  await expect(el.locator('.say')).toContainText('the same message');
+  expect(Math.abs((await busy()) - before)).toBeLessThan(5);
+  await el.getByText('Lateral inhibition').click();
+  await expect(el.locator('.say')).toContainText('Too bright');
+  await el.getByText('A shadow on a board').click();
+  await el.getByText('Lateral inhibition').click();
+  await expect(el.locator('.ab0')).toContainText('the same');
+  await expect(el.locator('.ab2')).toContainText('times as bright', { timeout: 15000 });
+});

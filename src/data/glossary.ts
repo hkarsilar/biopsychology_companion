@@ -255,6 +255,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.6'],
   },
   {
+    id: 'centre-surround',
+    term: 'Centre-surround organisation',
+    definition: 'A round receptive field with two zones that work against each other. Light in the centre has the opposite effect of light in the ring around it.',
+    lessons: ['6.4'],
+  },
+  {
     id: 'cephalization',
     term: 'Cephalization',
     definition: 'The gathering of sense organs and neurons at the front end of the body during evolution: the origin of the head and the brain.',
@@ -714,6 +720,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'hermann-grid',
+    term: 'Hermann grid',
+    definition: 'Black squares with white streets between them. At the crossings that you do not look at, grey spots appear.',
+    roots: 'After Ludimar Hermann, 1870.',
+    lessons: ['6.4'],
+  },
+  {
     id: 'hidden-layer',
     term: 'Hidden layer',
     definition: 'A group of neurons between input and output. They listen only to other neurons and talk only to other neurons, and they describe the input in a new way for the next layer.',
@@ -738,6 +751,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The picture of a body in which every part is as large as its piece of the motor or somatosensory cortex.',
     roots: 'Latin homunculus, little human',
     lessons: ['4.6'],
+  },
+  {
+    id: 'horizontal-cell',
+    term: 'Horizontal cell',
+    definition: 'A cell of the retina that connects neighbouring receptors. It makes them inhibit each other.',
+    lessons: ['6.4'],
   },
   {
     id: 'horizontal-section',
@@ -884,6 +903,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Level of analysis',
     definition: 'The scale at which something is described and explained, for example molecule, neuron, circuit, brain, person or society. One event can be described correctly at several levels.',
     lessons: ['1.2'],
+  },
+  {
+    id: 'lightness-constancy',
+    term: 'Lightness constancy',
+    definition: 'A white page looks white in the sun and in the shade, although the light that it sends into the eye is very different.',
+    lessons: ['6.4'],
   },
   {
     id: 'linearly-separable',
@@ -1448,6 +1473,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Simple cell',
     definition: 'A cell in the primary visual cortex that responds best to a bar or edge with a certain angle at one exact place.',
     lessons: ['3.1'],
+  },
+  {
+    id: 'simultaneous-contrast',
+    term: 'Simultaneous contrast',
+    definition: 'The same grey looks lighter on a dark ground and darker on a light ground.',
+    lessons: ['6.4'],
   },
   {
     id: 'smooth-pursuit',

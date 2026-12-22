@@ -1,0 +1,236 @@
+---
+title: Receptive fields and lateral inhibition
+number: '6.4'
+chapter: vision
+slug: lateral-inhibition
+summary: Put an electrode next to one cell, find the place on the screen that it cares about, and see why your eyes send edges and not light.
+objectives: [2, 4]
+minutes: 65
+sims: [receptive-fields, lateral-inhibition, eye-sends]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on the retina and on central visual processing, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import ReceptiveFields from '../../../components/sims/ReceptiveFields.astro';
+import LateralInhibition from '../../../components/sims/LateralInhibition.astro';
+import EyeSends from '../../../components/sims/EyeSends.astro';
+
+<Hook title="Somebody switched on the lamp">
+Haldan Keffer Hartline studied the eye of the horseshoe crab, an animal that looks like a helmet and is older than the dinosaurs. He recorded from a single receptor, shone a small light on it, and it fired. One day, the lamp in the room was switched on as well. More light, so more impulses? No. The cell fired *less*. The extra light had fallen on its neighbours, and the neighbours were holding it back. This small observation explains a good part of how you see. In 1967, it brought Hartline a Nobel Prize.
+</Hook>
+
+## What does one cell want to see?
+
+A million axons leave your eye. Each belongs to one ganglion cell, and each cell watches one small part of the world. The part that can change its firing is its <Term id="receptive-field">**receptive field**</Term>.
+
+How do you find it? You put an electrode next to the cell, you listen, and you move a light over a screen until something changes. In 1953, Stephen Kuffler did this in the retina of a cat. Now it is your turn. Switch on “Hear the cell” if nobody is sleeping next to you.
+
+<Predict
+  question="You have found the place where a small bright spot makes the cell fire. Now you make the spot larger and larger, until it fills the screen. What will the cell do?"
+  options={['Fire faster and faster', 'Fire faster up to a point and then stay there', 'Fire faster, and then slower again', 'Stop as soon as the spot moves']}
+  answer={2}
+  explain="Around the centre lies a ring where light does the opposite. A large spot covers both, and they cancel."
+  sim="rf-sim"
+/>
+
+<ReceptiveFields id="rf-sim" preset="start" only="retina" />
+
+<TryIt sim="rf-sim" preset="start" title="1. Find the cell">
+Move the light over the grey screen. Yellow plus signs: more impulses. Blue minus signs: fewer. When you have found the field, press “Show the receptive field” and compare. In a hurry? Let the robot do it.
+</TryIt>
+
+<TryIt sim="rf-sim" preset="size" title="2. The best size">
+Now the size of the spot changes by itself, step by step. At which size does the cell fire most? What does it say to the largest spot?
+</TryIt>
+
+<TryIt sim="rf-sim" preset="zones" title="3. Against each other">
+Here you see the field. Choose the ring, and set its size so that it lies on the blue zone. Then let it blink. What happens at the moment when it goes *off*?
+</TryIt>
+
+<TryIt sim="rf-sim" preset="off" title="4. A cell for shadows">
+This is an OFF cell, and your spot is dark. Compare it with the first cell. What would it say about a black letter on white paper?
+</TryIt>
+
+<Notice>
+
+1. **The field is round and has two zones** (<Term id="centre-surround">**centre and surround**</Term>). What excites in the centre, inhibits in the ring around it.
+2. **There are two kinds of cells.** ON-centre cells like a bright spot on a darker ground, and OFF-centre cells like a dark spot on a brighter ground. You have about as many of one as of the other.
+3. **Even light means nearly nothing to them**, no matter how bright it is. These cells do not measure light. They measure *difference*.
+
+</Notice>
+
+## The wiring behind it
+
+Where does the surround come from? From the cells that run sideways. <Term id="horizontal-cell">**Horizontal cells**</Term> collect from many receptors and give inhibition back to all of them. So every receptor is held back a little by its neighbours. This is <Term id="lateral-inhibition">**lateral inhibition**</Term>, and *lateral* only means “from the side”.
+
+In the next lab, you see a whole row of cells. Each one is excited by its own receptor and inhibits its neighbours. Watch what the row does to an edge.
+
+<LateralInhibition id="li-sim" preset="uniform" predict />
+
+<TryIt sim="li-sim" preset="uniform" title="1. Even light">
+All receptors get the same. Press Play. Why does the output go down, and why is it flat?
+</TryIt>
+
+<TryIt sim="li-sim" preset="edge" title="2. An edge">
+Look at the last bright cell and at the last dark one. Which of their neighbours are different from everybody else’s? Then set the inhibition to zero.
+</TryIt>
+
+<TryIt sim="li-sim" preset="mach" title="3. Stripes that are not there">
+The light goes up smoothly. Look at the strip of light at the top. Do you see a bright stripe and a dark one? They are called <Term id="mach-bands">**Mach bands**</Term>, and your own retina makes them.
+</TryIt>
+
+<TryIt sim="li-sim" preset="draw" title="4. Your own light">
+Draw a pattern. Can you find one in which the darkest receptor does not belong to the quietest cell?
+</TryIt>
+
+<Yourself title="Mach bands on your wall">
+Hold a sheet of paper in front of a lamp, so that its shadow falls on a white wall. The shadow has a soft border. Look at the two places where the border begins and ends. There is a thin bright line on the bright side and a thin dark line on the dark side. Neither of them can be photographed properly, because neither is there.
+</Yourself>
+
+## Why it pays: send the edges, forget the rest
+
+Your optic nerve is narrow. Behind 126 million receptors, there is room for one million axons, and each axon can fire perhaps two hundred times per second. The light outside, however, varies by a factor of more than a million between a night in the forest and a beach at noon. How do you get this through?
+
+<EyeSends id="sends-sim" preset="town" />
+
+<TryIt sim="sends-sim" preset="town" title="1. Three pictures">
+On the left is the light, in the middle the message. The third picture is made from the message alone. Press “Rebuild it again” and watch how the grey flows in from the edges.
+</TryIt>
+
+<TryIt sim="sends-sim" preset="dark" title="2. From moonlight to noon">
+Move the light from one end to the other. What happens to the camera, and what to the nerve?
+</TryIt>
+
+<TryIt sim="sends-sim" preset="copy" title="3. An eye that sends a copy">
+Lateral inhibition is off. Find the only brightness at which this eye is of any use.
+</TryIt>
+
+<TryIt sim="sends-sim" preset="lamp" title="4. Where is the lamp?">
+The light comes from the left. Why does nobody report it?
+</TryIt>
+
+<TryIt sim="sends-sim" preset="board" title="5. A and B">
+Which square is brighter, A or B? Look at the two small fields under the picture, and then again. Believe it or not.
+</TryIt>
+
+<Notice>
+
+1. **It saves space.** Most neighbours in a picture are alike. Only a fraction of the cells must speak, and still nearly everything can be rebuilt. The pictures on your phone are stored by the same trick.
+2. **It makes you independent of the lamp.** A white page in your room sends less light into your eye than black print in the sun. Still, white looks white and black looks black. This is <Term id="lightness-constancy">**lightness constancy**</Term>. The light of the lamp changes; the ratio between page and print does not.
+3. **It has a price.** The message no longer says how much light there is. If you play a trick on the edges, the whole picture goes wrong. That is what many illusions do.
+
+</Notice>
+
+## What illusions can tell us
+
+Psychologists do not like illusions because they are funny (well, also because of that). If a system makes a mistake, the mistake shows how it works.
+
+<TryIt sim="li-sim" preset="hermann" title="1. The grid of Hermann">
+Do you see grey spots at the crossings? The classic explanation of the <Term id="hermann-grid">**Hermann grid**</Term>: a cell at a crossing has light on four sides, so it gets more inhibition than a cell in the middle of a street.
+</TryIt>
+
+<TryIt sim="li-sim" preset="gaze" title="2. Look straight at a spot">
+It disappears! In your fovea, the receptive fields are so small that they fit into a street. Move the pointer over the grid to see what the cells there do.
+</TryIt>
+
+<TryIt sim="li-sim" preset="contrast" title="3. Two grey squares">
+They are the same. This is <Term id="simultaneous-contrast">**simultaneous contrast**</Term>, and it is the reason why you should never choose a paint in the shop.
+</TryIt>
+
+<TryIt sim="sends-sim" preset="greys" title="4. Cover the line">
+The two halves are the same grey, apart from a narrow zone in the middle. Put a pencil on the line. Take it away again.
+</TryIt>
+
+<UnderTheHood title="The Mexican hat">
+
+The receptive field of a ganglion cell is well described by one bell curve minus another, wider one:
+
+<Math tex="w(r) = \underbrace{\frac{1}{2\pi\sigma_c^2}\, e^{-r^2/2\sigma_c^2}}_{\text{centre}} \;-\; k\,\underbrace{\frac{1}{2\pi\sigma_s^2}\, e^{-r^2/2\sigma_s^2}}_{\text{surround}}" />
+
+Here *r* is the distance from the middle, σ<sub>c</sub> and σ<sub>s</sub> are the widths of centre and surround, and *k* is a little below 1. From the side, the curve looks like a hat with a brim. The answer of the cell is the light at every point, times the weight at that point, all added up. You know this from the artificial neurons in lesson 3.1. And if you do it at every point of a picture, it is called a *convolution*, the first step in most computer programs that recognise images (lesson 3.5).
+
+If *k* were exactly 1, even light would give zero, whatever its brightness.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+In the first lab, one cell stands for many, and its field is far larger than in a human fovea, where the centre of a field can be a single cone. Its best answer is set to about 100 impulses per second.
+
+The surround has more than one source. Horizontal cells make most of it, and amacrine cells deeper in the retina add their part.
+
+The picture of the optic nerve shows an ideal retina. The step that rebuilds the picture is an idea from computer vision (Land and McCann, 1971). It is not known whether the brain really “fills in” like this. Some experiments suggest that it does, others that it simply does not ask.
+
+And be careful with the Hermann grid. If you make the streets a little wavy, the spots are gone, although for a round receptive field hardly anything has changed. So lateral inhibition in the retina cannot be the whole story. Cells in the cortex that prefer long straight lines probably take part (lesson 6.7). The same is true for grey squares and shadows: much of it happens later than in the eye.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What is the receptive field of a ganglion cell?',
+      options: ['The part of the brain that it sends its axon to', 'The part of the visual field where light changes its firing', 'The number of receptors in the fovea', 'The space that its dendrites need'],
+      answer: 1,
+      explain: 'It is a place in the world (or on the retina), not a place in the brain.',
+      objective: 4,
+    },
+    {
+      q: 'A bright ring falls exactly on the surround of an ON-centre cell. What does the cell do?',
+      options: ['It fires faster', 'It fires more slowly than without any stimulus', 'It does not react'],
+      answer: 1,
+      explain: 'Light in the surround of an ON-centre cell inhibits. When the ring goes off, the cell fires a short burst.',
+      objective: 4,
+    },
+    {
+      q: 'You look at a large white wall. Which ganglion cells fire most?',
+      options: ['Those that look at the middle of the wall', 'Those that look at the edge of the wall', 'All of them the same'],
+      answer: 1,
+      explain: 'In the middle, centre and surround get the same light and cancel.',
+      objective: 4,
+    },
+    {
+      q: 'Which cells of the retina carry most of the inhibition from the side?',
+      options: ['Horizontal cells', 'Ganglion cells', 'Rods', 'Glial cells'],
+      answer: 0,
+      explain: 'They connect neighbouring receptors. Amacrine cells do a similar job one layer deeper.',
+      objective: 2,
+    },
+    {
+      q: 'Why do the grey spots of the Hermann grid disappear where you look directly?',
+      options: ['You look too long, and the receptors get tired', 'The receptive fields in the fovea are small enough to fit into a street', 'There is no lateral inhibition in the brain', 'The fovea has only rods'],
+      answer: 1,
+      explain: 'A field that fits into a street gets the same light in centre and surround, at a crossing and elsewhere.',
+      objective: 4,
+    },
+    {
+      q: 'A page in your room sends less light into your eye than black letters outside in the sun. Why does the page still look white?',
+      options: ['Because you know that paper is white', 'Because the pupil is wider indoors', 'Because the visual system reports ratios between neighbours, and these stay the same'],
+      answer: 2,
+      explain: 'Knowledge and the pupil may help a little, but the ratio of page to print is the same under any lamp.',
+      objective: 4,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="If the cells report only edges, why do I see a white wall and not just its outline?">
+Nobody knows exactly. One idea is that the brain fills the area in, like the third picture in the lab. Another is that it needs no filling: “nothing changes from this edge to that one” is all that you need to know about a wall. In any case, you do not see what your retina sends. You see what your brain concludes from it.
+</Faq>
+
+<Faq q="Is lateral inhibition only for seeing?">
+No, it is everywhere. In the skin, it makes a point feel sharper (chapter 7). In the ear, it separates tones that are close together. And networks of neurons use it to decide: if every option inhibits the others, one of them wins. Whenever a brain must turn “a bit of everything” into “this one”, look for inhibition from the side.
+</Faq>
+
+<Faq q="Why does the cell fire at all when there is nothing to see?">
+A resting rate gives it two directions. A cell that is silent at rest can only say “more”. A cell that fires twenty times per second can also say “less”. In the cortex, most cells are nearly silent at rest, perhaps because impulses are expensive, and there are so many cells.
+</Faq>
+
+<Faq q="Were animals used for this?">
+Yes. Hartline worked with horseshoe crabs, Kuffler with cats under anaesthesia. Much of what this chapter tells you comes from such experiments, and people disagree about when they are justified. Today, part of this work can be done with pieces of human retina from donors, and it shows the same fields.
+</Faq>

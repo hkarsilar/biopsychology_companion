@@ -1,5 +1,6 @@
 import { fmt, SimElement } from '../shared/sim-element';
 import { click } from '../shared/audio';
+import { soundOn } from '../shared/settings';
 import { footer, head, seg, slider, transport } from '../shared/kit';
 import { drawIon, fitCanvas, readPalette, rng, withAlpha } from '../shared/canvas';
 import { CASCADE, dark, flash, glutamate, offCell, onCell, open, step, volt, type Rod, type What } from './model';
@@ -107,7 +108,7 @@ export class OnePhotonElement extends SimElement {
     this.s = flash(this.s, n, this.what);
     this.flashes.push({ t: this.s.t, n });
     for (let i = 0; i < Math.min(14, n); i++) this.photons.push({ x: 0.08 + this.r() * 0.52, y: -this.r() * 0.25 });
-    click(1.3);
+    if (soundOn()) click(1.3);
     if (!this.reducedMotion && !this.playing) this.play();
     this.sync();
   }
