@@ -104,6 +104,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'cephalization',
+    term: 'cephalization',
+    definition: 'The gathering of sense organs and neurons at the front end of the body during evolution: the origin of the head and the brain.',
+    roots: 'Greek kephale, head.',
+    lessons: ['4.1'],
+  },
+  {
     id: 'complex-cell',
     term: 'complex cell',
     definition: 'A cell in the visual cortex that responds to a bar or edge with a certain angle anywhere within an area, often best when it moves.',
@@ -188,6 +195,18 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.5'],
   },
   {
+    id: 'dualism',
+    term: 'dualism',
+    definition: 'The idea that mind and body are two different kinds of thing.',
+    lessons: ['4.1'],
+  },
+  {
+    id: 'effector',
+    term: 'effector',
+    definition: 'A part of the body that can do something when a nerve tells it to: a muscle or a gland.',
+    lessons: ['4.1'],
+  },
+  {
     id: 'electrostatic-pressure',
     term: 'electrostatic pressure',
     definition:
@@ -200,6 +219,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'When a whole shows patterns or abilities that none of its parts has alone, because of how the parts interact.',
     roots: 'Latin emergere, to rise up out of.',
     lessons: ['1.2', '1.3', '1.4'],
+  },
+  {
+    id: 'encephalisation-quotient',
+    term: 'encephalisation quotient',
+    definition: 'The weight of a brain divided by the weight that you would expect for a mammal of that size. For humans it is about 7.',
+    roots: 'Greek enkephalos, what is inside the head.',
+    lessons: ['4.1'],
   },
   {
     id: 'epsp',
@@ -234,6 +260,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'functional explanation',
     definition: 'An answer to “why” that points to what a behaviour is good for here and now, such as getting food.',
     lessons: ['1.1'],
+  },
+  {
+    id: 'ganglion',
+    term: 'ganglion',
+    definition: 'A group of nerve cell bodies that lie together outside the brain and spinal cord. In animals such as insects and leeches, every body segment has its own.',
+    roots: 'Greek ganglion, a knot or swelling.',
+    lessons: ['4.1', '4.3'],
   },
   {
     id: 'glia',
@@ -388,6 +421,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.1'],
   },
   {
+    id: 'monism',
+    term: 'monism',
+    definition: 'The idea that there is only one kind of thing. In neuroscience: the mind is something that the brain does.',
+    lessons: ['4.1'],
+  },
+  {
     id: 'motor-neuron',
     term: 'motor neuron',
     definition: 'A neuron that carries commands from the brain and spinal cord to muscles or glands.',
@@ -426,6 +465,12 @@ export const glossary: GlossaryEntry[] = [
       'The formula for one ion’s equilibrium potential: the voltage at which its electrical pull exactly balances its concentration push.',
     roots: 'Named after Walther Nernst, who derived it in 1889.',
     lessons: ['2.2'],
+  },
+  {
+    id: 'nerve-net',
+    term: 'nerve net',
+    definition: 'The simplest kind of nervous system: neurons spread evenly through the body and connected with their neighbours, without a centre. Hydras and jellyfish have one.',
+    lessons: ['4.1'],
   },
   {
     id: 'neuron',
@@ -535,6 +580,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.2'],
   },
   {
+    id: 'reflex',
+    term: 'reflex',
+    definition: 'A fast, automatic answer to a stimulus over a short path of neurons, without waiting for the brain.',
+    roots: 'Latin reflectere, to bend back.',
+    lessons: ['4.1', '4.8'],
+  },
+  {
     id: 'refractory-period',
     term: 'refractory period',
     definition:
@@ -581,6 +633,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'sensory neuron',
     definition: 'A neuron that carries information from the senses into the brain and spinal cord.',
     lessons: ['2.1'],
+  },
+  {
+    id: 'sensory-receptor',
+    term: 'sensory receptor',
+    definition: 'A cell that turns something in the world or in the body, such as light, touch or a chemical, into an electrical signal. Not to be confused with a receptor protein, to which a transmitter binds.',
+    lessons: ['4.1'],
   },
   {
     id: 'simple-cell',

@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'brain-sizes-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-brain-sizes id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/brain-sizes/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-brain-sizes>
+
+<script>
+  import '../../sims/brain-sizes/element';
+</script>

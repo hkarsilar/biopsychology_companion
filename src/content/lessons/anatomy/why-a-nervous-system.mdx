@@ -1,0 +1,236 @@
+---
+title: Why have a nervous system?
+number: '4.1'
+chapter: anatomy
+slug: why-a-nervous-system
+summary: Plants live well without one. Animals that move have to connect their skin with their muscles, and the way they do it explains why you have a head.
+objectives: [1]
+minutes: 30
+sims: [wire-an-animal, brain-sizes]
+readings:
+  - book: Introduction to Biological Psychology (Hall, ed.)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Interdisciplinary Explorations of Neuroscience (May)
+    section: 'the chapter “Contemplating ‘Nervous’ Systems”'
+    url: https://opentextbooks.rug.nl/interdisciplinaryexplorationsofneuroscience/
+updated: 2026-12-22
+---
+
+import WireAnAnimal from '../../../components/sims/WireAnAnimal.astro';
+import BrainSizes from '../../../components/sims/BrainSizes.astro';
+
+<Hook title="The animal that eats its own brain">
+A young sea squirt looks like a tadpole. It has a tail, an organ for light, an organ for balance and a tiny brain with fewer than 200 neurons. For a day or so it swims around and looks for a good rock. Then it glues its head to the rock and never moves again. The first thing it does is to take most of its nervous system apart and use it as food. Apparently a brain is something that you need for getting around, and nothing that you keep for fun.
+</Hook>
+
+## The problem: skin here, muscle there
+
+A tree has no nervous system. It also has no hurry. But as soon as an animal moves to find food and to avoid being food, it has a problem. The place where it *notices* something and the place that has to *do* something about it are often far apart. The nose is in front and the legs are at the back.
+
+Cells that notice something are called <Term id="sensory-receptor">receptors</Term>. Muscles and glands are <Term id="effector">**effectors**</Term>: they do something. Between the two there must be a connection. A nervous system is this connection.
+
+A very small animal can do without. In a sponge, one cell tells the next with a chemical signal, and slowly the message spreads. How far can this work? That depends on the size of the body, and here is the surprise: twice as far takes *four* times as long.
+
+<Predict
+  question="In an animal of 0.2 millimetres, a chemical signal needs about half a minute from one end to the other. How long would it need in an animal of 10 centimetres?"
+  options={['About a minute', 'About four hours', 'Months']}
+  answer={2}
+  explain="The distance is 500 times longer, so it takes 500 × 500 = 250,000 times as long: more than three months."
+  sim="wire-an-animal-sim"
+/>
+
+## Try it: wire an animal
+
+Here is a simple animal with a skin that feels and muscles along both sides. You choose what connects them. Touch it, and watch who answers.
+
+<WireAnAnimal id="wire-an-animal-sim" preset="start" />
+
+<TryIt sim="wire-an-animal-sim" preset="tiny" title="1. No nerve cells, 0.2 mm long">
+For such a small body, a chemical signal is good enough. Now drag the length to 10 cm. Time for a different solution.
+</TryIt>
+
+<TryIt sim="wire-an-animal-sim" preset="net" title="2. A net">
+Touch the tail, then the head. The answer is always the same: everything shrinks. The net knows *that* something happened, but not *where*.
+</TryIt>
+
+<TryIt sim="wire-an-animal-sim" preset="ganglia" title="3. Cords and ganglia">
+Now the touched place bends away, and only that place. The answer fits the problem. But does the head know about it?
+</TryIt>
+
+<TryIt sim="wire-an-animal-sim" preset="brain" title="4. A brain in front">
+Two answers, one after the other: first the quick local one, then the whole body swims away. Watch the signal run to the head and back.
+</TryIt>
+
+<TryIt sim="wire-an-animal-sim" preset="cut" title="5. Cut it in two">
+Touch both halves. Which half still pulls away? Which half still swims away? Then do the same with a nerve net.
+</TryIt>
+
+<TryIt sim="wire-an-animal-sim" preset="food" title="6. Dinner">
+Drop food in different places. Only one of the four animals can steer towards it. What does it need for this, apart from a brain?
+</TryIt>
+
+<Notice>
+
+1. **Neurons are for distance.** A long wire is faster than a crowd of cells that tell their neighbours, and an insulated wire is faster still.
+2. **More order gives better answers.** A net shouts "something!". Ganglia say "here!". A brain says "let's go there!".
+3. **New levels are added, and the old ones stay.** The animal with the brain still has its quick local answer.
+4. **It costs wire.** The brain needs a line to every part of the body. That is why long animals have a thick cord.
+
+</Notice>
+
+## From net to brain
+
+The four animals in the lab are like snapshots from the history of the nervous system. All of them still live around us.
+
+- **Sponges** have no neurons at all. If you disturb them, they contract very slowly.
+- **Hydras and jellyfish** have a <Term id="nerve-net">**nerve net**</Term>, with a few thousand neurons in a hydra. Cut a hydra in two, and you get two hydras.
+- **Leeches and insects** have a chain of <Term id="ganglion">**ganglia**</Term>, little knots of neurons. A leech has 21 of them that look almost the same, one for each part of the middle of its body. Every ganglion looks after its own neighbourhood.
+- **Flatworms** are among the simplest animals with a real brain. They also have a front end. That is no accident.
+
+An animal that swims in one direction meets everything with its front first: food, danger, light. So it pays to have eyes, nose and mouth in front. And if the senses are in front, the neurons that compare them should be close by, to save time and wire. In the course of evolution, more and more neurons gathered there. This is called <Term id="cephalization">**cephalization**</Term>, and the result of it is the head.
+
+**Vertebrates**, animals with a backbone, have added one more invention. Their most important wires lie inside bone: the brain in the skull and the spinal cord in the spine. In an insect the cord runs along the belly, but in a vertebrate it runs along the back.
+
+## Your old nervous system is still at work
+
+When you step on something sharp, your foot is already on its way up before you feel any pain. The decision is made in the spinal cord. It is a <Term id="reflex">**reflex**</Term>: a short path from the skin to a muscle, with only one or a few neurons in between. The brain gets the news too, but later. The leech would understand this perfectly.
+
+<Sorter
+  id="wiring-sort"
+  mode="categories"
+  title="Who made this decision?"
+  prompt="For each behaviour: is it an answer of the whole net, of a local group of neurons, or of a brain?"
+  bins={[
+    { id: 'net', label: 'A nerve net: everybody at once' },
+    { id: 'local', label: 'A local group: quick and only here' },
+    { id: 'brain', label: 'A brain: it compares and chooses' },
+  ]}
+  items={[
+    { text: 'You pull your hand away from a hot pan, and feel the pain a moment later.', bin: 'local', explain: 'The spinal cord decides, and the brain hears about it afterwards.' },
+    { text: 'You touch one arm of a hydra, and the whole animal turns into a little ball.', bin: 'net' },
+    { text: 'A capybara hears a branch crack, listens, and goes on eating.', bin: 'brain', explain: 'Not reacting is also a decision. It needs memory: which noise means a jaguar?' },
+    { text: 'The arm of an octopus is cut off, and still pulls away from something hot.', bin: 'local', explain: 'About two thirds of an octopus’s neurons are in its arms.' },
+    { text: 'A shark turns its head to the side where the smell of blood is stronger.', bin: 'brain' },
+    { text: 'The doctor taps below your knee, and your leg kicks.', bin: 'local' },
+  ]}
+/>
+
+## Is bigger better?
+
+If a brain is so useful, why does not every animal have a huge one? Because it is expensive. Your brain is 2% of your body, but it uses 20% of your energy, day and night. That is about 20 watts, as much as a small lamp. An animal can only afford a large brain if it brings in more food than it costs.
+
+Whose brain is the biggest? Take a guess for each of the five ways of counting.
+
+<BrainSizes id="brain-sizes-sim" preset="start" />
+
+There is no single ranking. A large body needs a large brain to feel its skin and move its muscles, and this alone does not make anyone clever. What seems to matter more is how many neurons are left over for other things, above all in the cortex. In this respect humans stand out. But notice that our brain is no miracle. It has about as many neurons as you would expect from a very large monkey.
+
+**Your own brain has a history too.** At birth, it weighed about 350 grams. In your first year it almost tripled its weight, to nearly a kilogram, and at the age of six it had almost reached its adult size of 1.3 to 1.4 kilograms. New neurons played hardly any role in this. The cells grew, made connections and wrapped themselves in myelin. From about the age of 30 or 40, the brain begins to shrink again, at first by roughly 0.2% per year.
+
+## Who pulls the strings?
+
+For most of history, people did not think that all this wiring could explain *them*. In the 17th century, the French philosopher René Descartes made a compromise. The body, he said, is a machine. He had seen fountains with figures that moved when a visitor stepped on a hidden plate, and he imagined that nerves work in the same way: fire touches the foot, a thread is pulled, and the foot moves back. This was the first description of a reflex.
+
+But the soul was something else for him: not made of matter, and without a place in space. This view is called <Term id="dualism">**dualism**</Term>. It has a famous problem. If the soul is not a physical thing, how can it move an arm? Descartes suggested that the two meet in the pineal gland, because it lies in the middle of the brain and there is only one of it. We know today that this gland makes melatonin, a hormone that tells the body that it is night.
+
+Nearly all neuroscientists work with the opposite idea, <Term id="monism">**monism**</Term>: the mind is what the brain does. The rest of this chapter gives you good reasons for it. You will meet people who lost a small piece of brain, and with it one very particular piece of their mind.
+
+<UnderTheHood title="Under the hood: the times in the lab">
+
+**Without neurons**, the signal is a molecule that wanders about at random. After a time <Math tex="t" /> it has come about as far as
+
+<Math display label="Mean distance of a wandering molecule" tex="d = \sqrt{2 D t}" />
+
+so the time grows with the square of the distance: <Math tex="t = d^2 / 2D" />. The lab uses <Math tex="D = 5 \times 10^{-10}" /> m²/s, a typical value for a small molecule in tissue. For 0.2 mm this gives 40 seconds, and for 1 metre 32 years.
+
+**In the net**, a signal runs with 0.5 metres per second. Every 2 mm a new cell takes over, and each synapse costs 2 thousandths of a second. **In cords and brain**, one long axon can cover the whole way, so only a few synapses are needed. With myelin, the speed rises from 0.5 to 50 metres per second. You have met the reason in lesson 2.4.
+
+**The wire** is counted in body lengths. The net has links between neighbours only. For the brain, every piece of skin has its own line to the head and every muscle its own line back. This makes about 35 body lengths for only 28 pieces of skin and 28 muscles. You have a few more than that.
+
+</UnderTheHood>
+
+<FinePrint>
+
+- **It is not a ladder.** Today's sponges, hydras and leeches are not our ancestors. They are cousins whose families have been evolving just as long as ours. We only use them to imagine what earlier nervous systems may have been like.
+- **Real animals mix these plans.** Jellyfish also have nerve rings that keep the rhythm for swimming. Your gut has a nervous system that looks a lot like a net: lesson 4.3.
+- **The sea squirt does not end up empty.** It builds a new, simpler nervous system for its life on the rock.
+- **Brain numbers are rough.** Animals of one species differ, and neurons have been counted in only a few brains each.
+
+</FinePrint>
+
+## Check yourself
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What is the main reason why large animals cannot do without neurons?',
+      options: [
+        'Chemical signals that wander from cell to cell need far too long over larger distances.',
+        'Large animals have more cells, and every cell needs a neuron.',
+        'Only neurons can use chemical signals.',
+      ],
+      answer: 0,
+      explain: 'The time grows with the square of the distance. Neurons themselves use chemical signals too, but only for the tiny gap of the synapse.',
+      objective: 1,
+    },
+    {
+      q: 'You touch the left side of an animal, and its whole body contracts. When you touch the right side, exactly the same happens. Which nervous system does it probably have?',
+      options: ['A nerve net', 'A chain of ganglia', 'A brain with two halves'],
+      answer: 0,
+      explain: 'In a net, the signal spreads in all directions, so the answer does not depend on the place.',
+      objective: 1,
+    },
+    {
+      q: 'What does cephalization mean?',
+      options: [
+        'The nervous system is protected by bone.',
+        'Senses and neurons gather at the front end of the body.',
+        'The brain becomes heavier during childhood.',
+      ],
+      answer: 1,
+      explain: 'The front meets the world first, so senses are most useful there, and the neurons that compare them should be nearby.',
+      objective: 1,
+    },
+    {
+      q: 'Why does an elephant’s brain weigh more than three times as much as yours?',
+      options: [
+        'Because elephants are more intelligent than people.',
+        'Mainly because brains grow with the body, and most of its extra neurons sit in the cerebellum.',
+        'Because its neurons are not insulated with myelin.',
+      ],
+      answer: 1,
+      explain: 'Almost all of the elephant’s 257 billion neurons are in the cerebellum. Its cortex has about a third as many as yours.',
+      objective: 1,
+    },
+    {
+      q: 'Which sentence would a dualist agree with, but a monist not?',
+      options: [
+        'A blow to the head can change your memory.',
+        'The mind could in principle exist without a brain.',
+        'Reflexes work without conscious thought.',
+      ],
+      answer: 1,
+      explain: 'For a dualist, mind and body are different things. Both would accept the other two sentences, although the dualist has to work harder to explain the first one.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Do plants really have nothing like a nervous system?">
+They have signals. A Venus flytrap closes with the help of electrical impulses that look a lot like action potentials, and a leaf that is eaten can warn other leaves with calcium waves. But they have no neurons, no synapses and no centre that brings information together.
+</Faq>
+
+<Faq q="Which animal has the smallest nervous system?">
+One of the best known is the roundworm *C. elegans*. It is 1 mm long and has exactly 302 neurons. All its connections have been mapped, and its behaviour is still not completely understood. Remember this when somebody tells you that a map of the human brain will explain everything.
+</Faq>
+
+<Faq q="Do we use only 10% of our brain?">
+No. An organ that costs 20% of your energy would have been cut down by evolution long ago if nine tenths of it did nothing. In brain scans, no area is silent, and damage to almost any part has consequences.
+</Faq>
+
+<Faq q="Did Neanderthals have bigger brains than we do?">
+On average, yes, a little: about 1.5 kilograms. Their bodies were also heavier. As the lab shows, the weight alone does not tell you what a brain can do.
+</Faq>

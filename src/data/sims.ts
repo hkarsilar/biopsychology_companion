@@ -402,6 +402,35 @@ export const sims: SimInfo[] = [
       'Rebuild them from marbles or a computer chip and see what stays the same.',
     ],
   },
+  {
+    slug: 'wire-an-animal',
+    title: 'Wire an animal',
+    blurb: 'One body, four nervous systems: none, a net, a chain of ganglia, and a brain. Touch it, feed it, let it grow, cut it in two.',
+    lessons: ['4.1'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'plan', 'size', 'myelin', 'cut'],
+    youCan: [
+      'Touch the animal anywhere and see who answers',
+      'Let its body grow from a tenth of a millimetre to ten metres',
+      'Cut it in two and find out which half still works',
+      'Drop food and see which animal can find it',
+    ],
+  },
+  {
+    slug: 'brain-sizes',
+    title: 'Whose brain is biggest?',
+    blurb: 'Thirteen animals and five ways to compare their brains. Every way has a different winner.',
+    lessons: ['4.1'],
+    chapter: 'anatomy',
+    status: 'ready',
+    params: ['preset', 'by'],
+    youCan: [
+      'Guess who is on top before you look',
+      'Compare weight, share of the body, and numbers of neurons',
+      'See why a raven is cleverer than its 14 grams suggest',
+    ],
+  },
 ];
 
 /** Lesson numbers in course order: "2.10" comes after "2.9". */
