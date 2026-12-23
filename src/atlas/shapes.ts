@@ -2,9 +2,21 @@
 import type { Mesh3 } from '../sims/shared/brain/meshes';
 import { REGIONS } from '../sims/shared/brain/regions';
 import type { Vec } from '../sims/shared/gl';
-import { PLACES, placeCode } from './places';
+import { partCode, PLACES, placeCode, type Spot } from './places';
 
 type Side = 'left' | 'right';
+
+/** Parts that the model has only in its cuts: round spots with the size and place that they have there. */
+export const ROUND: Record<string, Spot[]> = {
+  septum: [{ at: [0, 9, 13], size: [0.9, 17, 10] }],
+  'periaqueductal-grey': [
+    { at: [0, -29, -6], size: [3.6, 4, 5.5] },
+    { at: [0, -34, -15], size: [3.6, 3.8, 6.5] },
+  ],
+  'pontine-nuclei': [{ at: [6.6, -21, -32], size: [6.4, 5, 7.6] }],
+  olive: [{ at: [5.8, -31.4, -48.9], size: [2.6, 3, 4.9] }],
+  dentate: [{ at: [13.1, -54, -34.9], size: [5.3, 7.1, 4] }],
+};
 
 /** Cut one area out of the sheet of the cortex, a little above it, so that it can be seen through glass. */
 export function piece(cortex: Mesh3, id: string, lift = 0.35): Mesh3 | null {
@@ -65,7 +77,7 @@ function spots(id: string, side: Side | 'both', list: { at: Vec; size: Vec }[]):
   const n = pos.length / 3;
   const mid: Vec = [0, 0, 0];
   for (const s of list) for (let k = 0; k < 3; k++) mid[k] += s.at[k] / list.length;
-  return { id, code: placeCode(id), side, pos: Float32Array.from(pos), nor: Float32Array.from(nor), open: new Float32Array(n).fill(1), tri: Uint16Array.from(tri), at: mid };
+  return { id, code: partCode(id) || placeCode(id), side, pos: Float32Array.from(pos), nor: Float32Array.from(nor), open: new Float32Array(n).fill(1), tri: Uint16Array.from(tri), at: mid };
 }
 
 export function extraShapes(meshes: Mesh3[]): Mesh3[] {
@@ -75,9 +87,9 @@ export function extraShapes(meshes: Mesh3[]): Mesh3[] {
       const m = piece(cortex, r.id);
       if (m) out.push(m);
     }
-  for (const p of PLACES) {
-    if (p.spots.every((s) => s.at[0] === 0)) out.push(spots(p.id, 'both', p.spots));
-    else for (const side of ['right', 'left'] as Side[]) out.push(spots(p.id, side, p.spots.map((s) => ({ ...s, at: [side === 'left' ? -s.at[0] : s.at[0], s.at[1], s.at[2]] as Vec }))));
+  for (const [id, list] of [...PLACES.map((p) => [p.id, p.spots] as const), ...Object.entries(ROUND)]) {
+    if (list.every((s) => s.at[0] === 0)) out.push(spots(id, 'both', list));
+    else for (const side of ['right', 'left'] as Side[]) out.push(spots(id, side, list.map((s) => ({ ...s, at: [side === 'left' ? -s.at[0] : s.at[0], s.at[1], s.at[2]] as Vec }))));
   }
   return out;
 }

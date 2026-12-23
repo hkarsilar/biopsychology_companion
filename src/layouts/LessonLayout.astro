@@ -5,6 +5,7 @@ import { chapterBySlug } from '../data/chapters';
 import { objectives } from '../data/objectives';
 import { schedule } from '../data/schedule';
 import { neighbours, lessonLinks, type LessonEntry } from '../lib/lessons';
+import { partsIn } from '../lib/atlas';
 import { url } from '../lib/url';
 
 interface Props {
@@ -19,6 +20,7 @@ const classes = schedule.filter((c) => c.lessons?.includes(d.number) && c.n !== 
 const toc = headings.filter((h) => h.depth === 2);
 const { prev, next } = await neighbours(d.number);
 const siblings = (await lessonLinks()).filter((l) => l.chapter.slug === chapter.slug);
+const parts = await partsIn(d.number);
 const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -104,6 +106,24 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
 
     <article class="lesson-body">
       <slot />
+
+      {
+        parts.length > 0 && (
+          <section class="parts" aria-labelledby="parts-h">
+            <h2 id="parts-h">Brain parts in this lesson</h2>
+            <ul>
+              {parts.map((p) => (
+                <li>
+                  <a href={p.href} title={p.job}>
+                    <i style={`background: ${p.color}`} aria-hidden="true" />
+                    {p.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
 
       <section class="practise" aria-labelledby="practise-h">
         <h2 id="practise-h">Practise this lesson</h2>
@@ -345,6 +365,42 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
   }
   .way:hover {
     background: var(--accent-soft);
+  }
+  .parts {
+    margin-top: 3rem;
+  }
+  .parts ul {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .parts li {
+    margin: 0;
+  }
+  .parts a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.2rem;
+    padding: 0.15rem 0.9rem 0.15rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .parts a:hover {
+    border-color: var(--accent);
+  }
+  .parts i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    flex: none;
   }
   .readings {
     margin-top: 3rem;

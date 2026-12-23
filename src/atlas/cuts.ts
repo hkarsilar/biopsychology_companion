@@ -1,7 +1,7 @@
 /** Three linked cuts through the model brain, with one part in blue. */
 import { fitCanvas, withAlpha } from '../sims/shared/canvas';
 import { clamp } from '../sims/shared/kit';
-import { aspectOf, pointIn, smoothCode, WINDOW, type BrainVolume, type Plane } from '../sims/shared/brain/volume';
+import { aspectOf, pointIn, RANGE, smoothCode, WINDOW, type BrainVolume, type Plane } from '../sims/shared/brain/volume';
 import { idOf, WHITE } from '../sims/shared/brain/regions';
 import type { Vec } from '../sims/shared/gl';
 import { inPlace, partCode, PLACES, placeOf } from './places';
@@ -27,36 +27,31 @@ export function idAt(vol: BrainVolume, [x, y, z]: Vec): string | null {
   return code === WHITE ? 'white' : idOf(code);
 }
 
-/** The best point to look at a part: inside it, on the left, close to its middle. */
+/** The best point to look at a part: inside it, on the left, close to its middle, and where all three cuts can go. */
 export function centreOf(vol: BrainVolume, id: string): Vec {
   const place = placeOf(id);
-  if (place && !place.grey) {
-    const a = place.spots[Math.floor(place.spots.length / 2)].at;
-    return [-Math.round(a[0]), Math.round(a[1]), Math.round(a[2])];
-  }
   const code = partCode(id);
   const list: Vec[] = [];
-  const s: Vec = [0, 0, 0];
+  const m: Vec = [0, 0, 0];
+  const inside = (v: number, p: Plane) => v > RANGE[p][0] - 0.5 && v < RANGE[p][1] + 0.5;
   for (let k = 0; k < vol.nz; k++)
     for (let j = 0; j < vol.ny; j++)
       for (let i = 0; i < vol.nx; i++) {
         const q = i + vol.nx * (j + vol.ny * k);
         if (code ? vol.code[q] !== code : !vol.code[q]) continue;
         const p: Vec = [vol.lo[0] + i * vol.step, vol.lo[1] + j * vol.step, vol.lo[2] + k * vol.step];
-        if (place && !inPlace(place, ...p, vol.tone[q])) continue;
+        if (!inside(p[1], 'coronal') || !inside(p[2], 'horizontal') || (place && !inPlace(place, ...p, vol.tone[q]))) continue;
         list.push(p);
-        for (let a = 0; a < 3; a++) s[a] += p[a];
+        for (let a = 0; a < 3; a++) m[a] += p[a];
       }
-  if (!list.length) return [0, -18, 0];
-  const m = s.map((v) => v / list.length) as Vec;
-  let best = list[0];
-  let near = Infinity;
-  for (const p of list) {
-    const d = (p[0] - m[0]) ** 2 + (p[1] - m[1]) ** 2 + (p[2] - m[2]) ** 2;
-    if (d < near) [near, best] = [d, p];
+  for (let a = 0; a < 3; a++) m[a] /= list.length || 1;
+  const far = (p: Vec) => (p[0] - m[0]) ** 2 + (p[1] - m[1]) ** 2 + (p[2] - m[2]) ** 2;
+  for (const p of list.sort((a, b) => far(a) - far(b))) {
+    const [x, y, z] = p.map(Math.round);
+    // Parts on the midline are cut in the middle
+    for (const at of [...(x < 4 ? [[0, y, z] as Vec] : []), [-x || 0, y, z] as Vec]) if (idAt(vol, at) === id) return at;
   }
-  // Parts on the midline are cut in the middle
-  return [best[0] < 3 ? 0 : -Math.round(best[0]), Math.round(best[1]), Math.round(best[2])];
+  return [0, -18, 0];
 }
 
 const cache = new Map<Plane, { key: string; cv: HTMLCanvasElement }>();

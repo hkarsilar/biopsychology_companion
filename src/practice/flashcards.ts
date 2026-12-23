@@ -2,6 +2,7 @@ import { esc, PracticeElement } from './base';
 import { BrainShot } from './brain-shot';
 import { blank, CARD, CARDS, type Card } from './cards';
 import { coming, count, future, grade, pile, putBack, sitting, type Pile } from './leitner';
+import { url } from '../lib/url';
 import { dayOf, load, update, type CardState } from './store';
 
 /**
@@ -317,7 +318,7 @@ export class FlashcardsElement extends PracticeElement {
     return `${c.part ? `<canvas role="img" aria-label="${esc(c.part.where)}"></canvas>` : ''}
       <p class="big">${esc(c.word)}</p><p class="mean">${esc(c.meaning)}</p>
       ${c.roots ? `<p class="roots">Word roots: ${esc(c.roots)}</p>` : ''}
-      ${l ? `<p class="small"><a href="${l.href}" target="_blank" rel="noopener">Lesson ${l.n}, ${esc(l.title)} (new tab)</a></p>` : ''}`;
+      ${l ? `<p class="small"><a href="${l.href}" target="_blank" rel="noopener">Lesson ${l.n}, ${esc(l.title)} (new tab)</a>${c.part ? ` · <a href="${url(`/atlas/${c.part.id}/`)}" target="_blank" rel="noopener">Brain atlas (new tab)</a>` : ''}</p>` : ''}`;
   }
 
   private picture(): void {

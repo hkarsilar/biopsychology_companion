@@ -62,12 +62,12 @@ async function build(): Promise<Map<string, AtlasPage>> {
   return out;
 }
 
-/** The brain parts that a lesson talks about, the most important first. */
-export async function partsIn(lesson: string, least = 2, most = 8): Promise<AtlasPage[]> {
+/** The brain parts that a lesson talks about: those that it teaches first, then those that it mentions more than once. */
+export async function partsIn(lesson: string, least = 2, most = 9): Promise<AtlasPage[]> {
   return [...(await atlasPages()).values()]
-    .map((p) => ({ p, times: p.lessons.find((l) => l.link.n === lesson)?.times ?? 0 }))
-    .filter((x) => x.times >= least)
-    .sort((a, b) => b.times - a.times)
+    .map((p) => ({ p, times: p.lessons.find((l) => l.link.n === lesson)?.times ?? 0, main: p.main.some((l) => l.n === lesson) }))
+    .filter((x) => x.main || x.times >= least)
+    .sort((a, b) => b.times + (b.main ? 3 : 0) - a.times - (a.main ? 3 : 0))
     .slice(0, most)
     .map((x) => x.p);
 }
@@ -87,6 +87,10 @@ export function termOf(p: Pick<AtlasPage, 'id' | 'name' | 'entry'>): GlossaryEnt
   }
   const names = namesIn(p.name);
   return glossary.find((g) => g.id === p.id || namesIn(g.term).some((n) => names.includes(n)));
+}
+/** The pages of the atlas that belong to an entry of the glossary */
+export async function partsOfTerm(id: string): Promise<AtlasPage[]> {
+  return [...(await atlasPages()).values()].filter((p) => termOf(p)?.id === id);
 }
 /** Word roots from the page, or from the glossary */
 export const rootsOf = (p: AtlasPage): string | undefined => p.entry.data.roots ?? termOf(p)?.roots;

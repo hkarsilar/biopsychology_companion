@@ -7,12 +7,14 @@ import { LOBE_COLOR, PLAIN, WHITE_MATTER } from '../sims/shared/brain/palette';
 import { REGIONS, WHITE } from '../sims/shared/brain/regions';
 import type { Vec } from '../sims/shared/gl';
 import { atlasInfo, isCortex, LEFT_ONLY, placeOf } from './places';
-import { extraShapes } from './shapes';
+import { extraShapes, ROUND } from './shapes';
 
 /** Blue is the part that you look at, green arrows come in, orange arrows go out. */
 export const FOCUS = '#3b8bff';
 export const IN = '#2fbf8f';
 export const OUT = '#f0873a';
+/** A part that does not work */
+export const OFF = '#e5484d';
 
 export interface Arrow {
   from: string;
@@ -35,6 +37,16 @@ export interface Scene {
   cross?: Vec;
 }
 
+/** Seen only when it is lit */
+const small = (id: string): boolean => !!placeOf(id) || id in ROUND;
+/** Large parts that have others inside: they turn to glass when one of those is lit */
+const INSIDE: Record<string, string[]> = {
+  cerebellum: ['dentate'],
+  pons: ['pontine-nuclei', 'locus-coeruleus', 'raphe-nuclei', 'reticular-formation'],
+  medulla: ['olive', 'raphe-nuclei', 'reticular-formation'],
+  midbrain: ['red-nucleus', 'substantia-nigra', 'periaqueductal-grey', 'ventral-tegmental-area', 'raphe-nuclei', 'reticular-formation', 'aqueduct'],
+  hypothalamus: ['suprachiasmatic-nucleus'],
+};
 const VIEWS: [string, number, number][] = [
   ['Left', 90, 0],
   ['Front', 0, 0],
@@ -69,9 +81,8 @@ export abstract class AtlasStage extends SimElement {
   private now: { turn: number; tilt: number; far: number; alpha: number[] } = { turn: 40, tilt: 14, far: 440, alpha: [] };
   private spin = false;
   private clock = 0;
-  /** Arrows grow when they are new */
-  private born = 0;
-  private arrowsKey = '';
+  /** When each arrow begins to grow */
+  private born = new Map<string, number>();
   private painted = '';
   private middles = new Map<string, Vec>();
   private busy = true;
@@ -116,7 +127,7 @@ export abstract class AtlasStage extends SimElement {
       this.brain = await BrainAtlas.load(cv, extraShapes(await loadMeshes()));
       wait.hidden = true;
       this.pointer(cv);
-      this.now.alpha = this.brain.meshes.map((m) => (isCortex(m.id) || placeOf(m.id) ? 0 : 1));
+      this.now.alpha = this.brain.meshes.map((m) => (isCortex(m.id) || small(m.id) ? 0 : 1));
       this.now.turn = this.view[0] - 40;
       this.now.tilt = this.view[1];
       if (this.reducedMotion) this.settle(1);
@@ -240,9 +251,9 @@ export abstract class AtlasStage extends SimElement {
     if (m.id === 'cortex') return solid ? 1 : 0.32;
     const lit = s.lit.has(m.id);
     // In a solid brain the paint on the cortex shows the area already
-    if (isCortex(m.id)) return lit && !solid && (m.side === 'left' || !LEFT_ONLY.includes(m.id)) ? (s.lit.get(m.id) === FOCUS ? 1 : 0.5) : 0;
-    if (lit) return 1;
-    if (placeOf(m.id)) return 0;
+    if (isCortex(m.id)) return lit && !solid && (m.side === 'left' || !LEFT_ONLY.includes(m.id)) ? ([FOCUS, OFF].includes(s.lit.get(m.id)!) ? 1 : 0.5) : 0;
+    if (lit) return INSIDE[m.id]?.some((id) => s.lit.has(id)) ? 0.45 : 1;
+    if (small(m.id)) return 0;
     if (solid) return 1;
     return m.id === 'cerebellum' ? 0.26 : s.lit.size ? 0.09 : 0.75;
   }
@@ -301,7 +312,7 @@ export abstract class AtlasStage extends SimElement {
     const looks: Look[] = brain.meshes.map((m, i) => ({
       alpha: this.now.alpha[i] ?? 1,
       color: s.lit.get(m.id) ?? (m.id === 'cortex' ? PLAIN : s.lit.size && solid ? PLAIN : atlasInfo(m.id).color),
-      glow: s.lit.has(m.id) ? (s.lit.get(m.id) === FOCUS ? 0.45 : 0.15) : 0,
+      glow: s.lit.has(m.id) ? ([FOCUS, OFF].includes(s.lit.get(m.id)!) ? 0.45 : 0.15) : 0,
       layer: m.id === 'cortex' ? 1 : 0,
     }));
     brain.draw(looks);
@@ -344,14 +355,12 @@ export abstract class AtlasStage extends SimElement {
       const q = brain.where(p);
       return [q[0] * w, q[1] * h];
     };
-    const key = s.arrows.map((a) => `${a.from}>${a.to}`).join();
-    if (key !== this.arrowsKey) {
-      this.arrowsKey = key;
-      this.born = this.clock;
-    }
+    const keys = s.arrows.map((a) => `${a.from}>${a.to}`);
+    for (const k of this.born.keys()) if (!keys.includes(k)) this.born.delete(k);
+    let fresh = 0;
+    for (const k of keys) if (!this.born.has(k)) this.born.set(k, this.clock + 0.12 * fresh++);
     if (s.cross) this.crossLines(ctx, s.cross, flat, pal);
-    const age = this.reducedMotion ? 9 : this.clock - this.born;
-    s.arrows.forEach((a, i) => this.arrow(ctx, a, clamp((age - i * 0.12) / 0.7, 0, 1), i, flat, pal.bg));
+    s.arrows.forEach((a, i) => this.arrow(ctx, a, this.reducedMotion ? 1 : clamp((this.clock - this.born.get(keys[i])!) / 0.7, 0, 1), i, flat, pal.bg));
 
     const list = s.names.map((n, i) => ({ ...n, big: i === 0, p: flat(this.middle(n.id)) }));
     if (this.pointing && !s.names.some((n) => n.id === this.pointing)) {
