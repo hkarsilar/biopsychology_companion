@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GROUPS } from '../../atlas/places';
+import type { Entry } from '../../atlas/search';
+import { TASKS } from '../../atlas/tasks';
+import { atlasPages } from '../../lib/atlas';
+import { lessonLinks } from '../../lib/lessons';
+import { url } from '../../lib/url';
+
+const pages = await atlasPages();
+const entries: Entry[] = [...pages.values()].map((p) => {
+  const d = p.entry.data;
+  return { id: p.id, name: p.name, job: p.job, also: d.also, find: d.find, in: d.in.map((l) => l.to), out: d.out.map((l) => l.to) };
+});
+const all = await lessonLinks();
+const lessons = Object.fromEntries(
+  TASKS.filter((t) => t.lesson).map((t) => {
+    const l = all.find((x) => x.n === t.lesson);
+    if (!l) throw new Error(`src/atlas/tasks.ts: there is no lesson ${t.lesson}`);
+    return [l.n, l.href];
+  }),
+);
+---
+
+<Base title="Brain atlas" description={`${pages.size} parts of the brain: where each one is, what it does, what it is connected to and what happens when it is damaged.`}>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <h1>Brain atlas</h1>
+    <p class="lede">
+      {pages.size} parts of the brain, each with a page of its own: where it is, what it does, what it is connected to, and what happens when it is damaged. Search
+      by name, or by what you want to understand.
+    </p>
+
+    <nc-atlas-home base={url('/atlas/')} lessons={JSON.stringify(lessons)}>
+      <script type="application/json" is:inline set:html={JSON.stringify(entries).replace(/</g, '\\u003c')} />
+    </nc-atlas-home>
+
+    <h2 class="all" id="all">All parts</h2>
+    <nav class="jump" aria-label="Jump to a group">
+      {GROUPS.map((g) => <a href={`#${g.id}`}>{g.name}</a>)}
+    </nav>
+    {
+      GROUPS.map((g) => (
+        <section class="group" aria-labelledby={g.id}>
+          <h3 id={g.id}>{g.name}</h3>
+          <p class="muted">{g.note}</p>
+          <ul>
+            {g.items.map((id) => {
+              const p = pages.get(id)!;
+              return (
+                <li style={`--c: ${p.color}`}>
+                  <a href={p.href}>{p.name}</a>
+                  <span>{p.job}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<script>
+  import '../../atlas/home';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 68rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  nc-atlas-home {
+    display: block;
+    min-height: 34rem;
+  }
+  .all {
+    margin-top: 3rem;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.8rem 0 0;
+  }
+  .jump a {
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.93rem;
+  }
+  .jump a:hover {
+    border-color: var(--accent);
+  }
+  .group h3 {
+    margin: 2.2rem 0 0;
+    font-size: var(--step-2);
+    scroll-margin-top: 5rem;
+  }
+  .group p {
+    margin: 0.15rem 0 0.8rem;
+  }
+  .group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.6rem;
+  }
+  .group li {
+    position: relative;
+    margin: 0;
+    padding: 0.65rem 0.9rem 0.7rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--c);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+  }
+  .group li:hover {
+    border-color: var(--accent);
+    border-left-color: var(--c);
+  }
+  .group li a {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .group li a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .group li span {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+</style>

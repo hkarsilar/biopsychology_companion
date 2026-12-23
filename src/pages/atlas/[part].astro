@@ -1,0 +1,351 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { atlasInfo } from '../../atlas/places';
+import { CHOICES } from '../../sims/brain-explorer/groups';
+import { atlasHref, atlasPages, rootsOf, termOf, type AtlasPage } from '../../lib/atlas';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = [...(await atlasPages()).values()];
+  return all.map((page, i) => ({ params: { part: page.id }, props: { page, prev: all[i - 1], next: all[i + 1] } }));
+}
+interface Props {
+  page: AtlasPage;
+  prev?: AtlasPage;
+  next?: AtlasPage;
+}
+const { page, prev, next } = Astro.props;
+const d = page.entry.data;
+const { Content } = await render(page.entry);
+const roots = rootsOf(page);
+const term = termOf(page);
+
+// The lessons that teach it, and those that only mention it
+const { main, labs } = page;
+const rest = page.lessons.filter((l) => !main.includes(l.link));
+const best = main[0] ?? page.lessons[0]?.link;
+const sides = [
+  { dir: 'in', title: 'Comes in', list: d.in },
+  { dir: 'out', title: 'Goes out', list: d.out },
+];
+---
+
+<Base title={`${page.name}: brain atlas`} description={`${page.name}: where it is, what it does, what it is connected to, and what happens when it is damaged. ${page.job}`}>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a> <span aria-hidden="true">/</span> <a href={url('/atlas/')}>Brain atlas</a></nav>
+    <p class="eyebrow">{page.group}</p>
+    <h1>{page.name}</h1>
+    <p class="lede">{page.job}</p>
+    <dl class="facts">
+      <div><dt>Where</dt><dd>{d.where}</dd></div>
+      <div><dt>Size</dt><dd>{d.size}</dd></div>
+      {d.also.length > 0 && <div><dt>Other names</dt><dd>{d.also.join(', ')}</dd></div>}
+      {roots && <div><dt>The word</dt><dd>{roots}</dd></div>}
+    </dl>
+
+    <nc-atlas-view part={page.id} base={url('/atlas/')}>
+      {
+        d.in.length + d.out.length > 0 && (
+          <div class="links">
+            {sides.map(
+              (s) =>
+                s.list.length > 0 && (
+                  <section class={s.dir}>
+                    <h2>
+                      <i aria-hidden="true" />
+                      {s.title}
+                    </h2>
+                    <ul>
+                      {s.list.map((l) => (
+                        <li data-id={l.to} data-dir={s.dir}>
+                          <a href={atlasHref(l.to)}>{atlasInfo(l.to).name}</a>
+                          <span>{l.what}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ),
+            )}
+          </div>
+        )
+      }
+    </nc-atlas-view>
+
+    <div class="text">
+      <Content />
+      {
+        d.mixup && (
+          <aside class="mixup">
+            <h2>Do not mix up</h2>
+            <p>{d.mixup}</p>
+          </aside>
+        )
+      }
+      <section class="meet" aria-labelledby="meet">
+        <h2 id="meet">Where you meet it in the course</h2>
+        {
+          main.length > 0 ? (
+            <ul class="lessons">
+              {main.map((link) => (
+                <li>
+                  <a href={link.href}>
+                    <b>{link.n}</b> {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            rest.length === 0 && <p>No lesson talks about it. It is here because you will meet its name in the course books.</p>
+          )
+        }
+        {
+          rest.length > 0 && (
+            <p class="muted">
+              {main.length > 0 ? 'Also mentioned in' : 'Mentioned in'}{' '}
+              {rest.map(({ link }, i) => <>{i > 0 && ', '}<a href={link.href} title={link.title}>{link.n}</a></>)}.
+            </p>
+          )
+        }
+        <p class="ways">
+          {best && <a class="way" href={url(`/toolbox/flashcards/?lesson=${best.n}`)}>Flashcards for {best.n}</a>}
+          {best && <a class="way" href={url(`/toolbox/quiz/?lesson=${best.n}`)}>Quiz for {best.n}</a>}
+          {CHOICES.has(page.id) && <a class="way" href={url(`/lab/brain-explorer/?look=glass&parts=${page.id}`)}>Take the brain apart</a>}
+          {term && <a class="way" href={url(`/toolbox/glossary/#${term.id}`)}>In the glossary</a>}
+        </p>
+        {
+          labs.length > 0 && (
+            <p>
+              Labs: {labs.map((s, i) => <>{i > 0 && ', '}<a href={url(`/lab/${s.slug}/`)}>{s.title}</a></>)}.
+            </p>
+          )
+        }
+      </section>
+    </div>
+
+    <nav class="prevnext" aria-label="More brain parts">
+      {
+        prev ? (
+          <a class="pn" href={prev.href}>
+            <span>← Before</span>
+            <b>{prev.name}</b>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a class="pn next" href={next.href}>
+            <span>Next →</span>
+            <b>{next.name}</b>
+          </a>
+        ) : (
+          <a class="pn next" href={url('/atlas/')}>
+            <span>Back to the start</span>
+            <b>Brain atlas</b>
+          </a>
+        )
+      }
+    </nav>
+    <p class="note muted">
+      The model brain was made for this site. Its shapes and places follow an average brain, but no real brain looks exactly like it. The arrows show the most
+      important connections, not all of them, and not the exact way of the axons.
+    </p>
+  </div>
+</Base>
+
+<script>
+  import '../../atlas/view';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 68rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    color: var(--text-faint);
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 0.7rem 1.6rem;
+    margin: 1.2rem 0 0;
+  }
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+  .facts dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.97rem;
+    line-height: 1.45;
+  }
+  nc-atlas-view {
+    display: block;
+    min-height: 40rem;
+  }
+  .links {
+    font-size: 0.95rem;
+  }
+  .links h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.02rem;
+    margin: 0 0 0.35rem;
+  }
+  .links h2 i {
+    width: 1.5rem;
+    height: 0.3rem;
+    border-radius: 2px;
+    background: var(--c);
+  }
+  .links section + section {
+    margin-top: 0.9rem;
+  }
+  .in {
+    --c: #2fbf8f;
+  }
+  .out {
+    --c: #f0873a;
+  }
+  .links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .links li {
+    margin: 0;
+    padding: 0.28rem 0 0.28rem 0.7rem;
+    border-left: 3px solid color-mix(in srgb, var(--c) 45%, transparent);
+    line-height: 1.35;
+  }
+  .links li:hover,
+  .links li:focus-within {
+    border-left-color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+  }
+  .links li a {
+    font-weight: 700;
+  }
+  .links li span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.93em;
+  }
+  .text {
+    max-width: var(--content-width);
+    margin-inline: auto;
+  }
+  .text :global(h2) {
+    font-size: var(--step-2);
+    margin: 2rem 0 0.5rem;
+  }
+  .mixup {
+    margin-top: 2rem;
+    padding: 0.9rem 1.15rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--warn);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+  }
+  .text .mixup h2 {
+    font-size: var(--step-0);
+    margin: 0 0 0.2rem;
+  }
+  .mixup p {
+    margin: 0;
+  }
+  .lessons {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.8rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .lessons li {
+    margin: 0;
+  }
+  .lessons a {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .lessons a:hover {
+    border-color: var(--accent);
+  }
+  .lessons b {
+    color: var(--accent);
+    margin-right: 0.35rem;
+  }
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0;
+  }
+  .way {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0.3rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .way:hover {
+    background: var(--accent-soft);
+  }
+  .prevnext {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 3rem auto 0;
+    max-width: var(--content-width);
+  }
+  .pn {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .pn:hover {
+    border-color: var(--accent);
+  }
+  .pn span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .pn b {
+    font-family: var(--font-display);
+  }
+  .next {
+    text-align: right;
+    grid-column: 2;
+  }
+  .note {
+    max-width: var(--content-width);
+    margin: 1.5rem auto 0;
+    font-size: 0.88rem;
+  }
+</style>

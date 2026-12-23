@@ -1,5 +1,6 @@
 ---
 import { getTerm } from '../../data/glossary';
+import { partsOfTerm } from '../../lib/atlas';
 
 interface Props {
   id: string;
@@ -7,10 +8,11 @@ interface Props {
 const { id } = Astro.props;
 const entry = getTerm(id);
 if (!entry) throw new Error(`Glossary term "${id}" not found`);
+const parts = await partsOfTerm(id);
 const popId = `term-${id}-${Math.random().toString(36).slice(2, 7)}`;
 ---
 
-<span class="term"><button type="button" class="term-btn" popovertarget={popId}><slot /></button><span id={popId} popover class="term-pop" role="note"><strong>{entry.term}</strong>: {entry.definition}{entry.roots && <em class="roots"> Word roots: {entry.roots}</em>}</span></span>
+<span class="term"><button type="button" class="term-btn" popovertarget={popId}><slot /></button><span id={popId} popover class="term-pop" role="note"><strong>{entry.term}</strong>: {entry.definition}{entry.roots && <em class="roots"> Word roots: {entry.roots}</em>}{parts.length > 0 && <span class="see"> In the brain atlas: {parts.map((p, i) => <>{i > 0 && ', '}<a href={p.href}>{p.name}</a></>)}</span>}</span></span>
 
 <style>
   .term-btn {
@@ -41,7 +43,8 @@ const popId = `term-${id}-${Math.random().toString(36).slice(2, 7)}`;
   .term-pop::backdrop {
     background: rgba(0, 0, 0, 0.25);
   }
-  .roots {
+  .roots,
+  .see {
     display: block;
     margin-top: 0.4rem;
     color: var(--text-muted);

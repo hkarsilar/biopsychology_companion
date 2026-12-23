@@ -2,10 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import { glossary } from '../../data/glossary';
 import { lessonLinks } from '../../lib/lessons';
+import { partsOfTerm } from '../../lib/atlas';
 import { url } from '../../lib/url';
 
 const entries = [...glossary].sort((a, b) => a.term.localeCompare(b.term, 'en'));
 const letters = [...new Set(entries.map((e) => e.term[0].toUpperCase()))];
+const parts = new Map(await Promise.all(entries.map(async (e) => [e.id, await partsOfTerm(e.id)] as const)));
 const links = new Map((await lessonLinks()).map((l) => [l.n, l]));
 ---
 
@@ -46,6 +48,11 @@ const links = new Map((await lessonLinks()).map((l) => [l.n, l]));
                         </>
                       );
                     })}
+                  </p>
+                )}
+                {parts.get(e.id)!.length > 0 && (
+                  <p class="in">
+                    In the brain atlas: {parts.get(e.id)!.map((p, k) => <>{k > 0 && ', '}<a href={p.href}>{p.name}</a></>)}
                   </p>
                 )}
               </dd>

@@ -5,6 +5,7 @@ import { BrainAtlas, moved, type Hit, type Look } from '../shared/brain/atlas';
 import { BrainPicture } from '../shared/brain/picture';
 import { DIVISION_COLOR, LOBE_COLOR, PART_COLOR, PLAIN, WHITE_MATTER } from '../shared/brain/palette';
 import { infoOf, REGIONS, WHITE } from '../shared/brain/regions';
+import { url } from '../../lib/url';
 import { belongs, CHOICES, divisionOf, GROUPS, QUESTS } from './groups';
 import type { Vec } from '../shared/gl';
 
@@ -56,7 +57,7 @@ export class BrainExplorerElement extends SimElement {
   private now: { turn: number; tilt: number; far: number; apart: number; alpha: number[] } = { turn: 40, tilt: 14, far: 420, apart: 0, alpha: [] };
   private zoom = 1;
   private spin = false;
-  private last: { name: string; job: string } | null = null;
+  private last: { id: string; name: string; job: string } | null = null;
   private hover: string | null = null;
   private quest = 0;
   private tries = 0;
@@ -78,6 +79,7 @@ export class BrainExplorerElement extends SimElement {
         .c-tags { position: absolute; inset: 0; pointer-events: none; background: none; border-color: transparent; }
         .zoom { position: absolute; right: 0.6rem; bottom: 0.6rem; display: flex; gap: 0.3rem; }
         .card { min-height: 6.4em; margin: 0 0 0.7rem; }
+        .card a { color: var(--accent); font-weight: 600; }
         .card b { display: block; font-family: var(--font-display); font-size: 1.1em; }
         .list { max-height: 27rem; overflow: auto; padding-right: 0.3rem; }
         .list h4 { margin: 0.7rem 0 0.3rem; font-size: 0.82em; font-weight: 600; color: var(--text-muted); } .list h4:first-child { margin-top: 0; }
@@ -280,7 +282,7 @@ export class BrainExplorerElement extends SimElement {
     const i = infoOf(h.code);
     if (!i || h.code === WHITE) return;
     const id = i.id;
-    this.last = { name: i.name, job: i.job + (h.id === 'cortex' ? ` It belongs to the ${REGIONS[h.code - 1].lobe} lobe.` : '') };
+    this.last = { id, name: i.name, job: i.job + (h.id === 'cortex' ? ` It belongs to the ${REGIONS[h.code - 1].lobe} lobe.` : '') };
     this.o.parts = this.o.parts.length === 1 && this.o.parts[0] === id ? [] : [id];
     if (!this.o.parts.length) this.last = null;
     this.sync();
@@ -293,7 +295,7 @@ export class BrainExplorerElement extends SimElement {
     const rest = this.o.parts.filter((p) => p !== id && kind(p) === kind(id) && CHOICES.has(p));
     this.o.parts = has ? rest : [...rest, id];
     const c = CHOICES.get(has ? (rest[rest.length - 1] ?? '') : id);
-    this.last = c ? { name: c.name, job: c.job } : null;
+    this.last = c ? { id: c.id, name: c.name, job: c.job } : null;
     if (!has && kind(id) === 'part' && this.o.look === 'solid' && !['cerebellum', 'pons', 'medulla', 'spinal-cord'].includes(id)) this.o.look = 'glass';
     if (!has && kind(id) === 'lobe' && this.o.look === 'glass') this.o.look = 'solid';
     if (!has && kind(id) === 'division') this.o.colour = 'divisions';
@@ -345,7 +347,7 @@ export class BrainExplorerElement extends SimElement {
     if (this.o.quiz) {
       const c = CHOICES.get(QUESTS[this.quest])!;
       t = `${this.verdict || `<b>Click on ${lower(c.name)}.</b>Question ${this.quest + 1} of ${QUESTS.length}.`}<div class="quiz-row">${this.shownAnswer ? `<button type="button" class="next primary">${this.quest + 1 < QUESTS.length ? 'Next question' : 'Start again'}</button>` : ''}<span>Right at the first try: ${this.solved}</span></div>`;
-    } else if (this.last) t = `<b>${this.last.name}</b>${this.last.job}`;
+    } else if (this.last) t = `<b>${this.last.name}</b>${this.last.job}${this.last.id.includes(':') ? '' : ` <a href="${url(`/atlas/${this.last.id}/`)}">Open it in the atlas</a>`}`;
     else if (this.o.parts.length) t = `<b>${this.o.parts.length} parts chosen</b>${this.o.parts.map((p) => CHOICES.get(p)?.name).join(', ')}. Click on one of them.`;
     else t = '<b>Turn me</b>Click on the brain, or choose from the list. Names appear when you point at a part.';
     if (el.dataset.t === t) return;

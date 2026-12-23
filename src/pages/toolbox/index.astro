@@ -4,6 +4,7 @@ import { glossary } from '../../data/glossary';
 import { url } from '../../lib/url';
 import { CARDS } from '../../practice/cards';
 import { loadBank } from '../../practice/quiz-model';
+import { ATLAS_IDS } from '../../atlas/places';
 import { coreChapters } from '../../data/chapters';
 
 const questions = (await Promise.all(coreChapters.map((c) => loadBank(c.n!)))).flat().length;
@@ -12,7 +13,7 @@ const tools = [
   { title: 'Glossary', blurb: `${glossary.length} terms, each with a plain definition and where the word comes from.`, href: url('/toolbox/glossary/'), ready: true },
   { title: 'Flashcards', blurb: `${CARDS.length} cards with words and pictures of the brain. The ones that you find hard come back sooner.`, href: url('/toolbox/flashcards/'), ready: true },
   { title: 'Practice quizzes', blurb: `${questions} questions with explanations: choose, calculate, point at the brain, or answer in your own words.`, href: url('/toolbox/quiz/'), ready: true },
-  { title: 'Brain atlas', blurb: 'Look up any structure: where it is, what it does, which lessons mention it.', ready: false },
+  { title: 'Brain atlas', blurb: `${ATLAS_IDS.length} parts of the brain in three dimensions: where each one is, what it does, what it talks to, and what is lost without it.`, href: url('/atlas/'), ready: true },
   { title: 'Exam warm-ups', blurb: 'Mixed practice before the midterm and final, written fresh for this site.', ready: false },
   { title: 'Study guide', blurb: 'How to study this course: retrieval practice, spacing, and using the simulations well.', ready: false },
 ];

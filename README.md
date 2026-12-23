@@ -26,6 +26,8 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/data/schedule.ts` | Class schedule shown on `/course/`. Update the dates here each year |
 | `src/data/sims.ts` | Simulations that get their own page in the lab |
 | `src/practice/` | Flashcards and quizzes. Questions are in `bank/1.ts` to `bank/9.ts`, one file for each chapter; pictures in `parts.ts`, calculations in `numbers.ts` |
+| `src/content/atlas/` | The brain atlas: one Markdown file for each part of the brain |
+| `src/atlas/` | The code of the atlas: `places.ts` (groups, and small places that the model brain has no shape for), `tasks.ts` (everyday tasks), `search.ts` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |
 | `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Yourself (an experiment without a computer), Notice, CheckYourself, Faq, Term, Math… |
@@ -49,6 +51,17 @@ one('2.4', 'What does myelin do to the axon’s length constant?', 'It makes it 
 ```
 
 There are four helpers: `one` (one right answer and three wrong ones), `many` (right ones, then wrong ones), `order` (steps in the right order) and `short` (a good answer in words, then the points that it must contain). `npx vitest run src/practice` checks the form, and also that the right answers are not simply the longest ones.
+
+### Changing the brain atlas
+
+Every file in `src/content/atlas/` is one page. The name of the file is the name of the part in the code, for example `amygdala.md`. The top of the file has the facts:
+
+- `where`, `size`, `also` (other names), `mixup` (what students confuse it with).
+- `find`: everyday words for the search box, the best ones first ("fear", "danger").
+- `in` and `out`: connections. `to` is the name of another file, `what` is the message in a few words. They become the arrows in the 3D picture.
+- `lessons`: only for lessons that teach the part without its name. All others are found by themselves: the build counts how often a lesson mentions each part, and links both ways.
+
+Name, one-line description and colour come from `src/sims/shared/brain/regions.ts`, or from `src/atlas/places.ts` for small places such as the locus coeruleus. The everyday tasks on the front page ("What does it take to catch a ball?") are in `src/atlas/tasks.ts`; every step says what the part does and what is lost without it. `npx vitest run src/atlas` checks that all names and connections exist.
 
 ### The sorter
 
