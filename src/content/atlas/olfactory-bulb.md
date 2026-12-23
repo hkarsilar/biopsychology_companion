@@ -1,5 +1,5 @@
 ---
-size: One on each side, as large as a flattened match head on a long stalk.
+size: One on each side, flat and about 1 cm long, at the end of a long stalk.
 where: Under the frontal lobe, right above the roof of the nose.
 also: [olfactory tract]
 words: [olfactory]

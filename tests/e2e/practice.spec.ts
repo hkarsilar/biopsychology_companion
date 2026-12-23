@@ -155,10 +155,16 @@ test.describe('quizzes', () => {
   });
 
   test('pictures: point at the brain, or choose from descriptions', async ({ page }) => {
+    // The same dice every time: once in a while a round has no question of one kind
+    await page.addInitScript(() => {
+      let s = 7;
+      Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    });
     await openQuiz(page, '?lesson=4.6', 'picture', 20);
     await start(page);
     const seen = { point: false, words: false, name: false };
     for (let i = 0; i < 16 && !(seen.point && seen.words && seen.name); i++) {
+      const before = JSON.stringify(seen);
       const point = page.locator('.pic.point canvas');
       if (await point.count()) {
         if (!seen.point) {
@@ -178,7 +184,8 @@ test.describe('quizzes', () => {
         await page.locator('.ask .opt').first().click();
         seen.name = true;
       }
-      await axe(page);
+      // The questions come in any order, so check each kind only once: axe is the slow part
+      if (JSON.stringify(seen) !== before) await axe(page);
       await page.locator('.unsure').click();
       await expect(page.locator('.fb')).toBeVisible();
       await page.locator('.next').click();

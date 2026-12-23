@@ -23,4 +23,4 @@ Its cells are also coupled directly to each other and like to fire in time. Some
 
 New movements are hard to learn, and old ones are not adjusted when something changes, for example with new glasses.
 
-If the loop between the olive, the red nucleus and the cerebellum is broken, the olive may begin to beat by itself. Then the soft palate, at the back of the mouth, twitches once or twice per second, day and night, and the person hears a click in the ear.
+If the loop between the olive, the red nucleus and the cerebellum is broken, the olive may begin to beat by itself. Then the soft palate, at the back of the mouth, twitches once or twice per second, day and night. Some people hear a click in the ear each time.

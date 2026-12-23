@@ -24,4 +24,4 @@ The lower part works for the body. It holds you upright, sets the tension of the
 
 If the upper part is destroyed on both sides, the person falls into a coma. The cortex is complete, gets its blood, and sleeps. Lesson 4.8 lets you find the height at which the cut makes the difference.
 
-Drugs for anaesthesia also act on this system and on the thalamus, among other places. It was found the other way round. In 1949, a small current here turned the slow brain waves of a drowsy cat into the fast waves of an awake one.
+Drugs for anaesthesia also act on this system and on the thalamus, among other places. It was found the other way round. In 1949, a small current here turned the slow brain waves of a lightly anaesthetised cat into the fast waves of an awake one.

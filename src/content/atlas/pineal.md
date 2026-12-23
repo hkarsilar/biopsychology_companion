@@ -8,7 +8,7 @@ in:
   - { to: suprachiasmatic-nucleus, what: 'it is dark, make melatonin' }
 out:
   - { to: suprachiasmatic-nucleus, what: 'it is night (melatonin, through the blood)' }
-mixup: Melatonin is not a sleeping pill of the body. It is a message that says “it is night”. Mice are awake when they have the most of it.
+mixup: Melatonin is not a sleeping pill of the body. It is a message that says “it is night”. Rats are awake when they have the most of it.
 ---
 
 ## What it does
