@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'focus-the-eye-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-focus-the-eye id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/focus-the-eye/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-focus-the-eye>
+
+<script>
+  import '../../sims/focus-the-eye/element';
+</script>

@@ -1,0 +1,233 @@
+---
+title: Pain (optional)
+number: '7.7'
+chapter: touch
+slug: pain
+summary: Pain is not a message that comes in. It is a decision that your nervous system takes, with a gate in the spinal cord and a brain that can open and close it.
+objectives: [2, 5]
+minutes: 45
+sims: [gate-control, the-same-heat]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Feeling the world: our sense of touch”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on touch and pain, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import GateControl from '../../../components/sims/GateControl.astro';
+import TheSameHeat from '../../../components/sims/TheSameHeat.astro';
+
+<Hook title="A nail through the boot">
+In 1995, a British medical journal told the story of a builder. He had jumped down onto a plank, and a nail of 15 centimetres had gone right through his boot. Every small movement of the nail was so painful that the doctors had to give him strong drugs. Then they took off the boot. The nail had passed between two toes. The foot had not even a scratch. Was his pain real?
+</Hook>
+
+It was. And the opposite happens too. People run out of a burning house on a broken leg and notice it only outside. So pain and damage are not the same thing.
+
+This is why there are two words. <Term id="nociception">**Nociception**</Term> is the message: special nerve endings have found something that can harm the body. **Pain** is what you make of it. One can have each of them without the other.
+
+## Why it is good that it hurts
+
+A few people are born without pain. In many of them, one single gene is broken: the plan for a sodium channel with the name Nav1.7. You know from lesson 2.3 what sodium channels do. This one is found mostly in pain fibres. Without it, they make no spikes. Touch, position and everything else work normally.
+
+It sounds like a gift. But children with this condition bite off pieces of their tongue, put their hands on a stove, and walk on broken legs. Many of them die young. Pain is the most unpopular member of the team, and one of the most important.
+
+**In the skin,** free nerve endings wait for very different things: strong pressure, heat above 43 degrees, cold, acid, and substances that leak out of damaged cells. After an injury, the skin around it produces prostaglandins, and these make the endings much more sensitive. This is <Term id="sensitisation">**sensitisation**</Term>. It is why a warm shower burns after a day in the sun. Ibuprofen and aspirin block the production of prostaglandins. They do not switch off the pain. They only bring the endings back to normal.
+
+## A gate in the spinal cord
+
+You hit your elbow on the table. What do you do next, without thinking? You rub it. Everybody does it, in all countries, and so do many animals. It helps. But why should *more* messages from the elbow mean *less* pain?
+
+<Predict
+  question="You rub your hurting elbow, and it hurts less. What has changed?"
+  options={['The pain fibres fire less', 'The pain fibres fire as before, but less of it goes on to the brain', 'Nothing. You only think of something else']}
+  answer={1}
+  explain="The elbow shouts just as loudly. Somebody on the way has closed a door."
+  sim="gate-sim"
+/>
+
+<GateControl id="gate-sim" preset="start" />
+
+<TryIt sim="gate-sim" preset="start" title="1. Without help">
+Hit the elbow and wait. Look at the small green cell when the dull pain comes.
+</TryIt>
+
+<TryIt sim="gate-sim" preset="start" title="2. Rub it">
+Hit it again. After some seconds, switch on "Rub it". Which line changes in the curve, and which fibre does *not* change?
+</TryIt>
+
+<TryIt sim="gate-sim" preset="brain" title="3. Not now">
+The burning house. Who closes the gate this time?
+</TryIt>
+
+<TryIt sim="gate-sim" preset="morphine" title="4. Morphine">
+Look where the black M sits.
+</TryIt>
+
+In 1965, Ronald Melzack and Patrick Wall called this <Term id="gate-control-theory">**gate control**</Term>. The message of the pain fibres does not simply pass through the dorsal horn. It arrives at a cell that sends it up, the messenger. A small inhibitory cell sits next to it and holds it back. And this small cell listens to three sides:
+
+- **Touch fibres wake it up.** Rubbing closes the gate. Some devices do the same with a weak current through the skin (TENS).
+- **Pain fibres weaken it.** A strong and long pain opens the gate for itself.
+- **The brain wakes it up from above.** The way starts in the <Term id="periaqueductal-grey">periaqueductal grey</Term>, a ring of cells around the aqueduct in the midbrain (lesson 4.8), and goes through the medulla down to the cord.
+
+A rat whose periaqueductal grey is stimulated with an electrode can be operated on without any other help. It stays awake, and it does not seem to feel the knife.
+
+## Your own morphine
+
+Morphine comes from a plant, the poppy. In the 1970s, researchers found receptors in the brain that fit it exactly. This was strange. Why should a brain have a lock for a plant? The answer: the lock is for a key that the body makes itself. We call these substances <Term id="endogenous-opioids">**endogenous opioids**</Term>, and the best known ones are the endorphins. The plant only has a good copy.
+
+This gives us a wonderful tool. *Naloxone* blocks exactly these receptors. So if a pain gets less for some reason, and naloxone takes this effect away again, your own opioids have done it.
+
+## The same heat
+
+Now you have a hot plate, always the same arm, and full control over everything else.
+
+<TheSameHeat id="heat-sim" preset="start" />
+
+<TryIt sim="heat-sim" preset="start" title="1. A normal pain">
+Touch the arm. Remember the two numbers. Then change only what is in the person's mind.
+</TryIt>
+
+<TryIt sim="heat-sim" preset="cream" title="2. A cream with nothing in it">
+The cream is empty. Look at S1. Does the person only *say* that it hurts less?
+</TryIt>
+
+<TryIt sim="heat-sim" preset="blocked" title="3. The same cream, and naloxone">
+Nobody has given an opioid. What does the result tell you?
+</TryIt>
+
+<TryIt sim="heat-sim" preset="calm" title="4. Strong, but not bad">
+Which area changes, and which one does not?
+</TryIt>
+
+<TryIt sim="heat-sim" preset="insula" title="5. Two people for whom it is different">
+First the damaged insula. Then the person without the channel. In whom does the message reach the brain?
+</TryIt>
+
+<Notice>
+
+- **"How strong?" and "How bad?" are two questions.** S1 and S2 have more to do with the first one: where, how strong, what kind. The <Term id="anterior-cingulate-cortex">**anterior cingulate cortex**</Term> and the <Term id="insula">**insula**</Term> have more to do with the second one.
+- **A <Term id="placebo">placebo</Term> is not imagination.** The expectation starts in the prefrontal cortex and ends in the spinal cord, where less of the message is let through. Naloxone can stop it.
+- **It also works the other way.** If you expect the worst, you get more of it. This is a nocebo.
+
+</Notice>
+
+A person with <Term id="pain-asymbolia">pain asymbolia</Term> can tell you that a needle is sharp, and where it is, and laughs about it. Nothing in them wants to pull the arm away. So what we usually call pain has two parts, and we notice this only when one of them is missing.
+
+<Sorter
+  id="where-stopped"
+  mode="categories"
+  title="Where is the pain stopped?"
+  prompt="All of these make a pain smaller. At which place?"
+  bins={[
+    { id: 'skin', label: 'In the skin or the nerve' },
+    { id: 'cord', label: 'At the gate in the cord' },
+    { id: 'brain', label: 'In the brain' },
+  ]}
+  items={[
+    { text: 'Ibuprofen against a sunburn', bin: 'skin', explain: 'It lowers the prostaglandins, and the endings become less sensitive again.' },
+    { text: 'The injection at the dentist', bin: 'skin', explain: 'It blocks sodium channels in the nerve. No spikes, no message.' },
+    { text: 'Rubbing your elbow', bin: 'cord', explain: 'Touch fibres wake up the small inhibitory cell.' },
+    { text: 'A weak current through the skin next to it', bin: 'cord', explain: 'TENS uses the touch fibres, too.' },
+    { text: 'Deep relaxation: still strong, but it does not bother you', bin: 'brain', explain: 'The anterior cingulate cortex changes, and S1 does not.' },
+    { text: 'A damaged insula', bin: 'brain', explain: 'The message arrives, but nobody finds it bad.' },
+  ]}
+/>
+
+## When the alarm does not stop
+
+About one person in five in Europe lives with a pain that has lasted for more than three months. Often, the injury has long healed, or nobody has ever found one. This does not mean that the pain is invented. After weeks of strong messages, the cells in the dorsal horn change. They answer earlier and longer, and even to a light touch. It is the same kind of learning that you know from lesson 7.6, only in the wrong place. The alarm has become too sensitive for the house.
+
+This is also why more and more morphine is not the answer. The body gets used to it, needs more, and in some people the pain even increases. What helps is often a mixture that looks modest: movement in small steps, sleep, understanding what is going on, less fear, and some drugs that work on the cord and not on opioid receptors.
+
+<UnderTheHood title="How to prove that a placebo is chemistry">
+
+The clean experiment has four groups. Everybody gets the same pain.
+
+| | nothing | empty cream |
+| --- | --- | --- |
+| **salt water** | pain | less pain |
+| **naloxone** | pain | pain |
+
+If naloxone made pain stronger in general, it would do so in the left column too. It does not, or hardly. So it must block something that is only there on the right: the opioids that the expectation has set free. In statistics, this is an *interaction*. One effect depends on the other one.
+
+The first version of this experiment was done in 1978 with people who had just had a tooth pulled. With better scanners, one could later see that less activity arrives even in the dorsal horn of the cord.
+
+But not every placebo uses this way. If people have used another painkiller for some days, one without opioids, and then get an empty pill, the pain gets less, and naloxone does nothing. The brain copies whatever has helped before.
+
+</UnderTheHood>
+
+<Yourself title="A bowl of ice water">
+
+Put your hand into a bowl with water and ice and see how long you want to leave it there. Stop when you want, and after two minutes at the latest. Write down two numbers: how strong it was, and how bad it was.
+
+Wait ten minutes. Then do it again, and this time swear loudly. In several studies, people lasted longer when they were allowed to repeat a swear word than with a neutral word. It works less well for people who swear all day.
+
+Please do not do this if you have a heart problem or problems with the blood flow in your fingers.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The circuit** of Melzack and Wall was a brilliant guess. The idea of the gate is right, but the details in the dorsal horn are more complicated: there are many kinds of small cells, and pain fibres do not exactly do what the first drawing said.
+
+**There is no pain area.** S1, the insula and the anterior cingulate cortex also become active when something is loud, surprising or simply important. One cannot read from a scan with certainty how much somebody suffers.
+
+**The numbers in the second lab** are of a realistic size, but real people differ enormously. In many people, a placebo does little, and in some it takes the pain nearly away. The insula, too: many patients with a damaged insula feel pain quite normally.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What is the difference between nociception and pain?',
+      options: ['Nociception is stronger', 'Nociception is the message of the nerve endings, and pain is what you feel', 'Pain is in the skin, nociception in the brain', 'They are two words for the same thing'],
+      answer: 1,
+      explain: 'The builder had pain without nociception. The runner with the broken leg had nociception without pain.',
+      objective: 5,
+    },
+    {
+      q: 'Why does it help to rub a hurting place?',
+      options: ['It repairs the skin', 'Touch fibres excite an inhibitory cell in the dorsal horn', 'It warms the pain fibres, and they become slower', 'It makes the pain fibres tired'],
+      answer: 1,
+      explain: 'The pain fibres go on as before. But the cell that sends the message up is held back.',
+      objective: 5,
+    },
+    {
+      q: 'An empty cream makes a pain weaker. With naloxone, it does not. What follows?',
+      options: ['The people have lied', 'There was some morphine in the cream', 'The placebo works through the body’s own opioids', 'Naloxone causes pain'],
+      answer: 2,
+      explain: 'Naloxone alone does not change the pain. So it must have blocked something that the expectation had started.',
+      objective: 2,
+    },
+    {
+      q: 'People without a working Nav1.7 feel no pain. Which step is missing?',
+      options: ['Spikes in the pain fibres', 'Prostaglandins in the skin', 'The crossing in the spinal cord', 'The activity of the insula only'],
+      answer: 0,
+      explain: 'It is a sodium channel. Without it, the pain fibres do not reach the threshold for a spike.',
+      objective: 2,
+    },
+    {
+      q: 'After a certain treatment, people say: just as strong, but it does not bother me. Where would you expect less activity?',
+      options: ['In S1', 'In the pain fibres of the skin', 'In the anterior cingulate cortex', 'In the dorsal column'],
+      answer: 2,
+      explain: 'It has to do with how bad a pain is. S1 has more to do with how strong it is.',
+      objective: 5,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Does it hurt when somebody leaves me?">
+It is more than a way of speaking. When people are left out of a game, the anterior cingulate cortex and the insula become more active, two areas that also take part in the "bad" side of a real pain. But be careful with big conclusions. The finer patterns inside these areas are different, so your brain knows quite well if it is your heart or your toe.
+</Faq>
+
+<Faq q="Why does chilli burn?">
+The substance in it, capsaicin, opens TRPV1. This is the same channel that opens at 43 degrees. So your tongue sends the honest message "hot", and it is wrong. Birds have a slightly different TRPV1 and feel nothing. They eat the fruit and carry the seeds away. This is probably the whole idea of the plant.
+</Faq>
+
+<Faq q="Do other animals feel pain?">
+Nociception is very old. Even flies have it. For pain, we can only look at the behaviour. An injured rat will choose the drink with a painkiller, even if it tastes worse, and stops when it has healed. This is hard to explain without something that feels bad. For most mammals, there is little doubt today, and this is why the rules for animal research demand painkillers.
+</Faq>

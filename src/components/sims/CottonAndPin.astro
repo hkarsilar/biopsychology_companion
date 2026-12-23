@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'cotton-and-pin-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-cotton-and-pin id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/cotton-and-pin/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-cotton-and-pin>
+
+<script>
+  import '../../sims/cotton-and-pin/element';
+</script>

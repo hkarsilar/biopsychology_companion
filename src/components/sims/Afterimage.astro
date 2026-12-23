@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'afterimage-sim', preset = 'friend', present = false } = Astro.props;
+---
+
+<nc-afterimage id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/afterimage/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-afterimage>
+
+<script>
+  import '../../sims/afterimage/element';
+</script>

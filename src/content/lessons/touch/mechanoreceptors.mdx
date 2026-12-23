@@ -1,0 +1,229 @@
+---
+title: Mechanoreceptors
+number: '7.2'
+chapter: touch
+slug: mechanoreceptors
+summary: Press, stroke, stretch and vibrate a patch of skin. Four kinds of receptors listen, and no two of them hear the same.
+objectives: [2, 5]
+minutes: 45
+sims: [press-the-skin, peel-the-onion]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Feeling the world: our sense of touch”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on touch, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import PressTheSkin from '../../../components/sims/PressTheSkin.astro';
+import PeelTheOnion from '../../../components/sims/PeelTheOnion.astro';
+
+<Hook title="Why does a phone vibrate exactly like this?">
+The motor in your phone moves it by a few thousandths of a millimetre, about 150 to 250 times per second. Faster would be useless, and slower would need much more power. This number was not chosen by engineers. It was chosen by a tiny onion in your skin.
+</Hook>
+
+## Press, and a door opens
+
+In the eye, light has to go through a whole chain of molecules before a channel closes (lesson 6.3). Touch is much simpler. In the ending of a touch fibre, there are <Term id="mechanically-gated">**mechanically gated channels**</Term>. Pull at the membrane, and they open. Na⁺ flows in, the inside becomes more positive, and if the <Term id="receptor-potential">receptor potential</Term> reaches the threshold, there is an action potential. This takes less than a thousandth of a second.
+
+The most important of these channels was found only in 2010. It is called **PIEZO2**, it looks like a propeller with three bent blades, and it was worth a Nobel Prize in 2021.
+
+The cell that this ending belongs to is a strange one. Its cell body is not in the skin. It lies next to the spinal cord, in the <Term id="dorsal-root-ganglion">**dorsal root ganglion**</Term>. From there, one branch goes out to the skin, and the other one goes into the cord. So it is a <Term id="unipolar-neuron">unipolar neuron</Term>, and if it comes from your big toe, it is longer than one metre. The spike does not even need the cell body. It runs past it.
+
+## Four of them
+
+A <Term id="mechanoreceptor">**mechanoreceptor**</Term> is such an ending together with its packing. There are four kinds in the skin of your fingertip. The channels are more or less the same. The packing and the place are different. What does this change?
+
+<Predict
+  question="You put a coin on the back of your hand and keep still. Which receptors still fire after five seconds?"
+  options={['All of them, as long as the coin is there', 'None of them', 'Some of them, and the others are silent']}
+  answer={2}
+  explain="Some kinds of receptors report that there is something. Others report only that something has changed. Look for them in the lab."
+  sim="skin-sim"
+/>
+
+<PressTheSkin id="skin-sim" preset="start" />
+
+<TryIt sim="skin-sim" preset="start" title="1. Press and hold">
+Who goes on, and who stops? Then take the probe yourself, and press very slowly. Who does not notice this at all?
+</TryIt>
+
+<TryIt sim="skin-sim" preset="stroke" title="2. Stroke">
+The probe slides over the ridges of your fingerprint. Which line is the busiest?
+</TryIt>
+
+<TryIt sim="skin-sim" preset="stretch" title="3. Stretch">
+Only one of the four really cares.
+</TryIt>
+
+<TryIt sim="skin-sim" preset="buzz" title="4. Your phone">
+Make the movement smaller and smaller, until nobody notices it. Then do the same with 30 waves per second. Which vibration can be smaller?
+</TryIt>
+
+<TryIt sim="skin-sim" preset="quiz" title="5. An unknown fibre">
+Now you are the researcher. Your electrode is in one fibre, and you do not know where it comes from. How many tools do you need?
+</TryIt>
+
+<Notice>
+
+- **Two of them adapt quickly, two adapt slowly.** <Term id="adaptation-receptor">Adaptation</Term> means that the answer gets weaker although the stimulus stays the same. Meissner and the Pacinian corpuscle report changes. Merkel and Ruffini report a state.
+- **Two sit near the surface, two sit deep.** The upper ones hear only what happens directly above them. The deep ones hear nearly everything in the neighbourhood, but cannot say where it was.
+- **None of them alone knows what is going on.** A brush, a coin and a phone differ in the *pattern* over all four lines. This is the same trick as with three kinds of cones: many colours from the comparison of three cells.
+
+</Notice>
+
+Two properties with two values each make four kinds:
+
+| | Small field, near the surface | Large field, deep |
+| --- | --- | --- |
+| **Adapts quickly** (change) | <Term id="meissner">**Meissner**</Term>: stroking, slow flutter, small slips | <Term id="pacinian">**Pacinian corpuscle**</Term>: fast, fine vibration |
+| **Adapts slowly** (state) | <Term id="merkel">**Merkel**</Term>: pressure, edges, fine shapes | <Term id="ruffini">**Ruffini**</Term>: stretched skin |
+
+## How to forget a pressure
+
+Why does the Pacinian corpuscle stop after a moment, although you go on pressing? Is the nerve ending tired? One can test this. Around the ending, there are about thirty thin layers with fluid between them, like an onion. In the 1950s and 1960s, Werner Loewenstein and his colleagues took a single corpuscle, only one millimetre long, and removed the layers with fine tools.
+
+<Predict
+  question="They pressed on the naked nerve ending and held the pressure. What did they find?"
+  options={['It adapts as quickly as before. The nerve is responsible.', 'It does not work at all without the layers.', 'The voltage now lasts as long as the pressure. The layers were responsible.']}
+  answer={2}
+  explain="The nerve ending itself is not so forgetful. It is the packing that hides a steady pressure from it."
+  sim="onion-sim"
+/>
+
+<PeelTheOnion id="onion-sim" preset="start" />
+
+<TryIt sim="onion-sim" preset="start" title="1. Press, wait, let go">
+Compare the first two lines. Where does the pressure go?
+</TryIt>
+
+<TryIt sim="onion-sim" preset="peeled" title="2. Without layers">
+The same again. Look at the channels while you hold.
+</TryIt>
+
+<TryIt sim="onion-sim" preset="slow" title="3. Too slow">
+30 waves per second. What is missing?
+</TryIt>
+
+<TryIt sim="onion-sim" preset="fast" title="4. Just right">
+200 waves per second. Then fill in the table: which frequencies does it follow with its layers, and which ones without?
+</TryIt>
+
+<Notice>
+
+- When you press suddenly, the fluid has no time to escape, and the push goes through to the middle. A moment later, it has flowed aside, and the middle is round again. **The layers let changes through, and swallow everything that lasts.**
+- So this receptor is not less sensitive than the others. For fast vibration, it is the best sensor that you have. It notices movements that are smaller than a bacterium.
+- For each wave, there is one spike. The frequency of the vibration is copied directly into the nerve.
+
+</Notice>
+
+<UnderTheHood title="Two filters in a row">
+
+If the outside is pressed with <Math tex="P" />, the fluid takes over the part <Math tex="S" />, but it needs time for it:
+
+<Math tex="\tau \, \frac{dS}{dt} = P - S, \qquad P_{\text{ending}} = P - S" display />
+
+With a sudden push, <Math tex="S" /> is still zero, and the ending gets everything. After some <Math tex="\tau" />, here less than one millisecond, <Math tex="S = P" />, and nothing is left. Engineers call this a **high-pass filter**: slow things are kept out, fast things come in.
+
+Behind it, there is the membrane. It is a small capacitor, and needs time to be charged (you know its equation from chapter 2). This is a **low-pass filter**: very fast things are too short for it. Put one behind the other, and what remains is a window in the middle, with its centre at about 250 waves per second.
+
+The same two filters are in every radio.
+
+</UnderTheHood>
+
+<Sorter
+  id="who-tells"
+  mode="categories"
+  title="Who tells you this?"
+  prompt="Every one of these feelings comes mainly from one kind of receptor."
+  bins={[
+    { id: 'me', label: 'Meissner' },
+    { id: 'mk', label: 'Merkel' },
+    { id: 'pa', label: 'Pacinian' },
+    { id: 'ru', label: 'Ruffini' },
+  ]}
+  items={[
+    { text: 'You find the edge of a coin in your pocket.', bin: 'mk', explain: 'Edges and shapes need small fields and a steady answer.' },
+    { text: 'A wet glass begins to slide through your fingers.', bin: 'me', explain: 'Small slips are its speciality. See the first line in lesson 7.1.' },
+    { text: 'A lorry passes, and you feel it in the door handle.', bin: 'pa', explain: 'A fine vibration that has travelled far.' },
+    { text: 'You make a fist, and the skin over the knuckles gets tight.', bin: 'ru', explain: 'Stretched skin tells a lot about the position of the fingers.' },
+    { text: 'A ladybird walks over your fingertip.', bin: 'me', explain: 'Light, moving touch.' },
+    { text: 'You feel with a stick whether the ground is sand or stone.', bin: 'pa', explain: 'The stick turns the roughness into vibration.' },
+    { text: 'You read a dot of Braille.', bin: 'mk', explain: 'More about this in lesson 7.3.' },
+  ]}
+/>
+
+<Yourself title="Feel with the tip of a pen">
+
+Take a pen with the cap on. Move its tip over paper, then over your sleeve, then over the table. You can tell them apart immediately. And where do you feel the roughness? Not in your fingers, where the receptors are, but down there, at the tip of the pen, where you have no nerves at all. Your brain has put the feeling where it belongs.
+
+Then look at your forearm, and bend one single hair, without touching the skin. You feel it. Around the root of every hair, there is a small basket of nerve endings.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**Hairy skin.** Most of your skin has hair, and there the receptors are a little different. There are no Meissner corpuscles, but the hairs do their work. There are also thin and slow fibres that like only one thing: gentle stroking, at about the speed at which one strokes a cat. They seem to be more for the feeling than for the information.
+
+**Ruffini.** Fibres that answer to stretched skin exist without any doubt. Whether they really end in the spindles that Angelo Ruffini saw in 1894 is less clear. In human fingertips, one finds very few of them.
+
+**Merkel** is a cooperation. The Merkel cell itself feels the pressure, too, and passes it on to the nerve ending next to it.
+
+**In the lab,** one of each kind is enough. In reality, there are around 140 Meissner corpuscles and 70 Merkel endings in each square centimetre of your fingertip, and much fewer of the deep ones. The drawing shows the upper ones larger than they are.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What opens the channels in the ending of a touch fibre?',
+      options: ['A transmitter', 'A change in voltage', 'A pull at the membrane', 'Warmth'],
+      answer: 2,
+      explain: 'They are mechanically gated. This makes touch very fast.',
+      objective: 2,
+    },
+    {
+      q: 'An unknown fibre fires for a moment when you press, is silent while you hold, and fires again when you let go. It also answers from two centimetres away. What is it?',
+      options: ['Merkel', 'Meissner', 'Ruffini', 'Pacinian'],
+      answer: 3,
+      explain: 'Quick adaptation leaves Meissner and Pacinian. The large field decides.',
+      objective: 5,
+    },
+    {
+      q: 'Where is the cell body of a touch fibre from your thumb?',
+      options: ['In the thumb', 'Next to the spinal cord, in the dorsal root ganglion', 'In the thalamus', 'In the cortex'],
+      answer: 1,
+      explain: 'It is a unipolar neuron. One branch goes to the skin, one into the spinal cord.',
+      objective: 5,
+    },
+    {
+      q: 'What do the layers of the Pacinian corpuscle do?',
+      options: ['They protect the nerve against infection', 'They let quick changes through and swallow steady pressure', 'They make the signal stronger', 'They replace the myelin'],
+      answer: 1,
+      explain: 'Together, they are a high-pass filter made of skin.',
+      objective: 2,
+    },
+    {
+      q: 'Why does it make sense that some receptors adapt quickly?',
+      options: ['They would get damaged otherwise', 'Changes are what matters most of the time, and there are other receptors for what stays', 'They have fewer channels', 'They save space in the skin'],
+      answer: 1,
+      explain: 'Your trousers do not have to be reported all day. The insect on them does.',
+      objective: 5,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="So is adaptation the reason why I do not feel my clothes?">
+Partly. Merkel endings still report them, only more quietly. The rest is done by the brain, which pays no attention to news that it has expected. This is why you feel your socks as soon as somebody mentions them.
+</Faq>
+
+<Faq q="What are fingerprints good for?">
+Probably for several things. They let water flow away, so that the grip is better. And when a finger moves over something, the ridges turn a fine texture into vibration, just at the frequencies that the Pacinian corpuscles like best. Whether they evolved for this is another question.
+</Faq>
+
+<Faq q="Do these receptors get old?">
+Yes. The number of Meissner corpuscles falls steadily during life. At the age of eighty, only about a quarter is left. This is one reason why buttons become difficult, and why old people sometimes do not notice that something slips out of their hands.
+</Faq>

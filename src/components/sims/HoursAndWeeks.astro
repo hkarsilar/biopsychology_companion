@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'hours-and-weeks-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-hours-and-weeks id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/hours-and-weeks/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-hours-and-weeks>
+
+<script>
+  import '../../sims/hours-and-weeks/element';
+</script>

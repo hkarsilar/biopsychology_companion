@@ -15,17 +15,69 @@ export interface GlossaryEntry {
 
 export const glossary: GlossaryEntry[] = [
   {
+    id: 'accommodation',
+    term: 'Accommodation',
+    definition: 'The lens changes its shape so that the picture on the retina is sharp: round for near things, flat for far ones.',
+    roots: 'Latin accommodare, to make fit',
+    lessons: ['6.1'],
+  },
+  {
+    id: 'achromatopsia',
+    term: 'Achromatopsia (cerebral)',
+    definition: 'Loss of colour after damage to V4 and its neighbours. The eyes and cones are healthy.',
+    roots: 'Greek a, without, and chroma, colour',
+    lessons: ['6.9'],
+  },
+  {
+    id: 'acth',
+    term: 'ACTH',
+    definition: 'Adrenocorticotropic hormone. The pituitary gland sends it into the blood, and it makes the outside of the adrenal glands produce cortisol.',
+    lessons: ['8.3'],
+  },
+  {
     id: 'action-potential',
     term: 'Action potential',
     definition: 'A brief, all-or-none reversal of the voltage across a neuron’s membrane that travels down the axon. Also called a spike.',
     lessons: ['2.3'],
   },
   {
+    id: 'adaptation-receptor',
+    term: 'Adaptation (of a receptor)',
+    definition: 'The answer of a receptor gets weaker although the stimulus stays the same. Some receptors adapt quickly, others slowly.',
+    roots: 'Latin adaptare, to make fit',
+    lessons: ['7.2'],
+  },
+  {
+    id: 'adrenal-glands',
+    term: 'Adrenal glands',
+    definition: 'Two small glands on top of the kidneys. The inside (medulla) makes adrenaline when nerves tell it to. The outside (cortex) makes cortisol when ACTH arrives with the blood.',
+    roots: 'Latin ad renes, “next to the kidneys”',
+    lessons: ['8.3'],
+  },
+  {
+    id: 'adrenaline',
+    term: 'Adrenaline',
+    definition: 'The fast stress hormone, from the inside of the adrenal glands. It speeds up the heart, opens the airways and brings sugar into the blood within a minute. In American English: epinephrine.',
+    lessons: ['8.3'],
+  },
+  {
+    id: 'affective-circumplex',
+    term: 'Affective circumplex',
+    definition: 'A map of feelings with two directions: how pleasant (valence) and how excited (arousal).',
+    lessons: ['8.2'],
+  },
+  {
     id: 'afferent',
     term: 'Afferent',
     definition: 'Going towards the brain or the spinal cord. Afferent nerve fibres bring news from the senses.',
     roots: 'ad: towards; ferre: to carry. Afferent arrives.',
-    lessons: ['4.3', '4.8'],
+    lessons: ['4.3', '4.8', '7.1'],
+  },
+  {
+    id: 'afterimage',
+    term: 'Afterimage',
+    definition: 'What you still see when the picture has gone. A negative afterimage has the opposite colours.',
+    lessons: ['6.5'],
   },
   {
     id: 'agonist',
@@ -33,6 +85,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A drug that boosts the action of a neurotransmitter. In the narrow sense, one that binds to a receptor and activates it, as nicotine does at nicotinic acetylcholine receptors.',
     lessons: ['2.7'],
+  },
+  {
+    id: 'akinetopsia',
+    term: 'Akinetopsia',
+    definition: 'Loss of the ability to see movement, after damage to the area MT on both sides.',
+    roots: 'Greek a, without, and kinesis, movement',
+    lessons: ['6.9'],
   },
   {
     id: 'algorithmic-level',
@@ -46,6 +105,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A stimulus that reaches threshold produces a full-sized action potential; one that falls short produces none. A stronger stimulus raises the firing rate, not the size of each spike.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'allostatic-load',
+    term: 'Allostatic load',
+    definition: 'The price of adapting again and again: the wear and tear in body and brain when the stress systems are switched on too often, or do not switch off.',
+    roots: 'Greek allos, “other”, and stasis, “standing”: staying stable by changing',
+    lessons: ['8.3'],
   },
   {
     id: 'alpha-waves',
@@ -65,7 +131,14 @@ export const glossary: GlossaryEntry[] = [
     term: 'Amygdala',
     definition: 'A small group of nuclei in front of the hippocampus. It notices what is important, above all danger, and learns to fear.',
     roots: 'Greek amygdale, almond',
-    lessons: ['4.7'],
+    lessons: ['4.7', '8.1', '8.2', '8.4', '9.2'],
+  },
+  {
+    id: 'anhedonia',
+    term: 'Anhedonia',
+    definition: 'The loss of interest and pleasure: things that used to give joy leave a person cold.',
+    roots: 'an: without; hedone: pleasure.',
+    lessons: ['9.1'],
   },
   {
     id: 'antagonist',
@@ -82,6 +155,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'anterior-cingulate-cortex',
+    term: 'Anterior cingulate cortex (ACC)',
+    definition: 'The front part of the belt of cortex above the corpus callosum. It is active when something is unpleasant, difficult or goes wrong.',
+    roots: 'Latin cingulum, belt',
+    lessons: ['7.7', '8.1'],
+  },
+  {
     id: 'anterograde-amnesia',
     term: 'Anterograde amnesia',
     definition: 'New facts and events after the damage are not kept.',
@@ -89,11 +169,23 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7'],
   },
   {
+    id: 'anxiety-disorder',
+    term: 'Anxiety disorder',
+    definition: 'A group of disorders in which fear or worry is much stronger than the situation asks for, and makes daily life hard.',
+    lessons: ['9.1'],
+  },
+  {
     id: 'aphasia',
     term: 'Aphasia',
     definition: 'A loss of language through brain damage. The ears and the mouth still work.',
     roots: 'Greek a-, without, and phasis, speech',
     lessons: ['4.6'],
+  },
+  {
+    id: 'appraisal',
+    term: 'Appraisal',
+    definition: 'The judgement of what a situation means for you: good or bad, my fault or not, can I handle it? Different appraisals of the same event lead to different emotions.',
+    lessons: ['8.2'],
   },
   {
     id: 'arachnoid-mater',
@@ -108,6 +200,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A bundle of axons in the shape of an arch that connects the language areas of the temporal and the frontal lobe. After damage, repeating words is hard: conduction aphasia.',
     roots: 'Latin arcuatus, curved like a bow, and fasciculus, small bundle',
     lessons: ['4.6'],
+  },
+  {
+    id: 'arousal',
+    term: 'Arousal',
+    definition: 'How awake and excited body and mind are, from asleep to very tense. It says nothing about whether this is pleasant.',
+    lessons: ['8.2'],
   },
   {
     id: 'artefact',
@@ -148,9 +246,9 @@ export const glossary: GlossaryEntry[] = [
     id: 'autoreceptor',
     term: 'Autoreceptor',
     definition:
-      'A receptor on a neuron’s own terminal that detects the transmitter it has just released and usually turns further release down.',
+      'A receptor on a neuron itself, at its ending or its cell body, that detects the neuron’s own transmitter and usually turns firing or release down.',
     roots: 'auto- (self) + receptor',
-    lessons: ['2.5', '2.7'],
+    lessons: ['2.5', '2.7', '9.3'],
   },
   {
     id: 'axon',
@@ -167,16 +265,78 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.6'],
   },
   {
+    id: 'a-beta',
+    term: 'Aβ fibre',
+    definition: 'A thick nerve fibre with myelin, 35 to 75 metres per second. It carries touch from the skin.',
+    lessons: ['7.4'],
+  },
+  {
+    id: 'a-delta',
+    term: 'Aδ fibre',
+    definition: 'A thin nerve fibre with a little myelin, 5 to 30 metres per second. It carries the first, sharp pain, and cold.',
+    lessons: ['7.4'],
+  },
+  {
     id: 'basal-ganglia',
     term: 'Basal ganglia',
     definition: 'A group of nuclei deep in the hemispheres, mainly caudate nucleus, putamen and globus pallidus. They choose which movement may start, and learn skills and habits.',
     lessons: ['4.7'],
   },
   {
+    id: 'basic-emotions',
+    term: 'Basic emotions',
+    definition: 'A small number of emotions that are thought to have the same face everywhere. Ekman’s six are happiness, surprise, fear, sadness, disgust and anger. How universal they are is still discussed.',
+    lessons: ['8.2'],
+  },
+  {
+    id: 'behavioural-activation',
+    term: 'Behavioural activation',
+    definition: 'A psychological treatment of depression. One plans small, clear activities and carries them out although the mood is low. The mood follows the activity, and not the other way round.',
+    lessons: ['9.5'],
+  },
+  {
+    id: 'bipolar-cell',
+    term: 'Bipolar cell',
+    definition: 'A cell in the middle of the retina that passes the signal from the receptors to the ganglion cells.',
+    lessons: ['6.2'],
+  },
+  {
+    id: 'bipolar-disorder',
+    term: 'Bipolar disorder',
+    definition: 'A mood disorder with highs as well. Bipolar I has at least one mania, bipolar II has depressions and milder highs, called hypomania.',
+    roots: 'bi: two; polus: end of an axis.',
+    lessons: ['9.1', '9.5'],
+  },
+  {
     id: 'bipolar-neuron',
     term: 'Bipolar neuron',
     definition: 'A neuron with one dendrite and one axon on opposite sides of the cell body, such as the smell neurons in the nose.',
     lessons: ['2.1'],
+  },
+  {
+    id: 'bitemporal-hemianopia',
+    term: 'Bitemporal hemianopia',
+    definition: 'Loss of the outer half of the visual field in each eye, usually because something presses on the optic chiasm.',
+    roots: 'Greek hemi: half, an-: not, ops: eye',
+    lessons: ['6.6'],
+  },
+  {
+    id: 'blind-spot',
+    term: 'Blind spot',
+    definition: 'The place in the retina where the axons and blood vessels leave the eye. There are no receptors, so you see nothing there.',
+    lessons: ['6.2'],
+  },
+  {
+    id: 'blinding',
+    term: 'Blinding',
+    definition: 'In a trial, the people do not know who gets the real treatment and who gets the dummy. If those who measure the result do not know it either, the trial is double-blind.',
+    lessons: ['9.5'],
+  },
+  {
+    id: 'blindsight',
+    term: 'Blindsight',
+    definition: 'After damage to V1, some people can point at things or avoid them although they say that they see nothing.',
+    lessons: ['6.9'],
   },
   {
     id: 'blood-brain-barrier',
@@ -210,6 +370,18 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'c-fibre',
+    term: 'C fibre',
+    definition: 'A very thin nerve fibre without myelin, about 1 metre per second. It carries the second, dull pain, warmth and itch.',
+    lessons: ['7.4'],
+  },
+  {
+    id: 'cannon-bard-theory',
+    term: 'Cannon–Bard theory',
+    definition: 'The idea that the brain starts the reaction of the body and the feeling at the same time, and that neither causes the other.',
+    lessons: ['8.2'],
+  },
+  {
     id: 'caudal',
     term: 'Caudal',
     definition: 'Towards the tail, along the neuraxis. The opposite of rostral.',
@@ -230,10 +402,22 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '4.3'],
   },
   {
+    id: 'central-nucleus',
+    term: 'Central nucleus (of the amygdala)',
+    definition: 'The exit of the amygdala. From here, the alarm goes to the hypothalamus and the brainstem: heart, sweat, freezing, stress hormones.',
+    lessons: ['8.4'],
+  },
+  {
     id: 'central-sulcus',
     term: 'Central sulcus',
     definition: 'The groove between the frontal and the parietal lobe. In front of it is the primary motor cortex, behind it the primary somatosensory cortex.',
     lessons: ['4.6'],
+  },
+  {
+    id: 'centre-surround',
+    term: 'Centre-surround organisation',
+    definition: 'A round receptive field with two zones that work against each other. Light in the centre has the opposite effect of light in the ring around it.',
+    lessons: ['6.4'],
   },
   {
     id: 'cephalization',
@@ -256,10 +440,23 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'cgmp',
+    term: 'CGMP',
+    definition: 'A small messenger inside rods and cones. It holds the sodium channels open. Light makes the cell break it down.',
+    lessons: ['6.3'],
+  },
+  {
     id: 'choroid-plexus',
     term: 'Choroid plexus',
     definition: 'Tissue in the ventricles, rich in blood vessels, that makes cerebrospinal fluid from blood.',
     lessons: ['4.4'],
+  },
+  {
+    id: 'ciliary-muscle',
+    term: 'Ciliary muscle',
+    definition: 'The ring of muscle around the lens. When it contracts, the threads that hold the lens go slack, and the lens becomes round and strong.',
+    roots: 'Latin cilium, eyelash',
+    lessons: ['6.1'],
   },
   {
     id: 'circle-of-willis',
@@ -269,6 +466,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'cognitive-therapy',
+    term: 'Cognitive therapy',
+    definition: 'A psychological treatment, first developed by Aaron Beck. One learns to notice quick, automatic thoughts, to test them against the facts, and to change them where they are wrong. Together with changes in behaviour, it is called cognitive behavioural therapy (CBT).',
+    lessons: ['9.5'],
+  },
+  {
     id: 'colliculi',
     term: 'Colliculi',
     definition: 'Four small hills on the back of the midbrain. The superior colliculi turn eyes and head to a target; the inferior colliculi are a stop on the way of sound.',
@@ -276,10 +479,22 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'colour-constancy',
+    term: 'Colour constancy',
+    definition: 'Things keep their colour although the light that falls on them changes, for example from morning to evening.',
+    lessons: ['6.5'],
+  },
+  {
+    id: 'comorbidity',
+    term: 'Comorbidity',
+    definition: 'Two disorders in the same person, more often than chance would bring them together. Depression and anxiety are a common pair.',
+    lessons: ['9.1'],
+  },
+  {
     id: 'complex-cell',
     term: 'Complex cell',
     definition: 'A cell in the visual cortex that responds to a bar or edge with a certain angle anywhere within an area, often best when it moves.',
-    lessons: ['3.1'],
+    lessons: ['3.1', '6.7'],
   },
   {
     id: 'computational-level',
@@ -295,6 +510,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.2'],
   },
   {
+    id: 'conditioned-stimulus',
+    term: 'Conditioned stimulus (CS)',
+    definition: 'The signal that meant nothing at first and gets a meaning through learning, such as the blue light before the horn.',
+    lessons: ['8.4'],
+  },
+  {
     id: 'conductance',
     term: 'Conductance',
     definition: 'How easily an ion can cross the membrane, set by how many of its channels are open. The opposite of resistance.',
@@ -306,6 +527,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'How fast an action potential travels along an axon, from under 1 m/s in thin bare axons to over 100 m/s in thick myelinated ones.',
     lessons: ['2.4'],
+  },
+  {
+    id: 'cone',
+    term: 'Cone',
+    definition: 'A receptor of the retina for bright light, colour and fine detail. There are three types.',
+    lessons: ['6.2'],
   },
   {
     id: 'connectionism',
@@ -327,6 +554,20 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2', '4.9'],
   },
   {
+    id: 'convergence',
+    term: 'Convergence',
+    definition: 'Many cells send their signals to one cell. In the retina, sharing helps in the dark but costs detail.',
+    roots: 'Latin convergere, to lean together',
+    lessons: ['6.2'],
+  },
+  {
+    id: 'cornea',
+    term: 'Cornea',
+    definition: 'The clear, curved window at the front of the eye. It does about two thirds of all the bending of light.',
+    roots: 'Latin cornu, horn',
+    lessons: ['6.1'],
+  },
+  {
     id: 'coronal-section',
     term: 'Coronal section',
     definition: 'A cut from left to right and from top to bottom, which divides the front of the brain from the back. Also called a frontal section.',
@@ -341,10 +582,23 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.9', '5.3'],
   },
   {
+    id: 'cortical-magnification',
+    term: 'Cortical magnification',
+    definition: 'In the maps of the brain, important parts get more room than others. In V1, the centre of the view gets most of it.',
+    lessons: ['6.7', '7.5'],
+  },
+  {
     id: 'corticospinal-tract',
     term: 'Corticospinal tract',
     definition: 'The cable from the motor cortex to the motor neurons of the spinal cord. Most of its fibres cross to the other side in the medulla.',
     lessons: ['4.8'],
+  },
+  {
+    id: 'cortisol',
+    term: 'Cortisol',
+    definition: 'The hormone at the end of the HPA axis. It brings sugar into the blood, slows down the immune system, and tells the brain to stop the alarm. It also has a high point every morning, without any stress.',
+    roots: 'Latin cortex, “bark”: it comes from the outer layer of the adrenal gland',
+    lessons: ['8.3'],
   },
   {
     id: 'cranial-nerve',
@@ -354,10 +608,16 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'crh',
+    term: 'CRH',
+    definition: 'Corticotropin-releasing hormone. The hypothalamus sends it over a very short way to the pituitary gland. It is the first of the three hormones of the HPA axis.',
+    lessons: ['8.3'],
+  },
+  {
     id: 'critical-period',
     term: 'Critical period',
     definition: 'A stretch of early life in which experience can easily and lastingly change certain connections in the brain.',
-    lessons: ['1.4'],
+    lessons: ['1.4', '7.6'],
   },
   {
     id: 'cross-section',
@@ -366,11 +626,29 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'cross-modal-plasticity',
+    term: 'Cross-modal plasticity',
+    definition: 'A part of the cortex that has lost its own sense takes over work for another one, as the visual cortex of blind people does in Braille reading.',
+    lessons: ['7.6'],
+  },
+  {
     id: 'ct',
     term: 'CT (computed tomography)',
     definition: 'X-ray shadows from many directions, from which a computer calculates slices. Quick, and best for bone and fresh blood.',
     roots: 'Greek tomos, slice, and graphein, to write',
     lessons: ['5.3'],
+  },
+  {
+    id: 'dark-adaptation',
+    term: 'Dark adaptation',
+    definition: 'The eye becomes more and more sensitive in the dark: first the cones, for a few minutes, then the rods, for about half an hour.',
+    lessons: ['6.3'],
+  },
+  {
+    id: 'dark-current',
+    term: 'Dark current',
+    definition: 'The stream of sodium and calcium that flows into a rod or a cone as long as it is dark.',
+    lessons: ['6.3'],
   },
   {
     id: 'declarative-memory',
@@ -390,7 +668,7 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'A branched extension of a neuron that receives messages from other neurons at synapses and carries them towards the cell body.',
     roots: 'Greek dendron, tree.',
-    lessons: ['2.1'],
+    lessons: ['2.1', '9.2'],
   },
   {
     id: 'dendritic-spine',
@@ -400,11 +678,24 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'dentate-gyrus',
+    term: 'Dentate gyrus',
+    definition: 'The part of the hippocampus where most signals arrive, and where new neurons are born in adult mice and rats.',
+    roots: 'Latin dentatus (with teeth) + gyrus (ridge)',
+    lessons: ['9.3'],
+  },
+  {
     id: 'depolarisation',
     term: 'Depolarisation',
     definition: 'A change in membrane voltage towards zero or above, making the inside less negative.',
     roots: 'de- (away from) + polarisation: the membrane loses some of its charge difference.',
     lessons: ['2.2', '2.3'],
+  },
+  {
+    id: 'depressive-episode',
+    term: 'Depressive episode',
+    definition: 'At least two weeks with five or more of nine symptoms nearly every day. One of them must be low mood or the loss of interest.',
+    lessons: ['9.1'],
   },
   {
     id: 'dermatome',
@@ -420,6 +711,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.3'],
   },
   {
+    id: 'deuteranopia',
+    term: 'Deuteranopia',
+    definition: 'Colour blindness without working M cones. Red and green are easily confused.',
+    roots: 'Greek deuteros, second.',
+    lessons: ['6.5'],
+  },
+  {
     id: 'diencephalon',
     term: 'Diencephalon',
     definition: 'The division between the hemispheres: thalamus and hypothalamus, around the third ventricle.',
@@ -431,6 +729,18 @@ export const glossary: GlossaryEntry[] = [
     term: 'Diffusion',
     definition: 'The spreading of particles from where they are crowded to where they are scarce, driven by their random jiggling.',
     lessons: ['2.2'],
+  },
+  {
+    id: 'dioptre',
+    term: 'Dioptre',
+    definition: 'The unit for the power of a lens: one divided by the distance, in metres, at which it brings light from far away to a point.',
+    lessons: ['6.1'],
+  },
+  {
+    id: 'disinhibition',
+    term: 'Disinhibition',
+    definition: 'Doing or saying at once what one would normally hold back. It is a typical sign of damage to the orbitofrontal or ventromedial prefrontal cortex.',
+    lessons: ['8.1'],
   },
   {
     id: 'distributed-code',
@@ -446,16 +756,41 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'dorsal-column-pathway',
+    term: 'Dorsal column pathway',
+    definition: 'The way of touch, vibration and position to the brain. It goes up the back of the cord on the same side and crosses in the medulla.',
+    lessons: ['7.4'],
+  },
+  {
     id: 'dorsal-columns',
     term: 'Dorsal columns',
     definition: 'The cables at the back of the spinal cord. They carry fine touch and the position of the limbs, and cross in the medulla.',
     lessons: ['4.8'],
   },
   {
+    id: 'dorsal-root-ganglion',
+    term: 'Dorsal root ganglion',
+    definition: 'A small knot next to the spinal cord that contains the cell bodies of the sensory neurons from the body.',
+    lessons: ['7.2'],
+  },
+  {
+    id: 'dorsal-stream',
+    term: 'Dorsal stream',
+    definition: 'The upper road from V1 into the parietal lobe. It works out where something is and how to act on it, moment by moment.',
+    roots: 'Latin dorsum, back',
+    lessons: ['6.8'],
+  },
+  {
+    id: 'dlpfc',
+    term: 'Dorsolateral prefrontal cortex (dlPFC)',
+    definition: 'The upper and outer part of the prefrontal cortex. It is needed for working memory, planning and changing from one rule to another.',
+    lessons: ['8.1', '8.5'],
+  },
+  {
     id: 'double-dissociation',
     term: 'Double dissociation',
     definition: 'One patient fails in test A but not in test B, another one fails in test B but not in test A. One shared system cannot explain this.',
-    lessons: ['5.1', '4.7'],
+    lessons: ['4.7', '5.1', '6.8', '8.1'],
   },
   {
     id: 'dti',
@@ -468,6 +803,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Dualism',
     definition: 'The idea that mind and body are two different kinds of thing.',
     lessons: ['4.1'],
+  },
+  {
+    id: 'duplexity-theory',
+    term: 'Duplexity theory',
+    definition: 'The idea that we have two visual systems in one eye: rods for dim light and cones for bright light, detail and colour.',
+    roots: 'Latin duplex, twofold',
+    lessons: ['6.2'],
   },
   {
     id: 'dura-mater',
@@ -484,6 +826,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.2', '4.8'],
   },
   {
+    id: 'effect-size',
+    term: 'Effect size',
+    definition: 'The difference between two averages, divided by the standard deviation. It tells how large a difference is compared with the usual differences between people.',
+    lessons: ['9.5'],
+  },
+  {
     id: 'effector',
     term: 'Effector',
     definition: 'A part of the body that can do something when a nerve tells it to: a muscle or a gland.',
@@ -495,6 +843,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'Going away from the brain or the spinal cord. Efferent nerve fibres carry commands to muscles and glands.',
     roots: 'ex: out; ferre: to carry. Efferent exits.',
     lessons: ['4.3', '4.8'],
+  },
+  {
+    id: 'ect',
+    term: 'Electroconvulsive therapy (ECT)',
+    definition: 'A treatment for very severe depression. Under a short anaesthesia, an electric current starts a seizure in the brain. It is the most effective treatment that is known, but it can leave gaps in the memory, and its effect must be kept up by another treatment.',
+    lessons: ['9.5'],
   },
   {
     id: 'electrostatic-pressure',
@@ -518,11 +872,31 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.1'],
   },
   {
+    id: 'endogenous-opioids',
+    term: 'Endogenous opioids',
+    definition: 'Substances that the body makes itself, such as endorphins and enkephalins, and that act on the same receptors as morphine.',
+    roots: 'Greek endon, inside, and genes, born',
+    lessons: ['7.7'],
+  },
+  {
+    id: 'enriched-environment',
+    term: 'Enriched environment',
+    definition: 'In animal research: a large cage with company, tunnels and things that change. Compared to an empty cage, it leads to more dendrites and synapses.',
+    lessons: ['7.6'],
+  },
+  {
     id: 'enteric-nervous-system',
     term: 'Enteric nervous system',
     definition: 'The network of a hundred million neurons or more in the wall of the gut. It can run digestion without orders from the brain.',
     roots: 'enteron: gut.',
     lessons: ['4.3'],
+  },
+  {
+    id: 'epigenetic',
+    term: 'Epigenetic',
+    definition: 'Changes that decide how often a gene is read, without changing the text of the gene. Experiences can leave such marks on the DNA.',
+    roots: 'epi: on top of; genetic: about genes.',
+    lessons: ['9.2'],
   },
   {
     id: 'epsp',
@@ -553,16 +927,59 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5'],
   },
   {
+    id: 'exploratory-procedure',
+    term: 'Exploratory procedure',
+    definition: 'A typical movement of the hand that finds out one property of a thing, for example rubbing for its texture and lifting for its weight.',
+    lessons: ['7.5'],
+  },
+  {
+    id: 'extinction',
+    term: 'Extinction',
+    definition: 'A touch or a light on one side is noticed when it comes alone, but not when there is another one on the other side at the same time. Often a mild form of neglect.',
+    lessons: ['6.9'],
+  },
+  {
+    id: 'extinction-learning',
+    term: 'Extinction (of fear)',
+    definition: 'Learning that a signal is no longer followed by something bad. The old fear is not deleted. A second memory, “it is over”, holds it down.',
+    lessons: ['8.4'],
+  },
+  {
+    id: 'face-inversion-effect',
+    term: 'Face inversion effect',
+    definition: 'Turning a picture upside down makes it harder to recognise, and for faces much more than for other things.',
+    lessons: ['6.9'],
+  },
+  {
+    id: 'fear-conditioning',
+    term: 'Fear conditioning',
+    definition: 'Learning that a harmless signal announces something bad, such as a light before a loud horn. After a few times, the light alone makes the heart race and the hands sweat.',
+    lessons: ['8.4'],
+  },
+  {
     id: 'feature-detector',
     term: 'Feature detector',
     definition: 'A neuron that responds best to one feature of the outside world, such as an edge with a certain angle or movement in a certain direction.',
     lessons: ['3.1', '3.5'],
   },
   {
+    id: 'filling-in',
+    term: 'Filling-in',
+    definition: 'The brain completes a gap in the picture with whatever lies around it, for example at the blind spot.',
+    lessons: ['6.2'],
+  },
+  {
     id: 'forebrain',
     term: 'Forebrain',
     definition: 'Telencephalon and diencephalon together. Also called prosencephalon.',
     lessons: ['4.5'],
+  },
+  {
+    id: 'fovea',
+    term: 'Fovea',
+    definition: 'The small pit in the middle of the retina where cones stand most densely. Only here do you see really sharply.',
+    roots: 'Latin fovea, small pit',
+    lessons: ['6.2'],
   },
   {
     id: 'functional-explanation',
@@ -577,11 +994,29 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.4'],
   },
   {
+    id: 'fusiform-face-area',
+    term: 'Fusiform face area (FFA)',
+    definition: 'A part of the fusiform gyrus, below the temporal lobe, that answers much more to faces than to other things. Usually larger on the right side.',
+    lessons: ['6.8'],
+  },
+  {
     id: 'ganglion',
     term: 'Ganglion',
     definition: 'A group of nerve cell bodies that lie together outside the brain and spinal cord. In animals such as insects and leeches, every body segment has its own.',
     roots: 'Greek ganglion, a knot or swelling.',
     lessons: ['4.1', '4.3'],
+  },
+  {
+    id: 'gate-control-theory',
+    term: 'Gate control theory',
+    definition: 'The idea that small cells in the dorsal horn of the spinal cord decide how much of a pain message goes up. Touch and the brain can close this gate.',
+    lessons: ['7.7'],
+  },
+  {
+    id: 'gene-environment-interaction',
+    term: 'Gene–environment interaction',
+    definition: 'When the effect of an experience depends on a person’s genes, or the effect of a gene on what the person experiences.',
+    lessons: ['9.4'],
   },
   {
     id: 'glia',
@@ -596,6 +1031,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Glider',
     definition: 'A pattern of five living cells in the Game of Life that rebuilds itself one cell further along a diagonal every four steps, so it appears to move.',
     lessons: ['1.3'],
+  },
+  {
+    id: 'glucocorticoid-receptor',
+    term: 'Glucocorticoid receptor',
+    definition: 'The receptor for cortisol. It sits inside the cell, and together with cortisol it goes into the nucleus and changes which genes are read. The hippocampus, the hypothalamus and the pituitary gland use it to notice that there is enough.',
+    lessons: ['8.3', '9.2'],
   },
   {
     id: 'goldman-equation',
@@ -624,6 +1065,19 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'heritability',
+    term: 'Heritability',
+    definition: 'The part of the differences between people in a group that goes together with differences in their genes. It says nothing about one single person.',
+    lessons: ['9.1', '9.4'],
+  },
+  {
+    id: 'hermann-grid',
+    term: 'Hermann grid',
+    definition: 'Black squares with white streets between them. At the crossings that you do not look at, grey spots appear.',
+    roots: 'After Ludimar Hermann, 1870.',
+    lessons: ['6.4'],
+  },
+  {
     id: 'hidden-layer',
     term: 'Hidden layer',
     definition: 'A group of neurons between input and output. They listen only to other neurons and talk only to other neurons, and they describe the input in a new way for the next layer.',
@@ -640,20 +1094,47 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hippocampus',
     definition: 'A curved structure on the inner side of the temporal lobe. It is needed to make new memories of facts and events, and to find your way.',
     roots: 'Greek hippokampos, sea horse',
-    lessons: ['4.7'],
+    lessons: ['4.7', '8.3', '8.4', '9.2'],
+  },
+  {
+    id: 'homeostasis',
+    term: 'Homeostasis',
+    definition: 'Keeping the inside of the body the same, although the world outside changes: temperature, sugar, salt, water.',
+    roots: 'Greek homoios, “similar”, and stasis, “standing”',
+    lessons: ['8.3'],
+  },
+  {
+    id: 'homonymous-hemianopia',
+    term: 'Homonymous hemianopia',
+    definition: 'Loss of the same half of the visual field in both eyes. The damage is behind the chiasm, on the other side of the brain.',
+    roots: 'Greek homonymos: with the same name',
+    lessons: ['6.6'],
   },
   {
     id: 'homunculus',
     term: 'Homunculus',
     definition: 'The picture of a body in which every part is as large as its piece of the motor or somatosensory cortex.',
     roots: 'Latin homunculus, little human',
-    lessons: ['4.6'],
+    lessons: ['4.6', '7.5'],
+  },
+  {
+    id: 'horizontal-cell',
+    term: 'Horizontal cell',
+    definition: 'A cell of the retina that connects neighbouring receptors. It makes them inhibit each other.',
+    lessons: ['6.4'],
   },
   {
     id: 'horizontal-section',
     term: 'Horizontal section',
     definition: 'A cut parallel to the floor, which divides the top of the brain from the bottom. Also called an axial section.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'hpa-axis',
+    term: 'HPA axis',
+    definition: 'The slow stress system: the hypothalamus sends CRH to the pituitary gland, the pituitary gland sends ACTH into the blood, and the outside of the adrenal glands answers with cortisol.',
+    roots: 'H for hypothalamus, P for pituitary, A for adrenal',
+    lessons: ['8.3'],
   },
   {
     id: 'huntingtons-disease',
@@ -673,14 +1154,14 @@ export const glossary: GlossaryEntry[] = [
     term: 'Hyperpolarisation',
     definition: 'A change in membrane voltage that makes the inside more negative than at rest.',
     roots: 'hyper- (beyond) + polarisation.',
-    lessons: ['2.3'],
+    lessons: ['2.3', '6.3'],
   },
   {
     id: 'hypothalamus',
     term: 'Hypothalamus',
     definition: 'A small structure below the thalamus that keeps the body in balance. It controls the autonomic nervous system and the pituitary gland.',
     roots: 'Greek hypo, below',
-    lessons: ['4.7'],
+    lessons: ['4.7', '8.1', '8.3'],
   },
   {
     id: 'implementational-level',
@@ -696,16 +1177,35 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.3'],
   },
   {
+    id: 'insula',
+    term: 'Insula',
+    definition: 'A part of the cortex hidden in the depth of the lateral fissure. It has to do with the state of your own body: pain, warmth, disgust, hunger, heartbeat.',
+    roots: 'Latin insula, island',
+    lessons: ['7.7', '8.2'],
+  },
+  {
     id: 'interneuron',
     term: 'Interneuron',
     definition: 'A neuron that connects other neurons within the brain or spinal cord. Most neurons are interneurons.',
     lessons: ['2.1'],
   },
   {
+    id: 'interoception',
+    term: 'Interoception',
+    definition: 'The sense of what goes on inside the body: hunger, heartbeat, a full bladder.',
+    lessons: ['7.1', '8.2'],
+  },
+  {
     id: 'interpreter',
     term: 'Interpreter',
     definition: 'Gazzaniga’s name for a system in the left hemisphere that finds reasons for what the person does, even when it does not know the real reason.',
     lessons: ['4.9'],
+  },
+  {
+    id: 'intraparietal-sulcus',
+    term: 'Intraparietal sulcus',
+    definition: 'A long groove across the parietal lobe. Areas in it plan where to look, where to reach and how to open the hand.',
+    lessons: ['6.8'],
   },
   {
     id: 'inverse-problem',
@@ -727,6 +1227,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5', '2.7'],
   },
   {
+    id: 'iowa-gambling-task',
+    term: 'Iowa Gambling Task',
+    definition: 'A card game with four decks, two of which pay well but cost more in the long run. People with damage to the vmPFC keep choosing the bad decks.',
+    lessons: ['8.5'],
+  },
+  {
     id: 'ipsilateral',
     term: 'Ipsilateral',
     definition: 'On the same side of the body. The left half of the nose, for example, is connected to the left half of the brain.',
@@ -739,6 +1245,18 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'Inhibitory postsynaptic potential: a small change in the postsynaptic membrane, usually a hyperpolarisation, that makes the cell less likely to fire.',
     lessons: ['2.5', '2.6'],
+  },
+  {
+    id: 'james-lange-theory',
+    term: 'James–Lange theory',
+    definition: 'The idea that a feeling is what the brain notices in the body: we are afraid because we tremble, and not the other way round.',
+    lessons: ['8.2'],
+  },
+  {
+    id: 'ketamine',
+    term: 'Ketamine',
+    definition: 'An anaesthetic that blocks a receptor for glutamate. In a small dose, it can lift a depression within hours, but the effect of one dose lasts only for days.',
+    lessons: ['9.3', '9.5'],
   },
   {
     id: 'lateral',
@@ -754,12 +1272,31 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.6'],
   },
   {
+    id: 'lgn',
+    term: 'Lateral geniculate nucleus (LGN)',
+    definition: 'The part of the thalamus where most fibres from the eyes end. It has six layers, and it sends the signals on to V1.',
+    roots: 'Latin geniculum: little knee, because it is bent',
+    lessons: ['6.6'],
+  },
+  {
     id: 'lateral-inhibition',
     term: 'Lateral inhibition',
     definition:
       'Neighbouring cells suppressing each other’s activity, so differences between neighbours are exaggerated and edges stand out.',
     roots: 'lateral: sideways.',
     lessons: ['6.4'],
+  },
+  {
+    id: 'lateral-nucleus',
+    term: 'Lateral nucleus (of the amygdala)',
+    definition: 'The entrance of the amygdala. Messages about the signal and about the bad event meet here, and their synapses become stronger.',
+    lessons: ['8.4'],
+  },
+  {
+    id: 'lateral-occipital-complex',
+    term: 'Lateral occipital complex (LOC)',
+    definition: 'An area on the ventral stream that answers to the shapes of things, whatever these shapes are made of. It was destroyed on both sides in the patient D.F.',
+    lessons: ['6.8'],
   },
   {
     id: 'lateralisation',
@@ -796,10 +1333,30 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.2'],
   },
   {
+    id: 'lightness-constancy',
+    term: 'Lightness constancy',
+    definition: 'A white page looks white in the sun and in the shade, although the light that it sends into the eye is very different.',
+    lessons: ['6.4'],
+  },
+  {
+    id: 'limbic-system',
+    term: 'Limbic system',
+    definition: 'An old name for a group of structures around the brainstem and the corpus callosum that have to do with emotion, drives and memory: amygdala, hippocampus, hypothalamus, cingulate cortex and others.',
+    roots: 'Latin limbus, border',
+    lessons: ['8.1'],
+  },
+  {
     id: 'linearly-separable',
     term: 'Linearly separable',
     definition: 'Said of two groups of points that can be kept apart by one straight line, or by one flat surface if there are more than two inputs. A single threshold unit can only solve problems of this kind.',
     lessons: ['3.2', '3.3', '3.4'],
+  },
+  {
+    id: 'lithium',
+    term: 'Lithium',
+    definition: 'A simple ion that makes both the manic and the depressive episodes of bipolar disorder rarer. The dose must be controlled in the blood, because a little too much is poisonous.',
+    roots: 'Greek lithos, stone',
+    lessons: ['9.5'],
   },
   {
     id: 'localisation-of-function',
@@ -812,6 +1369,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Locked-in syndrome',
     definition: 'A person is awake and understands everything, but can move only the eyes. The usual cause is a stroke in the front of the pons.',
     lessons: ['4.8'],
+  },
+  {
+    id: 'locus-coeruleus',
+    term: 'Locus coeruleus',
+    definition: 'A small, bluish group of cells in the pons that makes most of the noradrenaline in the brain.',
+    roots: 'Latin locus (place) + coeruleus (blue)',
+    lessons: ['9.3'],
   },
   {
     id: 'long-range-inhibition',
@@ -833,6 +1397,31 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.2', '5.6'],
   },
   {
+    id: 'major-depression',
+    term: 'Major depressive disorder',
+    definition: 'One or more depressive episodes in a person who has never had a mania or hypomania. Short: MDD.',
+    lessons: ['9.1'],
+  },
+  {
+    id: 'mania',
+    term: 'Mania',
+    definition: 'A week or more of unusually high or irritable mood, with a lot of energy, hardly any need for sleep, and actions that end badly.',
+    lessons: ['9.1', '9.5'],
+  },
+  {
+    id: 'mechanically-gated',
+    term: 'Mechanically gated channel',
+    definition: 'An ion channel that opens when the membrane is pulled or bent. PIEZO2 is the most important one for touch.',
+    lessons: ['7.2'],
+  },
+  {
+    id: 'mechanoreceptor',
+    term: 'Mechanoreceptor',
+    definition: 'A nerve ending, usually with a special packing, that turns pressure, vibration or stretching into spikes.',
+    roots: 'Greek mechane, machine',
+    lessons: ['7.2'],
+  },
+  {
     id: 'medial',
     term: 'Medial',
     definition: 'Close to the middle, or on the side that faces the middle. The opposite of lateral.',
@@ -845,6 +1434,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The lowest part of the brainstem. It makes the rhythm of breathing and controls blood pressure, swallowing and vomiting. Most motor fibres cross here. Full name: medulla oblongata.',
     roots: 'Latin medulla, marrow',
     lessons: ['4.8'],
+  },
+  {
+    id: 'meissner',
+    term: 'Meissner corpuscle',
+    definition: 'A quickly adapting receptor near the surface of the skin. It answers to stroking, slow flutter and small slips.',
+    roots: 'Georg Meissner, German anatomist',
+    lessons: ['7.2'],
   },
   {
     id: 'membrane-potential',
@@ -860,6 +1456,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'merkel',
+    term: 'Merkel ending',
+    definition: 'A slowly adapting receptor near the surface of the skin, with a small field. It answers to pressure, edges and fine shapes.',
+    roots: 'Friedrich Merkel, German anatomist',
+    lessons: ['7.2'],
+  },
+  {
     id: 'mesencephalon',
     term: 'Mesencephalon (midbrain)',
     definition: 'The middle division: tectum (roof) and tegmentum (floor), around the cerebral aqueduct.',
@@ -871,7 +1474,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Metabotropic receptor',
     definition:
       'A receptor that is not a channel. It switches on a G protein inside the cell, which then opens or closes channels or changes the cell’s chemistry. Slower than an ionotropic receptor, and longer lasting.',
-    lessons: ['2.5', '2.7'],
+    lessons: ['2.5', '2.7', '6.3'],
+  },
+  {
+    id: 'metamers',
+    term: 'Metamers',
+    definition: 'Two lights that are physically different and look exactly the same, because all three kinds of cones answer to both in the same way.',
+    lessons: ['6.5'],
   },
   {
     id: 'metencephalon',
@@ -900,6 +1509,25 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.1'],
   },
   {
+    id: 'monoamine',
+    term: 'Monoamine',
+    definition: 'One of a family of transmitters with a similar structure: serotonin, noradrenaline, dopamine and adrenaline.',
+    roots: 'mono- (one) + amine (a group with nitrogen)',
+    lessons: ['9.3'],
+  },
+  {
+    id: 'monoamine-hypothesis',
+    term: 'Monoamine hypothesis',
+    definition: 'The idea that depression is caused by too little serotonin or noradrenaline. In this simple form it does not fit the evidence.',
+    lessons: ['9.3'],
+  },
+  {
+    id: 'mood-disorder',
+    term: 'Mood disorder',
+    definition: 'A disorder in which the mood is far too low, or far too high, for weeks or longer. Also called affective disorder. Depression and bipolar disorder are the best known ones.',
+    lessons: ['9.1'],
+  },
+  {
     id: 'motor-neuron',
     term: 'Motor neuron',
     definition: 'A neuron that carries commands from the brain and spinal cord to muscles or glands.',
@@ -910,6 +1538,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'MRI (magnetic resonance imaging)',
     definition: 'Pictures of soft tissue from the radio signals of hydrogen in a strong magnetic field. No X-rays.',
     lessons: ['5.3'],
+  },
+  {
+    id: 'mt',
+    term: 'MT (V5)',
+    definition: 'The middle temporal area. Most of its cells fire for movement in one direction. Without it, the world falls apart into still pictures.',
+    lessons: ['6.8'],
   },
   {
     id: 'multiple-comparisons',
@@ -931,6 +1565,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'muscle-spindle',
+    term: 'Muscle spindle',
+    definition: 'A tiny sensor inside a muscle that reports how long the muscle is and how fast this changes.',
+    lessons: ['7.1'],
+  },
+  {
     id: 'myelencephalon',
     term: 'Myelencephalon',
     definition: 'The last division of the brain: the medulla, which continues into the spinal cord.',
@@ -945,10 +1585,16 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.4'],
   },
   {
+    id: 'negative-feedback',
+    term: 'Negative feedback',
+    definition: 'The end of a chain holds back its own beginning. A heating system with a thermostat works like this, and so does the HPA axis: cortisol stops CRH and ACTH.',
+    lessons: ['8.3', '9.4'],
+  },
+  {
     id: 'neglect',
     term: 'Neglect',
     definition: 'Failure to notice one side of the world, usually the left after damage to the right parietal cortex, although the eyes work.',
-    lessons: ['4.4', '4.6'],
+    lessons: ['4.4', '4.6', '6.9'],
   },
   {
     id: 'neighbourhood',
@@ -983,6 +1629,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.2'],
   },
   {
+    id: 'neurogenesis',
+    term: 'Neurogenesis',
+    definition: 'The birth of new neurons. In adults, it has been shown clearly in the hippocampus of rodents, and is still debated in humans.',
+    roots: 'neuro- (nerve) + genesis (birth)',
+    lessons: ['9.3'],
+  },
+  {
     id: 'neuron',
     term: 'Neuron',
     definition:
@@ -990,10 +1643,24 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'neuroplasticity',
+    term: 'Neuroplasticity',
+    definition: 'The ability of the brain to change its connections, and with them its maps, through use, learning and injury.',
+    roots: 'Greek plastikos, that can be formed',
+    lessons: ['7.6', '9.2'],
+  },
+  {
     id: 'neurotransmitter',
     term: 'Neurotransmitter',
     definition: 'A chemical that a neuron releases at a synapse to pass a signal to another cell.',
     lessons: ['2.5', '2.7'],
+  },
+  {
+    id: 'nociception',
+    term: 'Nociception',
+    definition: 'Signals about damage, or about something that will soon cause damage. Usually, but not always, they are felt as pain.',
+    roots: 'Latin nocere, to harm',
+    lessons: ['7.1', '7.7'],
   },
   {
     id: 'node-of-ranvier',
@@ -1014,7 +1681,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Ocular dominance',
     definition: 'The preference of a cell in the visual cortex for signals from one eye. Cells with the same preference form stripes or columns.',
     roots: 'Latin oculus, eye.',
-    lessons: ['1.4'],
+    lessons: ['1.4', '6.7'],
   },
   {
     id: 'oligodendrocyte',
@@ -1024,6 +1691,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.4'],
   },
   {
+    id: 'on-off-bipolar',
+    term: 'ON and OFF bipolar cells',
+    definition: 'Two kinds of bipolar cells with different glutamate receptors. ON cells become active when it gets lighter, OFF cells when it gets darker.',
+    lessons: ['6.3'],
+  },
+  {
     id: 'ontogeny',
     term: 'Ontogeny',
     definition: 'The development of one individual, from egg to adult. A developmental, or ontogenetic, explanation points to growth and learning during a life.',
@@ -1031,10 +1704,73 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.1'],
   },
   {
+    id: 'opponent-process',
+    term: 'Opponent-process theory',
+    definition: 'The idea that colours come in pairs that exclude each other: red or green, yellow or blue. It describes the cells behind the cones.',
+    lessons: ['6.5'],
+  },
+  {
+    id: 'optic-ataxia',
+    term: 'Optic ataxia',
+    definition: 'Things are seen and named correctly, but the hand misses them when the eyes have to guide it. It follows damage high in the parietal lobe.',
+    roots: 'Greek ataxia, disorder',
+    lessons: ['6.8', '6.9'],
+  },
+  {
+    id: 'optic-chiasm',
+    term: 'Optic chiasm',
+    definition: 'The place under the brain where the two optic nerves meet and about half of their fibres cross to the other side.',
+    roots: 'Greek chiasma: a cross, like the letter X (chi)',
+    lessons: ['6.6'],
+  },
+  {
+    id: 'optic-radiation',
+    term: 'Optic radiation',
+    definition: 'The fibres from the thalamus to V1. Those for the upper half of the view make a loop through the temporal lobe.',
+    lessons: ['6.6'],
+  },
+  {
+    id: 'optic-tract',
+    term: 'Optic tract',
+    definition: 'The fibres from the eyes after the chiasm. Each tract carries one half of the visual field, from both eyes.',
+    lessons: ['6.6'],
+  },
+  {
+    id: 'orbitofrontal-cortex',
+    term: 'Orbitofrontal cortex (OFC)',
+    definition: 'The part of the prefrontal cortex just above the eyes. It keeps track of what something is worth to you, and notices when this changes.',
+    lessons: ['8.1', '8.5'],
+  },
+  {
+    id: 'orientation-column',
+    term: 'Orientation column',
+    definition: 'Cells of V1 that lie below each other and prefer lines at the same angle.',
+    lessons: ['6.7'],
+  },
+  {
     id: 'p300',
     term: 'P300 (P3)',
     definition: 'A positive wave in the ERP about 300 ms or more after something rare that matters to the person.',
     lessons: ['5.2'],
+  },
+  {
+    id: 'pacinian',
+    term: 'Pacinian corpuscle',
+    definition: 'A quickly adapting receptor deep in the skin, with many layers like an onion. It notices the finest vibration, best at about 250 waves per second.',
+    roots: 'Filippo Pacini, Italian anatomist',
+    lessons: ['7.2'],
+  },
+  {
+    id: 'pain-asymbolia',
+    term: 'Pain asymbolia',
+    definition: 'To feel a pain, its place and its strength, but not to be bothered by it. Seen after damage of the insula.',
+    lessons: ['7.7'],
+  },
+  {
+    id: 'parahippocampal-place-area',
+    term: 'Parahippocampal place area (PPA)',
+    definition: 'An area next to the hippocampus that answers to rooms, streets and landscapes more than to things or faces.',
+    lessons: ['6.8'],
   },
   {
     id: 'parasympathetic',
@@ -1066,7 +1802,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'periaqueductal-grey',
     term: 'Periaqueductal grey',
     definition: 'Grey matter around the narrow canal of the midbrain. It turns pain down and takes part in defence, for example freezing.',
-    lessons: ['4.8'],
+    lessons: ['4.8', '7.7'],
   },
   {
     id: 'peripheral-nervous-system',
@@ -1082,11 +1818,37 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.2'],
   },
   {
+    id: 'perseveration',
+    term: 'Perseveration',
+    definition: 'Going on with an action or an idea although it no longer makes sense, and often although one knows this. It is typical of frontal lobe damage.',
+    roots: 'Latin perseverare, to persist',
+    lessons: ['8.1'],
+  },
+  {
+    id: 'persistent-depression',
+    term: 'Persistent depressive disorder',
+    definition: 'A low mood on most days for two years or more. The older name is dysthymia.',
+    lessons: ['9.1'],
+  },
+  {
+    id: 'phantom-limb',
+    term: 'Phantom limb',
+    definition: 'The feeling that a lost arm or leg is still there. It often has a position and can move, itch or hurt.',
+    lessons: ['7.6'],
+  },
+  {
     id: 'phosphene',
     term: 'Phosphene',
     definition: 'A flash or spot of light that you see although no light falls into the eye, for example after pressure on the eye or a pulse on the visual cortex.',
     roots: 'Greek phos, light, and phainein, to show',
-    lessons: ['5.5'],
+    lessons: ['5.5', '6.7'],
+  },
+  {
+    id: 'phototransduction',
+    term: 'Phototransduction',
+    definition: 'The steps with which a rod or a cone turns light into a change of its membrane potential.',
+    roots: 'Greek phos, light + Latin trans-, across + ducere, to lead',
+    lessons: ['6.3'],
   },
   {
     id: 'phrenology',
@@ -1119,7 +1881,14 @@ export const glossary: GlossaryEntry[] = [
     id: 'pituitary-gland',
     term: 'Pituitary gland',
     definition: 'A gland of the size of a pea below the hypothalamus. It releases hormones that control other glands and growth.',
-    lessons: ['4.7'],
+    lessons: ['4.7', '8.3'],
+  },
+  {
+    id: 'placebo',
+    term: 'Placebo effect',
+    definition: 'A real change, for example less pain, that comes from the expectation of a treatment and not from the substance in it. The opposite, a harm by expectation, is called nocebo.',
+    roots: 'Latin placebo, I will please',
+    lessons: ['7.7', '9.5'],
   },
   {
     id: 'pons',
@@ -1127,6 +1896,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The bulge in the middle of the brainstem. It connects the cortex with the cerebellum and takes part in sleep, breathing and movements of the face.',
     roots: 'Latin pons, bridge',
     lessons: ['4.8'],
+  },
+  {
+    id: 'positive-feedback',
+    term: 'Positive feedback',
+    definition: 'A loop in which a change makes itself larger, as when sodium that flows in opens more sodium channels. The word says nothing about good or bad.',
+    lessons: ['2.3', '9.4'],
   },
   {
     id: 'pet',
@@ -1150,11 +1925,29 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5'],
   },
   {
+    id: 'prediction-error',
+    term: 'Prediction error',
+    definition: 'The difference between what you expected and what you got. The brain learns most when this difference is large, and nothing when it is zero.',
+    lessons: ['8.4'],
+  },
+  {
+    id: 'prefrontal-cortex',
+    term: 'Prefrontal cortex',
+    definition: 'The part of the frontal lobe in front of the motor areas. It is needed for planning, keeping things in mind, changing from one rule to another, and bringing feelings into decisions.',
+    lessons: ['8.1'],
+  },
+  {
     id: 'presynaptic',
     term: 'Presynaptic',
     definition: 'On the sending side of a synapse.',
     roots: 'pre- (before) + synapse',
     lessons: ['2.5'],
+  },
+  {
+    id: 'prevalence',
+    term: 'Prevalence',
+    definition: 'The share of people who have a disorder, always for a stated time: today, in the last 12 months, or at any time in life so far.',
+    lessons: ['9.1'],
   },
   {
     id: 'primary-motor-cortex',
@@ -1166,13 +1959,13 @@ export const glossary: GlossaryEntry[] = [
     id: 'primary-somatosensory-cortex',
     term: 'Primary somatosensory cortex',
     definition: 'The postcentral gyrus, where touch from the opposite side of the body arrives. It is laid out as a map of the body.',
-    lessons: ['4.6'],
+    lessons: ['4.6', '7.5'],
   },
   {
     id: 'primary-visual-cortex',
     term: 'Primary visual cortex',
     definition: 'The first part of the cortex to receive signals from the eyes, at the back of the occipital lobe. Also called V1 or striate cortex.',
-    lessons: ['1.4', '4.6'],
+    lessons: ['1.4', '4.6', '6.7'],
   },
   {
     id: 'procedural-memory',
@@ -1181,10 +1974,63 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7', '4.8'],
   },
   {
+    id: 'proprioception',
+    term: 'Proprioception',
+    definition: 'The sense of where your own arms, legs and joints are and how they move. It comes mainly from muscle spindles.',
+    roots: 'Latin proprius, own',
+    lessons: ['7.1'],
+  },
+  {
+    id: 'prosopagnosia',
+    term: 'Prosopagnosia',
+    definition: 'Faces are seen but do not tell who it is. It can be there from birth or follow damage to the fusiform gyrus, above all on the right.',
+    roots: 'Greek prosopon, face, and agnosia, not knowing',
+    lessons: ['6.9'],
+  },
+  {
+    id: 'protanopia',
+    term: 'Protanopia',
+    definition: 'Colour blindness without working L cones. Red looks dark, and red and green are easily confused.',
+    roots: 'Greek protos, first: the first kind of cone.',
+    lessons: ['6.5'],
+  },
+  {
+    id: 'publication-bias',
+    term: 'Publication bias',
+    definition: 'The tendency that studies with clear results are printed and the others are not, so that the journals show effects that are too large.',
+    lessons: ['9.4'],
+  },
+  {
+    id: 'pupil',
+    term: 'Pupil',
+    definition: 'The hole in the iris through which light enters the eye. It gets wide in the dark and when you are excited.',
+    roots: 'Latin pupilla, little doll: the small picture of yourself that you see in someone’s eye',
+    lessons: ['6.1'],
+  },
+  {
+    id: 'quadrantanopia',
+    term: 'Quadrantanopia',
+    definition: 'Loss of the same quarter of the visual field in both eyes.',
+    lessons: ['6.6'],
+  },
+  {
+    id: 'raphe-nuclei',
+    term: 'Raphe nuclei',
+    definition: 'Groups of cells along the midline of the brainstem that make almost all of the serotonin in the brain.',
+    roots: 'Greek rhaphe (seam)',
+    lessons: ['9.3'],
+  },
+  {
     id: 'receptive-field',
     term: 'Receptive field',
     definition: 'The region of the sensory surface (for example, a patch of retina) where a stimulus changes a neuron’s firing.',
-    lessons: ['6.4'],
+    lessons: ['6.4', '6.7', '7.3', '7.6'],
+  },
+  {
+    id: 'receptor-potential',
+    term: 'Receptor potential',
+    definition: 'The change in membrane potential with which a sensory receptor answers. It is graded: a stronger stimulus makes a larger change.',
+    lessons: ['6.1', '7.2'],
   },
   {
     id: 'reductionism',
@@ -1212,7 +2058,14 @@ export const glossary: GlossaryEntry[] = [
     id: 'rtms',
     term: 'Repetitive TMS (rTMS)',
     definition: 'Many magnetic pulses in a row. They can change how easily an area is excited for a while afterwards, and they are used as a treatment for depression.',
-    lessons: ['5.5'],
+    lessons: ['5.5', '9.5'],
+  },
+  {
+    id: 'replication',
+    term: 'Replication',
+    definition: 'Doing a study again, with new people, to see whether its result comes back.',
+    roots: 'Latin replicare (to unfold again)',
+    lessons: ['9.4'],
   },
   {
     id: 'repolarisation',
@@ -1234,6 +2087,19 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'retina',
+    term: 'Retina',
+    definition: 'The thin sheet of neurons at the back of the eye. Its receptors turn light into signals, and its other cells begin to work on them.',
+    roots: 'Latin rete, net: from the net of blood vessels on it',
+    lessons: ['6.2'],
+  },
+  {
+    id: 'ganglion-cell',
+    term: 'Retinal ganglion cell',
+    definition: 'The last cell of the retina. The axons of all ganglion cells together form the optic nerve.',
+    lessons: ['6.2'],
+  },
+  {
     id: 'retrograde-amnesia',
     term: 'Retrograde amnesia',
     definition: 'Memories from before the damage are lost, usually the most recent ones first.',
@@ -1245,7 +2111,20 @@ export const glossary: GlossaryEntry[] = [
     term: 'Reuptake',
     definition:
       'Clearing a neurotransmitter from the synaptic cleft by carrying it back into the terminal, or into a glial cell, through transporter proteins.',
-    lessons: ['2.5', '2.7'],
+    lessons: ['2.5', '2.7', '9.3'],
+  },
+  {
+    id: 'rhodopsin',
+    term: 'Rhodopsin',
+    definition: 'The pigment of the rods: a protein that holds a piece of vitamin A. The vitamin changes its shape when it catches a photon.',
+    roots: 'Greek rhodon, rose + opsis, sight: it looks pink',
+    lessons: ['6.3'],
+  },
+  {
+    id: 'rod',
+    term: 'Rod',
+    definition: 'A receptor of the retina for dim light. It can answer to a single photon, but it cannot tell colours apart.',
+    lessons: ['6.2'],
   },
   {
     id: 'rostral',
@@ -1253,6 +2132,33 @@ export const glossary: GlossaryEntry[] = [
     definition: 'Towards the nose, along the neuraxis. The opposite of caudal.',
     roots: 'rostrum: beak.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'rubber-hand-illusion',
+    term: 'Rubber hand illusion',
+    definition: 'The feeling that a rubber hand is your own. It comes when you see it stroked at the same moment as you feel strokes on your hidden hand.',
+    lessons: ['7.6'],
+  },
+  {
+    id: 'ruffini',
+    term: 'Ruffini ending',
+    definition: 'A slowly adapting receptor deep in the skin that answers when the skin is stretched.',
+    roots: 'Angelo Ruffini, Italian anatomist',
+    lessons: ['7.2'],
+  },
+  {
+    id: 'rumination',
+    term: 'Rumination',
+    definition: 'Going over the same worries and questions again and again without getting anywhere.',
+    roots: 'Latin ruminare (to chew again, as a cow does)',
+    lessons: ['9.1', '9.4'],
+  },
+  {
+    id: 'saccade',
+    term: 'Saccade',
+    definition: 'A fast jump of both eyes from one place to another. You make about three per second.',
+    roots: 'French saccade, a jerk of the reins',
+    lessons: ['6.2'],
   },
   {
     id: 'sagittal-section',
@@ -1277,6 +2183,18 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1', '2.4'],
   },
   {
+    id: 'secondary-somatosensory-cortex',
+    term: 'Secondary somatosensory cortex (S2)',
+    definition: 'An area in the upper wall of the lateral fissure. It gets its messages from S1, has to do with both sides of the body, and puts single pieces of touch together to things that you can recognise.',
+    lessons: ['7.5'],
+  },
+  {
+    id: 'sensitisation',
+    term: 'Sensitisation',
+    definition: 'Pain fibres, or the cells in the cord behind them, answer to less and less. After a sunburn, a warm shower is enough.',
+    lessons: ['7.7'],
+  },
+  {
     id: 'sensory-neuron',
     term: 'Sensory neuron',
     definition: 'A neuron that carries information from the senses into the brain and spinal cord.',
@@ -1286,7 +2204,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'sensory-receptor',
     term: 'Sensory receptor',
     definition: 'A cell that turns something in the world or in the body, such as light, touch or a chemical, into an electrical signal. Not to be confused with a receptor protein, to which a transmitter binds.',
-    lessons: ['4.1'],
+    lessons: ['4.1', '6.1'],
   },
   {
     id: 'sham',
@@ -1298,7 +2216,19 @@ export const glossary: GlossaryEntry[] = [
     id: 'simple-cell',
     term: 'Simple cell',
     definition: 'A cell in the primary visual cortex that responds best to a bar or edge with a certain angle at one exact place.',
-    lessons: ['3.1'],
+    lessons: ['3.1', '6.7'],
+  },
+  {
+    id: 'simultaneous-contrast',
+    term: 'Simultaneous contrast',
+    definition: 'The same grey looks lighter on a dark ground and darker on a light ground.',
+    lessons: ['6.4'],
+  },
+  {
+    id: 'smooth-pursuit',
+    term: 'Smooth pursuit',
+    definition: 'A slow, smooth eye movement that keeps something moving on the fovea.',
+    lessons: ['6.2'],
   },
   {
     id: 'sodium-potassium-pump',
@@ -1316,11 +2246,32 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'somatic-marker',
+    term: 'Somatic marker',
+    definition: 'In Damasio’s theory, a weak copy of an earlier reaction of the body that returns when you think of an option, and marks it as good or bad before you decide.',
+    roots: 'soma: body.',
+    lessons: ['8.5'],
+  },
+  {
     id: 'somatic-nervous-system',
     term: 'Somatic nervous system',
     definition: 'The part of the peripheral nervous system that deals with the outside world: it brings news from the skin, the muscles and the senses, and it moves the skeletal muscles.',
     roots: 'soma: body.',
     lessons: ['4.3'],
+  },
+  {
+    id: 'somatosensation',
+    term: 'Somatosensation',
+    definition: 'All senses of the body together: touch, position, temperature, pain, itch, and the news from the organs.',
+    roots: 'Greek soma, body',
+    lessons: ['7.1'],
+  },
+  {
+    id: 'somatotopy',
+    term: 'Somatotopy',
+    definition: 'The order of a map in which neighbours on the body are, for the most part, also neighbours in the brain.',
+    roots: 'Greek soma, body, and topos, place',
+    lessons: ['7.5'],
   },
   {
     id: 'spatial-resolution',
@@ -1344,7 +2295,26 @@ export const glossary: GlossaryEntry[] = [
     id: 'spinothalamic-tract',
     term: 'Spinothalamic tract',
     definition: 'The cable for pain and temperature. Its fibres cross to the other side of the spinal cord soon after they enter it.',
-    lessons: ['4.8'],
+    lessons: ['4.8', '7.4'],
+  },
+  {
+    id: 'ssri',
+    term: 'SSRI',
+    definition: 'Selective serotonin reuptake inhibitor: a medicine that blocks the transporters for serotonin, so that it stays in the synapse for longer.',
+    lessons: ['2.7', '9.3', '9.5'],
+  },
+  {
+    id: 'stereopsis',
+    term: 'Stereopsis',
+    definition: 'Seeing depth from the small differences between the pictures of the two eyes.',
+    roots: 'Greek stereos, solid + opsis, sight',
+    lessons: ['6.1'],
+  },
+  {
+    id: 'stressor',
+    term: 'Stressor',
+    definition: 'The thing that causes stress, such as a cold bath, a dog or an exam. The word “stress” is better kept for the reaction of the body.',
+    lessons: ['8.3'],
   },
   {
     id: 'stroke',
@@ -1373,6 +2343,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.6'],
   },
   {
+    id: 'superior-colliculus',
+    term: 'Superior colliculus',
+    definition: 'A part of the roof of the midbrain that turns the eyes and the head towards something new.',
+    roots: 'Latin colliculus: little hill',
+    lessons: ['6.6', '6.9'],
+  },
+  {
     id: 'supervised-learning',
     term: 'Supervised learning',
     definition: 'Learning with a teacher: after every example, the learner is told what the right answer would have been and corrects itself.',
@@ -1382,7 +2359,7 @@ export const glossary: GlossaryEntry[] = [
     id: 'sympathetic',
     term: 'Sympathetic nervous system',
     definition: 'The division of the autonomic nervous system that prepares the body for effort: fight, flight or freeze. Its nerves leave the middle of the spinal cord.',
-    lessons: ['4.3'],
+    lessons: ['4.3', '8.3'],
   },
   {
     id: 'synapse',
@@ -1403,6 +2380,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Synaptic vesicle',
     definition: 'A tiny bubble of membrane in the terminal, filled with thousands of neurotransmitter molecules.',
     lessons: ['2.5'],
+  },
+  {
+    id: 'tactile-agnosia',
+    term: 'Tactile agnosia',
+    definition: 'To feel with a hand, but not to recognise things with it. Without shape recognition, it is also called astereognosis.',
+    roots: 'Greek a-, without, and gnosis, knowledge',
+    lessons: ['7.5'],
   },
   {
     id: 'telencephalon',
@@ -1448,7 +2432,14 @@ export const glossary: GlossaryEntry[] = [
     term: 'Thalamus',
     definition: 'A pair of egg-shaped structures in the middle of the brain. Nearly all signals from the senses stop here before they reach the cortex.',
     roots: 'Greek thalamos, inner room',
-    lessons: ['4.7'],
+    lessons: ['4.7', '6.6', '8.4'],
+  },
+  {
+    id: 'thermoception',
+    term: 'Thermoception',
+    definition: 'The sense of warm and cold, from free nerve endings in the skin.',
+    roots: 'Greek therme, heat',
+    lessons: ['7.1'],
   },
   {
     id: 'threshold',
@@ -1456,6 +2447,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'The membrane voltage at which enough voltage-gated sodium channels open for the depolarisation to feed itself and an action potential to follow.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'tilt-aftereffect',
+    term: 'Tilt aftereffect',
+    definition: 'After somebody has looked at tilted stripes for some time, an upright line looks tilted the other way.',
+    lessons: ['6.7'],
   },
   {
     id: 'time-constant',
@@ -1485,10 +2482,74 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['5.5'],
   },
   {
+    id: 'transducin',
+    term: 'Transducin',
+    definition: 'The G protein that carries the message from rhodopsin to the enzyme PDE.',
+    lessons: ['6.3'],
+  },
+  {
+    id: 'transduction',
+    term: 'Transduction',
+    definition: 'Turning energy from the world (light, pressure, heat, a molecule) into a change of a receptor’s membrane potential. Every sense starts with it.',
+    roots: 'Latin trans-, across + ducere, to lead',
+    lessons: ['6.1'],
+  },
+  {
+    id: 'trichromacy',
+    term: 'Trichromatic theory',
+    definition: 'The idea that all colours that we can see come from three kinds of receptors. Today we know them as L, M and S cones.',
+    roots: 'Greek treis, three, and chroma, colour.',
+    lessons: ['6.5'],
+  },
+  {
+    id: 'trigeminal-nerve',
+    term: 'Trigeminal nerve',
+    definition: 'The fifth cranial nerve. It carries touch, pain and temperature from the face, and moves the muscles for chewing.',
+    roots: 'Latin trigeminus, born as one of three',
+    lessons: ['7.4'],
+  },
+  {
+    id: 'tritanopia',
+    term: 'Tritanopia',
+    definition: 'A rare colour blindness without working S cones. Blue and green, and yellow and pink, are easily confused.',
+    roots: 'Greek tritos, third.',
+    lessons: ['6.5'],
+  },
+  {
+    id: 'trolley-problem',
+    term: 'Trolley problem',
+    definition: 'A thought experiment: is it right to let one person die in order to save several? Small changes in the story change the answers of most people.',
+    lessons: ['8.5'],
+  },
+  {
     id: 'truth-table',
     term: 'Truth table',
     definition: 'A list of all combinations of yes-or-no inputs, with the right output for each.',
     lessons: ['3.2', '3.3'],
+  },
+  {
+    id: 'tryptophan',
+    term: 'Tryptophan',
+    definition: 'An amino acid from food from which the body makes serotonin.',
+    lessons: ['9.3'],
+  },
+  {
+    id: 'two-factor-theory',
+    term: 'Two-factor theory (Schachter–Singer)',
+    definition: 'The idea that an emotion needs two things: excitement in the body, which gives the strength, and an explanation taken from the situation, which gives the name.',
+    lessons: ['8.2'],
+  },
+  {
+    id: 'two-point-threshold',
+    term: 'Two-point threshold',
+    definition: 'The smallest distance between two needles on the skin that is still felt as two. It is about 2 to 3 mm on a fingertip and more than 4 cm on the leg.',
+    lessons: ['7.3'],
+  },
+  {
+    id: 'unconditioned-stimulus',
+    term: 'Unconditioned stimulus (US)',
+    definition: 'The thing that causes a reaction without any learning, such as a terribly loud horn.',
+    lessons: ['8.4'],
   },
   {
     id: 'undershoot',
@@ -1502,7 +2563,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Unipolar neuron',
     definition:
       'A neuron with one stalk that splits into two branches, one from the skin and one into the spinal cord. Touch and pain neurons have this shape. Also called pseudo-unipolar.',
-    lessons: ['2.1'],
+    lessons: ['2.1', '7.2'],
+  },
+  {
+    id: 'v4',
+    term: 'V4',
+    definition: 'An area on the ventral stream. Its cells care about colour and curved lines.',
+    lessons: ['6.8'],
   },
   {
     id: 'vagus-nerve',
@@ -1512,11 +2579,25 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.3'],
   },
   {
+    id: 'valence',
+    term: 'Valence',
+    definition: 'How pleasant or unpleasant something feels.',
+    roots: 'Latin valentia, strength or worth',
+    lessons: ['8.2'],
+  },
+  {
     id: 'ventral',
     term: 'Ventral',
     definition: 'On the side of the belly. In the human head this is the bottom. The opposite of dorsal.',
     roots: 'venter: belly.',
     lessons: ['4.2'],
+  },
+  {
+    id: 'ventral-stream',
+    term: 'Ventral stream',
+    definition: 'The lower road from V1 into the temporal lobe. It finds out what something is.',
+    roots: 'Latin venter, belly',
+    lessons: ['6.8'],
   },
   {
     id: 'ventricle',
@@ -1526,10 +2607,43 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4', '4.5'],
   },
   {
+    id: 'vmpfc',
+    term: 'Ventromedial prefrontal cortex (vmPFC)',
+    definition: 'The lower, middle part of the prefrontal cortex. It brings feelings into decisions and can calm down the amygdala. People with damage here have a normal IQ and make bad decisions.',
+    roots: 'Latin venter, belly + medius, in the middle',
+    lessons: ['8.1', '8.4', '8.5'],
+  },
+  {
+    id: 'vergence',
+    term: 'Vergence',
+    definition: 'The two eyes turn towards each other for something near, and apart again for something far away.',
+    lessons: ['6.2'],
+  },
+  {
     id: 'virtual-lesion',
     term: 'Virtual lesion',
     definition: 'A short disturbance of a healthy area by TMS. If a task becomes worse, the area is needed for it. After a moment, everything is back to normal.',
     lessons: ['5.5'],
+  },
+  {
+    id: 'visual-acuity',
+    term: 'Visual acuity',
+    definition: 'How fine the smallest detail is that an eye can see.',
+    roots: 'Latin acutus, sharp',
+    lessons: ['6.2'],
+  },
+  {
+    id: 'visual-agnosia',
+    term: 'Visual agnosia',
+    definition: 'Things are seen but not recognised, although eyes and memory are fine. Either the parts do not form a shape (apperceptive), or the shape has no meaning (associative).',
+    roots: 'Greek agnosia, not knowing',
+    lessons: ['6.9'],
+  },
+  {
+    id: 'visual-field',
+    term: 'Visual field',
+    definition: 'Everything that can be seen while the eyes do not move. Its left half goes to the right side of the brain and its right half to the left side.',
+    lessons: ['6.6'],
   },
   {
     id: 'voltage-gated-channel',

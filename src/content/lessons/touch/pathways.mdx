@@ -1,0 +1,213 @@
+---
+title: Pathways to the brain
+number: '7.4'
+chapter: touch
+slug: pathways
+summary: Touch and pain start at the same place, take two different ways, and cross over at two different heights. This is all a doctor needs to find a hidden damage.
+objectives: [1, 5]
+minutes: 45
+sims: [stub-your-toe, cotton-and-pin]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Feeling the world: our sense of touch”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on touch, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import StubYourToe from '../../../components/sims/StubYourToe.astro';
+import CottonAndPin from '../../../components/sims/CottonAndPin.astro';
+
+<Hook title="The second before it hurts">
+It is dark, you have no shoes on, and your toe finds the leg of the bed. You know exactly what will happen. First there is only the bump. Then a sharp sting. And then, while you are already hopping on one foot, a short pause in which you think: it is coming now. And it comes, a deep and dull pain that stays. One toe, one bump, three messages. Why do they not arrive together?
+</Hook>
+
+## Four kinds of cable
+
+The fibres that come from your skin are not all equal. You know from lesson 2.4 what makes an axon fast: a large diameter, and myelin.
+
+| Fibre | Thickness and myelin | Speed | What it brings |
+| --- | --- | --- | --- |
+| Aα | very thick, much myelin | 80 to 120 m/s | position, from the muscles |
+| <Term id="a-beta">**Aβ**</Term> | thick, with myelin | 35 to 75 m/s | touch, from all four receptors of lesson 7.2 |
+| <Term id="a-delta">**Aδ**</Term> | thin, a little myelin | 5 to 30 m/s | the first, sharp pain; cold |
+| <Term id="c-fibre">**C**</Term> | very thin, none at all | 0.5 to 2 m/s | the second, dull pain; warmth; itch |
+
+So a C fibre is about as fast as you when you walk slowly.
+
+<Predict
+  question="Your toe touches something hot. How long does the message of a C fibre need to reach your brain?"
+  options={['About a hundredth of a second', 'About a tenth of a second', 'About one second']}
+  answer={2}
+  explain="One metre of leg at one metre per second. In a person, this is long. In a whale, it would be a small eternity."
+  sim="toe-sim"
+/>
+
+<StubYourToe id="toe-sim" preset="start" />
+
+<TryIt sim="toe-sim" preset="start" title="1. A toy brick at night">
+Watch it five times slower than in life. Which three things happen before the dull pain arrives?
+</TryIt>
+
+<TryIt sim="toe-sim" preset="feather" title="2. A feather">
+Only one kind of fibre. Follow its way. At which height does it change to the other side?
+</TryIt>
+
+<TryIt sim="toe-sim" preset="face" title="3. Bite your lip">
+Why does this not hurt twice?
+</TryIt>
+
+<TryIt sim="toe-sim" preset="whale" title="4. A very long animal">
+27 metres. This time in real time.
+</TryIt>
+
+<Notice>
+
+- **The pain has two parts because it uses two cables.** The Aδ fibres tell you quickly and exactly where. The C fibres come later, and they tell you that it is not over yet.
+- **The foot is up before it hurts.** The message branches off in the spinal cord, and a reflex answers at once. The cortex gets a report about something that has already happened.
+- **There are two ways up.** The blue one and the orange one cross to the other side at different heights. Remember this. You will need it soon.
+
+</Notice>
+
+## Two ways up
+
+<Term id="dorsal-column-pathway">**The dorsal column pathway**</Term> carries touch, vibration and position. The fibre enters the cord, and without any stop, it turns upwards at the back, on the same side. Its first synapse is in the medulla. The next neuron crosses to the other side and climbs to the thalamus. The third one goes to the cortex. It is a way for people in a hurry: thick fibres, few stops, and good order all along.
+
+<Term id="spinothalamic-tract">**The spinothalamic tract**</Term> carries pain and temperature. Here, the first synapse is right at the entrance, in the dorsal horn of the cord. The second neuron crosses at once, and goes up on the *other* side. There it also ends in the thalamus, and from there it goes on to the cortex and to several other places.
+
+**And the face?** It does not use the spinal cord at all. Its nerve is the <Term id="trigeminal-nerve">trigeminal nerve</Term>, the fifth cranial nerve, and it enters at the pons. Touch crosses there. The pain fibres do something strange: they first go *down* into the medulla, and cross only then.
+
+<Sorter
+  id="touch-way"
+  mode="order"
+  title="Touch: from the toe to the cortex"
+  prompt="Put the stations of the dorsal column pathway in the right order."
+  items={[
+    { text: 'A Merkel ending in the skin of the right toe', explain: 'A mechanically gated channel opens.' },
+    { text: 'Past the cell body in the dorsal root ganglion', explain: 'The spike does not stop here. It is still the same neuron.' },
+    { text: 'Up in the dorsal column, on the right', explain: 'Still the same neuron, more than a metre long.' },
+    { text: 'First synapse, in the medulla', explain: 'The second neuron begins.' },
+    { text: 'Across to the left side', explain: 'From here on, everything about your right is on the left.' },
+    { text: 'Second synapse, in the left thalamus', explain: 'In the ventral posterior nucleus. The third neuron begins.' },
+    { text: 'The left S1, close to the midline', explain: 'This is where the foot lies in the map (lesson 7.5).' },
+  ]}
+/>
+
+## A piece of cotton and a pin
+
+This is not just something to learn by heart. Because the two senses travel apart, each damage leaves its own pattern. For more than a hundred years, neurologists have needed only two tools to find it. Some cotton tests the blue way, and a pin tests the orange one.
+
+<CottonAndPin id="pin-sim" preset="start" />
+
+<TryIt sim="pin-sim" preset="back" title="1. The back of the cord">
+What is lost, and what is left? Look at the face.
+</TryIt>
+
+<TryIt sim="pin-sim" preset="middle" title="2. A hole in the middle">
+Only two hands, and only the pin. Why not the feet, although their fibres pass as well?
+</TryIt>
+
+<TryIt sim="pin-sim" preset="medulla" title="3. A small stroke in the medulla">
+One half of the face and the opposite half of the body. Follow the orange lines until you see why.
+</TryIt>
+
+<TryIt sim="pin-sim" preset="quiz" title="4. Seven patients">
+Now it is your turn. Which tests do you do first?
+</TryIt>
+
+<Notice>
+
+Three questions are enough for most patients:
+
+1. **One side or both?** Both sides together means the ends of the nerves, or the middle of the cord.
+2. **Cotton and pin, or only one of them?** If only one is lost, the damage is where they travel apart: in the cord or in the medulla. If both are lost, it is where they travel together: in a nerve, or from the thalamus on.
+3. **What about the face?** If the face is involved, the damage is above the cord.
+
+</Notice>
+
+In lesson 4.8, you painted injuries on the cord yourself. There, half a cut took the touch on the same side and the pain on the other side, and it probably looked like a riddle. Now you know the reason.
+
+<UnderTheHood title="How a hole can find the crossing">
+
+The fibres for pain and temperature cross just in front of the central canal, the thin tube in the middle of the cord. When fluid collects there and the canal gets wider, these fibres are the first to be cut. Doctors call this a *syringomyelia*, after the Greek word for a flute.
+
+The hole is in the neck, so only those fibres are cut that cross *in the neck*: the ones from both arms and shoulders. The fibres from the feet have crossed far below. At the height of the neck, they are already at the outer edge, out of danger. The loss looks as if somebody had hung a cape over the patient.
+
+One can even see the order of the fibres. In the spinothalamic tract, those that come in last, from the arms, lie inside, and those from the feet outside. When the hole grows, the loss spreads slowly from the top down.
+
+</UnderTheHood>
+
+<Yourself title="Twice from one flick">
+
+Flick the back of your bare foot with a rubber band, not too hard. Attend to the time. Most people clearly feel two pains, one after the other. Now do the same on the back of your hand, and then on your cheek. When do the two melt into one?
+
+And a warm and a cold tap can show you the same in another way: hold your foot under cold water, and you feel the touch of the water clearly before you feel the cold.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**Two ways are not completely separate.** Some rough touch also travels in the spinothalamic tract. This is why people without dorsal columns still notice that somebody leans against them. They just cannot say where, and they cannot recognise a shape.
+
+**Pain does not end in S1.** From the thalamus and from other places, it goes to the insula, to the anterior cingulate cortex and to the amygdala. This is why a stroke in S1 hardly takes the pain away. More about it in lesson 7.7.
+
+**In the lab,** each kind of fibre has one speed. In reality, they vary, and slower ones make the first pain a little blurred. And nobody has measured these fibres in a whale. The number is only an estimate.
+
+**Laughing gas** is a real danger. In the Netherlands, neurologists saw so many young people with damaged dorsal columns that the sale was restricted in 2023.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why does the second pain arrive so late?',
+      options: ['It has to cross to the other side', 'C fibres have no myelin and are very thin', 'It makes a detour through the amygdala', 'The receptor needs a second to warm up'],
+      answer: 1,
+      explain: 'About one metre per second. The first pain uses Aδ fibres with a little myelin.',
+      objective: 5,
+    },
+    {
+      q: 'Where does the touch of your right hand cross to the left side?',
+      options: ['In the spinal cord, where it enters', 'In the medulla', 'In the thalamus', 'It does not cross'],
+      answer: 1,
+      explain: 'The dorsal column goes up on the same side. The second neuron, in the medulla, crosses.',
+      objective: 1,
+    },
+    {
+      q: 'A patient does not feel a pin on the left half of the body below the chest. Cotton is fine there. Where can the damage be?',
+      options: ['In the left dorsal column', 'In the right side of the spinal cord', 'In the left S1', 'In the nerves of the left leg'],
+      answer: 1,
+      explain: 'Pain crosses at the entrance and goes up on the other side, at the edge of the cord.',
+      objective: 1,
+    },
+    {
+      q: 'Which damage takes touch AND pain from one whole half of the body, with the face?',
+      options: ['Of the dorsal columns', 'Of a nerve in the arm', 'Of the thalamus on the other side', 'Of the middle of the cord'],
+      answer: 2,
+      explain: 'In the thalamus, all these ways come together in a very small space.',
+      objective: 1,
+    },
+    {
+      q: 'You pull your hand back from a hot plate. What comes first?',
+      options: ['The pain, then the movement', 'The movement, then the pain', 'Both at exactly the same time', 'It depends on what you decide'],
+      answer: 1,
+      explain: 'The reflex goes only through the spinal cord. The message for the cortex has a longer way.',
+      objective: 5,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Why does everything cross at all?">
+Nobody knows for sure. Vision and movement cross as well, and it would be very impractical if only one of them did. So once one of them had changed sides, the others had to follow. Why the first one did it, some hundreds of millions of years ago, is a matter of nice theories and few facts.
+</Faq>
+
+<Faq q="Why do pain and temperature share a way?">
+Both come from free nerve endings, both use thin fibres, and both belong to an old alarm system for the state of the body. In some cases, they even use the same channel. TRPV1 opens at 43 degrees, and also for the substance in hot peppers. So your brain cannot know the difference, and calls both of them hot.
+</Faq>
+
+<Faq q="Why does my heart attack hurt in the arm?">
+The nerves from the heart enter the cord at the same height as those from the left arm, and they share neurons there. The brain gets a message from this address and has to guess who has sent it. It has known the arm for the whole life, and has never heard anything from the heart. This is called referred pain.
+</Faq>

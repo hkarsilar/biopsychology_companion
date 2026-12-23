@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'cortex-map-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-cortex-map id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/cortex-map/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-cortex-map>
+
+<script>
+  import '../../sims/cortex-map/element';
+</script>

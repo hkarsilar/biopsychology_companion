@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'in-the-bag-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-in-the-bag id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/in-the-bag/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-in-the-bag>
+
+<script>
+  import '../../sims/in-the-bag/element';
+</script>

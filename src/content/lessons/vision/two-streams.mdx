@@ -1,0 +1,252 @@
+---
+title: The two streams
+number: '6.8'
+chapter: vision
+slug: two-streams
+summary: A woman cannot say how a slot is turned, and posts a card through it without a mistake. Why your brain sees everything twice, once for knowing and once for doing.
+objectives: [1, 2, 4]
+minutes: 45
+sims: [post-a-letter, two-roads]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter on central visual processing, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import PostALetter from '../../../components/sims/PostALetter.astro';
+import TwoRoads from '../../../components/sims/TwoRoads.astro';
+
+<Hook title="The pencil">
+In 1988, a woman of 34 years was taking a shower when the water heater filled the room with carbon monoxide. She survived, but parts of her visual cortex had been without oxygen for too long. In the books, she is called D.F. A few months later, a psychologist holds up a pencil and asks what it is. She sees something yellow. She cannot say what it is, or even whether it is upright or lying down. Then she reaches out to have a closer look, and takes the pencil out of his hand. Her hand is turned in exactly the right way, before it touches anything. How does the hand know?
+</Hook>
+
+## Two tasks, one slot
+
+David Milner and Melvyn Goodale made an experiment out of this moment. They showed D.F. a disc with a slot in it, which could be turned to any angle. And they gave her a card. In one task, she had to hold the card so that it showed the *same angle* as the slot, without moving towards it. In the other, she had to *post* it, like a letter.
+
+For you, both are the same. Try it, and then do it with the brain of somebody else.
+
+<Predict
+  question="D.F. cannot say how the slot is turned. What will happen when she posts the card?"
+  options={['The card hits the edge most of the time', 'The card goes in nearly every time', 'She can only do it after some practice']}
+  answer={1}
+  explain="She was nearly as good as anybody, from the first card on. The hand turns on the way, long before it arrives."
+  sim="post-sim"
+/>
+
+<PostALetter id="post-sim" preset="start" />
+
+<TryIt sim="post-sim" preset="start" title="1. Show the angle">
+You first. Turn the card so that it has the same angle as the slot. Do it a few times. What do you have to pay attention to?
+</TryIt>
+
+<TryIt sim="post-sim" preset="post" title="2. Post the card">
+Now just drag it to the slot. You do not have to turn it. Look at the card while it is on its way.
+</TryIt>
+
+<TryIt sim="post-sim" preset="df" title="3. D.F. shows the angle">
+This time, the slot looks as it may look to her. Turn the card as well as you can. Would you be better than chance?
+</TryIt>
+
+<TryIt sim="post-sim" preset="df-post" title="4. D.F. posts the card">
+The same slot, the same eyes, the same brain. Only the question is another one.
+</TryIt>
+
+<TryIt sim="post-sim" preset="ataxia" title="5. The other way round">
+This person can describe the slot perfectly. Now drag the card to it. Then compare all six results.
+</TryIt>
+
+<Notice>
+
+- **D.F. cannot tell the angle, and her hand can.** So the angle is somewhere in her brain. But the part that answers questions has no access to it.
+- **People with <Term id="optic-ataxia">optic ataxia</Term> are the opposite.** They see the slot, name it, draw it. Their arm is strong, and it finds their own nose without a mistake. But when the eyes have to guide the hand, it goes astray.
+- Together, the two form a <Term id="double-dissociation">**double dissociation**</Term>, as you know it from lesson 5.1. One of these patients alone could mean that one task is simply harder. Both together mean that there are two systems.
+
+</Notice>
+
+## Two roads out of V1
+
+From V1 and its neighbour V2, the news about the world leaves on two large roads.
+
+- The lower one runs into the temporal lobe. It is called the <Term id="ventral-stream">**ventral stream**</Term> (*venter* is the belly). It finds out **what** something is.
+- The upper one runs into the parietal lobe: the <Term id="dorsal-stream">**dorsal stream**</Term> (*dorsum* is the back). It works out **where** something is, and **how** to act on it.
+
+The first who found this were Leslie Ungerleider and Mortimer Mishkin, in monkeys. In 1982, they described two kinds of tasks. In one, a peanut was always under the *same object*, and the monkey had to know the object. In the other, it was always under the lid *next to a tower*, and the monkey had to see which place was closer. Without the lower road, monkeys failed at the first task. Without the upper one, they failed at the second. *What* and *where*.
+
+Ten years later, Goodale and Milner changed one word. D.F. knows where the pencil is, and so does somebody with optic ataxia, in a way: he can tell you that it lies to the right of the cup. What he has lost is the use of this place for a movement. So they called the upper road the *how* road. It does not answer a question. It moves a hand.
+
+<TwoRoads id="roads-sim" preset="start" />
+
+<TryIt sim="roads-sim" preset="start" title="1. Both roads are open">
+Go through the requests from left to right. For each of them, decide first which road it needs. One of the eight is a trap.
+</TryIt>
+
+<TryIt sim="roads-sim" preset="lower" title="2. Without the lower road">
+Now you see the kitchen as D.F. might. What does still work? Try the mug, the cat and the ball.
+</TryIt>
+
+<TryIt sim="roads-sim" preset="upper" title="3. Without the upper road">
+The kitchen looks as it always did. But try to pick something up.
+</TryIt>
+
+<TryIt sim="roads-sim" preset="later" title="4. Only two seconds">
+Picking up a mug belongs to the upper road. So why does this not work without the lower one?
+</TryIt>
+
+<Notice>
+
+The two roads need different things from the same picture.
+
+| | Lower road (ventral) | Upper road (dorsal) |
+| --- | --- | --- |
+| Question | What is it? | Where is it, and how do I handle it? |
+| Compared with | the things around it, and your memory | your own eye, hand and body |
+| Size | “the larger of the two” | “open the hand 8 cm” |
+| Memory | years | a second or two |
+| Speed | slower | faster |
+| Are you aware of it? | often | hardly ever |
+
+</Notice>
+
+<Yourself title="Watch your own hand">
+Put a cup, a pen and a book on the table. Take one after the other, at normal speed, and film your hand from the side with your phone. Then look at the film slowly. The hand begins to open right after the start. It is widest when about two thirds of the way are done, and wider than the thing itself. A bigger thing gives a wider hand. And it has turned before it arrives. You did not decide any of it, and until now you have probably never noticed.
+</Yourself>
+
+## Stops on the way
+
+Both roads pass through a number of areas. Each area has its own map of the view, or a part of it, and its cells are picky about something else. You have met this principle in lesson 3.5: from one area to the next, the receptive fields get bigger, and what the cells like gets more complicated.
+
+| Area | Road | Its cells care about |
+| --- | --- | --- |
+| <Term id="v4">**V4**</Term> | lower | colour and curved lines |
+| <Term id="lateral-occipital-complex">**LOC**</Term>, lateral occipital complex | lower | shapes of things, no matter whether they are made of lines, dots or shadows |
+| <Term id="fusiform-face-area">**FFA**</Term>, fusiform face area | lower | faces |
+| <Term id="parahippocampal-place-area">**PPA**</Term>, parahippocampal place area | lower | places: rooms, streets, landscapes |
+| <Term id="mt">**MT**</Term> (also called V5) | upper, for the most part | movement and its direction |
+| Areas in the <Term id="intraparietal-sulcus">**intraparietal sulcus**</Term> | upper | where to look, where to reach, how to open the hand |
+
+In D.F., scanners later showed what was missing. The damage lies on both sides, exactly at the LOC. When she looks at drawings of things, nothing happens there. But when she grasps something, the areas in her parietal lobe work nearly as they do in everybody else.
+
+In lesson 5.4, you have found the area for faces yourself by subtracting two pictures. And what happens when only *one* of these stops is damaged? Then only one thing disappears from the world: the colours, or the faces, or the movement. This is the next lesson.
+
+<Sorter
+  id="who-can"
+  mode="categories"
+  title="Who can still do it?"
+  prompt="D.F. has lost the lower road. Tom (invented) has lost the upper one, on both sides. Who can do these things without help?"
+  bins={[
+    { id: 'df', label: 'D.F. can, Tom cannot' },
+    { id: 'tom', label: 'Tom can, D.F. cannot' },
+    { id: 'both', label: 'Both can' },
+  ]}
+  items={[
+    { text: 'Read the headline of a newspaper', bin: 'tom', explain: 'Letters are shapes. D.F. cannot read them, but she can recognise one that is drawn into her palm.' },
+    { text: 'Catch a set of keys', bin: 'df', explain: 'It needs speed and place, not a name.' },
+    { text: 'Name a friend by the sound of the voice', bin: 'both', explain: 'Nothing is wrong with hearing or memory in either of them.' },
+    { text: 'Put a letter into a letterbox at the first try', bin: 'df' },
+    { text: 'Say which of two blocks is wider', bin: 'tom', explain: 'This is a judgement. If D.F. picks up one of them, her finger and thumb show the right width.' },
+    { text: 'Draw an apple from memory', bin: 'both', explain: 'D.F. could draw things from memory quite well. A little later, she did not recognise her own drawings.' },
+    { text: 'Copy a drawing of an apple', bin: 'tom' },
+    { text: 'Step over a low wall without touching it', bin: 'df' },
+  ]}
+/>
+
+## But the world is one
+
+You do not notice any of this. The mug that you recognise and the mug that you grasp are one mug. This is because the two roads are not separate. There are many side streets between them, and they work together all the time. When you want to pick up the *right* mug, the lower road has to find it before the upper one can take it. When you take a knife, the lower road knows that it is a knife, and so your hand goes to the handle.
+
+So “two streams” does not mean two brains. It means that there is a division of labour between things that need a different treatment. To know a mug, you had better forget where you stand, because a mug remains a mug from everywhere. To take it, nothing is more important than where you stand.
+
+<UnderTheHood title="The same mug in two sets of numbers">
+
+Say that a mug is at the place <Math tex="m" /> on your retina, your eyes are turned by <Math tex="e" />, and your hand is at the place <Math tex="h" />, seen from your nose. All three are measured in degrees to the right. For the hand, only one number counts:
+
+<Math tex="\text{way of the hand} = m + e - h" display />
+
+Say the mug lies 10° to the right of where you look, your eyes are turned 15° to the left, and the hand rests at 20° on the right. Then the way is 10 − 15 − 20 = −25: move it 25° to the *left*. All three numbers change several times per second, so the result is worthless a moment later. This is a good reason for the upper road not to keep it.
+
+Cells in the parietal lobe do a part of this sum. Many of them answer to a certain place on the retina, but how strongly they do it depends on the position of the eyes. Together, such cells can tell where something is, wherever you look.
+
+For recognising, all three numbers are a nuisance. The lower road tries to get rid of them. Its cells at the front of the temporal lobe answer to a thing nearly anywhere in the view.
+
+</UnderTheHood>
+
+<FinePrint title="How sure are we?">
+
+The two roads are one of the best known ideas about the brain, and the details have been argued about for thirty years.
+
+**The illusion.** Put a disc into a ring of small discs, and it looks larger than the same disc in a ring of big ones. In 1995, an experiment with poker chips found that the fingers are hardly fooled: people judge wrongly and grasp correctly. For a long time, this was the favourite proof in healthy people. But later work showed that the two tasks had not been comparable. In 2016, four laboratories repeated it together with 144 people, and the illusion worked on the grasp just as much as on the judgement. So this proof is gone, and you should not use it any more.
+
+**D.F.** She did not have one tidy hole in her brain. There is damage in other places too, a small part of it in the parietal lobe. And when she grasps in a mirror, so that she never touches the thing that she sees, she gets worse. So feeling the object at the end of each movement helps her to stay exact.
+
+**Optic ataxia.** Most of these patients do well when they reach for something that they look at directly. The trouble starts with things at the side.
+
+**Two or more?** Some researchers divide the upper road once more: one branch for quick movements, one for the use of tools and for understanding what others do.
+
+In our labs, everything is all or nothing, and the times of arrival are rounded values from recordings in people and monkeys. In a real brain, there is no such moment. The first spikes arrive, and the discussion goes on for hundreds of milliseconds.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'D.F. can post a card through a slot, but she cannot show how the slot is turned. What follows from this?',
+      options: ['She does not want to answer', 'The angle is known to the system that moves the hand, but not to the one that answers questions', 'Her eyes are damaged', 'She has learned the angles by heart'],
+      answer: 1,
+      explain: 'The information is there, but only for actions.',
+      objective: 4,
+    },
+    {
+      q: 'Which road does the dorsal stream take?',
+      options: ['From V1 to the parietal lobe', 'From V1 to the temporal lobe', 'From the retina to the midbrain', 'From the thalamus to V1'],
+      answer: 0,
+      explain: 'Dorsal is the side of the back, or the top of the head. It is the upper road.',
+      objective: 1,
+    },
+    {
+      q: 'Somebody sees a cup clearly, describes it, and reaches ten centimetres past it. The arm works well with closed eyes. What is it?',
+      options: ['Loss of the primary motor cortex', 'Damage to the ventral stream', 'Optic ataxia, after damage in the parietal lobe', 'Damage to the optic nerve'],
+      answer: 2,
+      explain: 'Seeing is fine and moving is fine. What is missing is the connection between them.',
+      objective: 2,
+    },
+    {
+      q: 'Why do we need both D.F. and the patients with optic ataxia for the argument?',
+      options: ['Two patients are more reliable than one', 'With only one of them, one task could simply be harder than the other', 'They have the same damage on different sides'],
+      answer: 1,
+      explain: 'A hard task can fail while an easy one still works. But both patterns together cannot be explained in this way.',
+      objective: 4,
+    },
+    {
+      q: 'D.F. looks at a block, closes her eyes for two seconds, and then reaches for it. What happens?',
+      options: ['Her hand opens to the right width', 'Her hand does not fit the block any more', 'She can now describe the block'],
+      answer: 1,
+      explain: 'The dorsal stream keeps nothing. After a break, the hand depends on the memory of the ventral stream, and there, she has nothing.',
+      objective: 4,
+    },
+    {
+      q: 'A small stroke destroys the area MT on both sides. What would you expect to be lost?',
+      options: ['Colour', 'Faces', 'Movement', 'The left half of the view'],
+      answer: 2,
+      explain: 'There was a woman to whom exactly this happened. You will meet her in lesson 6.9.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="What did the world look like to D.F.?">
+She saw colours, and the surface of things: whether something was smooth, shiny, or made of wood. This was often enough for a good guess, for example that a red shiny thing in the kitchen could be the toaster. What she did not see were the shapes. We can blur a picture on the screen to give you an idea, but this is not what she saw. Nothing looked blurred to her. She could see a tiny hair on the back of a hand, and not the hand.
+</Faq>
+
+<Faq q="Does the upper road make me a zombie?">
+It is a bit unsettling that something in you sees, decides and moves without telling you. But there is a good side to it. Think of the first time on a bicycle, when you had to decide about every movement. If you had to think about the 27 bones of your hand, you would never get a cup of tea. You decide *that* you want the tea. The rest is done for you.
+</Faq>
+
+<Faq q="Which road do we use for a photo of a mug?">
+Mostly the lower one. You cannot grasp a photo, and in a scanner it does not drive the upper road as a real thing does. This matters, because a large part of what we know about seeing comes from people who look at photos and lie still.
+</Faq>

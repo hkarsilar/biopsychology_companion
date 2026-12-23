@@ -12,6 +12,7 @@ import { url } from '../lib/url';
 const links = await lessonLinks();
 const firstReady = links.find((l) => l.ready);
 const ready = links.filter((l) => l.ready && !l.chapter.extension).length;
+const all = links.filter((l) => !l.chapter.extension).length;
 const factsJson = JSON.stringify(funFacts.map((f) => ({ text: f.text, href: f.lesson ? links.find((l) => l.n === f.lesson && l.ready)?.href ?? null : null })));
 ---
 
@@ -50,7 +51,7 @@ const factsJson = JSON.stringify(funFacts.map((f) => ({ text: f.text, href: f.le
       <a class="door card" href={url('/chapters/')}>
         <span class="door-k">Learn</span>
         <span class="door-t">Chapters</span>
-        <span class="door-b">Short lessons that follow the fifteen classes. Each starts with a puzzle and ends with a quick check. {ready} ready so far.</span>
+        <span class="door-b">{ready < all ? `Lessons that follow the fifteen classes. ${ready} are ready so far.` : `${ready} lessons that follow the fifteen classes.`} Each starts with a puzzle and ends with a quick check.</span>
       </a>
       <a class="door card" href={url('/lab/')}>
         <span class="door-k">Explore</span>

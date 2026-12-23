@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'post-a-letter-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-post-a-letter id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/post-a-letter/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-post-a-letter>
+
+<script>
+  import '../../sims/post-a-letter/element';
+</script>

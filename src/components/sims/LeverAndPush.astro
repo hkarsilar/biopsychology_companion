@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'lever-and-push-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-lever-and-push id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/lever-and-push/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-lever-and-push>
+
+<script>
+  import '../../sims/lever-and-push/element';
+</script>

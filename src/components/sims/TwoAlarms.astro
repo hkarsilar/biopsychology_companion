@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'two-alarms-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-two-alarms id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/two-alarms/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-two-alarms>
+
+<script>
+  import '../../sims/two-alarms/element';
+</script>

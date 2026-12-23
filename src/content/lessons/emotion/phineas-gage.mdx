@@ -1,0 +1,226 @@
+---
+title: Phineas Gage
+number: '8.1'
+chapter: emotion
+slug: phineas-gage
+summary: An iron rod goes through a man's head, and he walks away. What it changed, which parts of the brain it hit, and how much of the famous story is true.
+objectives: [1, 3, 6]
+minutes: 45
+sims: [gages-rod, the-rule-has-changed, how-a-story-grows]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter on emotions, in the part “Behavior”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Exploring the brain: a tour of the structures of the nervous system”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+import GagesRod from '../../../components/sims/GagesRod.astro';
+import TheRuleHasChanged from '../../../components/sims/TheRuleHasChanged.astro';
+import HowAStoryGrows from '../../../components/sims/HowAStoryGrows.astro';
+
+<Hook title="Half past four in the afternoon">
+Vermont, 13 September 1848. A team is blasting a way through the rock for a new railway. The foreman is 25 years old, strong, and good at his job. He pushes the powder into the hole with an iron rod, as he has done a thousand times. This time, there is a spark. The rod flies up, goes in below his left cheekbone, comes out at the top of his head and lands 25 metres behind him. A few minutes later, he sits upright on an ox cart and talks.
+</Hook>
+
+His name was Phineas Gage. The rod was 1.1 metres long, more than 3 centimetres thick, and weighed 6 kilograms. He lost the sight of his left eye and nearly died of an infection. But he could walk and speak, he remembered everything, and he knew his family. After ten weeks, he went home.
+
+So far, this is a story about luck. It became a story about the brain because of what his doctor, John Harlow, wrote later. The man had healed, and he was somebody else. The new Gage swore, had no patience, did not listen to anybody, and made plans that he dropped the next day. His old employers did not want him back. His friends said, in the most famous sentence of this whole field, that he was "no longer Gage".
+
+## What did the rod hit?
+
+Nobody looked at his brain after his death. But the skull was kept, with the hole in it, and it is in a museum in Boston today. So we know quite well where the rod went in. For the way out, there are some centimetres of freedom, and they decide what was destroyed.
+
+<Predict
+  question="The rod goes in below the left cheekbone and comes out at the top of the head, near the midline. Which lobe does it cross?"
+  options={['The frontal lobe', 'The temporal lobe', 'The parietal lobe', 'All of them']}
+  answer={0}
+  explain="It passes behind the left eye and then goes steeply up, all the way through the frontal lobe. The areas for movement, touch, hearing and seeing lie behind it."
+  sim="rod-sim"
+/>
+
+<GagesRod id="rod-sim" preset="start" />
+
+<TryIt sim="rod-sim" preset="start" title="1. The way through">
+Press "Slow motion", and turn the head. The blue part of the brain is the frontal lobe. Which part of it is hit most?
+</TryIt>
+
+<TryIt sim="rod-sim" preset="legs" title="2. A way that cannot be right">
+Here, the rod comes out further back. What would have happened to Gage? Read the three notes from 1848 at the bottom.
+</TryIt>
+
+<TryIt sim="rod-sim" preset="words" title="3. Another one">
+And here it comes out on the left. Which note does not fit?
+</TryIt>
+
+<TryIt sim="rod-sim" preset="both" title="4. The quarrel of the scientists">
+Three green ticks. Now move the way out to his left until the right frontal lobe is no longer hit. Do the notes still fit?
+</TryIt>
+
+<Notice>
+
+- **The notes rule out many ways, but not all of them.** Several ways fit equally well.
+- **They do not agree about the right side.** In 1994, a group of researchers concluded that both frontal lobes were damaged. In 2004 and 2012, others used better X-ray scans of the skull and found that only the left one was.
+- **Only about four percent of the brain lies in the way.** But it also contains white matter, so many areas that were not hit lost their connections.
+
+</Notice>
+
+## Three parts of the prefrontal cortex
+
+The <Term id="prefrontal-cortex">**prefrontal cortex**</Term> is everything in the frontal lobe that lies in front of the motor areas. It is not one thing. For this chapter, you need three parts:
+
+| | Where | What it is needed for |
+| --- | --- | --- |
+| <Term id="dlpfc">**Dorsolateral**</Term> | up and to the side | keeping things in mind, planning, changing from one rule to another |
+| <Term id="orbitofrontal-cortex">**Orbitofrontal**</Term> | just above the eyes | what something is worth, and noticing that it is not worth it any more |
+| <Term id="vmpfc">**Ventromedial**</Term> (vmPFC) | below and in the middle | bringing feelings into decisions, and calming them down |
+
+The names are only directions, as in lesson 4.1. The last two overlap, and many authors use them for nearly the same region. This is also where Gage's rod did most of its work.
+
+The lower and middle parts have thick connections with the <Term id="amygdala">amygdala</Term> and the <Term id="hypothalamus">hypothalamus</Term>, deep in the brain. Together with the hippocampus and the <Term id="anterior-cingulate-cortex">cingulate cortex</Term>, these structures are often called the <Term id="limbic-system">**limbic system**</Term>. In a very simple picture, the deep parts give the push: anger, fear, hunger, desire. The frontal lobe can hold them back. If this connection is cut, the push is still there and the brake is gone. This is called <Term id="disinhibition">**disinhibition**</Term>.
+
+The picture of a horse and a rider is more than two thousand years old, and it is too simple. You will see in lesson 8.5 that without the horse, the rider does not get anywhere either.
+
+## A normal IQ, and still lost
+
+People with frontal damage can be a puzzle for their families and for doctors. They speak well. Their memory is good. In an intelligence test, they often do as well as before. And yet daily life falls apart. How can one see it in a test?
+
+One way is a game with a rule that changes. Play it yourself first.
+
+<TheRuleHasChanged id="rule-sim" preset="start" />
+
+<TryIt sim="rule-sim" preset="start" title="1. You">
+48 cups. It takes about three minutes. Afterwards, the line shows you which rule you used and when.
+</TryIt>
+
+<TryIt sim="rule-sim" preset="healthy" title="2. A healthy person">
+Look at what happens after each change of the rule.
+</TryIt>
+
+<TryIt sim="rule-sim" preset="frontal" title="3. A person with a damaged frontal lobe">
+The first rule is found quickly. And then?
+</TryIt>
+
+The patient does not have a problem with *understanding*. Some of them even say aloud: "It is not the colour any more", and then put the cup with the same colour. This is <Term id="perseveration">**perseveration**</Term>: an action goes on although it no longer makes sense. It happens in daily life too, with a button that is pressed again and again, or a story that is told five times.
+
+<Sorter
+  id="frontal-or-not"
+  mode="categories"
+  title="Frontal lobe or not?"
+  prompt="After an accident, the following things have changed. For which of them would you think of the frontal lobe?"
+  bins={[
+    { id: 'yes', label: 'Frontal lobe' },
+    { id: 'no', label: 'Somewhere else' },
+  ]}
+  items={[
+    { text: 'She makes ten plans and finishes none', bin: 'yes', explain: 'Keeping a goal in mind over days is work for the prefrontal cortex.' },
+    { text: 'He laughs loudly at a funeral', bin: 'yes', explain: 'Disinhibition: the thought is there in many people, and the brake is missing.' },
+    { text: 'She does not feel what is in her left hand', bin: 'no', explain: 'Think of the right somatosensory cortex or the pathway to it.' },
+    { text: 'He goes on dealing the cards after the game is over', bin: 'yes', explain: 'Perseveration.' },
+    { text: 'She sees nothing on the right side, with both eyes', bin: 'no', explain: 'The left visual pathway behind the chiasm, or the left visual cortex.' },
+    { text: 'He speaks fluently, but nobody understands him', bin: 'no', explain: 'Wernicke’s area, in the temporal lobe.' },
+  ]}
+/>
+
+## How do we know?
+
+Now the uncomfortable part. Gage is in nearly every textbook of psychology, and most of them tell more than anybody knows. Try to sort eight sentences about him.
+
+<HowAStoryGrows id="story-sim" preset="start" />
+
+<Notice>
+
+- **The best records are about the body.** The worst ones are about the character, and this is what he is famous for.
+- **Harlow saw the change himself. But he waited twenty years before he printed it.** Until then, the other doctor who had examined Gage had called him fully recovered.
+- **The end of the story does not fit.** Somebody who cannot plan at all does not drive a coach with six horses through Chile for seven years. Perhaps he got better. Perhaps a fixed daily routine helped him.
+
+</Notice>
+
+What is left? The case tells us that a person can lose a good part of the frontal lobe and still walk, talk and remember. It suggests that character depends on the brain, too, and this was a shocking idea in 1868. It does not *prove* which part of the frontal lobe does what. One person, a rough path and few notes are not enough for that. The proof came more than a hundred years later, from groups of patients with small lesions that one could see on a scan. You will meet them in lesson 8.5.
+
+<UnderTheHood title="What one case can show, and what it cannot">
+
+Think in the logic of lesson 5.1.
+
+**One case can break a rule.** "Without an intact left frontal lobe, nobody can live" was a reasonable idea before 1848. One Gage is enough to end it.
+
+**One case cannot make a rule.** For "damage to X causes Y", you have to rule out other explanations. Gage also had an infection of the brain, he lost an eye, his face was scarred, and he lost his job. Each of these can make a person impatient.
+
+What helps is a *group* of people with damage at the same place, a second group with damage elsewhere, and a test that was fixed before. Even better is a <Term id="double-dissociation">double dissociation</Term>. In our case, it exists: people with orbitofrontal damage have trouble when a *reward* changes its place, and people with dorsolateral damage have trouble when they must turn to another *feature*, as in the game with the cups. In monkeys, one can show both with small lesions.
+
+</UnderTheHood>
+
+<Yourself title="Hold the brake">
+
+Ask a friend to write the names of ten colours in a list, each in a wrong colour: the word RED in green, the word BLUE in yellow, and so on. Now name the colours of the *ink* as fast as you can.
+
+You will feel the word on your tongue each time, and something that holds it back. Now do the same after a night with little sleep. The reading is as good as ever. The brake is not.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The brain in the lab is not Gage's.** It is a model of an average brain in an average head. His real skull was measured, and he had a slightly unusual one. So the percentages show the size of the effect and not exact values.
+
+**The rod is a straight line.** In reality, the skull broke open like a door and closed again, and the infection destroyed more tissue later. Nobody can put this into a drawing.
+
+**"Limbic system" is an old name.** Researchers do not agree on what belongs to it, and it is not a system for emotions only: the hippocampus is needed for memory first of all. We use it as a handy word for a neighbourhood.
+
+**Not every patient with frontal damage perseverates,** and some people do it whose damage is elsewhere. As always with a test, the result is a hint and not a diagnosis.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Which of these could Gage still do soon after the accident?',
+      options: ['See with both eyes', 'Walk, speak and remember', 'Keep his old job', 'All of these'],
+      answer: 1,
+      explain: 'The rod missed the motor areas, Broca’s area and the hippocampus.',
+      objective: 1,
+    },
+    {
+      q: 'Somebody claims that the rod came out 5 cm further back. Which fact speaks against it?',
+      options: ['He was blind in the left eye', 'He was impatient', 'He walked up the stairs himself', 'He had an infection'],
+      answer: 2,
+      explain: 'Further back, the rod would have destroyed motor areas and the basal ganglia. His right side would have been paralysed.',
+      objective: 1,
+    },
+    {
+      q: 'A patient says “the rule must be different now” and still sorts by the old one. What is this called?',
+      options: ['Disinhibition', 'Perseveration', 'Neglect', 'Amnesia'],
+      answer: 1,
+      explain: 'Knowing and doing have come apart. The old action goes on.',
+      objective: 6,
+    },
+    {
+      q: 'Where is the ventromedial prefrontal cortex?',
+      options: ['Outside and up, behind the forehead', 'Below and in the middle of the frontal lobe', 'Directly in front of the central sulcus', 'Inside the temporal lobe'],
+      answer: 1,
+      explain: 'Ventral means down, medial means towards the midline.',
+      objective: 1,
+    },
+    {
+      q: 'Why is the case of Gage weak evidence for the job of the vmPFC?',
+      options: ['Because he survived', 'Because it is only one person, the damage is uncertain, and the notes about his character are few and late', 'Because the skull is lost', 'Because the frontal lobe has nothing to do with emotions'],
+      answer: 1,
+      explain: 'It is a good start for a question, and not an answer. Groups of patients with scans gave the answer.',
+      objective: 3,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Why did he not die at once?">
+The rod was smooth and pointed, and it was fast. It missed the large vessels in the midline, and with two open ends, the swelling brain had room and the wound could drain. A slow blow with the same energy would have been worse. The infection some days later was more dangerous than the rod itself. His doctor opened the abscess at the right moment, with no idea about bacteria.
+</Faq>
+
+<Faq q="Was it dynamite?">
+No, although one often reads it. It was black powder. Alfred Nobel invented dynamite only in 1867, when Gage was already dead. It is a nice little test for how carefully a book tells the story.
+</Faq>
+
+<Faq q="Were frontal lobes later cut on purpose?">
+Yes, and it is a dark chapter. From 1936 on, tens of thousands of people with mental illness had the connections of their frontal lobes cut. Many became calm, and many of them also lost interest in their lives and in other people. The operation got a Nobel Prize in 1949. It almost disappeared in the 1950s, when the first drugs came.
+</Faq>

@@ -1,0 +1,253 @@
+---
+title: The downward spiral
+number: '9.4'
+chapter: depression
+slug: downward-spiral
+summary: How trouble, stress hormones, bad sleep, rumination and a low mood push each other round in a loop, why one person comes back from a hard time and another one does not, and which findings about genes came back.
+objectives: [3, 6]
+minutes: 60
+sims: [spiral, journal-and-drawer]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Affective disorders”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on stress and the HPA axis, in the part “Behavior”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import Spiral from '../../../components/sims/Spiral.astro';
+import JournalAndDrawer from '../../../components/sims/JournalAndDrawer.astro';
+
+<Support />
+
+<Hook title="On which day did it begin?">
+In March, Joris hears that his contract will not be extended. He sleeps badly for a while, as anybody would. He is tired, so he skips football twice. In April, he no longer reads the messages of the team. At night he goes over the talk with his boss again and again. In May, there is a pile of letters on the table, and he does not dare to open them. In June, he can hardly get up. Later, his doctor asks him: “When did it begin?” Joris thinks about it for a long time. There was no such day.
+</Hook>
+
+In this chapter, you have met many parts of depression: stress hormones, a worn hippocampus, an alert amygdala, serotonin, new neurons. Which of them is *the* cause? Perhaps this is the wrong question. Look at Joris. Each step is small, and each one is easy to understand. But each step also makes the next one a little more likely, and the last one leads back to the first.
+
+You know loops from lesson 8.3. There, cortisol held back its own production. That is <Term id="negative-feedback">**negative feedback**</Term>: the more there is, the stronger the brake. It keeps things in balance. The loop of Joris works the other way round. The worse it is, the worse it gets. This is called <Term id="positive-feedback">**positive feedback**</Term>, although there is nothing positive about it. You have seen it once before, in the action potential of lesson 2.3, when sodium channels opened more sodium channels.
+
+## Eight parts, fourteen arrows
+
+Here are eight parts of such a loop, some from the brain and some from daily life. Each arrow means: “more of this leads to more of that”. Click on an arrow to see what somebody might say about it, and what research knows about it.
+
+<Predict
+  question="Something bad happens, and seven weeks later it is over. What will the mood do?"
+  options={['It always comes back by itself, because the reason is gone', 'It stays low, because the event has damaged something', 'It depends on how strongly the parts pull on each other']}
+  answer={2}
+  explain="Take the same event twice, and change only the strength of the arrows. In one life, the mood is back after some weeks. In the other one, the parts keep each other going although nobody pushes any more."
+  sim="spiral-sim"
+/>
+
+<Spiral id="spiral-sim" preset="start" />
+
+<TryIt sim="spiral-sim" preset="loss" title="1. A great loss">
+Press “Play” and look at the order in which the discs fill. Stop when the orange time is over. Who is still pushing now?
+</TryIt>
+
+<TryIt sim="spiral-sim" preset="weak" title="2. The same loss, weaker arrows">
+Same event, same length. What is different this time?
+</TryIt>
+
+<TryIt sim="spiral-sim" preset="strong" title="3. Stronger arrows">
+Now a hard month is enough, although it was harmless before. Then start again, and try the bad week.
+</TryIt>
+
+<TryIt sim="spiral-sim" preset="valley" title="4. Two valleys">
+The same thing in another picture. The ball rests in the valley “well”. Let a great loss happen and watch how the ground tilts. Then move the slider for the arrows: from which value on is there a second valley?
+</TryIt>
+
+<TryIt sim="spiral-sim" preset="cut" title="5. The scissors">
+The mood has been low for months. You may cut *one* arrow. Which one do you choose, and how long does it take? Start again and try another one.
+</TryIt>
+
+<TryIt sim="spiral-sim" preset="two" title="6. A strong loop">
+Here, most single cuts do not help. Find two that do it together, although neither is enough alone.
+</TryIt>
+
+<Notice>
+
+- **What starts a spiral is not what keeps it going.** When the event is long over, the parts push each other.
+- **The same event, two results.** Small differences in the strength of the arrows decide between "back in a month" and "stuck for a year". So nobody is weak who does not come back alone.
+- **A loop can be broken at many places.** You do not have to undo the event, and you do not have to begin at the first cause.
+- **It takes time after the cut.** Each part lets go with its own speed. If you put the arrow back too early, everything begins again.
+
+</Notice>
+
+The third point is the good news of this chapter. In the next lesson, you will see that the treatments of depression do exactly this. They enter the loop at different points.
+
+Now read some sentences from real life. Which arrow is it?
+
+<Sorter
+  id="arrow-sorter"
+  mode="categories"
+  title="Which arrow is this?"
+  prompt="Each sentence describes one step in the loop. Put it on the right arrow."
+  bins={[
+    { id: 'ws', label: 'rumination → bad sleep' },
+    { id: 'sa', label: 'bad sleep → alert amygdala' },
+    { id: 'ml', label: 'low mood → doing less' },
+    { id: 'lt', label: 'doing less → trouble' },
+  ]}
+  items={[
+    { text: '“In bed, I hold long speeches against my old boss.”', bin: 'ws', explain: 'The speeches keep the body awake.' },
+    { text: '“I used to like cooking. Now I eat bread, standing.”', bin: 'ml', explain: 'What gave pleasure does not any more, so one stops doing it.' },
+    { text: '“The deadline was in April. I have not written to anybody about it.”', bin: 'lt', explain: 'A small problem has become a larger one, because nothing was done.' },
+    { text: '“After three hours of sleep, I nearly cried because of a wrong bus.”', bin: 'sa', explain: 'Without sleep, the amygdala reacts more strongly to small things.' },
+    { text: '“My friends have stopped inviting me, because I always said no.”', bin: 'lt', explain: 'And now there is one more reason to be sad.' },
+    { text: '“The ticket for the concert is still on the fridge. I stayed at home.”', bin: 'ml', explain: 'Going out costs more energy than there is.' },
+  ]}
+/>
+
+## The second time
+
+In lesson 9.1, you read that about half of the people never have a second episode. For those who do, the next one becomes more likely each time. After three episodes, about nine in ten people have another one, if nothing is done to prevent it. And there is something else. Before a first episode, there is nearly always a large event. Before the fifth one, there is often only a small one, or none that anybody can find.
+
+<TryIt sim="spiral-sim" preset="second" title="7. A trace">
+Let the first episode pass, until it ends by itself. The parts now pull on each other more strongly. Then try a hard month. Would it have done anything before?
+</TryIt>
+
+This is one explanation: each episode leaves a trace, and the next push may be smaller. You know what the trace could be made of, from lesson 9.2: a worn hippocampus, a larger amygdala, a habit of <Term id="rumination">rumination</Term>. But think of the three worlds in the same lesson. There is a second explanation. Perhaps those with many episodes had strong arrows *from the beginning*, and that is why they have many. Probably, both are true. For the person, it means the same thing: **it is worth going on with a treatment for some months after one feels well**.
+
+Can one notice a spiral before it begins? In 2016, researchers in Groningen published the diary of a single man. He was lowering the dose of his antidepressant, and for 239 days, he answered questions about his mood up to ten times a day. Weeks before he became depressed again, something changed. A bad moment did not pass as quickly as before. Today's mood had become more like yesterday's. You can see why in the landscape: when a valley becomes flat, the ball rolls back more slowly. Later studies with more people found this sign in some of them, but not in all. It is not yet a test that a doctor can use.
+
+## Why are the arrows stronger in some people?
+
+Is it in the genes? Studies with twins say that about **37%** of the differences between people in the risk of depression go back to genes. This number is the <Term id="heritability">heritability</Term>. So genes matter, and so does everything else. Then which gene?
+
+In 2003, a study from New Zealand became famous in one day. The researchers had followed 847 people from birth to the age of 26. They looked at a gene that you can guess after the last lesson: the one for the serotonin transporter. It exists in a short and a long version. People with the short version became depressed more often after hard events. People with the long version hardly did. A gene that does nothing by itself, but makes you more sensitive to what happens! This is called a <Term id="gene-environment-interaction">**gene–environment interaction**</Term>. It was printed in every textbook, and thousands of articles followed.
+
+What would you do now? Repeat it. A finding counts only when others can find it, too. This is called <Term id="replication">**replication**</Term>.
+
+<JournalAndDrawer id="journal-sim" preset="start" />
+
+<TryIt sim="journal-sim" preset="start" title="1. Small studies">
+Do one study, then twenty, then twenty more. How many reach the journal? Compare the two averages.
+</TryIt>
+
+<TryIt sim="journal-sim" preset="looks" title="2. Ten ways to look">
+Only women, only men, only people over thirty, another questionnaire… If you may look at your data in ten ways, how often do you find something?
+</TryIt>
+
+<TryIt sim="journal-sim" preset="large" title="3. Forty thousand people">
+Do three of them. Now you know enough to answer the question.
+</TryIt>
+
+<TryIt sim="journal-sim" preset="second" title="4. Another gene">
+A new gene and a new famous study. Do not trust it, and do not distrust it either. Find out.
+</TryIt>
+
+<Notice>
+
+- **A small study can only be printed if it exaggerates.** With 300 people, a difference has to look huge before it is "clear". So the journal is full of effects that are too large.
+- **The drawer is invisible.** This is called <Term id="publication-bias">**publication bias**</Term>. The readers do not know what they do not see.
+- **One finding came back every time:** hard events raise the risk of depression, with and without the variant.
+
+</Notice>
+
+And in the real world? The gene of 2003 was studied again and again. In 2009, researchers put 14 studies with 14,000 people together. The hard events came back clearly. The gene did not. In 2019, others used the data of up to 443,000 people to test this gene and seventeen more, all of them famous for depression. They did no better than genes that one picks at random.
+
+This does not mean that genes play no role. It means that there is no "depression gene". By 2025, comparing the whole DNA of millions of people had shown about **700 places** where small differences play a part. Each one of them changes the risk by a tiny amount. They work together, like many people who all pull a little at the same rope.
+
+What has come back in every large study is much less mysterious: violence and neglect in childhood, the loss of somebody close, being alone, poverty, a long illness, and trouble that does not end. These are things that people can do something about, and not only doctors.
+
+<UnderTheHood title="How a loop makes a small push large">
+
+Follow a push once around the loop. If a push of 1 comes back as a push of *g*, then the second time round, it comes back as *g*², and then as *g*³. All of them together:
+
+<Math display label="Everything that a push of 1 adds up to" tex="1 + g + g^2 + g^3 + \dots = \frac{1}{1-g}" />
+
+| *g*, once around the loop | the push adds up to |
+|---|---|
+| 0 (no loop) | 1 |
+| 0.5 | 2 |
+| 0.8 | 5 |
+| 0.9 | 10 |
+| 0.95 | 20 |
+| 1 or more | it never stops growing |
+
+Between 0.5 and 0.8, hardly anything seems to change. Between 0.9 and 1, everything does. This is why two people with *nearly* the same arrows can react so differently, and why a small help at the right place can do so much. In the lab, the growth stops because no disc can be more than full. That is where the second resting place lies.
+
+*g* is the product of all the arrows on the way round. If one of them is zero, the whole product is zero. These are the scissors.
+
+</UnderTheHood>
+
+<Yourself title="A loop that goes up">
+
+Loops can also turn the other way. A walk makes you sleep better, and after a good night you feel like walking.
+
+Choose one small thing that used to do you good: calling a friend, twenty minutes on the bicycle, cooking something real. Write it into your calendar for three days of this week, with a time, as if it were an appointment with somebody else. Before and after, write down your mood, from 0 to 10. Do not wait until you feel like it. That is the point of the experiment.
+
+At the end of the week, look at the numbers. Which arrow have you drawn? Psychologists use a longer version of this as a treatment. You will meet it in lesson 9.5.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The arrows are real, but their strength is ours.** For each arrow there are studies. How strong it is in one person, nobody can say yet. The numbers in the lab were chosen in such a way that its behaviour fits what is known: how long episodes last, and how often they come back.
+
+**Eight parts are not all of them.** Pain, alcohol, other people, inflammation and money are missing, and so are the good things that hold somebody up. Not everybody with a depression has all eight parts either. Some sleep well. Some have normal cortisol.
+
+**The two valleys are a theory.** Whether people really jump between two states, or slide slowly from one to the other, is still being debated. For some people, the first fits better, for others the second.
+
+**In the second lab, looking at the data in several ways** is done with new people each time. In reality, it would be the same people, and the results would be more alike. The trap is the same, only a little smaller.
+
+**The gene does something.** The two versions make different numbers of transporters in cells in a dish. Only the way from there to a depression is much longer than people had hoped.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What is meant by a “downward spiral”?',
+      options: ['Each new event is worse than the last one', 'Symptoms and their consequences make each other worse, also when the event is over', 'Cortisol goes down further every day', 'The brain loses neurons every week'],
+      answer: 1,
+      explain: 'What started it is no longer needed. The parts keep each other going.',
+      objective: 6,
+    },
+    {
+      q: 'Cortisol holds back its own production in a healthy HPA axis. Bad sleep leads to a low mood, and a low mood to bad sleep. What are these two?',
+      options: ['Both are negative feedback', 'Both are positive feedback', 'The first is negative feedback, the second positive feedback', 'The first is positive feedback, the second negative feedback'],
+      answer: 2,
+      explain: 'Negative feedback keeps something in balance. Positive feedback makes a change larger.',
+      objective: 6,
+    },
+    {
+      q: 'Two people lose their job on the same day. One is well again after six weeks, the other one is still depressed after six months. What does the model with the arrows say?',
+      options: ['The second one must have had a worse job', 'The parts pull on each other more strongly in the second one', 'The first one has no arrows', 'The second one must have the “depression gene”'],
+      answer: 1,
+      explain: 'The push was the same. What happens afterwards depends on the loop.',
+      objective: 6,
+    },
+    {
+      q: 'Why are the differences in printed small studies often too large?',
+      options: ['Small studies use worse machines', 'In a small study, only a very large difference counts as clear, and only clear results are printed', 'Researchers with small studies always cheat', 'People in small studies are more ill'],
+      answer: 1,
+      explain: 'Those with a small or no difference stay in the drawer.',
+      objective: 3,
+    },
+    {
+      q: 'What did very large studies find about the gene for the serotonin transporter and hard events?',
+      options: ['The gene decides who becomes depressed', 'The gene protects from hard events', 'Hard events raise the risk clearly, but this gene makes no clear difference to it', 'Neither of the two matters'],
+      answer: 2,
+      explain: 'The effect of the events came back. The one of the gene did not.',
+      objective: 3,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="How can I help a friend who is in such a loop?">
+You do not have to find the cause, and you do not have to be a therapist. Ask how it is going, and listen without solving anything. Then help with one small arrow: open the letters together, come by for a walk instead of waiting for an answer, sit next to them while they call the doctor. Do not say “just do more sport”. And if you are worried that your friend might take their own life, ask directly. This does not put the idea into anybody's head. The numbers at the top of this page are for you, too.
+</Faq>
+
+<Faq q="Is thinking about my problems bad for me?">
+No. The question is whether it goes anywhere. Thinking that ends in a plan (“tomorrow I will call her”) helps. Rumination asks questions without an answer (“why does this always happen to me?”), and after an hour it is at the same place, only darker. A good test: have I learned something new in the last ten minutes? If not, stand up and do something with your hands.
+</Faq>
+
+<Faq q="My mother had a depression. Will I get one, too?">
+That is not decided. Your risk is higher than average, about two to three times. But remember how it is made up: many small parts in the genes, and a lot that has nothing to do with them. Many children of a parent with depression never have an episode. And you have an advantage. You know the signs, and you know that it can be treated.
+</Faq>

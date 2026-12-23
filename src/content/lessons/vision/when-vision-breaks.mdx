@@ -1,0 +1,292 @@
+---
+title: When vision breaks
+number: '6.9'
+chapter: vision
+slug: when-vision-breaks
+summary: Lose the colours, the movement, the faces, or one half of the world, and keep everything else. What strange losses tell us about ordinary seeing.
+objectives: [1, 2, 4]
+minutes: 55
+sims: [unplugged, upside-down, half-a-page]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter on central visual processing, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import Unplugged from '../../../components/sims/Unplugged.astro';
+import UpsideDown from '../../../components/sims/UpsideDown.astro';
+import HalfAPage from '../../../components/sims/HalfAPage.astro';
+
+<Hook title="The frozen tea">
+In 1978, a woman of 43 years has a stroke on both sides of her brain. She can read, she knows every face, she sees every colour. But when she pours tea, the stream looks frozen, like ice, and she cannot stop in time, because she does not see the cup filling up. In a room with several people she feels uneasy. They are suddenly here, and then suddenly there, and she has not seen anybody walk. Crossing a street is terrifying. A car is far away, and at the next moment it is right in front of her. In the books, she is called L.M. She has lost one single thing: movement.
+</Hook>
+
+## One thing at a time
+
+In lesson 6.8, you have blocked whole roads. But each road has several stops, and a small stroke can take out only one of them. The result is hard to imagine. So do not only read about it.
+
+<Predict
+  question="Somebody loses V4 on both sides. The eyes and all the cones are healthy. What happens to the colour of a strawberry?"
+  options={['It looks red, because the cones still work', 'It looks grey', 'It looks red, but the person forgets the word']}
+  answer={1}
+  explain="The cones deliver their signals as before. But colour is made in the cortex, out of these signals. Without the place where this happens, the world is grey."
+  sim="un-sim"
+/>
+
+<Unplugged id="un-sim" preset="start" />
+
+<TryIt sim="un-sim" preset="v4" title="1. No colour">
+Switch off V4. Then ask the six questions. How many of them go wrong?
+</TryIt>
+
+<TryIt sim="un-sim" preset="mt" title="2. No movement">
+Watch the tram and then the cup. This is an attempt to show you the world of L.M.
+</TryIt>
+
+<TryIt sim="un-sim" preset="ffa" title="3. No faces">
+Look at the three faces for a while. What is missing? And how would you find your sister?
+</TryIt>
+
+<TryIt sim="un-sim" preset="v1" title="4. No left half, and yet …">
+Ask about the dot on the left. The answer is strange.
+</TryIt>
+
+<TryIt sim="un-sim" preset="attend" title="5. No left half, again">
+Compare this one with number 4. Press “Look to the left!”, and wait a little.
+</TryIt>
+
+<TryIt sim="un-sim" preset="find" title="6. Now find it yourself">
+You cannot see through other people’s eyes. You can only ask. Find the area with as few questions as possible.
+</TryIt>
+
+<Notice>
+
+- In five of the six cases, most answers are normal. **The loss is narrow, and it is always the same kind of thing.** This is only possible because the brain treats colour, movement, faces and shapes in different places.
+- The names are built like the ones in lesson 6.6: *a-chromat-opsia* is not seeing colour, *a-kinet-opsia* is not seeing movement, and *pros-opon* is the face.
+
+</Notice>
+
+| What is lost | Name | Usually damaged |
+| --- | --- | --- |
+| Colour | <Term id="achromatopsia">**Achromatopsia**</Term> | V4 and its neighbours, below |
+| Movement | <Term id="akinetopsia">**Akinetopsia**</Term> | MT, on both sides |
+| Things | <Term id="visual-agnosia">**Visual agnosia**</Term> | the lower road, on both sides |
+| Faces | <Term id="prosopagnosia">**Prosopagnosia**</Term> | fusiform gyrus, above all on the right |
+| Reaching | <Term id="optic-ataxia">Optic ataxia</Term> | upper parietal lobe |
+| One side of space | <Term id="neglect">**Neglect**</Term> | lower parietal lobe and its connections, nearly always on the right |
+
+## Seeing without knowing
+
+In 1974, Lawrence Weiskrantz examined a man, D.B., who had lost a part of his right V1 in an operation. He was blind on the left. Then Weiskrantz asked him for something that sounds like nonsense: to point at a light that he did not see. D.B. thought that he was just guessing. But he pointed at the right place, again and again. He could also say whether a line that he did not see was upright or lying down. When he heard how well he had done, he was astonished.
+
+Weiskrantz called this <Term id="blindsight">**blindsight**</Term>. It shows that “seeing” is at least two things: using the information from the eyes, and *knowing* that one sees. After damage to V1, a part of the first can survive without the second.
+
+The most impressive case is a doctor known as T.N. Two strokes had destroyed V1 on *both* sides. He walked with a white stick. In 2008, researchers put boxes and bins in his way in a long corridor, and asked him to walk through without the stick. They told him that it was empty. He walked around every single thing. Then he said that he had just gone straight on.
+
+How is this possible? Remember the side roads of lesson 6.6. About one fibre in ten goes to other places than the main part of the LGN, such as the <Term id="superior-colliculus">superior colliculus</Term>. From there, and by some direct fibres from the LGN, news reaches the area MT and the parietal lobe, without V1. It is enough for a movement or a guess. For you to *see* something, V1 seems to be needed.
+
+<UnderTheHood title="When is a guess no guess any more?">
+
+Somebody says “I see nothing” and gives the right answer in 9 of 10 trials, with two possible answers. Could this be luck? The chance of getting at least 9 right by tossing a coin is
+
+<Math tex="\frac{10 + 1}{2^{10}} = \frac{11}{1024} \approx 0.011" display />
+
+So about one coin in a hundred would do so well. This is why these patients do not have ten trials but hundreds. With 100 trials, even 65 right answers are already very unlikely by luck (about 2 in 1000).
+
+Notice the trick in this method. If you ask “Do you see something?”, you get an opinion. If you say “It was up or down, choose one!”, you find out what the brain knows. Psychologists call this a *forced choice*. You have used it in several labs on this website.
+
+</UnderTheHood>
+
+## Seeing without recognising
+
+*Agnosia* means not knowing. Somebody with visual agnosia sees that there is something, and does not know what it is. The memory is fine: when the person touches the thing or hears it, the name comes at once. For more than a hundred years, two kinds have been distinguished.
+
+| | The picture does not come together | The picture does not mean anything |
+| --- | --- | --- |
+| Name | *apperceptive* agnosia | *associative* agnosia |
+| Copy a drawing of a key | not possible | a good copy, line by line |
+| “And what is it?” | “I don’t know” | “I don’t know” |
+| Typical damage | further back, such as LOC in D.F. | further in front in the temporal lobe |
+
+The second kind sounds unbelievable. A patient described a glove as “a surface, folded in itself, with five pouches”. This is a perfect description, and he did not know what it was. (Oliver Sacks tells his story in *The Man Who Mistook His Wife for a Hat*.)
+
+### Faces
+
+About two in a hundred people have trouble with faces for all their life, without any stroke. Many of them find out only as adults that others do not need tricks. They go by the hair, the walk or the voice, and they are in trouble when a colleague has been to the hairdresser. Others lose this ability through a stroke, sometimes completely: they do not recognise their children, or the face in the mirror. They know that it is a face. They see the wrinkles, the age, and often even whether it looks happy. They only do not know *who*.
+
+What is so special about faces? All faces have the same parts in the same order. What makes a difference are small distances, and the whole that they form. The next lab lets you feel this whole, by taking it away from you.
+
+<UpsideDown id="face-sim" preset="start" />
+
+<TryIt sim="face-sim" preset="start" title="1. Two harmless pictures">
+Both faces are upside down. Which one has been changed? Now turn them slowly. When does it hit you?
+</TryIt>
+
+<TryIt sim="face-sim" preset="test" title="2. Twelve faces">
+Remember a face for a second, and find it again. Half of them are upside down.
+</TryIt>
+
+<TryIt sim="face-sim" preset="houses" title="3. Twelve houses">
+The same distances change by the same number of pixels, only in houses. Compare how much the turning costs you.
+</TryIt>
+
+<Notice>
+
+- The trick with the turned eyes was found in 1980 by Peter Thompson, on a photo of Margaret Thatcher. In an upside-down face, you see the parts. In an upright one, you cannot help seeing the **whole**.
+- Turning makes everything a little harder. **With faces, it costs much more.** This is called the <Term id="face-inversion-effect">face inversion effect</Term>.
+- Some people with prosopagnosia lose nothing when a face is turned around. One of them was even *better* with turned faces. This fits: whoever has no sense for the whole cannot lose it.
+
+</Notice>
+
+<Yourself title="A face on the wrong side">
+Let a friend lie on the back on a sofa, with the head hanging over the edge, and sit down in front of the face. Your friend talks. For half a minute, look only at the chin and the mouth, and cover the eyes and nose with your hand or a cloth. The chin turns into a forehead, and a small and very odd person speaks to you. Your brain is looking for a face the right way up, and it takes what it can get.
+</Yourself>
+
+## Half a world
+
+Now to the strangest of them all. After a stroke on the right side of the brain, some people stop taking notice of the left. They eat the food on the right half of the plate and complain that they are still hungry. They shave one half of the face. They bump into the door frame, always with the left shoulder. Some do not find their own left arm.
+
+Oliver Sacks writes about an intelligent and humorous lady, Mrs. S. She knew from others that there was a left half, but she could not turn to it. So she invented something. She had a wheelchair that could spin around, and always turned to the *right*, nearly in a full circle, until the missing half of her dinner appeared. She ate half of it, still felt hungry, and turned around once more.
+
+Is this blindness? You can test it with a pencil.
+
+<HalfAPage id="page-sim" preset="start" />
+
+<TryIt sim="page-sim" preset="start" title="1. You first">
+Halve the eight lines. Then cross out the stars. Take your time.
+</TryIt>
+
+<TryIt sim="page-sim" preset="stars" title="2. Somebody with neglect">
+Watch where she begins, where she stops, and what she does at the end.
+</TryIt>
+
+<TryIt sim="page-sim" preset="half" title="3. Somebody who is blind on the left">
+The same page. What does he do that she does not?
+</TryIt>
+
+<TryIt sim="page-sim" preset="cue" title="4. A red line">
+One simple help from the rehabilitation. Look at the results.
+</TryIt>
+
+<TryIt sim="page-sim" preset="town" title="5. A square that is only in the head">
+Now there is no page any more. She describes a place that she has known all her life. When she is done, send her to the other side.
+</TryIt>
+
+<Notice>
+
+- **A person with half a field knows that something is missing**, and looks there. **A person with neglect does not know it.** What is missing is not the picture but the attention for it.
+- The last test decides it. In a memory, no eye and no optic tract is involved, and still the left is gone. Then she turns around, and the other houses are gone. In 1978, Edoardo Bisiach and Claudio Luzzatti did this with two people from Milan and the square in front of the cathedral.
+
+</Notice>
+
+Why nearly always the left? The usual answer is that the two halves of the brain do not share the work equally. The left half turns our attention to the right. The right half can turn it to both sides. When the left half is damaged, the right one helps out. When the right half is damaged, nobody is left who takes care of the left side.
+
+Neglect often gets better in the first weeks. Then a milder form can remain. A single finger is noticed on the left as well as on the right. But when both appear *at the same time*, the left one is not there. This is called <Term id="extinction">**extinction**</Term>. The two compete for attention, and the left one loses.
+
+## Who has what?
+
+<Sorter
+  id="who-has-what"
+  mode="categories"
+  title="Six people, three explanations"
+  prompt="All of them have trouble with something that they see. Where does it go wrong?"
+  bins={[
+    { id: 'pic', label: 'The picture does not arrive' },
+    { id: 'know', label: 'It arrives, but means nothing' },
+    { id: 'att', label: 'Nobody pays attention to it' },
+  ]}
+  items={[
+    { text: 'A man sees nothing on the right with either eye, and turns his head all the time.', bin: 'pic', explain: 'Hemianopia, after damage behind the chiasm on the left. He knows it and compensates.' },
+    { text: 'A woman puts lipstick only on the right half of her mouth.', bin: 'att', explain: 'Neglect. In the mirror, too, there is no left half for her.' },
+    { text: 'A teacher does not recognise a pupil who sits on another chair today.', bin: 'know', explain: 'Prosopagnosia. She had learned the seats, not the faces.' },
+    { text: 'A man copies a drawing of a violin perfectly and asks what it is.', bin: 'know', explain: 'Associative agnosia.' },
+    { text: 'A man reads “milestone” as “stone”, and is content with it.', bin: 'att', explain: 'Neglect can hit words, too. Often the rest is completed to a real word.' },
+    { text: 'A woman has a hole in the middle of what she sees, only with the left eye.', bin: 'pic', explain: 'Only one eye: the retina or the optic nerve (lesson 6.6).' },
+  ]}
+/>
+
+## What all of this says about you
+
+It is easy to take these stories for curiosities. But look at them from the other side. Each of them is about something that your brain does for you, right now, without ever mentioning it. You believe that you simply open your eyes and the world is there: coloured, moving, full of things with names and faces, on both sides. These people show how much work it is. Every piece of it is *made*, and can be missing.
+
+With this, the chapter on vision is complete. You started with a single photon in a rod (lesson 6.3). You have ended with a town square that exists only in a memory.
+
+<FinePrint title="What we have simplified">
+
+**The pictures.** Nobody can show you how it is to have no MT. Our views are guesses, based on what patients say. The most misleading one is agnosia: we have cut the picture into pieces, but patients do not see pieces flying around.
+
+**One place, one loss.** Strokes do not respect the borders of areas. L.M. had large damage around MT, and she still saw some slow movement. Loss of colour often comes together with trouble with faces, because the places are neighbours. And the FFA is not a “face area” in everybody’s opinion: it also becomes active when experts look at the things that they are experts in, such as birds or cars.
+
+**Blindsight** is still debated. Some patients say that they have a vague feeling that something is there. Perhaps their vision is not gone but extremely poor, and they are careful with the word “see”. Many patients with damage to V1 show no blindsight at all.
+
+**Neglect** has many forms. Some people neglect the left side of the room, others the left side of every single thing. Only some show it in the imagination as well, and some *only* there. The results in the lab come from a small model: attention that rises from left to right like a ramp.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'After a stroke, somebody sees a tram far away, and suddenly it is there. Colours, faces and shapes are normal. Which area is damaged?',
+      options: ['V4', 'MT, on both sides', 'V1, on the right', 'The fusiform gyrus'],
+      answer: 1,
+      explain: 'Only movement is gone: akinetopsia.',
+      objective: 2,
+    },
+    {
+      q: 'What does blindsight show?',
+      options: ['That the eyes heal after some time', 'That visual information can guide a choice without the person knowing that they see', 'That people with damage to V1 only pretend to be blind', 'That V1 is not needed for anything'],
+      answer: 1,
+      explain: 'Using information and being aware of it are two things.',
+      objective: 4,
+    },
+    {
+      q: 'Somebody does not notice food on the left half of the plate. How can you find out whether it is neglect or half a field?',
+      options: ['Turn the plate. With half a field, the person will not see the food even then', 'Ask what the food tastes like', 'Tell the person that there is a left half, let them imagine a familiar place, and watch whether they look to the left by themselves', 'Test the pupils'],
+      answer: 2,
+      explain: 'With half a field, people know about the gap and look over there. With neglect, even a memory can miss its left half.',
+      objective: 4,
+    },
+    {
+      q: 'A man copies a drawing well, but he does not know what it shows. When he hears its sound, he names it at once. What is it?',
+      options: ['Associative agnosia', 'Apperceptive agnosia', 'Aphasia', 'Amnesia'],
+      answer: 0,
+      explain: 'The picture comes together (he can copy it), and the knowledge is there (the sound finds it). The connection between the two is missing.',
+      objective: 2,
+    },
+    {
+      q: 'Why does it cost so much more to turn a face upside down than a house?',
+      options: ['Faces have more details', 'Upright faces are seen as a whole, and this does not work upside down', 'Houses are larger', 'We see faces only with the right eye'],
+      answer: 1,
+      explain: 'What remains is a comparison part by part, as with any other thing.',
+      objective: 4,
+    },
+    {
+      q: 'Neglect usually follows damage on which side, and concerns which side?',
+      options: ['Damage on the right, neglect of the left', 'Damage on the left, neglect of the right', 'Damage on the right, neglect of the right', 'It does not matter'],
+      answer: 0,
+      explain: 'The right half of the brain can direct attention to both sides, the left half only to the right.',
+      objective: 1,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="If blind people can have blindsight, can they learn to use it?">
+Some can, a little. With months of training, several patients have become better at detecting things in the blind part, and a few even began to see something there. This works best if one starts early after the stroke. But one has to be careful: training also makes the eyes move better, and this alone helps a lot in daily life.
+</Faq>
+
+<Faq q="Do people with achromatopsia dream in colour?">
+Those who were asked said no, not any more. There is a famous report about a painter who lost his colours after an accident. In the end, he could not even imagine them. The place that makes colours out of light seems to be needed for remembering them, too.
+</Faq>
+
+<Faq q="I am bad at names and faces. Do I have prosopagnosia?">
+Probably not. Being bad at *names* is normal, because names have nothing to hold on to. Prosopagnosia is about the feeling that you have never seen this person, although you know them well. The ability to recognise faces varies a lot between people, as body height does. A few recognise nearly everybody whom they have ever met, and the police in some countries work with them.
+</Faq>
+
+<Faq q="Can one convince somebody with neglect that there is a left side?">
+One can tell them, and they will even agree. But it does not last, because knowing it and noticing it are different things. This is why training uses things in the outside world: the red line, a bell on the left, or glasses that move the whole picture to the side for a while.
+</Faq>

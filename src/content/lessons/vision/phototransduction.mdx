@@ -1,0 +1,221 @@
+---
+title: Phototransduction
+number: '6.3'
+chapter: vision
+slug: phototransduction
+summary: Send a single photon into a rod, see why the cell falls silent when it gets light, and wait half an hour for the stars.
+objectives: [2, 4]
+minutes: 50
+sims: [one-photon, dark-adaptation]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapters on the eye and the retina, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import { url as siteUrl } from '../../../lib/url';
+import OnePhoton from '../../../components/sims/OnePhoton.astro';
+import DarkAdaptation from '../../../components/sims/DarkAdaptation.astro';
+
+<Hook title="The cell that shouts in the dark">
+Every receptor that you have met so far works like a doorbell. Somebody presses, and the cell becomes active. You would expect the same from a rod: light comes in, the cell depolarises, transmitter goes out. It is the other way round. In complete darkness, your rods are depolarised, busy and pour out transmitter. When light comes, they fall silent. At this moment, with your eyes open, a hundred million cells are telling your brain about the light by saying nothing.
+</Hook>
+
+## What a rod does in the dark
+
+The outer tip of a rod is packed with about a thousand discs, like a roll of coins. The light is caught there. In the membrane around them, there are channels for sodium and calcium, and they have a peculiarity: they are open as long as a small molecule called <Term id="cgmp">**cGMP**</Term> sits on them.
+
+In the dark, there is plenty of cGMP. So the channels are open, sodium streams in all the time (the <Term id="dark-current">**dark current**</Term>), and the cell rests at about **−40 mV**, not at −70 like other neurons. At −40 mV, the calcium channels at the other end are open, and the cell releases glutamate without a pause.
+
+Now everything is ready for the light, and all that the light has to do is to take the cGMP away.
+
+<Predict
+  question="Light falls on a rod. What happens to its membrane potential and to its glutamate?"
+  options={['It depolarises and releases more', 'It hyperpolarises and releases less', 'It fires an action potential', 'Nothing. Only the bipolar cells react']}
+  answer={1}
+  explain="Light closes the channels. Less sodium comes in, so the inside becomes more negative, down to about −70 mV."
+  sim="photon-sim"
+/>
+
+<OnePhoton id="photon-sim" preset="start" />
+
+<TryIt sim="photon-sim" preset="start" title="1. Darkness first">
+Press Play and look around. Where does the sodium come in? What do the yellow dots do on the channels? Which of the two bipolar cells is active?
+</TryIt>
+
+<TryIt sim="photon-sim" preset="one" title="2. One photon">
+Send a single one, in slow motion. How far does the voltage move? It is only about one millivolt, but it is enough: the next cells can tell it from chance.
+</TryIt>
+
+<TryIt sim="photon-sim" preset="many" title="3. A thousand photons">
+Now the channels shut one after another. What happens to the glutamate and to the two bipolar cells? Send another thousand. Does it get any stronger?
+</TryIt>
+
+<TryIt sim="photon-sim" preset="light" title="4. Daylight for a rod">
+Raise the steady light step by step. At which light has the rod nothing more to say?
+</TryIt>
+
+<TryIt sim="photon-sim" preset="vitamin" title="5. Three things that can go wrong">
+Take away the vitamin A and send ten photons. Then try the rod without a brake, and the one with the blue pill. Which of the three people would hate driving through a tunnel?
+</TryIt>
+
+## The chain, step by step
+
+<Term id="phototransduction">**Phototransduction**</Term> is a chain of five steps. Try to put them in order before you read on.
+
+<Sorter
+  id="chain"
+  mode="order"
+  title="From the photon to the silence"
+  prompt="Put the steps in the right order."
+  items={[
+    { text: 'A photon hits rhodopsin, and its piece of vitamin A snaps from bent to straight.', explain: 'This is the only step in all of seeing that needs light. It takes less than a trillionth of a second.' },
+    { text: 'Rhodopsin switches on transducin, a G protein.', explain: 'One rhodopsin does this hundreds of times before it is stopped.' },
+    { text: 'Transducin switches on the enzyme PDE.', explain: 'PDE stands for phosphodiesterase.' },
+    { text: 'PDE breaks up cGMP.', explain: 'Each enzyme breaks many molecules.' },
+    { text: 'Sodium channels shut, because nothing holds them open any more.', explain: 'For one photon, about 200 channels.' },
+    { text: 'The cell hyperpolarises and releases less glutamate.', explain: 'And the bipolar cells notice.' },
+  ]}
+/>
+
+You know this kind of chain already. <Term id="rhodopsin">**Rhodopsin**</Term> is a relative of the metabotropic receptors in lesson 2.6: something arrives, a G protein carries the message, an enzyme changes the amount of a small molecule, and channels open or shut. Only the “transmitter” is special here. It is light.
+
+<Notice>
+
+1. **Why so many steps? To make one photon loud.** One rhodopsin switches on hundreds of transducins, and every enzyme breaks many cGMP. In the end, one photon keeps about a million sodium ions out of the cell.
+2. **The receptor has only one question to answer: how much?** It makes no action potentials. Its voltage is a <Term id="receptor-potential">graded potential</Term>, and its glutamate goes up and down with it.
+3. **The brake is as important as the start.** If rhodopsin stayed switched on, you would see every picture for many seconds.
+
+</Notice>
+
+## Two cells make sense of the silence
+
+How can a cell further on understand “less glutamate” as “light”? The retina does something clever: it gives the same message to two kinds of cells.
+
+- <Term id="on-off-bipolar">**OFF bipolar cells**</Term> have normal glutamate receptors. Glutamate excites them. So they are active when it gets **darker**.
+- **ON bipolar cells** have a metabotropic receptor that turns the sign round. Glutamate *inhibits* them. So they are active when it gets **lighter**.
+
+From here on, there are two separate lines to the brain, one for “lighter than before” and one for “darker than before”. This is worth it: a black letter on white paper is just as important as a white one on black paper, and neurons cannot fire less than nothing.
+
+## Half an hour until you see
+
+<Predict
+  question="You go from a bright kitchen into a dark garden. When will you see best?"
+  options={['After a few seconds, when the pupils are wide', 'After about three minutes', 'After about thirty minutes']}
+  answer={2}
+  explain="The pupils need seconds and help by a factor of sixteen at most. The rods need half an hour, and they help by a factor of a hundred thousand."
+  sim="stars-sim"
+/>
+
+<DarkAdaptation id="stars-sim" preset="start" />
+
+<TryIt sim="stars-sim" preset="start" title="1. Do not go back inside">
+Press Play. After about five minutes, it seems to be over. Wait on. What happens at eight minutes, in the sky and in the curve?
+</TryIt>
+
+<TryIt sim="stars-sim" preset="phone" title="2. Only a quick look at the phone">
+You have waited for half an hour. Ten seconds are enough to spoil it. How long do you have to wait now?
+</TryIt>
+
+<TryIt sim="stars-sim" preset="red" title="3. A red lamp">
+The same ten seconds, but in red light. Why is that so much better? (Think of what a rod catches.)
+</TryIt>
+
+<TryIt sim="stars-sim" preset="patch" title="4. The pirate’s trick">
+One eye has been under a patch all evening. Is he as blind as you are when he steps outside?
+</TryIt>
+
+<Notice>
+
+1. **The curve has a bend**, because there are two machines. The cones are quick, but they never get very far. The rods are slow, and in the end they win. This was one of the first proofs of the duplexity theory (lesson 6.2).
+2. **Why does it take so long?** In bright light, a lot of rhodopsin is used up. Its vitamin A has to leave the cell, is repaired in the pigment epithelium and comes back. In cones, this is much faster.
+3. **Each eye adapts by itself.** The change is in the retina, not in the brain.
+
+</Notice>
+
+<Yourself title="Two eyes, two nights">
+In a bright room, cover one eye with your hand for ten minutes. (Listen to some music.) Then switch off the light and open both. Now close one eye and then the other. One of them sees the furniture, and the other one sees nothing.
+</Yourself>
+
+<UnderTheHood title="How the rod in the lab works">
+
+The model has four numbers, and each one drives the next: active rhodopsin *R*, enzyme *E*, the amount of cGMP *G* and calcium *C*. All are measured against complete darkness, where *G* = *C* = 1.
+
+<Math tex="\frac{dG}{dt} = \underbrace{\frac{2a}{1+C^2}}_{\text{made}} - \underbrace{(a + E)\,G}_{\text{broken}}, \qquad \text{open channels} = G^3" />
+
+The power of three says that three molecules of cGMP must sit on a channel to open it. So a small loss of cGMP shuts many channels.
+
+The *C* in the first term is an automatic brake. Calcium comes in through the same channels. When they shut, calcium falls, and the cell makes cGMP *faster*. This opens the channels again, even while it stays light. That is how receptors get used to a new brightness within a second, and it is one more reason why your eyes work by starlight and on a beach.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+The numbers in the chain (800, 5,000, 200) are the ones in most textbooks. They come from cold-blooded animals. In a mouse, one rhodopsin switches on only about twenty transducins, and the answer is still one photon large. The principle is the same.
+
+In the picture, all parts lie on one disc, and the channels sit right above it. A real rod has 100 million rhodopsins. Ten seconds with a phone do not use up much pigment. Most of the blindness afterwards comes from the leftovers, which keep the chain running a little, as if there were still light.
+
+The curve of adaptation is a smooth version of what people measured, and the number of stars is adjusted so that you can see the difference. We call the limit of the cones “ready” after some minutes. In a real sky, the brightest stars are always seen by cones, and that is why they have colours.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What is the membrane potential of a rod in complete darkness?',
+      options: ['About −70 mV', 'About −40 mV', 'About +40 mV'],
+      answer: 1,
+      explain: 'The dark current of sodium keeps the cell depolarised.',
+      objective: 2,
+    },
+    {
+      q: 'What does light do to the amount of cGMP?',
+      options: ['It goes up, and channels open', 'It goes down, and channels shut', 'It stays the same, but the channels change'],
+      answer: 1,
+      explain: 'Light switches on PDE, and PDE breaks cGMP.',
+      objective: 2,
+    },
+    {
+      q: 'A drug destroys the glutamate receptors of ON bipolar cells. What will the person miss?',
+      options: ['Everything that gets lighter', 'Everything that gets darker', 'Colours'],
+      answer: 0,
+      explain: 'The line for “lighter than before” begins there. The OFF line still works. Children who are born like this are night-blind, because the rods use mostly ON cells.',
+      objective: 4,
+    },
+    {
+      q: 'Why is there a bend in the curve of dark adaptation?',
+      options: ['The pupil reaches its largest size', 'The rods become more sensitive than the cones', 'The brain switches to another area'],
+      answer: 1,
+      explain: 'Before the bend, you see with your cones, and after it with your rods.',
+      objective: 4,
+    },
+    {
+      q: 'Why does a submarine have red lamps before a night watch?',
+      options: ['Red light is brighter', 'Red light hardly blinds the rods, and the cones can still read by it', 'Red light makes the pupils wide'],
+      answer: 1,
+      explain: 'Rhodopsin catches almost no light with a long wavelength.',
+      objective: 4,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Is it not a waste of energy to be active in the dark?">
+Yes, and a large one. The sodium that streams in must be pumped out again, all night long. The retina uses more oxygen per gram than the brain does, and even more in the dark than in the light. In exchange, the cell can answer to a single photon, because the enzyme chain is always ready.
+</Faq>
+
+<Faq q="Do carrots help you see in the dark?">
+Only if you lack vitamin A. Your body makes it from the orange colour of carrots, and also from many green vegetables. Without it, you become night-blind first. But if you have enough, more does not help. The story comes from the Second World War. The British air force spread it, some say to hide that its pilots had radar.
+</Faq>
+
+<Faq q="And how do cones do it?">
+With the same chain, but with other pigments, faster and less sensitive. A cone needs many more photons for the same answer, and its brake works better. That is why cones do not get blinded by daylight. How three kinds of cones make colours is the topic of lesson 6.5.
+</Faq>
+
+<Faq q="Where have I seen “more negative means more” before?">
+Perhaps in <a href={siteUrl('/lab/synapse/')}>the synapse lab</a>, where inhibition can also be a message. It is a good reminder: a neuron does not know what its signal means. What counts is who listens and how.
+</Faq>

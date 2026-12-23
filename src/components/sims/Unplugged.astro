@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'unplugged-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-unplugged id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/unplugged/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-unplugged>
+
+<script>
+  import '../../sims/unplugged/element';
+</script>

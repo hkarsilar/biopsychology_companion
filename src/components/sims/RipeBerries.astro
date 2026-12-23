@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'ripe-berries-sim', preset = 'bush', present = false } = Astro.props;
+---
+
+<nc-ripe-berries id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/ripe-berries/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-ripe-berries>
+
+<script>
+  import '../../sims/ripe-berries/element';
+</script>

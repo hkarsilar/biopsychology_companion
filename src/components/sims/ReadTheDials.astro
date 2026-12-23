@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'read-the-dials-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-read-the-dials id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/read-the-dials/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-read-the-dials>
+
+<script>
+  import '../../sims/read-the-dials/element';
+</script>

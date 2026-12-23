@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'spiral-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-spiral id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/spiral/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-spiral>
+
+<script>
+  import '../../sims/spiral/element';
+</script>

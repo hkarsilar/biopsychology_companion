@@ -67,4 +67,28 @@ export const funFacts: FunFact[] = [
     text: 'Because of the refractory period, most neurons cannot fire more than a few hundred spikes per second.',
     lesson: '2.3',
   },
+  {
+    text: 'The mantis shrimp has at least twelve kinds of cones, and we have three. But in a test, it was worse than we are at telling similar colours apart.',
+    lesson: '6.5',
+  },
+  {
+    text: 'One single photon is enough to make a rod in your eye answer. It keeps about a million sodium ions out of the cell.',
+    lesson: '6.3',
+  },
+  {
+    text: 'An octopus has no blind spot. Its nerve fibres leave the eye at the back, and not through the middle of the retina, as ours do.',
+    lesson: '6.2',
+  },
+  {
+    text: 'The Pacinian corpuscle in your skin notices a movement of less than a thousandth of a millimetre. It is best at about 250 movements per second, so phones are built to vibrate close to that.',
+    lesson: '7.2',
+  },
+  {
+    text: 'Your lips and fingertips have more room in the touch map of your cortex than your whole back has.',
+    lesson: '7.5',
+  },
+  {
+    text: 'In 1942, three researchers sat people in the dark for forty minutes and showed them tiny flashes. About 90 photons at the eye were enough to see one.',
+    lesson: '6.2',
+  },
 ];

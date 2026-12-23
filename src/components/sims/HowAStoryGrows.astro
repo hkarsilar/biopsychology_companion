@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'how-a-story-grows-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-how-a-story-grows id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/how-a-story-grows/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-how-a-story-grows>
+
+<script>
+  import '../../sims/how-a-story-grows/element';
+</script>

@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'colour-match-sim', preset = 'street', present = false } = Astro.props;
+---
+
+<nc-colour-match id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/colour-match/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-colour-match>
+
+<script>
+  import '../../sims/colour-match/element';
+</script>

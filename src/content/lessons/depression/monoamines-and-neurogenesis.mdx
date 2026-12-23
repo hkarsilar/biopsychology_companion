@@ -1,0 +1,269 @@
+---
+title: Monoamines and neurogenesis
+number: '9.3'
+chapter: depression
+slug: monoamines-and-neurogenesis
+summary: How a medicine for the lungs led to the idea of a chemical imbalance, why that idea is too simple, and what newborn neurons may have to do with it.
+objectives: [2, 3, 6]
+minutes: 60
+sims: [hours-and-weeks, without-tryptophan, cell-nursery]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapters “Affective disorders” and “Psychopharmacology: how do drugs work on the brain?”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter “Drug and Toxin Effects”, for what happens at the synapse'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import HoursAndWeeks from '../../../components/sims/HoursAndWeeks.astro';
+import WithoutTryptophan from '../../../components/sims/WithoutTryptophan.astro';
+import CellNursery from '../../../components/sims/CellNursery.astro';
+
+<Support />
+
+<Hook title="Dancing in the corridor">
+In 1952, a hospital near New York tried a new medicine against tuberculosis, a disease of the lungs. The patients had been lying there for months, tired and without hope. Then something happened that nobody had expected. They ate, they talked, they slept less, and visitors told of people who were dancing in the corridor. The medicine was called iproniazid. It was good for the lungs, but it did something to the mood as well, and nobody knew why.
+</Hook>
+
+The answer was found in the test tube. Iproniazid blocks an enzyme that breaks down three transmitters: serotonin, noradrenaline and dopamine. They are built in a similar way, and together they are called <Term id="monoamine">**monoamines**</Term>. If the enzyme is blocked, more of them is left. A few years later, a Swiss psychiatrist found a second medicine that lifted the mood, imipramine. It works in another way. It blocks the <Term id="reuptake">reuptake</Term> of serotonin and noradrenaline. Once again, there is more of them in the synapse.
+
+And there was a third clue. Reserpine, a medicine against high blood pressure, *empties* the vesicles of these cells. Some patients who took it became depressed.
+
+Put the three together, and you have a theory. In 1965, it was written down like this: depression is caused by too little of these transmitters, and a medicine helps because it fills them up. This is the <Term id="monoamine-hypothesis">**monoamine hypothesis**</Term>. You may know it by its nickname, the "chemical imbalance".
+
+## A few cells that reach everywhere
+
+Where do these transmitters come from? Almost all of the serotonin in your brain is made by a few hundred thousand cells in the middle of the brainstem, in the <Term id="raphe-nuclei">raphe nuclei</Term>. For noradrenaline, it is an even smaller group, the <Term id="locus-coeruleus">locus coeruleus</Term>, with about fifty thousand cells. But their axons branch so much that they reach nearly every part of the brain: cortex, hippocampus, amygdala, hypothalamus.
+
+So these are not cells that send one exact message to one address. They are more like the heating in a house. They change how all the rooms work. This fits well with depression, in which sleep, appetite, energy, memory and mood all change at the same time.
+
+An <Term id="ssri">**SSRI**</Term>, such as fluoxetine or citalopram, blocks only the transporters for serotonin. You did this yourself in lesson 2.7, at a single synapse and within a second. Now we take the same medicine and look at it for longer.
+
+<Predict
+  question="An SSRI blocks most of the transporters within a few hours. What does the serotonin cell in the brainstem do on this first day?"
+  options={['It fires more', 'It goes on as before', 'It fires less']}
+  answer={2}
+  explain="The cell has receptors for its own transmitter, on its cell body. They notice that there is more serotonin around, and they work as a brake. So the first answer of the cell is to do less."
+  sim="week-sim"
+/>
+
+<HoursAndWeeks id="week-sim" preset="start" />
+
+<TryIt sim="week-sim" preset="day" title="1. The first day">
+From eight in the morning to eight in the morning. In which order do the lines move? And which one does not move at all?
+</TryIt>
+
+<TryIt sim="week-sim" preset="start" title="2. Ten weeks">
+Draw your guess with the white dots first. Then play, and watch the red receptors on the cell body.
+</TryIt>
+
+<TryIt sim="week-sim" preset="two" title="3. “It does not work for me”">
+This person stops after two weeks. What has the person felt until then, and what not yet?
+</TryIt>
+
+<TryIt sim="week-sim" preset="sudden" title="4. From one day to the next">
+Six good weeks, and then no more tablets. Look at the line “unwanted effects”. Why does it go up again, although the medicine is leaving the body?
+</TryIt>
+
+<TryIt sim="week-sim" preset="brake" title="5. Without the brake">
+If the brake were the whole reason for the delay, the mood should now come up at once. Does it?
+</TryIt>
+
+<Notice>
+
+- **The transporters need hours, the brake needs weeks.** The <Term id="autoreceptor">autoreceptors</Term> are pulled into the cell only slowly. Then the cell fires normally again, and only now is there clearly more serotonin at the endings.
+- **The unwanted effects come first,** the wanted ones later. Somebody who does not know this has every reason to stop.
+- **Mood follows serotonin only at a distance.** Something slower must lie between the two.
+
+</Notice>
+
+This is the first crack in the theory. If a lack of serotonin were the illness, then more serotonin should be the cure, and it should work on the first evening.
+
+## Taking it away
+
+One can also turn the experiment around. The brain makes serotonin from <Term id="tryptophan">**tryptophan**</Term>, a part of the protein in our food. Suppose that you drink a mixture of all the other parts of protein, without this one. Within hours, there is hardly any tryptophan in the blood, and the brain can make only a little serotonin. By the next morning, everything is back to normal. If the theory is right, you should become depressed for one afternoon.
+
+<WithoutTryptophan id="drink-sim" preset="start" />
+
+<TryIt sim="drink-sim" preset="start" title="1. Healthy people">
+Say a number before you press “Play”. How many of the twelve will feel worse?
+</TryIt>
+
+<TryIt sim="drink-sim" preset="ssri" title="2. People who are well again">
+They had a depression, and they have recovered with an SSRI. Compare them with those who recovered with another kind of medicine.
+</TryIt>
+
+<TryIt sim="drink-sim" preset="past" title="3. The whole table">
+Fill at least the first column. Then choose the sentence that fits all five rows.
+</TryIt>
+
+So a lack of serotonin alone does not make a healthy person depressed. But somebody who got well with the help of serotonin seems to need it. It is the same with a headache: a tablet of paracetamol helps, and still nobody would say that a headache is a lack of paracetamol. **What helps against an illness does not tell you what caused it.**
+
+Now put the evidence together.
+
+<Sorter
+  id="evidence-sorter"
+  mode="categories"
+  title="For or against?"
+  prompt="The claim is: depression is caused by too little serotonin or noradrenaline. Does the finding speak for it, or against it?"
+  bins={[
+    { id: 'for', label: 'Speaks for it' },
+    { id: 'against', label: 'Speaks against it' },
+  ]}
+  items={[
+    { text: 'Medicines that raise these transmitters improve the mood of many patients', bin: 'for', explain: 'This is where the idea came from. But remember the paracetamol.' },
+    { text: 'Healthy people do not become depressed after a day without tryptophan', bin: 'against', explain: 'They lack serotonin, and nothing happens.' },
+    { text: 'Reserpine empties the vesicles, and some patients became depressed', bin: 'for', explain: 'It was an important clue in the 1950s. Later studies found it less often than was believed at first.' },
+    { text: 'The transporters are blocked within hours, but the mood needs weeks', bin: 'against', explain: 'So something else has to change first.' },
+    { text: 'People who recovered with an SSRI can feel worse within hours without tryptophan', bin: 'for', explain: 'At least their recovery depends on serotonin.' },
+    { text: 'On average, there is not clearly less serotonin in the blood or the brain fluid of depressed people', bin: 'against', explain: 'This has been measured many times. A large review of all such studies in 2022 found no reliable difference.' },
+    { text: 'Ketamine, which acts on receptors for glutamate, can lift the mood within hours', bin: 'against', explain: 'So there is a fast way that does not begin with a monoamine. You will meet it in lesson 9.5.' },
+  ]}
+/>
+
+The honest result is neither "it is serotonin" nor "it has nothing to do with it". Serotonin and noradrenaline are *one handle* by which the system can be moved. They are not the hole that has to be filled. And if weeks pass between the handle and the mood, we should look for something in the brain that takes weeks.
+
+## Something that takes weeks
+
+For most of the twentieth century, every student learned that a grown-up brain gets no new neurons. Joseph Altman saw some in rats in the 1960s, and hardly anybody believed it. Today we know that he was right. In adult mice and rats, new neurons are born every day in two places, and one of them is the <Term id="dentate-gyrus">**dentate gyrus**</Term>, a part of the hippocampus. This is called <Term id="neurogenesis">**neurogenesis**</Term>.
+
+You saw the hippocampus in the last lesson: it stores new memories, it is a part of the brake on the stress hormones, and it is a little smaller in many people with depression. Now look at what a new neuron needs. It is born, it moves to its place, it grows a dendrite and an axon, and it finds its synapses. All of this takes about **four weeks**.
+
+Stress lowers the number of births. Antidepressants raise it, and running does so, too. Is this the slow thing that we are looking for? You have two boxes of mice. Find out.
+
+<CellNursery id="nursery-sim" preset="start" />
+
+<TryIt sim="nursery-sim" preset="early" title="1. Day 5">
+Box B has been given an SSRI for five days. Test the mice. Then go to day 28 and test them again.
+</TryIt>
+
+<TryIt sim="nursery-sim" preset="rays" title="2. The decisive experiment">
+Weak X-rays to the hippocampus kill cells that are dividing, and leave the others alone. Both boxes get the rays, and only box B gets the SSRI. Does it still work?
+</TryIt>
+
+<TryIt sim="nursery-sim" preset="control" title="3. The control that one easily forgets">
+Perhaps the rays simply make mice ill. How could you see it here?
+</TryIt>
+
+<TryIt sim="nursery-sim" preset="wheel" title="4. A wheel instead of a tablet">
+What does the wheel do for the births, and what for the survival of the cells? Then give the running mice X-rays as well.
+</TryIt>
+
+<Notice>
+
+- **Same delay.** More births on day 1 become more connected neurons in week 4. This is about the time that antidepressants need.
+- **No new neurons, no effect,** at least in this test and in these mice. This was shown in 2003 by René Hen's group in New York.
+- **Few neurons alone do not make a mouse fearful.** The X-rays by themselves change nothing. So a lack of new neurons is not simply "the cause" either.
+
+</Notice>
+
+Does this look familiar? It is the same pattern as with tryptophan. Something can be *needed for the cure* without being *the cause of the illness*.
+
+## And in people?
+
+How can one know the age of a neuron in a human being? The best idea came from the atomic bombs. In the 1950s and early 1960s, the tests in the open air doubled the amount of a radioactive carbon in the atmosphere. Since then, it has been going down, year after year. A cell that divides builds the carbon of that year into its DNA, and keeps it. So the DNA carries a date.
+
+In 2013, Swedish researchers used this on people who had died. Their result was about **700 new neurons in each hippocampus every day**. That is not much among many millions, but it goes on for a whole life. Then, in 2018, another group stained the hippocampus of adults for young neurons and found practically none. Weeks later, a third group found thousands. The methods are difficult, and a brain changes quickly after death. In 2025, a study that read the active genes of single cells found dividing cells in the hippocampus of several adults, but not of all of them. The argument is not over.
+
+So for mice, we know quite well that new neurons matter. For people with depression, it is a good idea that still has to be shown.
+
+<UnderTheHood title="Why a double dose does not help twice as much">
+
+Citalopram has a half-life of about 35 hours. After a day, this part of a tablet is still in the body:
+
+<Math display label="Share that is left after 24 hours" tex="\left(\tfrac{1}{2}\right)^{24/35} \approx 0.62" />
+
+So the tablets add up. In the end, as much is broken down per day as you take in. The mean amount in the body is then
+
+<Math display label="Mean amount in the body" tex="c = \frac{1\ \text{tablet per day}}{\ln 2 / 35\ \text{per hour} \times 24\ \text{hours}} \approx 2.1\ \text{tablets}" />
+
+It takes about a week until this is reached. And how many transporters are blocked? It is the formula from the last lesson: share = *c* / (*c* + *K*). In the lab, *K* is half a tablet.
+
+| Dose per day | in the body | transporters blocked |
+|---|---|---|
+| half a tablet | 1.05 | 68% |
+| one tablet | 2.1 | 81% |
+| two tablets | 4.2 | 89% |
+
+From one tablet to two, there is hardly any room left. PET scans of real patients show the same picture: a usual dose blocks about 80% of the transporters, and much more medicine blocks only a little more. The unwanted effects, however, go on growing.
+
+</UnderTheHood>
+
+<Yourself title="An apple after chocolate">
+
+Bite into an apple and note how sweet it is, from 0 to 10. Now eat something very sweet, slowly: a piece of chocolate or a spoonful of honey. Keep it in your mouth for a minute. Then take another bite of the same apple.
+
+For most people, it is suddenly sour. The apple has not changed. The receptors for sweetness have been busy for a minute and answer less now. This is what happens to the autoreceptors in the first lab, only much faster. A cell that gets too much of something listens less closely. And when the sweetness is gone, everything normal tastes like too little.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**The mood in the first lab is an average.** Some people feel better after ten days, some only with the second or third medicine, and some not at all. With the first SSRI, roughly one in three people gets completely well. And the first small effects come earlier than people used to think: in tests with faces, a single dose already makes people notice friendly ones a little more.
+
+**The difference between “every day” and “no tablet” is drawn too large.** Real trials with thousands of patients find a smaller one. Lesson 9.5 is about this.
+
+**A medicine that blocks the brake** has been tried in reality, with pindolol. In some studies, it made the improvement a few days faster. In others, it did nothing.
+
+**The numbers in the tryptophan lab** are rounded from many small studies. In these, about half of the people who had recovered with an SSRI became worse, and hardly any of the healthy ones. Not all studies agree.
+
+**Is a mouse that does not eat depressed?** No. The test measures how careful it is in a bright place. Antidepressants make mice braver, so the test is useful for studying *them*. A mouse cannot tell you that it has lost hope.
+
+**There are more theories.** Growth factors such as BDNF, inflammation, and the connections between large networks of the brain are all being studied. Most of them do not contradict what you have read here. They describe the same system in another place.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'What does the monoamine hypothesis say, in its first and simple form?',
+      options: ['Depression is caused by too much cortisol', 'Depression is caused by too little serotonin or noradrenaline', 'Depression is caused by the death of neurons in the raphe nuclei', 'Antidepressants work by placebo'],
+      answer: 1,
+      explain: 'It was built backwards, from what the first medicines did.',
+      objective: 6,
+    },
+    {
+      q: 'Why is there only a little more serotonin at the endings in the cortex during the first days with an SSRI?',
+      options: ['The medicine has not yet reached the brain', 'The transporters are blocked only after weeks', 'Autoreceptors on the cell body make the cell fire less', 'The vesicles are empty'],
+      answer: 2,
+      explain: 'More serotonin around the cell body presses the brake. Only when these receptors are pulled in does the cell fire normally again.',
+      objective: 2,
+    },
+    {
+      q: 'Healthy people drink the mixture without tryptophan and do not become depressed. What does this show?',
+      options: ['Serotonin plays no role in mood', 'A lack of serotonin alone is not enough to cause a depression', 'Tryptophan is not needed to make serotonin', 'SSRIs do not work'],
+      answer: 1,
+      explain: 'Those who recovered with an SSRI did become worse. So it does play a role, but not that of a simple cause.',
+      objective: 3,
+    },
+    {
+      q: 'An SSRI makes normal mice braver, but not mice whose hippocampus was treated with X-rays. Which additional group is needed before you can blame the missing new neurons?',
+      options: ['Mice with X-rays and without the SSRI', 'Mice with a double dose of the SSRI', 'Mice with a running wheel', 'Older mice'],
+      answer: 0,
+      explain: 'If the rays alone made mice fearful or ill, you could explain the result without any new neurons.',
+      objective: 3,
+    },
+    {
+      q: 'Why does the birth of new neurons fit well with the delay of antidepressants?',
+      options: ['New neurons are only born after four weeks of treatment', 'A new neuron needs about four weeks until it is connected', 'New neurons produce serotonin', 'The hippocampus grows by a third in four weeks'],
+      answer: 1,
+      explain: 'The births go up soon, but a newborn cell cannot do anything yet.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="If the “chemical imbalance” is wrong, do antidepressants not work?">
+These are two different questions. Whether a medicine helps is found out in trials with patients, and there, antidepressants do better than placebo on average. The difference is not large, but it is real. Why they help is another matter, and there the old answer was too simple. Please do not stop a medicine because of a theory. Talk to the doctor who prescribed it.
+</Faq>
+
+<Faq q="Can I raise my serotonin with bananas or chocolate?">
+No. A banana does contain serotonin, but it cannot get from the blood into the brain. Tryptophan can, but in normal food it competes with other parts of protein for the same door. If you eat normally, you already have enough. Walking outside in daylight is a better plan, and for that there is also better evidence.
+</Faq>
+
+<Faq q="Are antidepressants addictive?">
+Not in the way that nicotine or alcohol is. Nobody feels a craving for the next tablet, or needs a higher dose each month. But the body adapts, as you saw in the first lab, and a sudden stop can bring dizziness, bad sleep, irritation and strange feelings like small electric shocks. For some people, this lasts for weeks. That is why the dose is lowered slowly, and together with a doctor.
+</Faq>

@@ -1,0 +1,20 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+  /** Show only the two cells of the retina */
+  only?: 'retina';
+}
+const { id = 'receptive-fields-sim', preset = 'start', present = false, only } = Astro.props;
+---
+
+<nc-receptive-fields id={id} class="bleed" preset={preset} only={only} present={present ? '' : undefined} lab-href={url('/lab/receptive-fields/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-receptive-fields>
+
+<script>
+  import '../../sims/receptive-fields/element';
+</script>

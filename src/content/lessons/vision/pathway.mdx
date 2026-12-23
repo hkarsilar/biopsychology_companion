@@ -1,0 +1,241 @@
+---
+title: The pathway and visual fields
+number: '6.6'
+chapter: vision
+slug: pathway
+summary: Follow a light from the street through two eyes and one crossing to the back of the head. Cut the way at eleven places, and then find the damage in seven patients.
+objectives: [1, 2, 4]
+minutes: 50
+sims: [cut-the-pathway, field-test]
+readings:
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Lighting the world: our sense of vision”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter on central visual processing, in the part “Sensory Systems”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+updated: 2026-12-22
+---
+import CutThePathway from '../../../components/sims/CutThePathway.astro';
+import FieldTest from '../../../components/sims/FieldTest.astro';
+
+<Hook title="“There is something wrong with my left eye”">
+Doctors hear this sentence often, and very often it is not true. The person covers the left eye, and nothing gets better. They cover the right one, and it is still the same: everything on the left is gone, with either eye. Nothing is wrong with the eyes at all. But a doctor who knows one wiring diagram can now say where in the brain the damage is, before anybody has switched on a scanner. In this lesson, you learn to do the same.
+</Hook>
+
+## Not eyes, but halves
+
+You probably know that the left half of the brain takes care of the right half of the body. It is tempting to believe that the left half of the brain also takes care of the right *eye*. This is wrong, and it is the most common mistake in this chapter.
+
+The brain does not divide the world by eyes. It divides it by **halves of what you see**. Look straight at something. Everything to the left of it is your left <Term id="visual-field">**visual field**</Term>, and *both* eyes see it. All of it goes to the right half of the brain, from both eyes.
+
+To make this possible, the nerves have to sort themselves, and they do this at one single place: the <Term id="optic-chiasm">**optic chiasm**</Term>. The fibres from the inner half of each retina, next to the nose, cross to the other side. The fibres from the outer half do not.
+
+<Predict
+  question="A light is on your left. Where on the retina of your left eye does it land?"
+  options={['On the left (outer) half', 'On the right (inner) half, next to the nose', 'It depends on how bright it is']}
+  answer={1}
+  explain="The lens turns the picture around. What is on the left lands on the right side of both retinas. In the left eye this is the inner half, and those fibres cross."
+  sim="path-sim"
+/>
+
+<CutThePathway id="path-sim" preset="start" />
+
+<TryIt sim="path-sim" preset="start" title="1. Follow the light">
+Drag the light slowly from the left to the right. Watch the moment when it passes the middle. What jumps, and what does not? Then go very far to one side.
+</TryIt>
+
+<TryIt sim="path-sim" preset="nerve" title="2. Cut one nerve">
+The right optic nerve is cut. The street looks nearly normal. What is missing, and why so little?
+</TryIt>
+
+<TryIt sim="path-sim" preset="chiasm" title="3. Cut the crossing">
+Only the crossing fibres are cut. First look at the street with both eyes. Then leave only the left eye open, and then only the right one.
+</TryIt>
+
+<TryIt sim="path-sim" preset="tract" title="4. Cut behind the crossing">
+Now close one eye after the other. Does it help?
+</TryIt>
+
+<TryIt sim="path-sim" preset="cortex" title="5. Cut the cortex">
+Compare this with number 4. Look closely at the centre of the two charts, and at the pupils.
+</TryIt>
+
+<Notice>
+
+1. **Before the chiasm, a cut takes away an eye. Behind the chiasm, in the <Term id="optic-tract">optic tract</Term> or later, it takes away a half of the world**, and closing an eye changes nothing.
+2. **At the chiasm, it takes away the outer half of each eye.** With both eyes open, the inner halves cover for them. Only the far sides are lost, and many people do not notice this for years.
+3. **What is lost is not black.** Your own field ends somewhere on both sides, and you do not see a black border there. You see nothing there. This is why people with half a field often blame their glasses.
+
+</Notice>
+
+## The stations
+
+<Sorter
+  id="stations"
+  mode="order"
+  title="From the retina to the cortex"
+  prompt="Put the stations in the right order."
+  items={[
+    { text: 'The axons of the ganglion cells leave the eye at the blind spot.', explain: 'About one million in each eye.' },
+    { text: 'They form the optic nerve.', explain: 'Each nerve carries everything from one eye.' },
+    { text: 'About half of them cross at the chiasm.', explain: 'In people, it is a little more than half. In a mouse, whose eyes look to the sides, it is nearly all of them.' },
+    { text: 'They go on as the optic tract.', explain: 'They are still the same axons. But now the tract carries one half of the world, from both eyes.' },
+    { text: 'They end in the thalamus, in the lateral geniculate nucleus (LGN).', explain: 'This is the first synapse outside the eye.' },
+    { text: 'New axons fan out as the optic radiation.', explain: 'The fibres for the upper half of the view make a loop through the temporal lobe. Those for the lower half go straight through the parietal lobe.' },
+    { text: 'They reach the primary visual cortex, V1, at the back of the head.', explain: 'More about it in lesson 6.7.' },
+  ]}
+/>
+
+The <Term id="lgn">**lateral geniculate nucleus**</Term> or LGN is a part of the <Term id="thalamus">thalamus</Term>. It looks like a small bent sandwich with six layers. Each layer gets its fibres from only one eye, so even here, the two eyes are still kept apart. Its cells have the same round receptive fields as the ganglion cells in lesson 6.4.
+
+For a long time, the LGN was called a relay: something comes in, and the same goes out. But only about one in ten of its inputs comes from the eyes. Many more come *back* from the cortex, and others come from the brainstem and depend on how awake you are. So the LGN is rather a gate, and the cortex has a hand on it.
+
+### Four other places
+
+About one fibre in ten does not go to the LGN. These fibres never make you *see* anything. But without them, seeing would hardly work.
+
+| Goes to | What for |
+| --- | --- |
+| <Term id="superior-colliculus">**Superior colliculus**</Term> (roof of the midbrain) | turns the eyes and the head towards something that moves |
+| **Pretectum** (just in front of it) | makes both pupils small when there is a lot of light |
+| **Suprachiasmatic nucleus** (hypothalamus, right above the chiasm) | sets the inner clock to day and night |
+| **Pulvinar** (thalamus) | helps to choose what is worth a look |
+
+These side roads can survive when the main road is blocked. You have just seen it: with a cut in the cortex, the light is not seen, and still the pupils get small. In lesson 6.9, you will meet people who can do much more than this with a light that they do not see.
+
+## Find the damage
+
+Now you know enough to be useful. Here are seven people with seven complaints.
+
+<FieldTest id="field-sim" preset="start" />
+
+<TryIt sim="field-sim" preset="door" title="1. The gatepost">
+Begin with a few lights by hand, so that you get a feeling for it. Then let the machine do the work. What do the two maps have in common?
+</TryIt>
+
+<TryIt sim="field-sim" preset="left-eye" title="2. The bad left eye">
+Mrs. de Wit has already done half of your job. Which half? Two places are possible at first. How can you decide?
+</TryIt>
+
+<TryIt sim="field-sim" preset="cupboard" title="3. The cupboard">
+A quarter is missing. Think of the loop.
+</TryIt>
+
+Three more people are waiting behind the buttons 3, 5 and 6. And one with a hole in the eye.
+
+<Notice>
+
+Three questions are enough to find the place:
+
+1. **Is only one eye affected?** Then it is the eye or its nerve.
+2. **Are different sides missing in the two eyes?** Then it is the chiasm.
+3. **Is the same part missing in both?** Then it is behind the chiasm, on the other side of the brain. A quarter instead of a half means that only some fibres of the <Term id="optic-radiation">optic radiation</Term> are hit. If the centre is spared and the pupils react, it is probably the cortex.
+
+</Notice>
+
+These losses have long names, and you can read them like a sentence. *Hemi* is half, *an-opia* is not seeing. *Homonymous* means “with the same name”: the left half in the left eye and the left half in the right eye.
+
+| Name | In plain words | Where |
+| --- | --- | --- |
+| Monocular blindness | one eye | optic nerve |
+| <Term id="bitemporal-hemianopia">Bitemporal hemianopia</Term> | the outer half in each eye | middle of the chiasm |
+| <Term id="homonymous-hemianopia">Homonymous hemianopia</Term> | the same half in both eyes | tract, radiation or cortex |
+| <Term id="quadrantanopia">Quadrantanopia</Term> | the same quarter in both eyes | one part of the radiation or of the cortex |
+
+<Yourself title="Test a friend, as a doctor does">
+Sit in front of a friend, about an arm’s length away, so that you look into each other’s eyes. Your friend covers the left eye, and you cover your right one. Now both of you should lose sight of the same things at the same moment. Move a wiggling finger slowly inwards, halfway between you, from above, below, left and right. Your friend says “now”. If your own “now” comes at the same time, everything is fine. Doctors do this at the bedside. It takes one minute and costs nothing.
+</Yourself>
+
+## Life with half a field
+
+What does it mean to lose half of the view? People bump into others on this side, miss a cup, or look for the beginning of the next line. In many countries, they are not allowed to drive.
+
+But the fields in our charts belong to eyes that do not move, and real eyes move three times per second. Many people learn to throw a quick look into the blind half, again and again. The hole in the field remains, and the hole in the *life* gets smaller. This can be trained.
+
+And some never notice that something is missing, even when they bump into things. The next step up, the problem is no longer the picture, but the attention for it. That is another story, and you will hear it in lesson 6.9.
+
+<UnderTheHood title="Why cross at all?">
+
+Think of the wiring as a rule. A fibre belongs to eye *e* (left or right) and to a place *x* in the field (left or right). In people, the rule is
+
+<Math tex="\text{half of the brain} = \text{the opposite of } x" />
+
+and *e* does not matter. In a fish or a pigeon, nearly all fibres cross, and the rule looks different: the half of the brain is the opposite of *e*. But the eyes of a pigeon look to the sides. Its left eye sees nearly only the left half of the world. So for the pigeon, both rules say the same.
+
+When eyes move to the front, as in cats, owls and monkeys, they begin to see the same things. Now the two rules differ. The crossing in the chiasm became incomplete, so that two pictures of the same object can meet in one place and be compared. This gives depth. (Owls found their own solution. All their fibres cross in the chiasm, and a part of them crosses back later.)
+
+This explains why the crossing is only *half*. It does not explain why the brain is crossed at all. There are several ideas about that, and none of them has won.
+
+</UnderTheHood>
+
+<FinePrint title="What we have simplified">
+
+Real damage is hardly ever this tidy. A tumour that presses on the chiasm from below usually takes the upper outer quarters first. An inflamed nerve often makes a hole in the middle of the field rather than a blind eye. Damage in the tract can hit the two eyes a little differently.
+
+The lab spares the inner five degrees when the cortex is cut. In reality this happens to some people and not to others. The usual explanation is that the place for the centre is large and that two arteries supply it, so a stroke in one of them leaves something alive.
+
+The pupil test in the lab is clearer than in life. After damage in one tract, the pupils do react to light from the blind side, but less. You need a good lamp and some experience.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Something is on your right. Which part of the brain sees it first?',
+      options: ['The left visual cortex, from both eyes', 'The left visual cortex, only from the right eye', 'The right visual cortex, from both eyes', 'Both halves at the same time'],
+      answer: 0,
+      explain: 'The brain divides the world by halves of the view and not by eyes.',
+      objective: 4,
+    },
+    {
+      q: 'A person sees nothing on the left, with the left eye and with the right eye. Where can the damage be?',
+      options: ['In the left eye', 'In the left optic nerve', 'In the chiasm', 'In the right optic tract'],
+      answer: 3,
+      explain: 'The same half is missing in both eyes, so it is behind the chiasm, on the opposite side.',
+      objective: 2,
+    },
+    {
+      q: 'Why can a tumour at the chiasm grow for years before somebody notices it?',
+      options: ['The chiasm feels no pain', 'With both eyes open, the inner half of one eye covers most of the lost outer half of the other', 'The fibres grow back quickly'],
+      answer: 1,
+      explain: 'Only the far sides are lost. The rest becomes visible when one eye is closed.',
+      objective: 4,
+    },
+    {
+      q: 'What is true for the optic tract, but not for the optic nerve?',
+      options: ['It carries fibres from both eyes', 'It carries more fibres', 'It contains the photoreceptors', 'It ends in the visual cortex'],
+      answer: 0,
+      explain: 'The nerve is sorted by eye, the tract is sorted by half of the view.',
+      objective: 1,
+    },
+    {
+      q: 'After a stroke in the visual cortex of both sides, somebody is blind. The pupils still react to light. Why?',
+      options: ['The eyes are not really blind', 'The pupils have their own light detectors', 'The fibres for the pupils leave the pathway before the thalamus'],
+      answer: 2,
+      explain: 'They go to the midbrain, which is not damaged.',
+      objective: 1,
+    },
+    {
+      q: 'After an operation in the right temporal lobe, which part of the view is in danger?',
+      options: ['The upper left quarter', 'The lower left quarter', 'The upper right quarter', 'The whole left eye'],
+      answer: 0,
+      explain: 'The fibres for the upper half make a loop through the temporal lobe. Right side of the brain, left side of the view.',
+      objective: 2,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="If each half of the brain sees one half of the world, why do I not see a line in the middle?">
+Because the two halves are connected. At the border of V1, cells talk to their partners on the other side through the corpus callosum. When it is cut, people still do not see a line. But they can no longer name what appears on the left (lesson 4.9). The parts of the brain that could notice a border do not seem to exist, just as nothing in your brain complains about the blind spot.
+</Faq>
+
+<Faq q="Why does the cortex for seeing sit at the back, so far away from the eyes?">
+Nobody knows for certain. It is not a big disadvantage: the way costs only a few milliseconds. In the embryo, the eyes grow out of the front of the brain, and the fibres find the thalamus in the middle. From there, the back is not further away than other parts of the cortex.
+</Faq>
+
+<Faq q="What about 3D vision?">
+Your two eyes look at everything from slightly different places. The two pictures meet for the first time in V1, where most cells can be driven by both eyes. Some of them fire best when the pictures are shifted a little against each other, and this shift means depth. Without the half crossing in the chiasm, the two pictures would end up in different halves of the brain.
+</Faq>

@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'teach-a-fear-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-teach-a-fear id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/teach-a-fear/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-teach-a-fear>
+
+<script>
+  import '../../sims/teach-a-fear/element';
+</script>

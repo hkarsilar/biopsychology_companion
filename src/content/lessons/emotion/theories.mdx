@@ -1,0 +1,257 @@
+---
+title: Theories of emotion
+number: '8.2'
+chapter: emotion
+slug: theories
+summary: Do we tremble because we are afraid, or are we afraid because we tremble? Three old theories, four tests, and what is left of them today.
+objectives: [3, 6]
+minutes: 50
+sims: [three-theories, read-the-dials, the-face-between]
+readings:
+  - book: Introduction to Neuroscience (Hedges)
+    section: 'the chapter on emotions, in the part “Behavior”'
+    url: https://openbooks.lib.msu.edu/introneuroscience1/
+  - book: Introduction to Biological Psychology (Hall)
+    section: 'the chapter “Motivated behaviour”'
+    url: https://openpress.sussex.ac.uk/introductiontobiologicalpsychology/
+updated: 2026-12-22
+---
+import ThreeTheories from '../../../components/sims/ThreeTheories.astro';
+import ReadTheDials from '../../../components/sims/ReadTheDials.astro';
+import TheFaceBetween from '../../../components/sims/TheFaceBetween.astro';
+
+<Hook title="Something moves in the grass">
+You are walking through high grass, and right in front of your foot, something long moves. You jump back. Your heart races, your hands are wet, and you are afraid. It was a garden hose. Now the question that has kept psychologists busy since 1884: did your heart race because you were afraid? Or were you afraid because your heart raced?
+</Hook>
+
+Before we can answer, we need to know what we are talking about. When an emotion comes, at least four things change at the same time:
+
+| | In the grass |
+| --- | --- |
+| **the body** | heart, breath, sweat, stomach, pupils |
+| **the behaviour** | you jump back, your face changes |
+| **the thought** | "a snake!" |
+| **the feeling** | how it is to be afraid |
+
+Nobody doubts the four parts. The argument is about the *order*, and about which part causes which.
+
+## Three theories
+
+**William James and Carl Lange** (1884) turned common sense upside down. We think that we cry because we are sad. No, said James: we are sad *because* we cry. First, the body reacts to what we see. The brain feels this reaction, and this is the emotion. Take all the bodily signs away, and nothing is left but a cold thought. This is the <Term id="james-lange-theory">**James–Lange theory**</Term>.
+
+**Walter Cannon and Philip Bard** (1927) did not believe it. They found that the organs are slow and give the brain only rough messages. In their theory, the brain sends two messages at the same time: one makes the heart race, the other one makes the feeling. The two run side by side. This is the <Term id="cannon-bard-theory">**Cannon–Bard theory**</Term>.
+
+**Stanley Schachter and Jerome Singer** (1962) took something from both. The body gives only the *strength*: a general excitement, the same for all emotions. What makes it fear or joy is the *name* that you give it, and you take the name from the situation. This is the <Term id="two-factor-theory">**two-factor theory**</Term>.
+
+<Sorter
+  id="james-order"
+  mode="order"
+  title="The order of James and Lange"
+  prompt="Put the steps in the order that the James–Lange theory demands."
+  items={[
+    { text: 'Something long moves in the grass' },
+    { text: 'The brain recognises the shape' },
+    { text: 'The heart races and the hands get wet' },
+    { text: 'The brain receives messages from the heart and the skin' },
+    { text: 'You feel fear' },
+  ]}
+/>
+
+As long as there is a snake, all three theories predict the same: fear. To find out who is right, you need situations in which they say something *different*.
+
+<Predict
+  question="A doctor gives you an injection of adrenaline. Your heart races and your hands shake, but nothing dangerous is there. What does the theory of James and Lange predict?"
+  options={['Nothing at all', 'Fear, or at least a strong emotion', 'Joy']}
+  answer={1}
+  explain="If the feeling is only the echo of the body, then this body must feel like fear. Now see what people really said."
+  sim="trial-sim"
+/>
+
+<ThreeTheories id="trial-sim" preset="start" />
+
+<TryIt sim="trial-sim" preset="start" title="1. The snake, three times">
+Play it with each of the three theories. Look at the times at the bottom. In which theory is the feeling there first?
+</TryIt>
+
+<TryIt sim="trial-sim" preset="clock" title="2. Take the time">
+How fast is the heart, and how fast is a fright?
+</TryIt>
+
+<TryIt sim="trial-sim" preset="cut" title="3. No news from the body">
+What would each theory expect from a person with a high injury of the spinal cord?
+</TryIt>
+
+<TryIt sim="trial-sim" preset="needle" title="4. A body without a reason">
+Adrenaline, and nothing else.
+</TryIt>
+
+<TryIt sim="trial-sim" preset="bridge" title="5. The shaky bridge">
+Which of the three can explain the telephone calls?
+</TryIt>
+
+<Notice>
+
+- **No theory wins everywhere.** The body alone is not enough, and it is too slow for the first moment. But it is also not just a side effect.
+- **One and the same excitement can get two names.** After the bridge, a part of the fear seems to have become attraction.
+- **A good test is one where the theories disagree.** You could watch snakes for a hundred years and learn nothing.
+
+</Notice>
+
+## Does every emotion have its own body?
+
+For James, this is a question of life and death. If the feeling is what the brain reads in the body, then anger and fear must look different *there*. Otherwise the brain could not tell them apart. Schachter needs the opposite: one excitement for all.
+
+So let us look. You see the heart, the breath, a finger, the hand and the pupil of a stranger, and nothing else.
+
+<ReadTheDials id="dials-sim" preset="start" />
+
+<TryIt sim="dials-sim" preset="start" title="1. Only the dials">
+Guess eight people. How often are you right? By pure luck, it would be one in six.
+</TryIt>
+
+<TryIt sim="dials-sim" preset="table" title="2. The best possible guess">
+The computer knows the average of every emotion. Which two does it mix up most often?
+</TryIt>
+
+<TryIt sim="dials-sim" preset="context" title="3. The body and the story">
+Now you know what has happened. What did the dials still tell you?
+</TryIt>
+
+The truth is somewhere in the middle, and nobody is really happy with it. There *are* differences: in fear, the fingers often get colder, and in anger warmer. With all the numbers together, a computer does clearly better than chance. But no emotion has a fingerprint. Two angry people can have quite different bodies, and one person's anger over a parking space is not their anger over a war.
+
+## Six boxes or one map?
+
+Another old question: how many emotions are there? Charles Darwin noticed in 1872 that people in very different places use the same faces. Paul Ekman followed this up around 1970, even with people in New Guinea who had seen hardly any films or strangers. His answer: there are six <Term id="basic-emotions">**basic emotions**</Term>, and they have the same face everywhere: *happiness, surprise, fear, sadness, disgust* and *anger*.
+
+The other answer comes from James Russell (1980). There are no boxes. There is a map with two directions, and every feeling has a place on it: how pleasant it is (<Term id="valence">**valence**</Term>), and how excited you are (<Term id="arousal">**arousal**</Term>). This map is called the <Term id="affective-circumplex">affective circumplex</Term>.
+
+<TheFaceBetween id="face-sim" preset="start" />
+
+<TryIt sim="face-sim" preset="start" title="1. Build a feeling">
+Start with a calm face and make somebody sad with only two sliders. Then start from "Happiness" and lower the cheeks.
+</TryIt>
+
+<TryIt sim="face-sim" preset="mix" title="2. From one to the other">
+Move the slider slowly from happiness to surprise. Which picture jumps, the boxes or the map?
+</TryIt>
+
+<TryIt sim="face-sim" preset="cousins" title="3. Anger and fear">
+What gets lost on the map here?
+</TryIt>
+
+<TryIt sim="face-sim" preset="judge" title="4. Your own boxes">
+Fourteen faces, two words. Then look at your curve.
+</TryIt>
+
+<Notice>
+
+- **The boxes jump, and the map does not.** But it is the same face. How we ask decides what we find.
+- **Your own judgement probably had a step in it.** So the boxes are at least in our heads.
+- **The map puts anger and fear nearly in the same place.** For your next action, the difference between the two could not be larger.
+
+</Notice>
+
+## The gasping face
+
+Is it true that everybody reads these faces in the same way? In most studies, people had to choose one of six words. In 2016, a group of researchers went to the Trobriand Islands, near New Guinea, and showed photos to teenagers there. The face with wide eyes and an open mouth, a clear "fear" for students in Spain, was a *threat* for them. This is somebody who is about to attack.
+
+In Namibia, members of the Himba were asked to sort photos into piles, with no words given. They did not make six piles. Many sorted by what the person *does*: laughing, looking, smelling something.
+
+So where does this leave the boxes? A smile is understood nearly everywhere. For the other faces, there is some agreement, clearly more than chance, and also clearly less than the textbooks used to say. It depends on the situation, on the culture, and on how the question is asked.
+
+## What is left?
+
+Most researchers today would agree on this much: an emotion is not a thing with one place and one signature. The brain puts it together, in every moment, from all it can get: what the eyes see, what the heart does, what happened the last time, and which words your language has. How strongly the body takes part differs between people. Those who notice their own heartbeat well often report stronger feelings. This sense for the inside of the body, <Term id="interoception">interoception</Term>, ends in the <Term id="insula">insula</Term>, which you know from lesson 7.7.
+
+For the rest of this chapter, we use a simple working model with two parts:
+
+- **Arousal** comes from two systems of the body, a fast one and a slow one. This is lesson 8.3. The <Term id="amygdala">amygdala</Term> can switch on both. This is lesson 8.4.
+- **<Term id="appraisal">Appraisal</Term>**, the question "what does this mean for me?", needs the cortex, above all the orbitofrontal and ventromedial parts. This is lesson 8.5.
+
+<UnderTheHood title="The most famous experiment, and its weak point">
+
+Schachter and Singer told their participants in 1962 that they would get a vitamin. In truth, it was adrenaline, or salt water. Some were told what they would feel (a fast heart, shaking hands), others were not. Then each of them waited in a room with another "participant", an actor, who was either silly and happy or very angry.
+
+The prediction: those who *knew* why their heart was racing would not need an explanation. Those who did not know would take one from the room, and become happy or angry like the actor.
+
+This was more or less found, and it went into every textbook. But look at the numbers:
+
+- The differences were small, and some of them were not significant.
+- The group with salt water was in between, and often not clearly different from the group with adrenaline.
+- Two careful repetitions in 1979 did not find it. People with an unexplained racing heart felt mostly *bad*, no matter how funny the actor was.
+
+So "excitement plus any name" goes too far. An unexplained alarm in the body is not neutral. The idea that the situation helps to shape the feeling has survived. The idea that one can stick any label on it has not.
+
+</UnderTheHood>
+
+<Yourself title="Where do you feel it?">
+
+Draw the outline of a body five times on a sheet of paper. Take a red and a blue pencil. Now think of a moment of anger, and colour red where you felt *more* and blue where you felt *less*. Do the same with fear, sadness, joy and love.
+
+In 2014, researchers did this with 700 people from Finland, Sweden and Taiwan. The pictures were surprisingly alike: a hot head and hot arms for anger, a hot chest for fear, cold arms and legs for sadness, and joy all over the body. Compare yours with somebody else's before you read this again.
+
+</Yourself>
+
+<FinePrint title="What we have simplified">
+
+**James was more careful than his theory.** He wrote about strong, "coarse" emotions, and he thought of the muscles and the skin as well, not only of the slow organs. The face can answer within a third of a second.
+
+**The tests in the first lab are real studies in a short form.** The one with the bridge is from 1974 and had fewer than a hundred men. Later studies found the effect often, but not always, and mostly for people who were attractive anyway.
+
+**The numbers behind the dials** are averages from large reviews, rounded, with a realistic spread between people. The faces are drawings with nine controls. A real face has more than forty muscles.
+
+</FinePrint>
+
+<CheckYourself
+  questions={[
+    {
+      q: '“I am sad because I cry.” Which theory is this?',
+      options: ['Cannon and Bard', 'James and Lange', 'Schachter and Singer', 'Ekman'],
+      answer: 1,
+      explain: 'First the body, then the feeling: the feeling is what the brain notices in the body.',
+      objective: 6,
+    },
+    {
+      q: 'In which way do Cannon and Bard see body and feeling?',
+      options: ['The body causes the feeling', 'The feeling causes the reaction of the body', 'The brain starts both at the same time', 'There is no reaction of the body'],
+      answer: 2,
+      explain: 'Two messages leave the brain side by side.',
+      objective: 6,
+    },
+    {
+      q: 'After a run, you meet somebody and find them more attractive than usual. Which theory explains this most easily?',
+      options: ['James and Lange', 'Cannon and Bard', 'Schachter and Singer', 'None of them'],
+      answer: 2,
+      explain: 'The heart is still fast because of the run, and the name for it comes from the situation.',
+      objective: 6,
+    },
+    {
+      q: 'You want to know whether each emotion has its own pattern in the body. Which result would speak against it?',
+      options: ['The heart is faster in fear than at rest', 'The same emotion looks quite different in different people, and different emotions look alike', 'People sweat when they are afraid', 'A computer guesses better than chance'],
+      answer: 1,
+      explain: 'A fingerprint must be the same each time, and different from all others.',
+      objective: 3,
+    },
+    {
+      q: 'Where on the map of Russell do you find “bored”?',
+      options: ['Pleasant and excited', 'Unpleasant and excited', 'Unpleasant and tired', 'Pleasant and tired'],
+      answer: 2,
+      explain: 'Low arousal, and slightly negative valence. “Relaxed” would be on the other side, also low.',
+      objective: 6,
+    },
+  ]}
+/>
+
+## Common questions
+
+<Faq q="Does it make me happy if I force myself to smile?">
+A little, perhaps. In a famous study, people held a pen between their teeth, which makes a kind of smile, and found cartoons funnier. Seventeen laboratories repeated it in 2016 and found nothing. A larger study in 2022 found a small effect if people really copied a smile. So: do not expect much, and do not tell a sad friend to just smile.
+</Faq>
+
+<Faq q="Does a lie detector work?">
+Not as its name says. It measures the same things as our dials, so it can show that somebody is excited. It cannot show why. An honest person who is afraid of not being believed looks just like a liar. In most countries, courts do not accept it.
+</Faq>
+
+<Faq q="Can a computer program have emotions?">
+It can write "I am sad", because it has read millions of sentences by people who were. Go through the four parts at the top of this page. There is behaviour, and there may be something like a thought. There is no heart that races and no stomach that turns. If you follow James, the question is answered: no body, no emotion. If you think that the appraisal is what counts, it is harder. Nobody has a test for the fourth part, the feeling. We do not even have one for each other.
+</Faq>

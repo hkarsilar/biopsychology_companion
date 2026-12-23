@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'field-test-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-field-test id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/field-test/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-field-test>
+
+<script>
+  import '../../sims/field-test/element';
+</script>
