@@ -24,6 +24,8 @@ const pages = [
     'course/',
     'toolbox/',
     'toolbox/glossary/',
+    'toolbox/flashcards/',
+    'toolbox/quiz/',
     'about/',
     'teachers/',
     'accessibility/',

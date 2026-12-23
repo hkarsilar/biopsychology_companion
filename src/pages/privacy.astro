@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 ---
 
 <Base title="Privacy" description="NeuroCapybara collects no personal data: no accounts, no cookies, no tracking.">
@@ -9,7 +10,8 @@ import Base from '../layouts/Base.astro';
     <ul>
       <li>There are no accounts, no cookies and no analytics that track individuals.</li>
       <li>Your display settings (theme, text size, motion, sound) are stored in your own browser's local storage, so they are there next time. Clear your browser data to remove them.</li>
-      <li>Quiz answers and predictions are never recorded or sent anywhere. They disappear when you leave the page.</li>
+      <li>What you do in the lessons (answers, predictions, simulations) is not stored. It disappears when you leave the page.</li>
+      <li>The <a href={url('/toolbox/flashcards/')}>flashcards</a> and <a href={url('/toolbox/quiz/')}>practice quizzes</a> remember which cards and questions you knew, and on which day, so that the hard ones come back. This is also kept in your own browser's local storage and never sent anywhere. Your teacher cannot see it. You can save it to a file, or delete it, at the bottom of both pages. What you write in your own words is not stored at all.</li>
       <li>The site is hosted on GitHub Pages. GitHub may keep standard server logs, such as IP addresses, for security; see GitHub's privacy statement.</li>
       <li>Fonts are bundled with the site, so no font service sees your visit.</li>
     </ul>

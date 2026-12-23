@@ -105,6 +105,15 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
     <article class="lesson-body">
       <slot />
 
+      <section class="practise" aria-labelledby="practise-h">
+        <h2 id="practise-h">Practise this lesson</h2>
+        <p>Best in two or three days, when you have begun to forget it.</p>
+        <p class="ways">
+          <a class="way" href={url(`/toolbox/quiz/?lesson=${d.number}`)}>Quiz for {d.number}</a>
+          <a class="way" href={url(`/toolbox/flashcards/?lesson=${d.number}`)}>Flashcards for {d.number}</a>
+        </p>
+      </section>
+
       {
         d.readings.length > 0 && (
           <section class="readings" aria-labelledby="go-further">
@@ -303,6 +312,39 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
 
   .lesson-body {
     margin-top: 2.5rem;
+  }
+  .practise {
+    margin-top: 3rem;
+    padding: 1rem 1.25rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .practise h2 {
+    margin: 0 0 0.35rem;
+    font-size: var(--step-1);
+  }
+  .practise p {
+    margin: 0;
+  }
+  .practise .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+  }
+  .way {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0.3rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .way:hover {
+    background: var(--accent-soft);
   }
   .readings {
     margin-top: 3rem;

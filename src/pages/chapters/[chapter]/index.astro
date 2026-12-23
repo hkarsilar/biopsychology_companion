@@ -45,6 +45,17 @@ const next = chapters[i + 1];
       </section>
       <aside class="side">
         {
+          chapter.n && ready > 0 && (
+            <div class="card">
+              <h2 class="side-h">Practise</h2>
+              <ul>
+                <li><a href={url(`/toolbox/quiz/?chapter=${chapter.n}`)}>Quiz for this chapter</a></li>
+                <li><a href={url(`/toolbox/flashcards/?chapter=${chapter.n}`)}>Flashcards for this chapter</a></li>
+              </ul>
+            </div>
+          )
+        }
+        {
           classes.length > 0 && (
             <div class="card">
               <h2 class="side-h">In class</h2>

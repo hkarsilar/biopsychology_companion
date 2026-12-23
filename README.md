@@ -25,6 +25,7 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/data/chapters.ts` | The course map: 9 chapters, every planned lesson and its URL |
 | `src/data/schedule.ts` | Class schedule shown on `/course/`. Update the dates here each year |
 | `src/data/sims.ts` | Simulations that get their own page in the lab |
+| `src/practice/` | Flashcards and quizzes. Questions are in `bank/1.ts` to `bank/9.ts`, one file for each chapter; pictures in `parts.ts`, calculations in `numbers.ts` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |
 | `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Yourself (an experiment without a computer), Notice, CheckYourself, Faq, Term, Math… |
@@ -38,6 +39,16 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 3. Lesson building blocks (`Hook`, `Predict`, `TryIt`, `CheckYourself`, …) need no import. Import only the simulations the lesson shows.
 4. Mention other lessons as plain text ("lesson 2.4"): the build turns each mention into a link as soon as that lesson exists (`src/lib/lesson-links.ts`).
 5. Run `npm run dev` and open the lesson. Chapter pages, the course page and next/previous links update by themselves.
+
+### Adding a practice question
+
+Questions are lines in `src/practice/bank/<chapter>.ts`. The quiz shuffles the options, so the right answer always comes first:
+
+```ts
+one('2.4', 'What does myelin do to the axon’s length constant?', 'It makes it longer.', ['It makes it shorter.', 'It does not change it.', 'It makes it zero.'], 'Shown after the answer.'),
+```
+
+There are four helpers: `one` (one right answer and three wrong ones), `many` (right ones, then wrong ones), `order` (steps in the right order) and `short` (a good answer in words, then the points that it must contain). `npx vitest run src/practice` checks the form, and also that the right answers are not simply the longest ones.
 
 ### The sorter
 

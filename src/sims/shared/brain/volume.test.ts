@@ -21,6 +21,7 @@ describe('the model brain', () => {
       expect(colorOf(code)).toMatch(/^#/);
     }
     expect(infoOf(WHITE)?.name).toBe('White matter');
+    expect(codeOf(infoOf(WHITE)!.id)).toBe(WHITE);
     expect(infoOf(0)).toBeNull();
   });
 

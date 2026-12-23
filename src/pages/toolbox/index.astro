@@ -2,11 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import { glossary } from '../../data/glossary';
 import { url } from '../../lib/url';
+import { CARDS } from '../../practice/cards';
+import { loadBank } from '../../practice/quiz-model';
+import { coreChapters } from '../../data/chapters';
+
+const questions = (await Promise.all(coreChapters.map((c) => loadBank(c.n!)))).flat().length;
 
 const tools = [
   { title: 'Glossary', blurb: `${glossary.length} terms, each with a plain definition and where the word comes from.`, href: url('/toolbox/glossary/'), ready: true },
-  { title: 'Flashcards', blurb: 'Spaced practice of key terms and structures, saved only in your browser.', ready: false },
-  { title: 'Practice quizzes', blurb: 'New questions for every chapter, with explanations, tagged by learning objective.', ready: false },
+  { title: 'Flashcards', blurb: `${CARDS.length} cards with words and pictures of the brain. The ones that you find hard come back sooner.`, href: url('/toolbox/flashcards/'), ready: true },
+  { title: 'Practice quizzes', blurb: `${questions} questions with explanations: choose, calculate, point at the brain, or answer in your own words.`, href: url('/toolbox/quiz/'), ready: true },
   { title: 'Brain atlas', blurb: 'Look up any structure: where it is, what it does, which lessons mention it.', ready: false },
   { title: 'Exam warm-ups', blurb: 'Mixed practice before the midterm and final, written fresh for this site.', ready: false },
   { title: 'Study guide', blurb: 'How to study this course: retrieval practice, spacing, and using the simulations well.', ready: false },
@@ -17,7 +22,7 @@ const tools = [
   <div class="container page">
     <p class="eyebrow">Practise</p>
     <h1>Toolbox</h1>
-    <p class="lede">Tools for remembering what you learned. Nothing you do here is recorded or sent anywhere.</p>
+    <p class="lede">Tools for remembering what you learned. Your progress stays in your own browser, and nothing is sent anywhere.</p>
     <ul class="grid cols-3 tools">
       {
         tools.map((t) => (

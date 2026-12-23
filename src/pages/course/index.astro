@@ -74,12 +74,12 @@ const byNumber = new Map(links.map((l) => [l.n, l]));
       {
         Object.entries(objectives).map(([n, text]) => (
           <li>
-            <span class="on">Objective {n}</span> {text}
+            <span class="on">Objective {n}</span> {text} <a class="go" href={url(`/toolbox/quiz/?objective=${n}`)}>Practise<span class="visually-hidden"> objective {n}</span></a>
           </li>
         ))
       }
     </ol>
-    <p class="muted">Every lesson and practice question on this site is tagged with the objective it serves.</p>
+    <p class="muted">Every lesson on this site is tagged with the objectives that it serves.</p>
 
     <h2 id="readings">Readings</h2>
     <p>The course uses free, open textbooks instead of a paid book. Each lesson links to the matching sections under <em>Go further</em>.</p>

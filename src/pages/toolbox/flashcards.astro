@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { courseData } from '../../lib/practice';
+import { url } from '../../lib/url';
+
+const course = JSON.stringify(await courseData());
+---
+
+<Base title="Flashcards" description="Spaced practice of the words and brain areas of the Biopsychology course, with five boxes. Your progress stays in your browser.">
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <h1>Flashcards</h1>
+    <p class="lede">
+      Try to remember first, then turn the card. That small effort is what makes a memory last, much more than reading the same page again.
+    </p>
+    <nc-flashcards course={course}>
+      <noscript><p class="callout">The flashcards need JavaScript. You can find all the words in the <a href={url('/toolbox/glossary/')}>glossary</a>.</p></noscript>
+    </nc-flashcards>
+  </div>
+</Base>
+
+<script>
+  import '../../practice/flashcards';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 62rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  nc-flashcards {
+    display: block;
+    min-height: 40rem;
+  }
+</style>

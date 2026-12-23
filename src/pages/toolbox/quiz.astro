@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { courseData } from '../../lib/practice';
+import { url } from '../../lib/url';
+import { kindOf, KINDS, loadBank } from '../../practice/quiz-model';
+
+const data = await courseData();
+const all = (await Promise.all(data.chapters.map((c) => loadBank(c.n)))).flat();
+/** For each lesson, how many questions there are of each kind */
+const counts: Record<string, number[]> = {};
+for (const q of all) (counts[q.lesson] ??= KINDS.map(() => 0))[KINDS.indexOf(kindOf(q))]!++;
+---
+
+<Base title="Practice quizzes" description={`${all.length} practice questions for the Biopsychology course, with explanations. Your answers stay in your browser.`}>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <h1>Practice quizzes</h1>
+    <p class="lede">
+      {all.length} questions about all lessons, each with an explanation. They were written for this site, so you will not find them on an exam. But the
+      practice of pulling an answer out of your own head is the best preparation that we know.
+    </p>
+    <nc-quiz course={JSON.stringify(data)} counts={JSON.stringify(counts)}>
+      <noscript><p class="callout">The quizzes need JavaScript. Every <a href={url('/chapters/')}>lesson</a> ends with a few questions as well.</p></noscript>
+    </nc-quiz>
+  </div>
+</Base>
+
+<script>
+  import '../../practice/quiz';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 62rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  nc-quiz {
+    display: block;
+    min-height: 40rem;
+  }
+</style>
