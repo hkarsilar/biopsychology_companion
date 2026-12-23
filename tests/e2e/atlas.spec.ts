@@ -112,6 +112,8 @@ test('the atlas finds parts by what they do', async ({ page }) => {
 });
 
 test('everyday tasks run through the brain, and stop where a part is switched off', async ({ page }) => {
+  // The steps come one by one, slowly enough to read
+  test.setTimeout(60_000);
   await page.goto('atlas/');
   const h = home(page);
   await expect(h).toHaveAttribute('ready', '', { timeout: 20_000 });

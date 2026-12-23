@@ -86,6 +86,11 @@ export abstract class AtlasStage extends SimElement {
   private painted = '';
   private middles = new Map<string, Vec>();
   private busy = true;
+  /** When the last step was made, in ms */
+  private last = 0;
+  /** What a picture of the brain costs, in seconds: a computer without a graphics card needs long for one */
+  private cost = 0;
+  private drew = false;
 
   protected abstract scene(): Scene;
   /** Somebody clicked on a part. */
@@ -140,6 +145,10 @@ export abstract class AtlasStage extends SimElement {
     this.setAttribute('ready', '');
   }
 
+  /** Go there at once, and let nothing run: the student wants it so, or the computer is too slow to glide */
+  private get calm(): boolean {
+    return this.reducedMotion || this.cost > 0.1;
+  }
   protected turnTo(turn: number, tilt: number): void {
     this.view = [turn, tilt];
     this.stopSpin();
@@ -162,7 +171,11 @@ export abstract class AtlasStage extends SimElement {
       this.clock = 9;
       this.render();
     }
-    if (!this.playing) this.play();
+    if (!this.playing) {
+      this.last = performance.now();
+      this.drew = false;
+      this.play();
+    }
   }
 
   private pointer(cv: HTMLCanvasElement) {
@@ -258,15 +271,21 @@ export abstract class AtlasStage extends SimElement {
     return m.id === 'cerebellum' ? 0.26 : s.lit.size ? 0.09 : 0.75;
   }
 
-  protected tick(dt: number): void {
+  protected tick(): void {
     if (!this.brain) return;
+    // The real time that has passed: on a slow computer a move has fewer pictures, but does not last longer
+    const at = performance.now();
+    const dt = clamp((at - this.last) / 1000, 0, 0.5);
+    this.last = at;
+    if (this.drew) this.cost += (dt - this.cost) * 0.25;
+    this.drew = false;
     this.clock += dt;
     if (this.spin) {
       this.now.turn -= dt * 22;
       this.view = [this.now.turn, this.view[1]];
       this.busy = true;
     }
-    if (this.busy && !this.settle(1 - Math.exp(-dt * 7)) && !this.spin) {
+    if (this.busy && !this.settle(this.calm ? 1 : 1 - Math.exp(-dt * 7)) && !this.spin) {
       this.settle(1);
       this.busy = false;
       this.draw();
@@ -284,7 +303,7 @@ export abstract class AtlasStage extends SimElement {
     if (this.busy || size || this.painted !== this.look(s)) this.draw();
     this.tags();
     // Nothing moves any more: rest until something changes
-    if (this.playing && !this.busy && !this.spin && (this.reducedMotion || !s.arrows.length)) this.pause();
+    if (this.playing && !this.busy && !this.spin && (this.calm || !s.arrows.length)) this.pause();
   }
   private look(s: Scene): string {
     return `${[...s.lit].join('|')}/${this.isSolid(s)}/${s.lobes}/${document.documentElement.dataset.theme}`;
@@ -293,6 +312,7 @@ export abstract class AtlasStage extends SimElement {
   private draw(): void {
     const brain = this.brain!;
     const s = this.scene();
+    this.drew = true;
     this.painted = this.look(s);
     const solid = this.isSolid(s);
     brain.background = readPalette(this, { bg: '--bg' }).bg;
@@ -360,7 +380,7 @@ export abstract class AtlasStage extends SimElement {
     let fresh = 0;
     for (const k of keys) if (!this.born.has(k)) this.born.set(k, this.clock + 0.12 * fresh++);
     if (s.cross) this.crossLines(ctx, s.cross, flat, pal);
-    s.arrows.forEach((a, i) => this.arrow(ctx, a, this.reducedMotion ? 1 : clamp((this.clock - this.born.get(keys[i])!) / 0.7, 0, 1), i, flat, pal.bg));
+    s.arrows.forEach((a, i) => this.arrow(ctx, a, this.calm ? 1 : clamp((this.clock - this.born.get(keys[i])!) / 0.7, 0, 1), i, flat, pal.bg));
 
     const list = s.names.map((n, i) => ({ ...n, big: i === 0, p: flat(this.middle(n.id)) }));
     if (this.pointing && !s.names.some((n) => n.id === this.pointing)) {
@@ -383,7 +403,9 @@ export abstract class AtlasStage extends SimElement {
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(l.p[0], l.p[1]);
-        ctx.lineTo(tx + (right ? -5 : 5), ys[i]);
+        // A part under its own name: no line through the letters
+        if (right ? l.p[0] > tx - 5 : l.p[0] < tx + 5) ctx.lineTo(l.p[0], ys[i] + Math.sign(l.p[1] - ys[i]) * 8);
+        else ctx.lineTo(tx + (right ? -5 : 5), ys[i]);
         ctx.stroke();
         ctx.fillStyle = pal.text;
         ctx.beginPath();
@@ -432,7 +454,7 @@ export abstract class AtlasStage extends SimElement {
     ctx.closePath();
     ctx.fill();
     // Signals on their way
-    if (grown === 1 && !this.reducedMotion && !a.faint)
+    if (grown === 1 && !this.calm && !a.faint)
       for (const off of [0, 0.5]) {
         const t = (this.clock * 0.42 + off + i * 0.17) % 1;
         const [x, y] = at(t);
