@@ -84,7 +84,9 @@ export function round(pool: Question[], state: Record<string, QuizState>, n: num
   take(fresh, n, true);
   take([...missed, ...known], n, true);
   take([...missed, ...fresh, ...known], n, false);
-  return shuffle(out, random);
+  // Mixed within each group, but the missed ones stay at the front: somebody who stops early has seen them
+  const again = out.filter((q) => missed.includes(q));
+  return [...shuffle(again, random), ...shuffle(out.filter((q) => !missed.includes(q)), random)];
 }
 
 // ---------- Pictures ----------

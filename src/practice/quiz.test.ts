@@ -87,13 +87,14 @@ describe('a round', async () => {
     }
   });
 
-  it('brings back what you missed, but fills at most half of the round with it', () => {
+  it('begins with what you missed, but fills at most half of the round with it', () => {
     const state: Record<string, QuizState> = {};
     chapter4.slice(0, 30).forEach((q, i) => (state[q.id] = { right: i < 20 ? 0 : 1, wrong: i < 20 ? 1 : 0, ok: i >= 20, last: 100 }));
     for (let s = 1; s < 30; s++) {
       const r = round(chapter4, state, 10, dice(s));
       const missed = r.filter((q) => state[q.id] && !state[q.id].ok).length;
       expect(missed).toBe(5);
+      expect(r.slice(0, 5).every((q) => state[q.id] && !state[q.id].ok)).toBe(true);
       expect(r.filter((q) => state[q.id]?.ok).length).toBe(0);
     }
   });
