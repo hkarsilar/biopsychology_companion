@@ -2,7 +2,7 @@
 size: One, on the midline, about 3 cm long.
 where: The lowest storey of the brainstem. Below the hole in the skull it becomes the spinal cord.
 also: [medulla oblongata]
-find: [breathing, heartbeat, blood pressure, swallow, vomit, cough, sneeze, survival, hiccups, nausea]
+find: [breathing, heart rate, heartbeat, blood pressure, swallow, vomit, cough, sneeze, survival, hiccups, nausea]
 in:
   - { to: hypothalamus, what: 'heart and blood vessels, now' }
   - { to: spinal-cord, what: 'fine touch and position' }

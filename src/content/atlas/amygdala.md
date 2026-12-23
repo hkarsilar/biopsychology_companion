@@ -2,7 +2,7 @@
 size: One on each side, each as large as an almond.
 where: Deep in the front of the temporal lobe, just before the tip of the hippocampus.
 also: [amygdaloid complex]
-find: [fear, danger, alarm, emotion, scared, threat, anxiety, faces with fear, arousal, spider]
+find: [fear, danger, alarm, emotion, scared, anger, threat, anxiety, faces with fear, arousal, spider]
 in:
   - { to: thalamus, what: 'a quick, rough sketch of what is out there' }
   - { to: temporal, what: 'the slow, detailed version: this is a snake, that is a stick' }

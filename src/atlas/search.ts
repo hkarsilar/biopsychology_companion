@@ -25,15 +25,14 @@ export function words(text: string): string[] {
   for (const [a, b] of BRITISH) t = t.replace(a, b);
   return t.split(/[^a-z0-9]+/).filter(Boolean);
 }
-/** hungry and hunger, remember and remembering: long words that begin alike count as the same */
+const ENDING = /^(|s|es|ies|d|ed|e|y|ry|er|ers|or|ing|ion|ions|al|ful|ness|ly|ity|ment)$/;
+/** 1 for the same word, less for the beginning of a word, and for hungry and hunger or remember and remembering */
 function alike(asked: string, word: string): number {
   if (asked === word) return 1;
-  if (word.startsWith(asked)) return asked.length >= 3 ? 0.8 : 0.3;
-  if (asked.length < 4 || word.length < 4) return 0;
-  if (asked.startsWith(word)) return 0.7;
   let n = 0;
   while (asked[n] && asked[n] === word[n]) n++;
-  return n >= 4 && Math.max(asked.length, word.length) - n <= 3 ? 0.5 : 0;
+  if (n >= 4 && ENDING.test(asked.slice(n)) && ENDING.test(word.slice(n))) return 0.8;
+  return asked.length >= 2 && n === asked.length ? 0.2 + (0.5 * n) / word.length : 0;
 }
 const best = (asked: string, list: string[]): number => Math.max(0, ...list.map((w) => alike(asked, w)));
 
@@ -48,18 +47,21 @@ export function search(query: string, entries: Entry[], most = 8): Entry[] {
     let score = 0;
     for (const w of asked) {
       const s = Math.max(best(w, name) * 10, best(w, also) * 8, best(w, find) * 6, best(w, job) * 3);
-      if (s >= 1) hits++;
+      if (s > 0) hits++;
       score += s;
     }
     // Words that stand at the front of the list describe the part best
-    const first = e.find.findIndex((f) => words(f).some((x) => asked.some((w) => alike(w, x) >= 0.7)));
+    const first = e.find.findIndex((f) => words(f).some((x) => asked.some((w) => alike(w, x) >= 0.5)));
     if (first >= 0) score += 2 / (first + 1);
+    // While you are still typing a name
+    if (name.join(' ').startsWith(all.join(' '))) score += 6;
     return { e, hits, score };
   });
   const top = Math.max(...scored.map((s) => s.hits));
   if (!top) return [];
+  const high = Math.max(...scored.filter((s) => s.hits === top).map((s) => s.score));
   return scored
-    .filter((s) => s.hits === top)
+    .filter((s) => s.hits === top && s.score > high * 0.3)
     .sort((a, b) => b.score - a.score)
     .slice(0, most)
     .map((s) => s.e);

@@ -65,7 +65,7 @@ export class AtlasHomeElement extends AtlasStage {
         .steps a { color: var(--text); font-weight: 700; }
         .steps p { margin: 0; line-height: 1.4; font-size: 0.96em; }
         .steps li button { font-size: 0.82em; min-height: 1.9rem; padding: 0.1rem 0.65rem; font-weight: 500; }
-        .steps li button[aria-pressed='true'] { border-color: ${OFF}; }
+        .steps li.off button { border-color: ${OFF}; }
         .after { margin: 0.7rem 0 0; font-size: 0.93em; color: var(--text-muted); }
         .after a { color: var(--accent); font-weight: 600; }
         @media (prefers-reduced-motion: reduce) { .steps li { transition: none; } }
@@ -115,7 +115,7 @@ export class AtlasHomeElement extends AtlasStage {
   private findPanel() {
     this.$('.side').innerHTML = `
       <div class="ask"><label for="q">What are you looking for?</label><input id="q" type="search" autocomplete="off" placeholder="A name, or what it does" /></div>
-      <div class="try" role="group" aria-label="Examples">${TRY.map((t) => `<button type="button">${t}</button>`).join('')}</div>
+      <div class="try examples" role="group" aria-label="Examples">${TRY.map((t) => `<button type="button">${t}</button>`).join('')}</div>
       <div class="answer" aria-live="polite"></div>`;
     const input = this.$('#q') as HTMLInputElement;
     input.value = this.typed;
@@ -137,6 +137,8 @@ export class AtlasHomeElement extends AtlasStage {
   }
   private answer() {
     const box = this.$('.answer');
+    // On a phone the card should not end up below the edge of the screen
+    this.$('.examples').hidden = !!this.shown;
     if (this.shown) {
       const [e, i] = [this.entries.find((x) => x.id === this.shown)!, atlasInfo(this.shown)];
       const names = (ids: string[]) => ids.map((id) => atlasInfo(id).name.replace(/ \(.*\)/, '')).join(', ');
@@ -197,7 +199,7 @@ export class AtlasHomeElement extends AtlasStage {
     this.$('.side').innerHTML = `<div class="story"><div class="top"><h3>What does it take to ${t.name}?</h3><button type="button" class="other">Another one</button></div>
       <ol class="steps">${t.steps
         .map(
-          (s, i) => `<li><span class="n">${i + 1}</span><div><a href="${this.base}${s.part}/">${atlasInfo(s.part).name}</a><p></p></div><button type="button" aria-pressed="false" aria-label="Switch off step ${i + 1}, ${atlasInfo(s.part).name}">Switch off</button></li>`,
+          (s, i) => `<li><span class="n">${i + 1}</span><div><a href="${this.base}${s.part}/">${atlasInfo(s.part).name}</a><p></p></div><button type="button">Switch off</button></li>`,
         )
         .join('')}</ol>
       <p class="after" aria-live="polite"></p></div>`;
@@ -244,8 +246,8 @@ export class AtlasHomeElement extends AtlasStage {
       li.toggleAttribute('inert', i > this.step);
       li.querySelector('p')!.textContent = off ? t.steps[i].off : t.steps[i].say;
       const b = li.querySelector('button')!;
-      b.setAttribute('aria-pressed', String(off));
       b.textContent = off ? 'Switch on' : 'Switch off';
+      b.setAttribute('aria-label', `${b.textContent} step ${i + 1}, ${atlasInfo(t.steps[i].part).name}`);
     });
     this.$('.after').innerHTML =
       this.broken !== null

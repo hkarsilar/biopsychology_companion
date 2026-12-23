@@ -3,7 +3,7 @@ size: One on each side, about as large as a hazelnut.
 where: Low in the front of the brain, where the caudate nucleus and the putamen touch.
 also: [ventral striatum]
 words: [accumbens]
-find: [reward, wanting, motivation, desire, addiction, drugs, effort, music chills, chocolate, gambling, craving, like]
+find: [reward, wanting, happy, happiness, motivation, desire, addiction, drugs, effort, music chills, chocolate, gambling, craving, like]
 roots: Latin accumbere, to lie down, because it leans against the septum
 in:
   - { to: ventral-tegmental-area, what: 'dopamine: go and get it' }

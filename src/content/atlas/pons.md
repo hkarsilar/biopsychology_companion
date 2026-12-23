@@ -1,7 +1,7 @@
 ---
 size: One, on the midline, about 2.5 cm high.
 where: The bulge in the middle of the brainstem, in front of the cerebellum.
-find: [breathing, sleep, dream, face, chewing, smile, brainstem, bridge, REM]
+find: [REM, dream, sleep, chewing, smile, brainstem, bridge, breathing]
 in:
   - { to: motor, what: 'commands, and a copy of them' }
   - { to: colliculi, what: 'turn the eyes, now' }

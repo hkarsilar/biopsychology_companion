@@ -3,7 +3,7 @@ size: One on each side, about as large as the palm of your hand.
 where: Above the back end of the temporal lobe, where touch, hearing and seeing meet.
 also: [inferior parietal lobule, angular gyrus, supramarginal gyrus]
 lessons: ['4.6', '6.9']
-find: [reading, writing, counting, numbers, arithmetic, tools, neglect, attention, left and right]
+find: [reading, writing, counting, numbers, maths, arithmetic, tools, neglect, attention, left and right]
 in:
   - { to: visual-association, what: 'what the eyes see' }
   - { to: auditory, what: 'what the ears hear' }

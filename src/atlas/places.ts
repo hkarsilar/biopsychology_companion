@@ -57,7 +57,7 @@ export const PLACES: Place[] = [
     name: 'Ventral tegmental area',
     job: 'Sends dopamine to the nucleus accumbens and the frontal lobe when something is better than expected.',
     division: 'mesencephalon',
-    spots: [{ at: [2.6, -17.5, -12], size: [2.2, 2.6, 3] }],
+    spots: [{ at: [3, -20.3, -12], size: [2.4, 2.4, 2.8] }],
     color: '#6f6a8c',
   },
   {
