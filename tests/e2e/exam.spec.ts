@@ -133,6 +133,8 @@ test.describe('mock exams', () => {
     await open(page, '?exam=final');
     await page.getByRole('radio', { name: /A whole exam/ }).check();
     await expect(page.locator('.sets label')).toHaveCount(3);
+    // From here on, time passes only when the test says so
+    await page.clock.pauseAt(new Date('2027-04-20T10:05:00'));
     await start(page);
     await expect(page.locator('.nums button')).toHaveCount(64);
     await page.keyboard.press('3');
