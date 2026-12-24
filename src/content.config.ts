@@ -131,6 +131,8 @@ const research = defineCollection({
       url: z.url(),
       /** Free to read for everybody */
       open: z.boolean().default(false),
+      /** A preprint has not been through peer review yet, and the page says so */
+      state: z.enum(['published', 'preprint']).default('published'),
     }),
     /** Lessons of this site that it belongs with */
     lessons: z.array(z.string()).default([]),

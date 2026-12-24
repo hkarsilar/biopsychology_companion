@@ -34,6 +34,7 @@ const pieces = (await getCollection('research')).sort((a, b) => a.data.order - b
             <p class="who muted">
               {p.data.paper.authors} ({p.data.paper.year}), {p.data.paper.where}
               {p.data.paper.open && <span class="tag">free to read</span>}
+              {p.data.paper.state === 'preprint' && <span class="tag">preprint</span>}
             </p>
           </li>
         ))
