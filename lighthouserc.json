@@ -8,6 +8,7 @@
         "http://127.0.0.1:4399/biopsychology_companion/chapters/neuron/action-potential/",
         "http://127.0.0.1:4399/biopsychology_companion/lab/action-potential/",
         "http://127.0.0.1:4399/biopsychology_companion/toolbox/flashcards/",
+        "http://127.0.0.1:4399/biopsychology_companion/videos/",
         "http://127.0.0.1:4399/biopsychology_companion/atlas/"
       ],
       "numberOfRuns": 3,

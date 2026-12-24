@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import { chapters, type Chapter } from '../../../data/chapters';
 import { schedule } from '../../../data/schedule';
 import { readySims } from '../../../data/sims';
+import { videosIn } from '../../../data/videos';
 import { caseFiles } from '../../../lib/cases';
 import { lessonLinks } from '../../../lib/lessons';
 import { SHEETS } from '../../../sheets/sheets';
@@ -17,6 +18,7 @@ const lessons = (await lessonLinks()).filter((l) => l.chapter.slug === chapter.s
 const ready = lessons.filter((l) => l.ready).length;
 const classes = schedule.filter((c) => c.chapter === chapter.slug);
 const sims = readySims.filter((s) => s.chapter === chapter.slug);
+const clips = videosIn(chapter.slug);
 const cases = (await caseFiles()).filter((c) => c.chapter.slug === chapter.slug);
 const sheet = SHEETS.find((s) => s.slug === chapter.slug);
 const i = chapters.indexOf(chapter);
@@ -87,6 +89,19 @@ const next = chapters[i + 1];
                   </li>
                 ))}
               </ul>
+            </div>
+          )
+        }
+        {
+          clips.length > 0 && (
+            <div class="card">
+              <h2 class="side-h">Videos</h2>
+              <ul>
+                {clips.slice(0, 4).map((v) => (
+                  <li>{v.title}</li>
+                ))}
+              </ul>
+              <a href={url(`/videos/#${chapter.slug}`)}>{clips.length === 1 ? 'Watch it' : `All ${clips.length} videos`}</a>
             </div>
           )
         }

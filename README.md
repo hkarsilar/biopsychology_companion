@@ -59,6 +59,7 @@ runs on every pull request as the `speed` job.
 | `src/sims/best-guess/` | “The brain's best guess”: a measurement whose width depends on contrast, a prior for standing still, and the posterior the two make. The arithmetic is in `model.ts` |
 | `src/sims/light-from-above/` | “Bumps and dents”: shaded discs as accessible buttons, the whole grid turnable, and Ramachandran's search task timed on the reader |
 | `src/data/classes.ts` | What each of the 15 classes is about, what trips people up, and the questions to answer afterwards. The schedule itself stays in `schedule.ts`; the pages are `/course/class-<n>/` |
+| `src/data/videos.ts` | The videos: the YouTube id, the chapter and lessons it belongs under, and one line on why it is worth the minutes. `src/video/player.ts` is the player, `src/components/Video.astro` the card |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |
 | `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Yourself (an experiment without a computer), Notice, CheckYourself, Faq, Term, Math… |
@@ -72,6 +73,13 @@ runs on every pull request as the `speed` job.
 3. Lesson building blocks (`Hook`, `Predict`, `TryIt`, `CheckYourself`, …) need no import. Import only the simulations the lesson shows.
 4. Mention other lessons as plain text ("lesson 2.4"): the build turns each mention into a link as soon as that lesson exists (`src/lib/lesson-links.ts`).
 5. Run `npm run dev` and open the lesson. Chapter pages, the course page and next/previous links update by themselves.
+
+### Adding a video
+
+1. Add an entry to `src/data/videos.ts`: the eleven-character YouTube id, a title in the voice of the site, the chapter slug, the lesson numbers it belongs under, and one line saying why it is worth watching.
+2. `source: 'lecture'` means the link is in Hakan's own slides, and the card says so. `source: 'picked'` means it was chosen for the site. Set `short: true` for a YouTube Short, which is taller than it is wide.
+3. The video then appears under “Watch” on each of those lessons, in the sidebar of its chapter, and on `/videos/`. Nothing else needs changing.
+4. Nothing is requested from YouTube until a reader presses Play, and the player then loads `youtube-nocookie.com`. Keep it that way: no thumbnails from `ytimg.com`, no embed in the built HTML. `tests/e2e/videos.spec.ts` fails if either creeps back in.
 
 ### Adding a practice question
 

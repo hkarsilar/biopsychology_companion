@@ -51,6 +51,7 @@ const pages = [
     'cases/hm/',
     'cases/john-dalton/',
     'cases/depression/',
+    'videos/',
     'search/',
     'research/',
     'offline/',

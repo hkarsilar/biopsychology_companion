@@ -1,0 +1,145 @@
+---
+/**
+ * One video, as a card that holds a place for a player it has not loaded.
+ *
+ * Nothing reaches YouTube while the page is read: no thumbnail, no script, no cookie.
+ * The poster is drawn here; src/video/player.ts swaps in the iframe on the first press.
+ */
+import type { Video } from '../data/videos';
+import { watchUrl } from '../video/embed';
+
+interface Props {
+  video: Video;
+  /** The heading level that fits the page around it */
+  level?: 'h3' | 'h4';
+}
+const { video, level = 'h3' } = Astro.props;
+const Title = level;
+---
+
+<nc-video class:list={['video', { short: video.short }]} data-id={video.id} data-title={video.title}>
+  <div class="frame">
+    <button type="button" class="poster">
+      <span class="play" aria-hidden="true"></span>
+      <span class="go">Play this video</span>
+      <span class="note">Nothing is loaded from YouTube until you press Play.</span>
+    </button>
+  </div>
+  <div class="about">
+    <Title class="name">{video.title}</Title>
+    <p class="why">{video.why}</p>
+    <p class="meta">
+      {video.by && <span class="by">{video.by}</span>}
+      {video.source === 'lecture' && <span class="chip">In the lecture slides</span>}
+      <a href={watchUrl(video.id)} rel="noopener">Open on YouTube</a>
+    </p>
+  </div>
+</nc-video>
+
+<script>
+  import '../video/player';
+</script>
+
+<style>
+  nc-video {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--surface-3);
+  }
+  nc-video.short .frame {
+    aspect-ratio: 9 / 16;
+    max-width: 17rem;
+    margin-inline: auto;
+  }
+  .poster {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1rem;
+    border: 0;
+    background: radial-gradient(circle at 50% 42%, var(--surface-2), var(--surface-3));
+    color: var(--text);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+  }
+  .poster:hover .play,
+  .poster:focus-visible .play {
+    transform: scale(1.08);
+    background: var(--accent);
+  }
+  .poster:hover .play::after,
+  .poster:focus-visible .play::after {
+    border-left-color: var(--accent-ink);
+  }
+  .play {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+    transition: transform 0.15s ease, background 0.15s ease;
+    clip-path: none;
+    position: relative;
+  }
+  .play::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 0.6rem 0 0.6rem 1rem;
+    border-color: transparent transparent transparent var(--text);
+  }
+  .go {
+    font-weight: 700;
+  }
+  .note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    max-width: 22rem;
+  }
+  .about {
+    padding: 0.85rem 1rem 1rem;
+  }
+  .name {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .why {
+    margin: 0.35rem 0 0.6rem;
+    color: var(--text-muted);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .chip {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .play {
+      transition: none;
+    }
+  }
+</style>

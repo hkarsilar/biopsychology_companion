@@ -19,6 +19,12 @@ import { url } from '../lib/url';
       <li>Your browser keeps a copy of the pages you open, so that they still work on a train or a plane. The copies sit in your browser's own cache, go nowhere, and disappear when you clear your browser data. A new version of the site always wins over the copy when you are online.</li>
       <li>The site is hosted on GitHub Pages. GitHub may keep standard server logs, such as IP addresses, for security; see GitHub's privacy statement.</li>
       <li>Fonts are bundled with the site, so no font service sees your visit.</li>
+      <li>
+        The <a href={url('/videos/')}>videos</a> are the one part of the site that is not the site. While you read the page, nothing
+        is asked of YouTube, not even a thumbnail, so no cookie is set and no view is counted. The first press of Play loads that one
+        video from youtube-nocookie.com, and from that moment YouTube sees the request, as it would on any page with a video. Open it
+        on youtube.com instead if you would rather see it there.
+      </li>
     </ul>
     <p>If this ever changes, this page will say so first.</p>
   </div>
