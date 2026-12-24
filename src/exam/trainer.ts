@@ -220,7 +220,7 @@ export const TRAINER: { exam: ExamId; essay: Trained }[] = [
       kind: 'case',
       title: 'An itch where nothing is',
       lessons: ['7.5', '7.6'],
-      q: 'Three months ago, Anouk lost her left hand in an accident. She still feels it. Sometimes a finger itches. When she shaves the fine hairs on her left cheek, she also feels a touch on the missing thumb. In the evening, the hand feels as if it were closed so tightly that it hurts, and she cannot open it.',
+      q: 'Three months ago, Anouk lost her left hand in an accident. She still feels it. Sometimes a finger itches. When she washes her left cheek, she also feels water on the missing thumb. In the evening, the hand feels as if it were closed so tightly that it hurts, and she cannot open it.',
       parts: ['Why can Anouk feel a hand that does not exist?', 'Give the classic explanation for the touch on the cheek. Which rule of learning stands behind it? What does a newer finding say against it?', 'A therapist puts a mirror in front of her, so that she sees her right hand where the left one should be. How could this help? How sure can one be that it does?'],
       use: ['Where we feel something is decided in the cortex.', 'Hand and face lie next to each other in S1.', 'Cells that are active together connect more strongly.', 'The cells have a new input, but the old meaning.', 'Scans before and after an operation: the hand map stays.', 'The mirror gives the brain the answer that is missing.'],
       leave: [
@@ -241,7 +241,7 @@ export const TRAINER: { exam: ExamId; essay: Trained }[] = [
         ['We do not feel a hand in the hand, but in the brain. The area for the left hand in her right somatosensory cortex is still there, and it did not disappear in the accident. When its cells become active for any reason, the brain reads this as “something is happening at my hand”.', 0],
         ['On the map in S1, the hand lies next to the face. Since the accident, the cells of the hand area get no messages from the hand. In the classic explanation, the neighbours then move in, and some of these cells begin to answer to the cheek.', 1],
         ['Behind this stands a simple rule: cells that are active together connect more strongly, and who gets more messages gets more space. This is an example of neuroplasticity.', 2],
-        ['But the meaning of the cells does not change with their input. For all her life, they have been “thumb”. So when the razor touches the cheek, she feels both the cheek and the thumb.', 3],
+        ['But the meaning of the cells does not change with their input. For all her life, they have been “thumb”. So when water runs over the cheek, she feels it on the cheek and on the thumb.', 3],
         ['A newer study speaks against a large takeover. It scanned three people before they lost a hand and for up to five years afterwards. When they moved their phantom fingers, the map of the hand was still nearly the same as before. So perhaps some messages from the face reach the hand area, but the area keeps its old order.', 4],
         ['The painful fist may come from a conflict. Her brain sends the command “open the hand”, and no answer comes back from skin, muscles or eyes. In the mirror, she sees a hand that opens when she wants it to. Then the command and the picture fit together again.', 5],
         ['How sure is this? Some patients were helped a lot, but the results of careful studies are mixed. The mirror costs almost nothing and has few risks, so it is worth a try, but nobody should promise that it works.', 6],

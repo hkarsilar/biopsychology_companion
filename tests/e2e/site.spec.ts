@@ -26,6 +26,8 @@ const pages = [
     'toolbox/glossary/',
     'toolbox/flashcards/',
     'toolbox/quiz/',
+    'toolbox/exam/',
+    'toolbox/essays/',
     // All pages of the atlas are opened in atlas.spec.ts
     'atlas/',
     'atlas/amygdala/',

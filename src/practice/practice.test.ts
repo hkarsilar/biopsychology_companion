@@ -84,6 +84,23 @@ describe('stored progress', () => {
       expect(m.quiz.q1.right).toBe(1);
     }
   });
+  it('keeps mock exams, essays and exam dates, and joins them without doubles', () => {
+    const run = { exam: 'final' as const, sets: 'ab', at: 1000, right: 41, of: 60, guess: 45, secs: 5000, essays: { e1: 7 } };
+    const a = { ...empty(), exams: [run], essays: { t: { marks: 6, last: 3 } }, dates: { final: '2027-05-28' } };
+    expect(parse(JSON.stringify(a))).toEqual(a);
+    // An old file knows nothing about exams
+    expect(parse('{"v":1,"cards":{}}')).toEqual(empty());
+    const p = parse(JSON.stringify({ v: 1, exams: [{ ...run, right: 61 }, { ...run, sets: 'x' }, { ...run, guess: 'many', essays: { e1: 11, '<b>': 3 } }, null], essays: { t: { marks: 12, last: 1 } }, dates: { final: 'soon', party: '2027-05-28' } }))!;
+    expect(p.exams).toEqual([{ ...run, guess: null, essays: {} }]);
+    expect(p.essays).toEqual({});
+    expect(p.dates).toEqual({});
+    const b = { ...empty(), exams: [{ ...run, essays: { e1: 7, e2: 9 } }, { ...run, at: 500 }], essays: { t: { marks: 8, last: 4 } }, dates: { midterm: '2027-04-29' } };
+    for (const m of [merge(a, b), merge(b, a)]) {
+      expect(m.exams.map((e) => [e.at, Object.keys(e.essays).length])).toEqual([[500, 1], [1000, 2]]);
+      expect(m.essays.t).toEqual({ marks: 8, last: 4 });
+      expect(m.dates).toEqual({ midterm: '2027-04-29', final: '2027-05-28' });
+    }
+  });
   it('counts days on the clock of the student', () => {
     expect(dayOf(new Date(2027, 3, 12, 23, 59)) + 1).toBe(dayOf(new Date(2027, 3, 13, 0, 1)));
     // Also over the night when the clocks change

@@ -26,6 +26,7 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/data/schedule.ts` | Class schedule shown on `/course/`. Update the dates here each year |
 | `src/data/sims.ts` | Simulations that get their own page in the lab |
 | `src/practice/` | Flashcards and quizzes. Questions are in `bank/1.ts` to `bank/9.ts`, one file for each chapter; pictures in `parts.ts`, calculations in `numbers.ts` |
+| `src/exam/` | Exam warm-ups. Mock exams are in `sets/` (three midterms, three finals), essays for the trainer in `trainer.ts` |
 | `src/content/atlas/` | The brain atlas: one Markdown file for each part of the brain |
 | `src/atlas/` | The code of the atlas: `places.ts` (groups, and small places that the model brain has no shape for), `tasks.ts` (everyday tasks), `search.ts` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
@@ -51,6 +52,14 @@ one('2.4', 'What does myelin do to the axon’s length constant?', 'It makes it 
 ```
 
 There are four helpers: `one` (one right answer and three wrong ones), `many` (right ones, then wrong ones), `order` (steps in the right order) and `short` (a good answer in words, then the points that it must contain). `npx vitest run src/practice` checks the form, and also that the right answers are not simply the longest ones.
+
+### Changing a mock exam
+
+Each file in `src/exam/sets/` is one half exam: 30 questions with four answers and 2 essays of 10 marks. A whole exam puts two of them together, as in the course guide (60 questions and 4 essays in 2 hours). All questions were written for this site. **Never put a question from a real exam here**: the repository and the site are public.
+
+An essay has a checklist (`points`, with marks that add up to 10) and a good answer in pieces (`model`), where each piece names the point that it earns. The `words` of a point are only used to show students where in their text to look; students always give the marks themselves.
+
+`npx vitest run src/exam` checks the form, the marks, the number of questions for each chapter, that right answers are not simply the longest ones, and that no question is nearly the same as one in the quizzes or lessons.
 
 ### Changing the brain atlas
 

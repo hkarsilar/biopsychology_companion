@@ -50,7 +50,11 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .data .row { margin-top: 0.7rem; }
 .warn { border-left: 4px solid var(--warn); padding-left: 0.7rem; }
 input[type='file'] { display: none; }
+.help { padding: 0.5rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 1rem; }
 `;
+
+/** Shown with questions about depression */
+export const HELP = `<p class="help small" hidden>If this topic is about you, or about somebody you love: you can skip it. In the Netherlands, you can call <a href="tel:113">113</a> or <a href="tel:08000113">0800-0113</a> day and night, free. For other countries, see <a href="https://findahelpline.com/">findahelpline.com</a>.</p>`;
 
 let sheets: CSSStyleSheet[] | null = null;
 
@@ -241,7 +245,8 @@ export abstract class PracticeElement extends HTMLElement {
       const p = parse(await f.text());
       if (!p) return done('This is not a progress file of NeuroCapybara. Nothing was changed.');
       const kept = save(merge(load(), p));
-      done(kept ? `Read ${Object.keys(p.cards).length} cards and ${Object.keys(p.quiz).length} quiz questions. Where both had an answer, the newest one counts.` : 'Your browser does not let this page store anything.');
+      const more = [p.exams.length ? `${p.exams.length} mock ${p.exams.length === 1 ? 'exam' : 'exams'}` : '', Object.keys(p.essays).length ? `${Object.keys(p.essays).length} essays` : ''].filter(Boolean);
+      done(kept ? `Read ${[`${Object.keys(p.cards).length} cards`, `${Object.keys(p.quiz).length} quiz questions`, ...more].join(', ').replace(/, ([^,]*)$/, ' and $1')}. Where both had an answer, the newest one counts.` : 'Your browser does not let this page store anything.');
       this.refresh();
     });
     const wipe = this.$<HTMLButtonElement>('.wipe');
