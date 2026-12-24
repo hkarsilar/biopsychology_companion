@@ -24,6 +24,7 @@ export interface Arrow {
   strong?: boolean;
   faint?: boolean;
 }
+type Side = 'left' | 'right';
 export interface Scene {
   /** Colour of every part that is lit */
   lit: Map<string, string>;
@@ -32,7 +33,9 @@ export interface Scene {
   arrows: Arrow[];
   solid: boolean;
   /** Only this side is lit */
-  side?: 'left' | 'right';
+  side?: Side;
+  /** The same for single parts */
+  sides?: Map<string, Side>;
   /** Colour the lobes of a brain in which nothing is lit */
   lobes?: boolean;
   /** A cross at this point (mm) */
@@ -308,7 +311,7 @@ export abstract class AtlasStage extends SimElement {
     if (this.playing && !this.busy && !this.spin && (this.calm || !s.arrows.length)) this.pause();
   }
   private look(s: Scene): string {
-    return `${[...s.lit].join('|')}/${s.side}/${this.isSolid(s)}/${s.lobes}/${document.documentElement.dataset.theme}`;
+    return `${[...s.lit].join('|')}/${s.side}/${[...(s.sides ?? [])].join('|')}/${this.isSolid(s)}/${s.lobes}/${document.documentElement.dataset.theme}`;
   }
 
   private draw(): void {
@@ -324,11 +327,12 @@ export abstract class AtlasStage extends SimElement {
     brain.far = this.now.far;
     brain.at = [0, -18, 2];
     const areas = [...s.lit].filter(([id]) => isCortex(id));
-    brain.paintCortex(`${areas.join()}|${s.side}|${solid && !!s.lobes && !s.lit.size}`, (code, _a, side) => {
+    brain.paintCortex(`${areas.join()}|${areas.map(([id]) => sideOf(s, id)).join()}|${solid && !!s.lobes && !s.lit.size}`, (code, _a, side) => {
       if (code === WHITE || !code) return WHITE_MATTER;
       const r = REGIONS[code - 1];
       const c = s.lit.get(r.id);
-      if (c && (s.side ? side === s.side : side === 'left' || !LEFT_ONLY.includes(r.id))) return c;
+      const only = sideOf(s, r.id);
+      if (c && (only ? side === only : side === 'left' || !LEFT_ONLY.includes(r.id))) return c;
       return solid && s.lobes && !s.lit.size ? LOBE_COLOR[r.lobe] : PLAIN;
     });
     const looks: Look[] = brain.meshes.map((m, i) => ({
@@ -342,8 +346,9 @@ export abstract class AtlasStage extends SimElement {
 
   /** The middle of a part in mm. Paired parts are shown on the left, unless only the right one is lit. */
   protected middle(id: string): Vec {
-    const first = this.scene().side ?? 'left';
-    let v = this.middles.get(id);
+    const first = sideOf(this.scene(), id) ?? 'left';
+    const key = `${id}/${first}`;
+    let v = this.middles.get(key);
     if (!v) {
       const m = this.brain!.meshes.filter((x) => x.id === id).sort((a, b) => Number(b.side === first) - Number(a.side === first))[0];
       v = m ? [...m.at] : [0, 0, 0];
@@ -359,7 +364,7 @@ export abstract class AtlasStage extends SimElement {
         }
         if (!isCortex(id) && best > 200) v = at;
       }
-      this.middles.set(id, v);
+      this.middles.set(key, v);
     }
     return v;
   }
@@ -504,7 +509,11 @@ export abstract class AtlasStage extends SimElement {
 }
 
 /** Paired parts can be damaged on one side only; parts in the middle always count */
-const onSide = (s: Scene, m: Mesh3): boolean => !s.side || !['left', 'right'].includes(m.side) || m.side === s.side;
+const sideOf = (s: Scene, id: string): Side | undefined => s.sides?.get(id) ?? s.side;
+const onSide = (s: Scene, m: Mesh3): boolean => {
+  const only = sideOf(s, m.id);
+  return !only || !['left', 'right'].includes(m.side) || m.side === only;
+};
 
 function short(ctx: CanvasRenderingContext2D, text: string, width: number): string {
   const plain = text.replace(/ \(.*\)$/, '');

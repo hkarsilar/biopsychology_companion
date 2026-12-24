@@ -28,7 +28,7 @@ const lessons = Object.fromEntries(
     <h1>Brain atlas</h1>
     <p class="lede">
       {pages.size} parts of the brain, each with a page of its own: where it is, what it does, what it is connected to, and what happens when it is damaged. Search
-      by name, or by what you want to understand.
+      by name, or by what you want to understand. If you know what fails and look for the place, ask <a href={url('/toolbox/where/')}>Where is the lesion?</a>
     </p>
 
     <nc-atlas-home base={url('/atlas/')} lessons={JSON.stringify(lessons)}>

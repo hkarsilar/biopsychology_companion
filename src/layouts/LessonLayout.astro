@@ -7,6 +7,7 @@ import { schedule } from '../data/schedule';
 import { neighbours, lessonLinks, type LessonEntry } from '../lib/lessons';
 import { partsIn } from '../lib/atlas';
 import { casesOf } from '../lib/cases';
+import { PLACES } from '../detective/model';
 import { url } from '../lib/url';
 
 interface Props {
@@ -23,6 +24,8 @@ const { prev, next } = await neighbours(d.number);
 const siblings = (await lessonLinks()).filter((l) => l.chapter.slug === chapter.slug);
 const parts = await partsIn(d.number);
 const cases = await casesOf(d.number);
+// Lessons that teach several of the places in the detective game
+const places = PLACES.filter((p) => p.lesson === d.number).length;
 const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -149,6 +152,7 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
         <p class="ways">
           <a class="way" href={url(`/toolbox/quiz/?lesson=${d.number}`)}>Quiz for {d.number}</a>
           <a class="way" href={url(`/toolbox/flashcards/?lesson=${d.number}`)}>Flashcards for {d.number}</a>
+          {places > 1 && <a class="way" href={url('/toolbox/detective/')}>Neuro detective: find the damage</a>}
         </p>
       </section>
 

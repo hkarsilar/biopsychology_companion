@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PLACES } from '../../detective/model';
+import { detectiveLinks } from '../../lib/detective';
+import { inScript } from '../../lib/cases';
+import { url } from '../../lib/url';
+
+const { atlas, lessons } = await detectiveLinks();
+---
+
+<Base title="Where is the lesion?" description={`Mark what does not work, and see which of ${PLACES.length} places in the nervous system would explain it, and what else should then fail.`}>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <h1>Where is the lesion?</h1>
+    <p class="lede">
+      From the signs to the place. Mark what a patient cannot do any more, and see which place in the nervous system would explain it, and what else should then
+      fail.
+    </p>
+    <nc-lesion lab-href={url('/toolbox/where/')}>
+      <script type="application/json" is:inline set:html={inScript({ atlas, lessons })} />
+      <noscript><p class="callout">This tool needs JavaScript. The <a href={url('/atlas/')}>brain atlas</a> says for each part what is lost without it.</p></noscript>
+    </nc-lesion>
+
+    <div class="text">
+      <h2>How to think about it</h2>
+      <p>
+        A single sign seldom tells you the place, since a movement or a feeling passes many stations. The <em>combination</em> tells you. Look for the one place
+        at which all these paths lie next to each other. And ask what is <em>not</em> there: an arm that is weak while everything else works speaks against a place through
+        which the axons for the leg run as well.
+      </p>
+      <p>
+        The tool knows {PLACES.length} places and takes them as completely destroyed. Real damage is often partial, takes two neighbours at once, or lies at a place that is
+        missing here. It is made for learning and cannot judge your own symptoms. For these, go to a doctor. If a face, an arm or speech suddenly fails, call{' '}
+        <a href="tel:112">112</a> at once.
+      </p>
+      <p>
+        Do you want to try it the other way round? In the <a href={url('/toolbox/detective/')}>neuro detective</a>, a patient waits for you, and you choose the tests.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../detective/lesion';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  nc-lesion {
+    display: block;
+    min-height: 60rem;
+  }
+  .text {
+    max-width: var(--content-width);
+    margin-top: 2.5rem;
+  }
+</style>

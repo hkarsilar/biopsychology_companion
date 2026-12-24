@@ -19,7 +19,7 @@ const real = files.filter((f) => !f.data.invented).length;
     </p>
     <p class="muted">
       {real} files tell what really happened, after the reports of doctors or of the people themselves. {files.length - real === 1 ? 'One person is invented, and the file says so.' : `${files.length - real} people are invented, and their files say so.`}
-      You can also <a href="#pairs">put two patients next to each other</a>.
+      You can also <a href="#pairs">put two patients next to each other</a>, or examine somebody all by yourself as a <a href={url('/toolbox/detective/')}>neuro detective</a>.
     </p>
 
     <div class="order" role="group" aria-label="Order of the files" hidden>
