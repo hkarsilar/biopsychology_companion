@@ -149,14 +149,14 @@ export abstract class PracticeElement extends HTMLElement {
     return this.lessons.find((l) => l.n === n);
   }
 
-  /** ?lesson=2.3, ?chapter=2, ?exam=midterm or ?objective=3 in the address choose the lessons. */
+  /** ?lesson=2.3 (or 4.1,4.2,4.3), ?chapter=2, ?exam=midterm or ?objective=3 in the address choose the lessons. */
   private fromAddress(): void {
     const q = new URLSearchParams(location.search);
-    const lesson = q.get('lesson');
+    const asked = (q.get('lesson') ?? '').split(',').map((n) => n.trim()).filter((n) => this.lesson(n));
     const chapter = this.course.chapters.find((c) => String(c.n) === q.get('chapter'));
     const exam = this.course.exams.find((e) => e.id === q.get('exam'));
     const byGoal = this.lessons.filter((l) => l.objectives.includes(Number(q.get('objective'))));
-    if (lesson && this.lesson(lesson)) this.chosen = new Set([lesson]);
+    if (asked.length) this.chosen = new Set(asked);
     else if (chapter) this.chosen = new Set(chapter.lessons.map((l) => l.n));
     else if (exam) this.chosen = new Set(exam.lessons);
     else if (byGoal.length) this.chosen = new Set(byGoal.map((l) => l.n));

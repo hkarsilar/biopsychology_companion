@@ -149,7 +149,7 @@ it('shows where to find help when somebody may need it, and not for other questi
 
 it('knows every page that is not made from a list', () => {
   const files = readdirSync('src/pages', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.astro') && !f.includes('['));
-  const paths = files.map((f) => `/${f.replace(/index\.astro$/, '').replace(/\.astro$/, '/')}`).filter((p) => !['/', '/404/', '/search/'].includes(p));
+  const paths = files.map((f) => `/${f.replace(/index\.astro$/, '').replace(/\.astro$/, '/')}`).filter((p) => !['/', '/404/', '/search/', '/offline/'].includes(p));
   const tools = readFileSync('src/lib/tools.ts', 'utf8');
   const known = [...PAGES.map((p) => p.path), ...[...tools.matchAll(/path: '([^']+)'/g)].map((m) => m[1])];
   expect(paths.filter((p) => !known.includes(p))).toEqual([]);

@@ -1,0 +1,80 @@
+---
+title: Bright things feel longer
+slug: bright-feels-longer
+order: 1
+line: A circle shown for the same number of milliseconds feels longer when it is bright. So does the same circle on a brighter background, which nobody expected.
+question: Does a brighter picture on the screen make the moment feel longer, and is that because bright light makes you more alert?
+paper:
+  authors: Hakan Karsilar, Sebastiaan Mathôt and Hedderik van Rijn
+  year: 2025
+  title: Stimuli are perceived as lasting longer when there is something bright on the screen
+  where: 'Attention, Perception, & Psychophysics 87, 1948 to 1963'
+  url: https://doi.org/10.3758/s13414-025-03120-8
+  open: true
+lessons: ['6.1', '6.2', '5.6']
+sims: [bisection]
+updated: 2026-12-24
+---
+
+import Bisection from '../../components/sims/Bisection.astro';
+
+You have no organ for time. There is no bit of skin that time presses on, and no nerve that carries milliseconds. And yet you
+judge durations all day, and you are rather good at it. Whatever the brain does instead of having a clock, it has to build the
+answer out of what the senses happen to be sending. That is why a question like this one is worth asking: if the picture on the
+screen changes, does the length of the moment change with it?
+
+## The question
+
+Half a century of studies says that a bright stimulus feels longer than a dim one of the same length. Half a century of studies
+also says a lot of things that turn out not to replicate, and the brightness effect had been measured in small samples, with
+different tasks, and with results that did not always agree.
+
+There was also a second suspect. Bright light makes the pupil smaller, and a dilated pupil is one of the standard signs of
+arousal. Being aroused is supposed to make time feel longer. So if bright pictures feel longer, maybe brightness is not doing
+the work at all: maybe it is arousal, and the pupil is the clue that would show it.
+
+## How they measured it
+
+Thirty people sat with their chin on a rest, sixty centimetres from a screen, with an eye tracker recording the right eye a
+thousand times a second. They did a **temporal bisection task**, which is the standard way to ask somebody how long something
+felt without asking them for a number.
+
+It works like this. First you learn two durations: a short one, here about 200 ms, and a long one, about 800 ms. Then you see
+durations in between, one at a time, and after each one you press a key for "short" or for "long". Nobody tells you the right
+answer, because in the middle of the range there is no right answer. What the experimenter gets back is a curve: at each
+duration, how often you said long. Where that curve crosses the halfway line is the duration that felt exactly between the two
+references, and if something shifts that crossing point, that something changed how long the moment felt.
+
+In the first experiment, the thing to be timed was a filled circle at one of four levels of brightness, from a dark grey to
+white. In the second, the circle became a ring, and this time the *background* behind it was dim or bright. Through both
+experiments, the eye tracker measured the moment-to-moment wobble of the pupil, which is a decent, cheap index of arousal.
+
+## What came out
+
+Bright stimuli were called long more often than dim ones. That replicates the classic finding, which is worth something in
+itself.
+
+The surprise was the second experiment. A brighter *background* also made the ring feel longer, even though the ring itself did
+not change. That is not what an arousal story predicts, and it is not what most models of the internal clock predict either.
+It points somewhere lower down: whatever counts out a duration seems to be fed by rather raw visual input, and a screen that is
+simply brighter pushes it along.
+
+And the pupil? Nothing. Spontaneous changes in pupil size had no relation to how long a duration felt. The obvious explanation
+for the brightness effect, the one almost everybody would have guessed, did not survive its own test.
+
+## Try the task on yourself
+
+This is the same task, cut down to three minutes. Learn the short and the long duration, judge twenty-eight flashes, and read
+your own curve. Half of the circles are dim and half are bright.
+
+<Bisection id="bisection-research" />
+
+## What is still open
+
+A single result never closes a question, and this one opened two. If background brightness matters, then every experiment that
+ever timed a bright stimulus on a black screen was also changing the contrast between the two, and contrast is a different thing
+from brightness. Pulling those apart took another study, which is the next piece in this corner.
+
+And if arousal is not the mechanism, what is? Raw light levels reaching the eye change the speed of early visual processing.
+Something that counts "how much happened" would then count more of it when the screen is bright. That is a testable idea, and
+testing it is how the next question gets asked.

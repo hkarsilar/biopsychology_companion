@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="You are offline" description="This page is shown when there is no connection and the page you asked for has not been opened before.">
+  <div class="container page">
+    <p class="eyebrow">No connection</p>
+    <h1>This page has not been here before</h1>
+    <p class="lede">
+      Your device cannot reach the internet, and this particular page is not in the copy that your browser keeps. Anything you
+      have already opened is still readable, so the lessons you studied on the train are waiting for you.
+    </p>
+    <h2>What still works</h2>
+    <ul>
+      <li>Every page you have opened before, with its simulations.</li>
+      <li>The quizzes, the flashcards and your own progress, which never leave your browser anyway.</li>
+    </ul>
+    <h2>What needs a connection</h2>
+    <ul>
+      <li>A page you have not opened yet, and the search, which loads its lists the first time you use it.</li>
+      <li>The open textbooks, which live on their own sites.</li>
+    </ul>
+    <p>
+      <a href={url('/')}>Back to the home page</a>, or try again once you have a signal.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 44rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin-top: 1.8rem;
+  }
+</style>

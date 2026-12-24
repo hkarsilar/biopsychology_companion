@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const pieces = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Research corner"
+  description="What a real study looks like from the inside: the question, how it was measured, what came out, and what is still open."
+>
+  <div class="container page">
+    <p class="eyebrow">Research corner</p>
+    <h1>How a question turns into an answer, slowly</h1>
+    <p class="lede">
+      Textbooks give you findings. They rarely show you the part in between, where somebody had to decide what to measure, found
+      something they did not expect, and had to take their own earlier answer apart. These are short pieces about real studies,
+      written for a first-year reader, with the paper linked at the end of each one.
+    </p>
+    <p class="callout notice">
+      <span class="callout-title">Why these ones first</span>
+      They come from the time-perception work of this course's lecturer, which makes them easy to describe honestly, including the
+      bits that did not work. More pieces, on other people's studies, will follow.
+    </p>
+
+    <ol class="list">
+      {
+        pieces.map((p) => (
+          <li class="card">
+            <h2><a href={url(`/research/${p.data.slug}/`)}>{p.data.title}</a></h2>
+            <p class="q">{p.data.question}</p>
+            <p>{p.data.line}</p>
+            <p class="who muted">
+              {p.data.paper.authors} ({p.data.paper.year}), {p.data.paper.where}
+              {p.data.paper.open && <span class="tag">free to read</span>}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 50rem;
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .card h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.3rem;
+  }
+  .q {
+    font-weight: 600;
+  }
+  .who {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+  .tag {
+    display: inline-block;
+    margin-left: 0.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0 0.5rem;
+    font-size: 0.8rem;
+  }
+</style>

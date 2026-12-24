@@ -8,6 +8,12 @@ export const PAGES: { title: string; path: string; about: string; find: string }
   },
   { title: 'All chapters', path: '/chapters/', about: 'The nine chapters of the course with all their lessons.', find: 'contents, overview, lessons, table of contents' },
   { title: 'Simulation lab', path: '/lab/', about: 'Every simulation of the site on a page of its own.', find: 'simulations, animations, experiments, demos, interactive' },
+  {
+    title: 'Research corner',
+    path: '/research/',
+    about: 'Short pieces about real studies: the question, how it was measured, what came out, and what is still open.',
+    find: 'research, studies, papers, science, journal, experiment, lecturer, time perception, how research works',
+  },
   { title: 'Toolbox', path: '/toolbox/', about: 'All tools for practising in one place.', find: 'practise, practice, study tools, revision' },
   { title: 'About this site', path: '/about/', about: 'Who made NeuroCapybara, why, and how it is built.', find: 'author, Hakan Karsilar, teacher, contact, capybara, StatsCapybara, sources' },
   {

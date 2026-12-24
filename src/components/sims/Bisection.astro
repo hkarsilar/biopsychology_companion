@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string;
+  present?: boolean;
+}
+const { id = 'bisection-sim', present = false } = Astro.props;
+---
+
+<nc-bisection id={id} class="bleed" present={present ? '' : undefined}>
+  <noscript>
+    <p class="callout">
+      This task needs JavaScript, because it has to time a flash on your own screen. The piece around it explains what the
+      experiment does and what it found.
+    </p>
+  </noscript>
+</nc-bisection>
+
+<script>
+  import '../../sims/bisection/element';
+</script>

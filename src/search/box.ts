@@ -10,6 +10,7 @@ const ICONS: Record<Kind, string> = {
   lab: '<path d="M9 4h6M10 4v6l-5 8c-.6 1 0 2 1 2h12c1 0 1.6-1 1-2l-5-8V4M7.5 15h9" />',
   case: '<path d="M3 7c0-1 .5-1.5 1.5-1.5H9l2 2.5h8.5c1 0 1.5.5 1.5 1.5V18c0 1-.5 1.5-1.5 1.5h-15C3.5 19.5 3 19 3 18z" />',
   tool: '<path d="M14.5 6.5a4 4 0 0 1 5-1l-2.8 2.8 1 1L20.5 6.5a4 4 0 0 1-5.5 5L8 18.5a1.8 1.8 0 0 1-2.5-2.5l7-7a4 4 0 0 1 2-2.5" />',
+  class: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3" />',
   page: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5" />',
 };
 const EXAMPLES = ['why can’t I tickle myself', 'Prozac', 'left brain, right brain', 'H.M.', 'blind spot', 'free will', 'do we use only 10%', 'phantom limb', 'fMRI or EEG'];

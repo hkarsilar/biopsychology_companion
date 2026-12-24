@@ -1896,12 +1896,30 @@ export const sims: SimInfo[] = [
       'find out if a secret tablet works, with as few people as possible.',
     ],
   },
+  {
+    slug: 'bisection',
+    title: 'How long was that?',
+    blurb: 'Learn a short duration and a long one, then judge 28 flashes in between. Half of them are dim and half are bright, and your own curves say whether that changed anything.',
+    lessons: ['T.2'],
+    chapter: 'time',
+    status: 'ready',
+    youCan: [
+      'run a real temporal bisection task on yourself in three minutes.',
+      'read off the duration that you called long half of the time.',
+      'compare your two curves with what thirty people did in a published study.',
+      'see why one person and 28 trials cannot settle anything.',
+    ],
+  },
 ];
 
-/** Lesson numbers in course order: "2.10" comes after "2.9". */
+/** The extension chapters come after the nine numbered ones */
+const AFTER: Record<string, number> = { H: 100, P: 101, T: 102 };
+
+/** Lesson numbers in course order: "2.10" comes after "2.9", and "T.1" after all of them. */
 function lessonKey(s: SimInfo): number {
-  const [c, l] = (s.lessons[0] ?? '99.99').split('.').map(Number);
-  return c * 100 + l;
+  const [c, l] = (s.lessons[0] ?? '99.99').split('.');
+  const chapter = AFTER[c ?? ''] ?? Number(c);
+  return (Number.isFinite(chapter) ? chapter : 99) * 100 + (Number(l) || 99);
 }
 
 export const readySims = sims.filter((s) => s.status === 'ready').sort((a, b) => lessonKey(a) - lessonKey(b));

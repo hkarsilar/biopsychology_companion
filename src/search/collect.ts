@@ -1,7 +1,9 @@
 /** Collects everything that the search box can find. Runs when the site is built. */
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { coreChapters } from '../data/chapters';
+import { classNotes } from '../data/classes';
 import { glossary } from '../data/glossary';
+import { schedule } from '../data/schedule';
 import { sims } from '../data/sims';
 import { transmitters } from '../data/transmitters';
 import { atlasPages, termOf } from '../lib/atlas';
@@ -75,7 +77,24 @@ async function build(): Promise<{ items: Item[]; texts: Text[] }> {
   for (const t of await allTools()) add({ kind: 'tool', title: t.title, href: short(t.path), about: t.blurb, more: t.find });
   for (const s of SHEETS) add({ kind: 'tool', title: `Cheat sheet ${s.n}: ${s.title}`, href: `toolbox/sheets/${s.slug}/`, about: `Chapter ${s.n} on one page to print: ${s.has}.`, more: `summary chapter ${s.n}` });
   for (const c of coreChapters) add({ kind: 'page', title: `Chapter ${c.n}: ${c.title}`, href: `chapters/${c.slug}/`, about: c.blurb });
+  for (const c of schedule) {
+    if (c.n === null) continue;
+    const notes = classNotes[c.n]!;
+    const n = add({
+      kind: 'class',
+      title: `Class ${c.n}: ${c.title}`,
+      href: `course/class-${c.n}/`,
+      about: notes.about,
+      more: `class ${c.n} | ${(c.lessons ?? []).join(' ')} | ${c.assignment ?? ''} | what to read before the class`,
+    });
+    texts.push([n, -1, [notes.watch, ...notes.ask].join(' ')]);
+  }
   for (const p of PAGES) add({ kind: 'page', title: p.title, href: short(p.path), about: p.about, more: p.find });
+
+  for (const r of await getCollection('research')) {
+    const n = add({ kind: 'page', title: r.data.title, href: `research/${r.data.slug}/`, about: r.data.line, more: `research | study | paper | ${r.data.paper.authors} | ${r.data.paper.title}` });
+    texts.push([n, -1, [r.data.question, ...read(r.body ?? '').sections.map((s) => s.text)].join(' ')]);
+  }
 
   const seen = new Set<string>();
   for (const i of items) {
