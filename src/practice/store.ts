@@ -45,6 +45,15 @@ export interface EssayRun {
   marks: number;
   last: number;
 }
+/** The study plan: when there is time, and which lessons were read and repeated on which day */
+export interface StudyPlan {
+  exam: ExamName;
+  /** Days of the week, 0 is Sunday */
+  days: number[];
+  minutes: number;
+  read: Record<string, number>;
+  reps: Record<string, number[]>;
+}
 export interface Progress {
   v: 1;
   cards: Record<string, CardState>;
@@ -55,15 +64,16 @@ export interface Progress {
   essays: Record<string, EssayRun>;
   /** The student's own exam dates, as 2027-05-20 */
   dates: Partial<Record<ExamName, string>>;
+  plan: StudyPlan;
 }
 
 const KEY = 'nc-practice';
-/** What is not finished yet, and the last exam to look at again; deleted together with everything else */
-export const DRAFTS = { exam: 'nc-exam-draft', last: 'nc-exam-last', essay: 'nc-essay-draft' };
+/** What is not finished yet, the last exam to look at again, and the experiment in the study guide; deleted together with everything else */
+export const DRAFTS = { exam: 'nc-exam-draft', last: 'nc-exam-last', essay: 'nc-essay-draft', memory: 'nc-memory-test' };
 const EXAMS_KEPT = 60;
 export const FILE_NAME = 'neurocapybara-progress.json';
 
-export const empty = (): Progress => ({ v: 1, cards: {}, quiz: {}, tally: { sure: [0, 0], unsure: [0, 0] }, exams: [], essays: {}, dates: {} });
+export const empty = (): Progress => ({ v: 1, cards: {}, quiz: {}, tally: { sure: [0, 0], unsure: [0, 0] }, exams: [], essays: {}, dates: {}, plan: { exam: 'midterm', days: [1, 2, 3, 4, 5], minutes: 60, read: {}, reps: {} } });
 
 /** Days are counted from midnight to midnight on the student's own clock. */
 export const dayOf = (d = new Date()): number => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000);
@@ -79,6 +89,19 @@ function readRun(r: Partial<ExamRun> | null): ExamRun | null {
   return { exam: r.exam, sets: r.sets, at: r.at, right: r.right, of: r.of, guess: whole(r.guess, 0, r.of) ? r.guess : null, secs: r.secs, essays };
 }
 
+const LESSON = /^\d+\.\d+$/;
+function readPlan(r: Partial<StudyPlan> | undefined): StudyPlan {
+  const out = empty().plan;
+  if (!r || typeof r !== 'object') return out;
+  if (isExam(r.exam)) out.exam = r.exam;
+  if (Array.isArray(r.days)) out.days = [...new Set(r.days.filter((d) => whole(d, 0, 6)))].sort();
+  if (whole(r.minutes, 10, 300)) out.minutes = r.minutes;
+  for (const [n, d] of Object.entries(r.read ?? {})) if (LESSON.test(n) && whole(d, 0, DAY_MAX)) out.read[n] = d;
+  for (const [n, ds] of Object.entries(r.reps ?? {})) if (LESSON.test(n) && Array.isArray(ds)) out.reps[n] = joinDays(ds.filter((d) => whole(d, 0, DAY_MAX)));
+  return out;
+}
+const joinDays = (...lists: (number[] | undefined)[]): number[] => [...new Set(lists.flatMap((l) => l ?? []))].sort((a, b) => a - b);
+
 /** Read progress from text. Anything that does not look right is left out; null when it is no progress file at all. */
 export function parse(text: string): Progress | null {
   let raw: unknown;
@@ -88,7 +111,7 @@ export function parse(text: string): Progress | null {
     return null;
   }
   if (!raw || typeof raw !== 'object' || (raw as { v?: unknown }).v !== 1) return null;
-  const r = raw as { cards?: Record<string, Partial<CardState>>; quiz?: Record<string, Partial<QuizState>>; tally?: Partial<Tally>; exams?: unknown; essays?: Record<string, Partial<EssayRun>>; dates?: Record<string, unknown> };
+  const r = raw as { cards?: Record<string, Partial<CardState>>; quiz?: Record<string, Partial<QuizState>>; tally?: Partial<Tally>; exams?: unknown; essays?: Record<string, Partial<EssayRun>>; dates?: Record<string, unknown>; plan?: Partial<StudyPlan> };
   const out = empty();
   for (const [id, c] of Object.entries(r.cards ?? {}))
     if (c && whole(c.box, 1, 5) && whole(c.due, 0, DAY_MAX) && whole(c.seen, 1, 1e6) && whole(c.last, 0, DAY_MAX)) out.cards[id] = { box: c.box, due: c.due, seen: c.seen, last: c.last };
@@ -101,6 +124,7 @@ export function parse(text: string): Progress | null {
   if (Array.isArray(r.exams)) out.exams = r.exams.map((x) => readRun(x as Partial<ExamRun> | null)).filter((x) => x !== null);
   for (const [id, e] of Object.entries(r.essays ?? {})) if (e && whole(e.marks, 0, 10) && whole(e.last, 0, DAY_MAX)) out.essays[id] = { marks: e.marks, last: e.last };
   for (const [id, d] of Object.entries(r.dates ?? {})) if (isExam(id) && typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) out.dates[id] = d;
+  out.plan = readPlan(r.plan);
   return out;
 }
 
@@ -125,6 +149,11 @@ export function merge(a: Progress, b: Progress): Progress {
   out.exams = [...runs.values()].sort((x, y) => x.at - y.at).slice(-EXAMS_KEPT);
   for (const id of new Set([...Object.keys(a.essays), ...Object.keys(b.essays)])) out.essays[id] = later(a.essays[id], b.essays[id], (e) => e.marks);
   out.dates = { ...a.dates, ...b.dates };
+  // The settings come from the side that has used the plan
+  const [p, q] = Object.keys(b.plan.read).length ? [a.plan, b.plan] : [b.plan, a.plan];
+  out.plan = { ...q, read: { ...p.read, ...q.read }, reps: {} };
+  for (const n of Object.keys(p.read)) if (n in q.read) out.plan.read[n] = Math.min(p.read[n]!, q.read[n]!);
+  for (const n of new Set([...Object.keys(p.reps), ...Object.keys(q.reps)])) out.plan.reps[n] = joinDays(p.reps[n], q.reps[n]);
   return out;
 }
 

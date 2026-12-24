@@ -101,6 +101,16 @@ describe('stored progress', () => {
       expect(m.dates).toEqual({ midterm: '2027-04-29', final: '2027-05-28' });
     }
   });
+  it('keeps the study plan, and joins two of them', () => {
+    const plan = { exam: 'final' as const, days: [2, 4], minutes: 45, read: { '5.1': 10, '5.2': 12 }, reps: { '5.1': [11, 14] } };
+    const a = { ...empty(), plan };
+    expect(parse(JSON.stringify(a))).toEqual(a);
+    expect(parse(JSON.stringify({ v: 1, plan: { exam: 'x', days: [9, 1, 1, 'a'], minutes: 1e9, read: { '5.1': -1, x: 3 }, reps: { '5.1': 'no' } } }))!.plan).toEqual({ ...empty().plan, days: [1] });
+    const b = { ...empty(), plan: { ...plan, minutes: 90, read: { '5.1': 8, '6.1': 20 }, reps: { '5.1': [14, 20] } } };
+    expect(merge(a, b).plan).toEqual({ ...plan, minutes: 90, read: { '5.1': 8, '5.2': 12, '6.1': 20 }, reps: { '5.1': [11, 14, 20] } });
+    expect(merge(a, empty()).plan).toEqual(plan);
+    expect(merge(empty(), a).plan).toEqual(plan);
+  });
   it('takes open work along, and never replaces an open exam', () => {
     const mine = { exam: { v: 1 }, last: { at: 5 }, essay: [{ id: 'a', at: 1, text: 'old' }, { id: 'b', at: 9 }] };
     const file = { exam: { v: 2 }, last: { at: 7 }, essay: [{ id: 'a', at: 2, text: 'new' }, { id: 'c', at: 1 }, null] };

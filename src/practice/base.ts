@@ -2,9 +2,17 @@ import { uiCss } from '../sims/shared/ui-css';
 import { prefersReducedMotion } from '../sims/shared/settings';
 import { canStore, FILE_NAME, forget, fromFile, toFile } from './store';
 
+export interface Lesson {
+  n: string;
+  title: string;
+  href: string;
+  objectives: number[];
+  /** How long it takes to read */
+  minutes: number;
+}
 /** What the practice pages know about the course; the page puts it in the `course` attribute. */
 export interface CourseData {
-  chapters: { n: number; title: string; lessons: { n: string; title: string; href: string; objectives: number[] }[] }[];
+  chapters: { n: number; title: string; lessons: Lesson[] }[];
   exams: { id: string; title: string; note: string; lessons: string[] }[];
 }
 
@@ -137,7 +145,7 @@ export abstract class PracticeElement extends HTMLElement {
   protected get lessons(): CourseData['chapters'][number]['lessons'] {
     return this.course.chapters.flatMap((c) => c.lessons);
   }
-  protected lesson(n: string): { n: string; title: string; href: string; objectives: number[] } | undefined {
+  protected lesson(n: string): Lesson | undefined {
     return this.lessons.find((l) => l.n === n);
   }
 

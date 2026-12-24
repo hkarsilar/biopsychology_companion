@@ -190,6 +190,7 @@ export class ExamElement extends PracticeElement {
           <h2 id="list-h"></h2>
           <div class="when"><label for="date">On which day is your exam?</label><input type="date" id="date" /></div>
           <p class="days" role="status"></p>
+          <p><a class="to-plan">Make a study plan for every day until then</a></p>
           <p class="small muted">The bars show how many of the <a class="to-quiz" href="">quiz questions</a> of each lesson you had right the last time.</p>
           <div class="lessons-list"></div>
         </section>
@@ -360,6 +361,7 @@ export class ExamElement extends PracticeElement {
     const good = new Map<string, number>();
     for (const [id, s] of Object.entries(quiz)) if (s.ok) good.set(id.split('-')[0]!, (good.get(id.split('-')[0]!) ?? 0) + 1);
     this.$('#list-h').textContent = `What the ${this.exam} is about`;
+    this.$<HTMLAnchorElement>('.to-plan').href = `${this.getAttribute('plan') ?? ''}?exam=${this.exam}`;
     this.$<HTMLAnchorElement>('.to-quiz').href = `${this.getAttribute('quiz') ?? ''}?exam=${this.exam}`;
     this.$('.lessons-list').innerHTML = this.course.chapters
       .map((c) => ({ c, own: c.lessons.filter((l) => exam.lessons.includes(l.n)) }))

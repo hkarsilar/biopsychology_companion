@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { courseData } from '../../lib/practice';
+import { url } from '../../lib/url';
+
+const data = await courseData();
+---
+
+<Base title="Study plan" description="A study plan for Biopsychology from today to your exam: what to read, what to repeat and when, with growing gaps. It stays in your browser.">
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <h1>Study plan</h1>
+    <p class="lede">
+      Fill in your exam and the days on which you have time. You get a list for today and a plan for every day until the exam. Come back tomorrow, and it has
+      adapted to what you did. Why it works like this is in the <a href={url('/toolbox/study-guide/')}>study guide</a>.
+    </p>
+    <nc-planner course={JSON.stringify(data)} quiz={url('/toolbox/quiz/')} cards={url('/toolbox/flashcards/')} exam={url('/toolbox/exam/')}>
+      <noscript><p class="callout">The study plan needs JavaScript. The <a href={url('/toolbox/study-guide/')}>study guide</a> explains how to make one on paper.</p></noscript>
+    </nc-planner>
+  </div>
+</Base>
+
+<script>
+  import '../../study/planner';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 60rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  nc-planner {
+    display: block;
+    min-height: 40rem;
+  }
+</style>

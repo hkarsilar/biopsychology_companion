@@ -9,7 +9,7 @@ export async function courseData(): Promise<CourseData> {
   const chapters = coreChapters.map((c) => ({
     n: c.n!,
     title: c.title,
-    lessons: c.lessons.filter((l) => written.has(l.n)).map((l) => ({ n: l.n, title: l.title, href: lessonHref(c.slug, l.slug), objectives: written.get(l.n)!.data.objectives })),
+    lessons: c.lessons.filter((l) => written.has(l.n)).map((l) => ({ n: l.n, title: l.title, href: lessonHref(c.slug, l.slug), objectives: written.get(l.n)!.data.objectives, minutes: written.get(l.n)!.data.minutes })),
   }));
   // Every class before the midterm is on it, except the self-study class, which is on the final with the rest
   const middle = schedule.findIndex((c) => c.kind === 'exam');
