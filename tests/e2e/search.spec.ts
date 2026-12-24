@@ -172,3 +172,22 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('main noscript').getByRole('link', { name: 'glossary' })).toBeVisible();
   });
 });
+
+test('practise your assignments: six assignments, each linked to practice that exists', async ({ page }) => {
+  const errors = watch(page);
+  await page.goto('toolbox/assignments/');
+  await expect(page.locator('.list > li')).toHaveCount(6);
+  await axe(page, 'main');
+  const links = await page.locator('.practice a, .read a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!));
+  expect(links.length).toBeGreaterThan(25);
+  for (const href of new Set(links)) {
+    const r = await page.request.get(href);
+    expect(r.status(), href).toBe(200);
+  }
+  // From the course hub, each assignment leads to its own place on the page
+  await page.goto('course/');
+  await page.getByRole('link', { name: 'practise this' }).first().click();
+  await expect(page).toHaveURL(/toolbox\/assignments\/#cellular-automaton$/);
+  await expect(page.locator('#cellular-automaton')).toBeInViewport();
+  expect(errors).toEqual([]);
+});

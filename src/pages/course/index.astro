@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { course, schedule } from '../../data/schedule';
+import { assignments } from '../../data/assignments';
 import { objectives } from '../../data/objectives';
 import { chapterBySlug } from '../../data/chapters';
 import { lessonLinks } from '../../lib/lessons';
@@ -57,7 +58,7 @@ const byNumber = new Map(links.map((l) => [l.n, l]));
                 )}
                 {c.assignment && (
                   <p class="as">
-                    <span aria-hidden="true">📝</span> Assignment: {c.assignment}
+                    <span aria-hidden="true">📝</span> Assignment: {c.assignment} · <a href={url(`/toolbox/assignments/#${assignments.find((a) => a.title === c.assignment)!.id}`)}>practise this</a>
                   </p>
                 )}
                 {c.note && <p class="nt muted">{c.note}</p>}
@@ -96,7 +97,7 @@ const byNumber = new Map(links.map((l) => [l.n, l]));
     <p class="muted">The course guide on Brightspace has the definitive reading list for each class.</p>
 
     <h2 id="portfolio">Assignments and portfolio</h2>
-    <p>The assignments build your portfolio, which is due in the last week of the course. Instructions and deadlines live on Brightspace. The practice tools on this site use different examples from the assignments, so they help you prepare without doing the work for you.</p>
+    <p>The assignments build your portfolio, which is due in the last week of the course. Instructions and deadlines live on Brightspace. <a href={url('/toolbox/assignments/')}>Practise your assignments</a> shows, for each of them, which skill it asks for and where to practise exactly that on other content. The work you hand in stays your own: the course guide does not allow AI tools in graded work.</p>
   </div>
 </Base>
 

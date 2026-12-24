@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import { assignments } from '../../data/assignments';
+import { chapterBySlug } from '../../data/chapters';
+import { readySims } from '../../data/sims';
+import { lessonLinks } from '../../lib/lessons';
+import { url } from '../../lib/url';
+
+const links = await lessonLinks();
+const lesson = (n: string) => links.find((l) => l.n === n);
+const lab = (slug: string) => readySims.find((s) => s.slug === slug)!;
+---
+
+<Base
+  title="Practise your assignments"
+  description="For each of the six portfolio assignments: what skill it asks for, which lessons prepare you, and where to practise the same thing with other content."
+>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <p class="eyebrow">Practise</p>
+    <h1>Practise your assignments</h1>
+    <p class="lede">
+      Six assignments make your portfolio. This page does not do them. For each one it says which skill it asks for, which lessons prepare you, and where on this
+      site you can practise exactly that skill on <strong>other</strong> content.
+    </p>
+    <p class="callout notice">
+      <span class="callout-title">The work stays yours</span>
+      The course guide does not allow AI tools in work that is graded, and that includes these assignments. Everything here uses different rules, different patients
+      and different studies, so you can practise without seeing an answer that you are supposed to find yourself. Instructions and deadlines are on Brightspace.
+    </p>
+
+    <ol class="list">
+      {
+        assignments.map((a) => {
+          const chapter = chapterBySlug(a.chapter)!;
+          return (
+            <li class="card item">
+              <p class="when">
+                Class {a.class} · <a href={url(`/chapters/${chapter.slug}/`)}>{chapter.n}. {chapter.title}</a>
+              </p>
+              <h2 id={a.id}>{a.title}</h2>
+              <p class="skill">{a.skill}</p>
+              <p class="read">
+                <span class="lbl">Read first:</span>{' '}
+                {a.lessons.map((n, i) => {
+                  const l = lesson(n);
+                  const text = l ? `${n} ${l.title}` : n;
+                  return <>{i > 0 ? ', ' : ''}{l?.ready ? <a href={l.href}>{text}</a> : <span>{text}</span>}</>;
+                })}
+              </p>
+              <ul class="practice">
+                {a.practice.map((p) => {
+                  const s = p.lab ? lab(p.lab) : undefined;
+                  return (
+                    <li>
+                      <a href={s ? url(`/lab/${s.slug}/`) : url(p.path!)}>{p.what}</a>
+                      {s && <span class="kind"> · lab</span>}
+                      <p class="muted">{p.why}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p class="diff">
+                <span aria-hidden="true">↔</span> {a.different}
+              </p>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 58rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .item {
+    margin: 0;
+  }
+  .when {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0 0 0.2rem;
+  }
+  .item h2 {
+    font-size: var(--step-2);
+    margin: 0 0 0.5rem;
+  }
+  .skill {
+    margin: 0 0 0.6rem;
+  }
+  .read {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+  }
+  .lbl {
+    color: var(--text-muted);
+  }
+  .practice {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+  .practice > li {
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+  }
+  .practice a {
+    font-weight: 700;
+  }
+  .kind {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  .practice p {
+    margin: 0.2rem 0 0;
+    font-size: 0.92rem;
+  }
+  .diff {
+    margin: 0.9rem 0 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+</style>

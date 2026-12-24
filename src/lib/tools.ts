@@ -6,6 +6,7 @@ import { TRAINER } from '../exam/trainer';
 import { CARDS } from '../practice/cards';
 import { loadBank } from '../practice/quiz-model';
 import { SHEETS } from '../sheets/sheets';
+import { assignments } from '../data/assignments';
 import { caseFiles } from './cases';
 
 export interface Tool {
@@ -31,6 +32,12 @@ export async function allTools(): Promise<Tool[]> {
     { title: 'Cheat sheets', blurb: `${SHEETS.length} chapters on ${SHEETS.length} pages, to print or to use here: with everything, with gaps, or with nothing but the titles.`, path: '/toolbox/sheets/', find: 'summary, print, pdf, one page, overview, revision' },
     { title: 'Exam warm-ups', blurb: 'Six mock exams for the midterm and the final, half or whole, with a clock, explanations and good answers for each essay.', path: '/toolbox/exam/', find: 'mock exam, midterm, final, test, practice exam' },
     { title: 'Essay trainer', blurb: `${TRAINER.length} essays in small steps: plan your answer, write it, mark it with a checklist, and compare it with a good one.`, path: '/toolbox/essays/', find: 'essay questions, open questions, writing, long answers' },
+    {
+      title: 'Practise your assignments',
+      blurb: `For each of the ${assignments.length} portfolio assignments: the skill it asks for, the lessons to read, and where to practise the same thing with other content.`,
+      path: '/toolbox/assignments/',
+      find: 'portfolio, homework, hand in, cellular automaton, case study, workbook, neuroanatomy, journal article, vignettes, brightspace',
+    },
     { title: 'Study plan', blurb: 'From today to your exam: what to read, what to repeat, and when. If you miss a day, the plan moves by itself.', path: '/toolbox/plan/', find: 'planner, calendar, schedule, revision, days until the exam' },
     { title: 'Study guide', blurb: 'What helps you to remember and what only feels like it, with an experiment on your own memory.', path: '/toolbox/study-guide/', find: 'how to study, tips, learning, memory experiment, re-reading' },
   ];
