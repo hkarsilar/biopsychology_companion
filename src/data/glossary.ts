@@ -452,6 +452,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'chronostasis',
+    term: 'Chronostasis',
+    definition: 'The first thing you see after your eyes jump looks as if it has been there a little longer than it has. The clock on the wall seems to stand still for a moment.',
+    roots: 'Greek chronos, time, and stasis, standing still',
+    lessons: ['T.2'],
+  },
+  {
     id: 'ciliary-muscle',
     term: 'Ciliary muscle',
     definition: 'The ring of muscle around the lens. When it contracts, the threads that hold the lens go slack, and the lens becomes round and strong.',
@@ -963,6 +970,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['3.1', '3.5'],
   },
   {
+    id: 'filled-duration-illusion',
+    term: 'Filled-duration illusion',
+    definition: 'An interval that is filled with sound, flashes or events is judged longer than an empty interval of the same length.',
+    lessons: ['T.2'],
+  },
+  {
     id: 'filling-in',
     term: 'Filling-in',
     definition: 'The brain completes a gap in the picture with whatever lies around it, for example at the blind spot.',
@@ -1200,6 +1213,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Interpreter',
     definition: 'Gazzaniga’s name for a system in the left hemisphere that finds reasons for what the person does, even when it does not know the real reason.',
     lessons: ['4.9'],
+  },
+  {
+    id: 'interval-timing',
+    term: 'Interval timing',
+    definition: 'Judging, producing and comparing durations from about a second to a few minutes. It is the range used for waiting, and it behaves differently from the body clock and from millisecond timing.',
+    lessons: ['T.1', 'T.2'],
   },
   {
     id: 'intraparietal-sulcus',
@@ -1684,6 +1703,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.4', '6.7'],
   },
   {
+    id: 'oddball-effect',
+    term: 'Oddball effect',
+    definition: 'In a run of identical items, the one that differs looks as if it lasted longer, even though every item is shown for the same time.',
+    lessons: ['T.2'],
+  },
+  {
     id: 'oligodendrocyte',
     term: 'Oligodendrocyte',
     definition: 'A glial cell of the brain and spinal cord that makes myelin. One oligodendrocyte wraps segments of many different axons.',
@@ -1988,6 +2013,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.9'],
   },
   {
+    id: 'prospective-timing',
+    term: 'Prospective timing',
+    definition: 'Timing when you know in advance that you will be asked about the duration. It depends on how much attention you can spare for it.',
+    roots: 'Latin prospectus, a looking forward',
+    lessons: ['T.2'],
+  },
+  {
     id: 'protanopia',
     term: 'Protanopia',
     definition: 'Colour blindness without working L cones. Red looks dark, and red and green are easily confused.',
@@ -2053,6 +2085,13 @@ export const glossary: GlossaryEntry[] = [
       'The time after a spike when a second spike is impossible (absolute) or needs a stronger stimulus (relative), because sodium channels are still inactivated and potassium channels still open.',
     roots: 'Latin refractarius, stubborn.',
     lessons: ['2.3'],
+  },
+  {
+    id: 'retrospective-timing',
+    term: 'Retrospective timing',
+    definition: 'Judging how long something lasted when you were not told to time it. It depends on what you can remember happening, not on attention at the time.',
+    roots: 'Latin retrospectus, a looking back',
+    lessons: ['T.2'],
   },
   {
     id: 'rtms',
@@ -2174,6 +2213,18 @@ export const glossary: GlossaryEntry[] = [
       'The way an action potential travels along a myelinated axon: rebuilt at each node of Ranvier, it seems to jump from node to node, which is much faster than in a bare axon.',
     roots: 'Latin saltare, to jump.',
     lessons: ['2.4'],
+  },
+  {
+    id: 'scalar-property',
+    term: 'Scalar property',
+    definition: "The spread of a person's or an animal's time judgements is a constant share of the duration being judged, so the error at ten seconds is about ten times the error at one second.",
+    lessons: ['T.1'],
+  },
+  {
+    id: 'scalar-timing',
+    term: 'Scalar expectancy theory',
+    definition: 'The standard account of interval timing: a pacemaker sends pulses, a gate passes them while you are timing, an accumulator counts them, and the count is compared with the one stored in memory.',
+    lessons: ['T.1'],
   },
   {
     id: 'schwann-cell',
@@ -2396,6 +2447,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.5', '4.6', '4.7'],
   },
   {
+    id: 'temporal-bisection',
+    term: 'Temporal bisection',
+    definition: 'A task in which somebody learns a short and a long duration and then judges intervals in between as nearer one or the other. The duration called long half of the time is the measure that comes out of it.',
+    lessons: ['T.2'],
+  },
+  {
     id: 'temporal-resolution',
     term: 'Temporal resolution',
     definition: 'How close together in time two events can be before a method sees them as one. EEG: a few milliseconds. fMRI: a few seconds.',
@@ -2607,6 +2664,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4', '4.5'],
   },
   {
+    id: 'vierordts-law',
+    term: 'Vierordt\'s law',
+    definition: 'Short durations are reproduced as too long and long ones as too short, so the two meet at one faithful duration, the indifference point, usually near the middle of the range tested.',
+    roots: 'named after Karl von Vierordt, who reported it in 1868',
+    lessons: ['T.1'],
+  },
+  {
     id: 'vmpfc',
     term: 'Ventromedial prefrontal cortex (vmPFC)',
     definition: 'The lower, middle part of the prefrontal cortex. It brings feelings into decisions and can calm down the amygdala. People with damage here have a normal IQ and make bad decisions.',
@@ -2657,6 +2721,13 @@ export const glossary: GlossaryEntry[] = [
     definition: 'The small box that is the smallest piece of a brain scan, as a pixel is the smallest piece of a photo.',
     roots: 'from volume and pixel',
     lessons: ['5.3'],
+  },
+  {
+    id: 'webers-law',
+    term: 'Weber\'s law',
+    definition: 'The smallest difference you can notice grows in proportion to the quantity you are judging: a heavier weight needs a bigger change before you feel it.',
+    roots: 'named after Ernst Heinrich Weber',
+    lessons: ['T.1'],
   },
   {
     id: 'weight',

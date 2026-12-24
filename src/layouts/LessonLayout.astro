@@ -9,6 +9,7 @@ import { partsIn } from '../lib/atlas';
 import { casesOf } from '../lib/cases';
 import { PLACES } from '../detective/model';
 import { SHEETS } from '../sheets/sheets';
+import { readySims } from '../data/sims';
 import { url } from '../lib/url';
 
 interface Props {
@@ -29,6 +30,7 @@ const cases = await casesOf(d.number);
 const places = PLACES.filter((p) => p.lesson === d.number).length;
 // At the end of a chapter, all of it on one page
 const sheet = siblings.at(-1)?.n === d.number ? SHEETS.find((s) => s.slug === chapter.slug) : undefined;
+const labs = readySims.filter((s) => s.lessons.includes(d.number));
 const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -149,17 +151,34 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
         )
       }
 
-      <section class="practise" aria-labelledby="practise-h">
-        <h2 id="practise-h">Practise this lesson</h2>
-        <p>Best in two or three days, when you have begun to forget it.</p>
-        <p class="ways">
-          <a class="way" href={url(`/toolbox/quiz/?lesson=${d.number}`)}>Quiz for {d.number}</a>
-          <a class="way" href={url(`/toolbox/flashcards/?lesson=${d.number}`)}>Flashcards for {d.number}</a>
-          {places > 1 && <a class="way" href={url('/toolbox/detective/')}>Neuro detective: find the damage</a>}
-          {d.number === '5.6' && <a class="way" href={url('/toolbox/method/')}>Which method? Ask your own question</a>}
-          {sheet && <a class="way" href={url(`/toolbox/sheets/${sheet.slug}/`)}>Chapter {sheet.n} on one page</a>}
-        </p>
-      </section>
+      {
+        /* The quiz and the flashcards cover the examined course, so an extension lesson sends you to its labs instead */
+        chapter.extension ? (
+          labs.length > 0 && (
+            <section class="practise" aria-labelledby="practise-h">
+              <h2 id="practise-h">Try it yourself</h2>
+              <p>This chapter is not examined, so there is no quiz. The labs are the practice.</p>
+              <p class="ways">
+                {labs.map((s) => (
+                  <a class="way" href={url(`/lab/${s.slug}/`)}>{s.title}</a>
+                ))}
+              </p>
+            </section>
+          )
+        ) : (
+          <section class="practise" aria-labelledby="practise-h">
+            <h2 id="practise-h">Practise this lesson</h2>
+            <p>Best in two or three days, when you have begun to forget it.</p>
+            <p class="ways">
+              <a class="way" href={url(`/toolbox/quiz/?lesson=${d.number}`)}>Quiz for {d.number}</a>
+              <a class="way" href={url(`/toolbox/flashcards/?lesson=${d.number}`)}>Flashcards for {d.number}</a>
+              {places > 1 && <a class="way" href={url('/toolbox/detective/')}>Neuro detective: find the damage</a>}
+              {d.number === '5.6' && <a class="way" href={url('/toolbox/method/')}>Which method? Ask your own question</a>}
+              {sheet && <a class="way" href={url(`/toolbox/sheets/${sheet.slug}/`)}>Chapter {sheet.n} on one page</a>}
+            </p>
+          </section>
+        )
+      }
 
       {
         d.readings.length > 0 && (

@@ -1,0 +1,177 @@
+---
+title: The internal clock
+number: 'T.1'
+chapter: time
+slug: internal-clock
+summary: Build a clock out of a pacemaker, a gate and a counter, find the one law that every timing experiment obeys, and reproduce five durations on yourself.
+objectives: [1, 2]
+minutes: 55
+sims: [pulse-clock, that-long-again]
+updated: 2026-12-24
+---
+import PulseClock from '../../../components/sims/PulseClock.astro';
+import ThatLongAgain from '../../../components/sims/ThatLongAgain.astro';
+
+<Hook title="You have no organ for time">
+You have an eye for light, hair cells for sound, and receptors in your skin for pressure, warmth and damage. For time you have nothing. No surface of the body is bent by it, and no cell opens a channel when a second goes by. And yet you can hear that a drummer is late by thirty milliseconds, wait for a kettle without watching it, and tell the difference between a red light that lasts two seconds and one that lasts twenty. Something in there is keeping time without a part for the job.
+</Hook>
+
+## Three clocks, not one
+
+"Time perception" sounds like one ability. It behaves like three, because the three break apart from each other.
+
+| Range | What it is for | What it uses |
+| --- | --- | --- |
+| About 24 hours | Sleep, hunger, body temperature, hormones | The suprachiasmatic nucleus of the hypothalamus, kept in step by light |
+| Seconds to minutes | Waiting, judging, holding a rhythm, deciding whether a pause is too long | Basal ganglia and frontal cortex, with the cerebellum helping |
+| Under a second | Speech sounds, music, which ear a sound reached first | Circuits of the cerebellum, brainstem and sensory cortex |
+
+A person can lose one and keep the others. Someone with damage to the cerebellum can still wait for a bus but can no longer tap along with a beat. Someone whose sleep has come loose from the day and night still times a soft-boiled egg perfectly well. This lesson is about the middle range, called <Term id="interval-timing">interval timing</Term>, because it is the range that behaviour and experiments live in.
+
+## A clock you can build out of three parts
+
+If you had to build a timer out of neurons, and you were not allowed a quartz crystal, what would you use? The oldest answer in the field is also the simplest one, and it has three parts.
+
+1. A **pacemaker** that fires pulses, at some rate, whatever is happening.
+2. A **gate** that lets those pulses through while you are timing something, and shuts when you stop.
+3. An **accumulator** that counts the pulses that got through.
+
+That is the whole clock. It does not know what a second is, and it never needs to. To time something you count. To learn a duration you remember the count. To make that duration again you count up to the remembered number and stop. Michel Treisman set this out in 1963, and John Gibbon built it into a full theory of animal timing in 1977, under the name <Term id="scalar-timing">scalar expectancy theory</Term>.
+
+<Predict
+  question="You learn how long two seconds is. Then your gate starts letting only half the pulses through, because your attention is on something else. What happens when you try to make two seconds again?"
+  options={['You stop too early: the interval is too short', 'Nothing changes: the clock is the same', 'You stop too late: the interval is too long']}
+  answer={2}
+  explain="The remembered count has not changed. With half the pulses getting through, that count takes about twice as long to arrive, so you wait longer than you should."
+  sim="clock-sim"
+/>
+
+<PulseClock id="clock-sim" preset="start" />
+
+<TryIt sim="clock-sim" preset="start" title="1. One interval, pulse by pulse">
+Press play and watch a single interval being made. The jar fills with the pulses that got through the gate, and the dashed line at the top is the count the memory asked for. Notice that the gate opens 120 milliseconds late every time: some pulses are always lost.
+</TryIt>
+
+<TryIt sim="clock-sim" preset="fast" title="2. A faster clock">
+The clock now runs 40 per cent faster than it did while the interval was learned. Run sixty of each and read the means. Which way did they move, and why?
+</TryIt>
+
+<TryIt sim="clock-sim" preset="elsewhere" title="3. Attention elsewhere">
+Now the gate passes only 55 per cent of the pulses. Compare the means with the ones you just had.
+</TryIt>
+
+<TryIt sim="clock-sim" preset="scalar" title="4. The spread, and what it is a share of">
+Run sixty of each and look at the three histograms. The long one is wider than the short one in milliseconds. Then press "Share of the target" and look again.
+</TryIt>
+
+<Notice>
+
+1. **A counter needs no units.** Nothing in the model knows about seconds. It knows "the number that was there last time".
+2. **Changing the clock's speed slides every judgement the same way.** A fast clock reaches the remembered count sooner, so intervals you make come out short and intervals you watch feel long.
+3. **Shutting the gate loses pulses, which does the opposite.** Fewer pulses a second means the count arrives later, so the interval you make is too long and the one you watched felt too short.
+4. **The gate is slow to open.** That alone makes every timed interval a little short at the start, which is why experiments throw the first trials away.
+
+</Notice>
+
+## The one law that timing obeys
+
+Here is the regularity that every account of timing has to explain. Ask somebody to produce one second over and over, and the answers scatter by about a tenth of a second. Ask for ten seconds, and they scatter by about a second. Ask for a hundred, and it is about ten seconds. The spread is not a fixed number of milliseconds. It is a fixed **share** of the interval.
+
+<Math display tex="\frac{\text{standard deviation}}{\text{mean}} \approx \text{constant} \approx 0.1 \text{ to } 0.15" />
+
+This is the <Term id="scalar-property">scalar property</Term>, and it is timing's version of <Term id="webers-law">Weber's law</Term>: the smallest difference you can notice grows in proportion to the quantity you are judging, whether that is a weight, a loudness or a duration. It has a striking consequence that you can see in the simulation: if you divide each person's answers by the interval they were aiming at, the histograms for one second, two seconds and four seconds land on top of each other. One curve, stretched. Pigeons, rats, children and adults all do this, which is unusual enough in psychology to be worth noticing.
+
+<UnderTheHood title="Why a pure counter gets this wrong">
+Suppose the only noise in the clock is in the counting itself: the pacemaker's pulses come at slightly irregular intervals. Counting noise of that kind adds up like coin flips, so the standard deviation of the count grows with the *square root* of the interval, not with the interval. Over four seconds you collect four times as many pulses as over one second, so the count is four times larger but its spread is only twice as large. As a share, the spread would **shrink** as intervals get longer.
+
+Try it: set the noise in the remembered count to zero and run sixty of each. The percentages fall as you go down the three targets, which is not what people do. To get the scalar property, the noise has to be *proportional* to what is being remembered or compared, not to the number of pulses counted. That is why the model puts its main noise in the memory of the count, and why "the clock is just a counter" is not the end of the story.
+</UnderTheHood>
+
+## Does the clock really have a speed?
+
+A model is cheap. The interesting question is whether anything in a real head behaves like the pacemaker. Three lines of evidence say that something does.
+
+**Temperature.** In 1933 Hugh Hoagland reported that his wife, ill with influenza and running a fever, counted to sixty far too quickly. He put a thermometer in her mouth and had her count again at several temperatures. The hotter she was, the faster she counted. Later experiments, including some where people were heated or cooled on purpose, found the same direction: a warmer body makes the clock run fast, so intervals you produce come out short and intervals you watch feel long.
+
+**Dopamine.** In rats trained to time an interval, amphetamine makes them respond too early, as if the clock had speeded up, and dopamine blockers like haloperidol make them respond too late. Warren Meck showed that a single dose shifts the whole timing curve immediately, in the direction the clock-speed account predicts. Lesson 2.7 covers how these drugs act at the synapse.
+
+**Parkinson's disease.** People whose dopamine cells in the substantia nigra are dying are poorer at timing intervals of a few seconds, and their performance changes with their medication. The same people are usually fine at judging loudness or brightness, so this is not a general difficulty with judging things.
+
+None of this proves there is a cell somewhere ticking at ten hertz. It says that the *speed* knob in the model corresponds to something real, and that dopamine in the basal ganglia has a hand on it.
+
+## Where in the brain
+
+No region has turned out to be the clock. What experiments and patients give instead is a division of labour.
+
+- **Basal ganglia and the supplementary motor area.** The core of interval timing in the seconds range. One influential idea, the striatal beat frequency model, is that cortical neurons oscillate at many different rates and striatal neurons learn to recognise which combination of them is active at the moment a reward arrives. No single cell counts; the pattern of the whole orchestra at one instant is the time stamp.
+- **The cerebellum.** Short intervals and timed movements. Cerebellar damage spoils tapping in rhythm and other finely timed movements, while leaving waits of several seconds roughly intact.
+- **The hippocampus and medial frontal cortex.** Recordings in rats during a wait show **time cells**: neurons that fire at one particular moment in the delay, a second after the start, or four seconds in, so that the population traces out the interval like a line of dominoes. They are relatives of the place cells that the same structure uses for space, which lesson 4.7 visits, with time where space used to be.
+- **Right prefrontal cortex and the insula.** Active whenever people attend to duration rather than to what the stimulus was.
+
+<Yourself title="Count a minute, twice">
+Sit with a watch where you cannot see it. Close your eyes, and open them when you think a minute has passed. Write down the real time. Most people are twenty per cent out in one direction or the other, and the direction is fairly stable across days.
+
+Now do it again, but this time name the capital of a different country every few seconds while you wait. Compare. Almost everyone reports a longer real minute the second time, because the gate is shut part of the time and pulses are being lost. If you are in a group, collect everyone's two numbers: the spread between people is usually larger than the effect itself, which is the reason experiments use many participants.
+</Yourself>
+
+## Run the production task on yourself
+
+Here is the simplest version of the experiment that produced the first known law of time perception. You watch a flash, then mark out the same duration with two presses. No feedback, five durations, shuffled.
+
+<ThatLongAgain id="again-sim" />
+
+Karl von Vierordt did this in Tübingen in 1868, with a pendulum and a great deal of patience, and found something that still holds. Short intervals come back too long, long intervals come back too short, and somewhere in between is one duration that people reproduce faithfully. His <Term id="vierordts-law">indifference point</Term> was around two to three seconds, though it moves with the set of durations you use: it tends to sit near the middle of whatever range the experiment covers. That last fact is a clue about what is going on. A clock reading that is pulled towards the average of the durations you have been shown is exactly what you would get if the brain combined a noisy measurement with what it already expects, which is what the chapter on the predictive brain is about.
+
+<CheckYourself
+  questions={[
+    {
+      q: 'A drug speeds up the pacemaker after somebody has already learned how long twelve seconds is. They are asked to produce twelve seconds. What do they do?',
+      options: ['Produce about twelve seconds', 'Produce less than twelve seconds', 'Produce more than twelve seconds', 'Refuse the task'],
+      answer: 1,
+      explain: 'The remembered count is unchanged, and a faster clock reaches it sooner. The interval they make is short.',
+      objective: 2,
+    },
+    {
+      q: 'Someone produces 4 seconds with a standard deviation of 0.5 s. According to the scalar property, what spread do you expect at 16 seconds?',
+      options: ['About 0.5 s', 'About 1 s', 'About 2 s', 'About 8 s'],
+      answer: 2,
+      explain: 'The spread is a constant share of the mean, here an eighth. Four times the interval, four times the spread.',
+      objective: 2,
+    },
+    {
+      q: 'Which finding would be hardest for a model whose only noise is in counting the pulses?',
+      options: [
+        'People are worse at long intervals than short ones in milliseconds',
+        'The spread stays the same share of the interval across a tenfold range',
+        'A fever makes people count too fast',
+        'The first trials of an experiment are too short',
+      ],
+      answer: 1,
+      explain: 'Counting noise grows with the square root of the interval, so as a share it would shrink. A constant share needs noise that scales with the duration itself.',
+      objective: 2,
+    },
+    {
+      q: 'A patient can wait accurately for intervals of ten seconds but cannot tap along with a metronome. Where would you look first?',
+      options: ['Suprachiasmatic nucleus', 'Cerebellum', 'Hippocampal time cells', 'Primary visual cortex'],
+      answer: 1,
+      explain: 'Sub-second and movement timing lean on the cerebellum, while waits of several seconds lean on the basal ganglia and frontal cortex.',
+      objective: 1,
+    },
+  ]}
+/>
+
+<Faq q="Does counting in your head not settle the whole question?">
+It changes the question. Counting "one thousand, two thousand" turns a timing problem into a speech problem, and people become much more accurate, which is why experiments ask you not to count and often give you something to say or tap to make counting impossible. The clock this lesson is about is the one that works when you are not counting, and it is the one animals and infants use.
+</Faq>
+
+<Faq q="Why does the gate open late?">
+Because starting to time something is itself an act, and acts take time: noticing the signal, deciding that this is the thing to time, and switching attention to the duration. In the model that latency is lumped into one number. You can see its size by comparing very short intervals, where losing 120 milliseconds matters enormously, with long ones, where it hardly shows.
+</Faq>
+
+<Faq q="If the brain has no clock organ, why model one?">
+A model is a claim about what behaviour has to be made of, not a map of tissue. The pacemaker, gate and accumulator predict the direction of a dozen effects, which is more than any list of brain regions does. When a model's parts turn out to have no obvious home in the brain, that is a reason to look for a mechanism that behaves the same way, like the striatal beat frequency idea above, rather than a reason to drop the behavioural findings.
+</Faq>
+
+<FinePrint>
+This chapter goes beyond the course. Nothing here is examined, and the two labs are the lecturer's own research area, so treat the numbers in them as a demonstration of a method rather than as results. The simulation's pacemaker uses a fixed ten per cent jitter between pulses and puts the rest of its noise in the remembered count, which is one choice among several in the literature.
+</FinePrint>
