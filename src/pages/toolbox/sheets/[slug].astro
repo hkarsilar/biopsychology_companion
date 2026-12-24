@@ -1,0 +1,137 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Drawing from '../../../components/sheets/Drawing.astro';
+import Paper from '../../../components/sheets/Paper.astro';
+import { SHEETS, type Sheet } from '../../../sheets/sheets';
+import { url } from '../../../lib/url';
+
+export function getStaticPaths() {
+  return SHEETS.map((sheet) => ({ params: { slug: sheet.slug }, props: { sheet } }));
+}
+const { sheet } = Astro.props as { sheet: Sheet };
+const i = SHEETS.indexOf(sheet);
+const prev = SHEETS[i - 1];
+const next = SHEETS[i + 1];
+---
+
+<Base title={`Cheat sheet ${sheet.n}: ${sheet.title}`} description={`Chapter ${sheet.n} on one printable page: ${sheet.has}.`}>
+  <div class="container page">
+    <nav class="crumbs no-print" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a> / <a href={url('/toolbox/sheets/')}>Cheat sheets</a></nav>
+    <div class="sheet-tools no-print">
+      <fieldset>
+        <legend class="visually-hidden">Which version?</legend>
+        <label><input type="radio" name="version" value="full" checked /> <span>Everything</span></label>
+        <label><input type="radio" name="version" value="gaps" /> <span>With gaps</span></label>
+        <label><input type="radio" name="version" value="titles" /> <span>Only titles</span></label>
+      </fieldset>
+      <button type="button" class="print">Print this page</button>
+      <button type="button" class="all" hidden>Show all words</button>
+      <p class="say-gaps" role="status"></p>
+      <p class="say-word visually-hidden" role="status"></p>
+    </div>
+    <Paper sheet={sheet}><Drawing slug={sheet.slug} /></Paper>
+    <nav class="after no-print" aria-label="More of this chapter, and other sheets">
+      <ul>
+        <li><a href={url(`/chapters/${sheet.slug}/`)}>Chapter {sheet.n}</a></li>
+        <li><a href={url(`/toolbox/quiz/?chapter=${sheet.n}`)}>Quiz for chapter {sheet.n}</a></li>
+        {prev && <li><a href={url(`/toolbox/sheets/${prev.slug}/`)}>← Sheet {prev.n}: {prev.title}</a></li>}
+        {next && <li><a href={url(`/toolbox/sheets/${next.slug}/`)}>Sheet {next.n}: {next.title} →</a></li>}
+      </ul>
+    </nav>
+  </div>
+</Base>
+
+<script>
+  import { setUpSheet } from '../../../sheets/gaps';
+  setUpSheet();
+</script>
+
+<style>
+  .page {
+    padding-top: 1.5rem;
+  }
+  .crumbs {
+    margin-bottom: 1rem;
+  }
+  .sheet-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1rem;
+    margin-bottom: 1rem;
+  }
+  fieldset {
+    display: flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.2rem;
+    margin: 0;
+  }
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+  label input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  label span {
+    display: block;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  label input:checked + span {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  label input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.4rem 1.1rem;
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--accent);
+  }
+  .say-gaps {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .after ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+  }
+  .after li {
+    margin: 0;
+  }
+  @media print {
+    .page {
+      width: auto;
+      margin: 0;
+      padding: 0;
+    }
+  }
+</style>
+
+<style is:global>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+</style>

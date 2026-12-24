@@ -1,0 +1,148 @@
+---
+import Ask from '../../components/sheets/Ask.astro';
+import Box from '../../components/sheets/Box.astro';
+import K from '../../components/sheets/K.astro';
+import T from '../../components/sheets/T.astro';
+import { ARROWS, type Part, PARTS } from '../../sims/spiral/model';
+const C = '#33658a';
+const INK = '#4a546a';
+
+// The years behind four diagnoses: height of the mood, 0 = ordinary
+const curve = (f: (t: number) => number) => 'M' + Array.from({ length: 73 }, (_, i) => `${(i * 1.25).toFixed(1)},${(12 - f(i / 72)).toFixed(1)}`).join(' L');
+const bump = (t: number, at: number, w: number) => Math.exp(-(((t - at) / w) ** 4));
+const wave = (t: number) => 0.9 * Math.sin(t * 40) + 0.6 * Math.sin(t * 23 + 1);
+const courses: { name: string; d: string; say: string }[] = [
+  { name: 'Major depressive disorder', d: curve((t) => wave(t) - 10 * bump(t, 0.25, 0.09) - 10 * bump(t, 0.72, 0.09)), say: 'episodes, and ordinary times between them' },
+  { name: 'Persistent depressive disorder', d: curve((t) => wave(t) - 5.5), say: 'a low mood on most days for two years or more' },
+  { name: 'Bipolar I', d: curve((t) => wave(t) + 11.5 * bump(t, 0.3, 0.08) - 10 * bump(t, 0.62, 0.1)), say: 'at least one mania, for a week or more' },
+  { name: 'Bipolar II', d: curve((t) => wave(t) + 5.5 * bump(t, 0.24, 0.06) - 10 * bump(t, 0.5, 0.1) + 5.5 * bump(t, 0.82, 0.05)), say: 'depressions, and milder highs (hypomania)' },
+];
+
+// The loop: middle of each part
+const AT: Record<Part, [number, number]> = { trouble: [36, 124], alarm: [58, 26], cortisol: [160, 18], hippo: [240, 62], sleep: [128, 82], worry: [138, 136], mood: [240, 136], less: [110, 188] };
+const W = 74;
+const H = 21;
+/** From the edge of one box to the edge of another; twin arrows stand a little apart */
+const arrow = (from: Part, to: Part) => {
+  const [[x1, y1], [x2, y2]] = [AT[from], AT[to]];
+  const [dx, dy] = [x2 - x1, y2 - y1];
+  const len = Math.hypot(dx, dy);
+  const out = (extra: number) => Math.min((W / 2 + extra) / Math.abs(dx || 1e-9), (H / 2 + extra) / Math.abs(dy || 1e-9));
+  const twin = ARROWS.some((a) => a.from === to && a.to === from) ? 4.5 : 0;
+  const [nx, ny] = [(-dy / len) * twin, (dx / len) * twin];
+  const [a, b] = [out(1.5), 1 - out(3.5)];
+  return `M${(x1 + dx * a + nx).toFixed(1)},${(y1 + dy * a + ny).toFixed(1)} L${(x1 + dx * b + nx).toFixed(1)},${(y1 + dy * b + ny).toFixed(1)}`;
+};
+const inNumbers: [number, number, number][] = [[1, 58, 9], [6, 70, 9], [4, 240, 45], [1, 252, 45], [5, 88, 72], [4, 88, 86], [2, 189, 126], [6, 201, 126], [3, 160, 172], [7, 264, 153], [8, 276, 153]];
+
+// Branches of a neuron: depth of the tree says how much is left
+const branch = (x: number, y: number, angle: number, len: number, depth: number): string =>
+  depth === 0 ? '' : [-0.42, 0.38].map((turn) => {
+    const a = angle + turn;
+    const [x2, y2] = [x + Math.cos(a) * len, y + Math.sin(a) * len];
+    return `M${x.toFixed(1)},${y.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)} ${branch(x2, y2, a, len * 0.76, depth - 1)}`;
+  }).join(' ');
+const trees: [number, number, string, string][] = [[34, 4, 'before', '#1f6fb0'], [96, 2, 'after stress', '#1f6fb0'], [178, 3, 'before', '#b4430f'], [240, 5, 'after stress', '#b4430f']];
+const people = Array.from({ length: 100 }, (_, i) => i);
+---
+
+<Box title="When is it a depression?" span={6} see={['9.1']}>
+  <svg viewBox="0 0 318 72" style="width:31.800em" role="group" aria-label="The nine symptoms. The first two are the core symptoms.">
+    {['low mood', 'no interest', 'appetite', 'sleep', 'movement', 'energy', 'guilt', 'thinking', 'thoughts of death'].map((t, i) => {
+      const [x, y] = [(i % 3) * 107, Math.floor(i / 3) * 25];
+      return <g><rect x={x + 0.8} y={y + 0.8} width="102" height="20" rx="6" fill={i < 2 ? '#bcd5e6' : '#eef3f7'} stroke={C} stroke-width={i < 2 ? 1.6 : 0.8} /><T x={x + 52} y={y + 14} t={t} s={9.6} a="middle" b={i < 2} /></g>;
+    })}
+  </svg>
+  <p>At least <b><K>five</K></b> of nine, one of them from the first two, nearly every day for at least <b><K>two weeks</K></b>. No interest and no pleasure is called <K>anhedonia</K>.</p>
+  <p>227 patterns fit this rule. So the name says what it looks like, not what the <K>cause</K> is.</p>
+</Box>
+
+<Box title="A photo is not a film" span={6} see={['9.1']}>
+  <table>
+    <tbody>
+      {courses.map((c) => <tr><td style="width:9.600em"><svg viewBox="0 0 90 24" style="width:9em;display:block" aria-hidden="true"><path d="M0,12 H90" stroke="#c9d6e0" stroke-dasharray="3 2" /><path d={c.d} fill="none" stroke={C} stroke-width="1.800" /></svg></td><td><b><K>{c.name}</K></b>: {c.say}</td></tr>)}
+    </tbody>
+  </table>
+  <p>On the day of the visit, they can look the <K>same</K>, so one asks about the years. Bipolar disorder is treated in another way: often with <K>lithium</K>.</p>
+</Box>
+
+<Box title="The parts push each other" span={7} see={['9.4']}>
+  <svg viewBox="0 0 290 202" style="width:32em;align-self:center" role="group" aria-label="Eight parts and fourteen arrows: trouble, amygdala, cortisol, hippocampus, low mood, rumination, bad sleep and doing less. Numbers show where the eight treatments get in.">
+    <defs><marker id="de-a" viewBox="0 0 8 8" refX="6.500" refY="4" markerWidth="4.600" markerHeight="4.600" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7a8aa0" /></marker></defs>
+    {ARROWS.map((a) => <path d={arrow(a.from, a.to)} stroke="#7a8aa0" stroke-width="1.800" fill="none" marker-end="url(#de-a)" />)}
+    {PARTS.map((p) => <g><rect x={AT[p.id][0] - W / 2} y={AT[p.id][1] - H / 2} width={W} height={H} rx="7" fill={p.id === 'mood' ? '#bcd5e6' : '#eef3f7'} stroke={C} stroke-width={p.id === 'mood' ? 2 : 1} /><T x={AT[p.id][0]} y={AT[p.id][1] + 3.300} t={p.short} s={9.400} a="middle" k /></g>)}
+    {inNumbers.map(([n, x, y]) => <g><circle cx={x} cy={y} r="5.400" fill={C} /><text x={x} y={y + 2.800} font-size="8" font-weight="700" text-anchor="middle" style="fill:#fff">{n}</text></g>)}
+  </svg>
+  <p><b><K>Positive feedback</K>:</b> each part makes the next one worse. What starts it is not what keeps it going. But a loop can be <K>broken</K> at many places: the numbers show where each treatment gets in.</p>
+</Box>
+
+<div class="sheet-col" style="--span:5">
+<Box title="Eight ways in" see={['9.5']}>
+  <table>
+    <thead><tr><th></th><th>Works after</th><th>When it stops</th></tr></thead>
+    <tbody>
+      <tr><th><i class="num">1</i><K>SSRI</K> tablets</th><td>2 to 6 weeks</td><td>fades in weeks</td></tr>
+      <tr><th><i class="num">2</i><K>Cognitive therapy</K></th><td>weeks</td><td>much of it stays</td></tr>
+      <tr><th><i class="num">3</i>Being active again</th><td>weeks</td><td>a habit can stay</td></tr>
+      <tr><th><i class="num">4</i>Exercise</th><td>weeks</td><td>fades</td></tr>
+      <tr><th><i class="num">5</i>Sleep therapy</th><td>weeks</td><td>much of it stays</td></tr>
+      <tr><th><i class="num">6</i><K>rTMS</K></th><td>4 to 6 weeks</td><td>lasts some months</td></tr>
+      <tr><th><i class="num">7</i><K>Ketamine</K></th><td><K>hours</K></td><td>gone in a week</td></tr>
+      <tr><th><i class="num">8</i><K>ECT</K></th><td>2 to 3 weeks</td><td>needs a next step</td></tr>
+    </tbody>
+  </table>
+  <p>Stopping tablets: slowly, and with a doctor.</p>
+</Box>
+<Ask span={5} items={[
+  ['What starts a loop, and what keeps it going?', 'An event starts it. Then the parts keep each other going.'],
+  ['Somebody is depressed. Why ask about very good times?', 'Mania would mean bipolar disorder, with another treatment.'],
+]} />
+</div>
+
+<Box title="Weeks of stress" span={6} see={['9.2']}>
+  <svg viewBox="0 0 290 74" style="width:29em;align-self:center" role="group" aria-label="In the hippocampus, stress makes the branches of neurons shorter. In the amygdala, it makes them longer.">
+    {trees.map(([x, depth, t, c]) => <g><path d={branch(x, 47, -Math.PI / 2, 13.5, depth)} fill="none" stroke={c} stroke-width="1.500" stroke-linecap="round" /><circle cx={x} cy="48" r="4" fill={c} /><T x={x} y={62} t={t} s={8.400} a="middle" c={INK} /></g>)}
+    <T x={65} y={73} t="hippocampus" s={9.600} a="middle" c="#1f6fb0" k /><T x={209} y={73} t="amygdala" s={9.600} a="middle" c="#b4430f" k />
+  </svg>
+  <ul>
+    <li>The hippocampus is a part of the <K>brake</K> on cortisol. A worn one brakes less, so there is more cortisol.</li>
+    <li>Its branches grow back in quiet weeks. The amygdala <K>keeps</K> what it has built.</li>
+    <li>In people, the hippocampus is 1 to 2% smaller. Cause, result or a <K>third</K> factor? A bit of everything.</li>
+  </ul>
+</Box>
+
+<Box title="Hours and weeks: serotonin" span={6} see={['9.3']}>
+  <svg viewBox="0 0 318 74" style="width:31.800em" role="group" aria-label="After the first tablet: the transporters are blocked within hours, the brake of the cell lets go after two to three weeks, new neurons are connected after about four weeks, and the mood follows after two to six weeks.">
+    {([['transporters are blocked', 0.1, 6, '#5b8def'], ['the cell’s own brake lets go', 2, 6, '#4f9d86'], ['new neurons are connected', 4, 6, '#a98bd0'], ['the mood gets better', 2, 6, C]] as const).map(([t, a, b, c], i) => <g><T x={0} y={12 + i * 14.500} t={t} s={9.200} b={i === 3} />{i === 3 ? <path d={`M${134 + a * 30},${15 + i * 14.5} L${134 + b * 30},${4 + i * 14.5} V${15 + i * 14.5} Z`} fill={c} /> : <rect x={134 + a * 30} y={4.500 + i * 14.500} width={(b - a) * 30} height="9" rx="2" fill={c} />}</g>)}
+    <path d="M134,62 H314" stroke={INK} />{[0, 1, 2, 3, 4, 5, 6].map((w) => <path d={`M${134 + w * 30},62 v3`} stroke={INK} />)}{[0, 2, 4, 6].map((w) => <T x={134 + w * 30} y={73.500} t={w ? `${w} weeks` : 'day 1'} s={8.200} a={w === 0 ? 'start' : w === 6 ? 'end' : 'middle'} c={INK} />)}
+  </svg>
+  <ul>
+    <li><b><K>Monoamine hypothesis</K></b> (1965): too little serotonin or noradrenaline. But the mood follows only at a <K>distance</K>.</li>
+    <li>What helps against an illness does not tell you what <K>caused</K> it.</li>
+    <li><b><K>Neurogenesis</K></b> in the <K>dentate gyrus</K> takes about four weeks. Sure in mice, disputed in adults.</li>
+  </ul>
+</Box>
+
+<Box title="How to read a trial" span={7} see={['9.5', '9.4']}>
+  <div class="row">
+    <svg viewBox="0 0 150 72" style="width:15em;flex:none" role="group" aria-label="Of a hundred people, 50 get clearly better with a tablet and 38 with a placebo.">
+      {[50, 38].map((n, k) => <g transform={`translate(${k * 78} 0)`}>{people.map((i) => <rect x={(i % 10) * 7} y={Math.floor(i / 10) * 5.4} width="5.600" height="4.200" rx="1" fill={i < n ? (k ? '#8a93a3' : C) : '#e3e7ec'} />)}<T x={34} y={66} t={k ? '38 with a dummy' : '50 with a tablet'} s={8.200} a="middle" b /></g>)}
+    </svg>
+    <ul class="grow">
+      <li>“They got better” proves nothing: time, hope and care help too. So compare with a <K>placebo</K>, and nobody may know who gets what: <K>blinding</K>.</li>
+      <li>Studies that find nothing stay in the drawer: <K>publication bias</K>. The famous gene of 2003 failed its <K>replication</K>.</li>
+    </ul>
+  </div>
+</Box>
+
+<Box title="Numbers" span={5} see={['9.1', '9.4', '9.5']}>
+  <ul>
+    <li>5 to 7 of 100 people in a year, 14 to 20 so far in their <K>lifetime</K>. Twice as many women as men.</li>
+    <li>Genes explain about <K>37%</K> of the differences in risk: many places, each one tiny.</li>
+    <li>Ill again: <K>18%</K> of those who go on with their tablets, 41% of those who stop. In the year after therapy, <K>31%</K>, and after tablets, 76%.</li>
+  </ul>
+</Box>
+
+<Box title="If this is about you, or about somebody you love" span={12} tint always>
+  <p>Depression is common, and it can be treated. Your general practitioner is a good first step, and so are the student psychologists. Thoughts of suicide? In the Netherlands, call <b>113</b> or 0800-0113, or chat on 113.nl, day and night. Other countries: findahelpline.com. In an emergency: <b>112</b>.</p>
+</Box>

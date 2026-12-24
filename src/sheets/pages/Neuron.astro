@@ -1,0 +1,205 @@
+---
+import Box from '../../components/sheets/Box.astro';
+import Ask from '../../components/sheets/Ask.astro';
+import K from '../../components/sheets/K.astro';
+import T from '../../components/sheets/T.astro';
+import { simulate } from '../../sims/action-potential/model';
+
+// The curve is the model of the lab in lesson 2.3, not a sketch
+const trace = simulate(15, [{ start: 2, duration: 1, amplitude: 9 }]).filter((_, i) => i % 10 === 0);
+const X = (t: number) => 34 + t * 21;
+const Y = (v: number) => 22 + (60 - v) * 0.9;
+const curve = trace.map((s, i) => `${i ? 'L' : 'M'}${X(s.t).toFixed(1)},${Y(s.V).toFixed(1)}`).join(' ');
+const top = trace.reduce((a, b) => (b.V > a.V ? b : a));
+const low = trace.reduce((a, b) => (b.V < a.V ? b : a));
+const up = trace.find((s) => s.V > -10)!;
+const down = trace.find((s) => s.t > top.t && s.V < -10)!;
+const near = trace.find((s) => s.V > -57)!;
+const steps: [number, number, number][] = [
+  [1, X(0.9), Y(-65) - 11],
+  [2, X(near.t) - 12, Y(near.V) - 8],
+  [3, X(up.t) - 12, Y(up.V)],
+  [4, X(top.t) + 1, Y(top.V) - 10],
+  [5, X(down.t) + 12, Y(down.V)],
+  [6, X(low.t), Y(low.V) + 12],
+];
+const seg = [0, 1, 2, 3];
+const myelin = [0, 1, 2, 3, 4];
+const vesicles: [number, number][] = [[62, 26], [80, 20], [98, 27], [72, 41], [90, 43], [108, 42]];
+const drift: [number, number][] = [[84, 71], [92, 76], [100, 70], [77, 78], [108, 77], [115, 71], [96, 82]];
+const epsp = (t: number, t0: number) => (t < t0 ? 0 : 2.72 * ((t - t0) / 7) * Math.exp(-(t - t0) / 7));
+const psp = (starts: number[], x0: number) => Array.from({ length: 56 }, (_, i) => `${i ? 'L' : 'M'}${x0 + i},${(44 - 15 * starts.reduce((s, q) => s + epsp(i, q), 0)).toFixed(1)}`).join(' ');
+---
+
+<Box title="The action potential in six steps" span={7} see={['2.3']}>
+  <svg viewBox="0 0 370 166" style="width:37em" role="group" aria-label="The voltage during one action potential, with six numbered moments">
+    <rect x={X(near.t)} y="0" width={X(down.t + 0.9) - X(near.t)} height="152" fill="#fbeade" />
+    <rect x={X(down.t + 0.9)} y="0" width={X(10.6) - X(down.t + 0.9)} height="152" fill="#fdf6e8" />
+    <T x={(X(near.t) + X(down.t + 0.9)) / 2} y={9} t="no second spike" s={8} a="middle" c="#7a3b12" />
+    <T x={(X(10.6) + X(down.t + 0.9)) / 2} y={9} t="only with a big push" s={8} a="middle" c="#6a5312" />
+    {[50, 0, -58, -77].map((v) => <line x1="32" x2="364" y1={Y(v)} y2={Y(v)} stroke={v ? '#9aa2b4' : '#5b647a'} stroke-width={v ? 0.7 : 0.9} stroke-dasharray={v ? '3 3' : undefined} />)}
+    <T x={29} y={Y(50) + 3} t="+50" s={8} a="end" />
+    <T x={29} y={Y(0) + 3} t="0 mV" s={8} a="end" />
+    <T x={29} y={Y(-58) + 1} t="−58" s={8} a="end" />
+    <T x={29} y={Y(-77) + 5} t="−77" s={8} a="end" />
+    <T x={364} y={Y(50) + 10} t="E Na: Na⁺ pulls|the voltage here" s={8.4} a="end" c="#8a5200" />
+    <T x={364} y={Y(-58) - 4} t="threshold" s={9.6} a="end" k />
+    <T x={364} y={Y(-77) + 10} t="E K: K⁺ pulls it here" s={8.4} a="end" c="#1f6fb0" />
+    <path d={curve} fill="none" stroke="#1b2233" stroke-width="2.4" stroke-linejoin="round" />
+    <T x={X(up.t) - 24} y={Y(18)} t="Na⁺ in" s={9.4} a="end" b c="#8a5200" />
+    <T x={X(down.t) + 24} y={Y(18)} t="K⁺ out" s={9.4} b c="#1f6fb0" />
+    {steps.map(([n, x, y]) => (
+      <g><circle cx={x} cy={y} r="6.6" fill="#5f3dc4" stroke="#fff" stroke-width="1" /><text x={x} y={y + 3.3} font-size="9.4" font-weight="800" text-anchor="middle" style="fill:#fff">{n}</text></g>
+    ))}
+  </svg>
+  <ol class="two">
+    <li><b>Rest.</b> The inside is negative, and all fast gates are shut.</li>
+    <li><b>Push.</b> A nudge lifts the voltage to the <K>threshold</K>. Smaller ones fade.</li>
+    <li><b>Up.</b> <K>Sodium</K> channels open, Na⁺ rushes in, and this opens even more of them: <K>positive</K> feedback.</li>
+    <li><b>Top.</b> The sodium channels are plugged (<K>inactivated</K>). Potassium channels open.</li>
+    <li><b>Down.</b> <K>Potassium</K> flows out. The inside gets negative again.</li>
+    <li><b>Too far.</b> K⁺ channels close slowly: the <K>undershoot</K>.</li>
+  </ol>
+  <p><b><K>All-or-none</K>:</b> a stronger push does not make a larger spike, but <K>more spikes</K> per second. The <K>refractory</K> period sets a speed limit, and it keeps the spike going one way.</p>
+</Box>
+
+<div class="sheet-col" style="--span:5">
+  <Box title="At rest: a small battery" see={['2.2']}>
+    <table>
+      <thead><tr><th>Ion</th><th>Inside</th><th>Outside</th><th>Pulls towards</th></tr></thead>
+      <tbody>
+        <tr><th style="color:#1f6fb0">K⁺</th><td><b>140</b> mM</td><td>5</td><td>−89 mV</td></tr>
+        <tr><th style="color:#8a5200">Na⁺</th><td>12</td><td><b>145</b></td><td>+67 mV</td></tr>
+        <tr><th style="color:#19754f">Cl⁻</th><td>10</td><td><b>110</b></td><td>−64 mV</td></tr>
+        <tr><th>Proteins A⁻</th><td><b>many</b></td><td>–</td><td>cannot leave</td></tr>
+      </tbody>
+    </table>
+    <p><K>Diffusion</K> pushes from many to few, and <K>electrostatic pressure</K> pulls opposites together. Where they balance is the <K>equilibrium potential</K>.</p>
+    <p>The membrane leaks mostly <K>K⁺</K>, so it rests near −89: at about <K>−70 mV</K>.</p>
+    <p>The <K>sodium-potassium pump</K> brings 3 Na⁺ out and 2 K⁺ in. It keeps the gradients alive, but it does not make the spike.</p>
+  </Box>
+  <Box title="Down the axon" see={['2.4']}>
+    <svg viewBox="0 0 260 44" style="width:26em" role="group" aria-label="An axon with four pieces of myelin. The spike jumps from gap to gap.">
+      <line x1="4" x2="256" y1="30" y2="30" stroke="#8b7bd0" stroke-width="5" />
+      {seg.map((i) => <rect x={14 + i * 62} y="22" width="48" height="16" rx="7" fill="#efe3c4" stroke="#a87400" />)}
+      {seg.slice(0, 3).map((i) => <path d={`M${7 + i * 62},21 q31,-24 62,0`} fill="none" stroke="#c2570c" stroke-width="1.8" />)}
+      {seg.map((i) => <circle cx={7 + i * 62} cy="24" r="2.6" fill="#c2570c" />)}
+      <T x={234} y={12} t="node" s={9} a="middle" k />
+      <line x1="244" x2="252" y1="14" y2="23" stroke="#4a546a" />
+      <T x={38} y={33.4} t="myelin" s={8.6} a="middle" k />
+    </svg>
+    <ul>
+      <li><b>Thicker</b> is faster. <b><K>Myelin</K></b> is much faster: the spike is made only at the <K>nodes of Ranvier</K>.</li>
+      <li>C fibre 0.5–2 m/s, motor axon 70–120 m/s.</li>
+    </ul>
+  </Box>
+</div>
+
+<Box title="One neuron, part by part" span={12} see={['2.1']}>
+  <div class="row mid">
+    <svg viewBox="0 0 430 92" style="width:43em;flex:none" role="group" aria-label="A neuron from left to right: dendrites, cell body, axon hillock, axon with myelin and nodes, terminal buttons">
+      <g fill="none" stroke="#7f66d6" stroke-linecap="round">
+        <path d="M76,44 C52,38 44,22 18,16 M46,28 C40,16 34,10 32,4 M76,50 C54,54 40,62 14,62 M44,58 C36,68 30,76 28,86 M80,58 C74,72 66,78 62,88" stroke-width="4" />
+        <path d="M112,48 H360" stroke-width="5" />
+        <path d="M360,48 C378,44 384,26 404,20 M360,48 H404 M360,48 C378,52 384,70 404,76" stroke-width="3.4" />
+      </g>
+      <path d="M72,48 C70,28 94,24 104,38 C108,43 112,45 120,46 V50 C112,51 108,53 104,58 C94,72 70,68 72,48 Z" fill="#b9a8ee" stroke="#5f3dc4" stroke-width="1.6" />
+      <circle cx="88" cy="48" r="7" fill="#5f3dc4" />
+      {myelin.map((i) => <rect x={136 + i * 44} y="39" width="37" height="18" rx="8" fill="#efe3c4" stroke="#a87400" />)}
+      {[20, 48, 76].map((y) => <circle cx="408" cy={y} r="6" fill="#b9a8ee" stroke="#5f3dc4" stroke-width="1.6" />)}
+      <T x={54} y={14} t="dendrites" s={10} k />
+      <T x={76} y={86} t="cell body (soma)" s={10} k />
+      <T x={112} y={22} t="axon hillock" s={10} k />
+      <path d="M124,26 L115,42" stroke="#4a546a" fill="none" />
+      <T x={198} y={51.4} t="myelin" s={9} a="middle" k />
+      <T x={186} y={82} t="node" s={10} k />
+      <path d="M194,72 L178,53" stroke="#4a546a" fill="none" />
+      <T x={262} y={30} t="axon" s={10} k />
+      <path d="M273,33 L265,45" stroke="#4a546a" fill="none" />
+      <T x={394} y={92} t="terminal buttons" s={10} a="end" k />
+      <path d="M116,8 H352" stroke="#c2570c" stroke-width="1.6" marker-end="url(#nr-go)" fill="none" />
+      <T x={234} y={5} t="one way" s={8.6} a="middle" c="#c2570c" />
+      <defs><marker id="nr-go" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c2570c" /></marker></defs>
+    </svg>
+    <ul class="grow">
+      <li>The <K>axon hillock</K> decides: spike or no spike.</li>
+      <li><b>Astrocyte:</b> feeds and cleans, wraps synapses.</li>
+      <li><b>Insulation:</b> <K>oligodendrocytes</K> in the CNS, <K>Schwann</K> cells in the body.</li>
+      <li><b>Microglia:</b> defence and cleaning up.</li>
+    </ul>
+  </div>
+</Box>
+
+<Box title="The synapse in six steps" span={7} see={['2.5']}>
+  <div class="row">
+    <svg viewBox="0 0 176 136" style="width:17.6em;flex:none" role="group" aria-label="A synapse with six numbered places">
+      <path d="M66,-2 V6 C36,10 28,28 32,46 C34,58 46,60 60,60 H122 C140,60 148,52 148,38 C148,20 132,8 108,6 V-2" fill="#ece6fb" stroke="#5f3dc4" stroke-width="1.8" />
+      {vesicles.map(([x, y]) => <g><circle cx={x} cy={y} r="7" fill="#fff" stroke="#5f3dc4" stroke-width="1.2" />{[[-2, -2], [2.4, -1], [0, 2.6]].map(([a, b]) => <circle cx={x + a} cy={y + b} r="1.4" fill="#c2570c" />)}</g>)}
+      <path d="M84,60 q8,-15 16,0" fill="#fffefb" stroke="#5f3dc4" stroke-width="1.8" />
+      {drift.map(([x, y]) => <circle cx={x} cy={y} r="1.7" fill="#c2570c" />)}
+      <g fill="#a87400"><rect x="50" y="55" width="4" height="9" /><rect x="57" y="55" width="4" height="9" /></g>
+      <path d="M55.500,76 V46" stroke="#a87400" stroke-width="1.6" marker-end="url(#ns-ca)" />
+      <T x={34} y={78} t="Ca²⁺" s={9.6} k />
+      <path d="M10,96 H164 V116 C130,130 44,130 10,116 Z" fill="#ece6fb" stroke="#5f3dc4" stroke-width="1.8" />
+      {[72, 96, 120].map((x) => <g><rect x={x - 5} y="90" width="4" height="13" fill="#19754f" /><rect x={x + 1} y="90" width="4" height="13" fill="#19754f" /></g>)}
+      <rect x="133" y="54" width="9" height="11" rx="2" fill="#1f6fb0" />
+      <path d="M137.500,80 V48" stroke="#1f6fb0" stroke-width="1.6" marker-end="url(#ns-up)" />
+      <T x={170} y={80} t="cleft" s={9} a="end" k />
+      <T x={88} y={117} t="receptors" s={9} a="middle" k />
+      <defs>
+        <marker id="ns-ca" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a87400" /></marker>
+        <marker id="ns-up" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1f6fb0" /></marker>
+      </defs>
+      {[[1, 87, 3], [2, 44, 56], [3, 92, 56], [4, 64, 86], [5, 134, 104], [6, 150, 56]].map(([n, x, y]) => <g><circle cx={x} cy={y} r="6" fill="#5f3dc4" stroke="#fff" /><text x={x} y={y + 3.1} font-size="8.8" font-weight="800" text-anchor="middle" style="fill:#fff">{n}</text></g>)}
+    </svg>
+    <ol class="grow">
+      <li>The spike arrives.</li>
+      <li><K>Calcium</K> channels open: Ca²⁺ in.</li>
+      <li>Vesicles fuse: <K>exocytosis</K>.</li>
+      <li>Transmitter binds to receptors.</li>
+      <li>Na⁺ comes in: <K>EPSP</K>, nearer to a spike (glutamate). Or Cl⁻: <K>IPSP</K>, further away (GABA).</li>
+      <li>Cleaning up: <K>reuptake</K>, an <K>enzyme</K>, or drifting away.</li>
+    </ol>
+  </div>
+  <p><b><K>Ionotropic</K></b> receptor: it <i>is</i> the channel, so it is fast and short. <b><K>Metabotropic</K></b> receptor: a <K>G protein</K> carries the message, so it is slow and long.</p>
+</Box>
+
+<Box title="Adding up" span={5} see={['2.6']}>
+  <svg viewBox="0 0 250 62" style="width:25em" role="group" aria-label="Two small potentials, at the same time or one after the other, reach the threshold together">
+    {[[4, [4]], [68, [4, 4]], [142, [4]], [196, [4, 12]]].map(([x, st]) => (
+      <g><path d={psp(st as number[], x as number)} fill="none" stroke="#5f3dc4" stroke-width="2" /></g>
+    ))}
+    <line x1="2" x2="126" y1="21" y2="21" stroke="#9aa2b4" stroke-dasharray="3 3" />
+    <line x1="138" x2="250" y1="21" y2="21" stroke="#9aa2b4" stroke-dasharray="3 3" />
+    <T x={2} y={58} t="one" s={8.6} />
+    <T x={68} y={58} t="two at once" s={8.6} />
+    <T x={142} y={58} t="one" s={8.6} />
+    <T x={190} y={58} t="two in a row" s={8.6} />
+  </svg>
+  <ul>
+    <li><b><K>Spatial</K> summation:</b> from several places at once. <b><K>Temporal</K> summation:</b> shortly after each other.</li>
+    <li>PSPs fade with distance and time. Near the cell body, a synapse counts more, and an <K>inhibitory</K> one can stop everything.</li>
+    <li>PSPs are <K>graded</K>: small or large. Every spike has the same size.</li>
+  </ul>
+</Box>
+
+<Box title="Where drugs get in" span={7} see={['2.7']}>
+  <table>
+    <thead><tr><th>Step</th><th>Example</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><th>Making it</th><td><K>L-DOPA</K></td><td>more dopamine (Parkinson’s disease)</td></tr>
+      <tr><th>Filling vesicles</th><td>reserpine</td><td>nothing left to release</td></tr>
+      <tr><th>Release</th><td>botulinum toxin</td><td>vesicles cannot fuse: the muscle is weak</td></tr>
+      <tr><th>Receptor</th><td>nicotine · curare</td><td>switches it on · sits there and blocks it</td></tr>
+      <tr><th>Reuptake</th><td>cocaine, <K>SSRIs</K></td><td>the transmitter stays in the cleft for longer</td></tr>
+      <tr><th>Enzyme</th><td>nerve agents</td><td>acetylcholine is not broken down</td></tr>
+    </tbody>
+  </table>
+  <p><b><K>Agonist</K></b>: more effect. <b><K>Antagonist</K></b>: less effect. The <K>receptor</K> decides what a transmitter does: acetylcholine moves a muscle, and slows the heart.</p>
+</Box>
+
+<Ask span={5} items={[
+  ['There is more K⁺ outside than usual. Does the cell rest higher or lower?', 'Higher, less negative: less K⁺ wants to leave.'],
+  ['A drug blocks sodium channels. Why is the pain gone, and not just weaker?', 'Without them there is no spike at all, and spikes are all-or-none.'],
+  ['Why can a spike not turn round and run back?', 'The piece behind it is refractory.'],
+]} />

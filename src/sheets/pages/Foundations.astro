@@ -1,0 +1,174 @@
+---
+import Ask from '../../components/sheets/Ask.astro';
+import Box from '../../components/sheets/Box.astro';
+import K from '../../components/sheets/K.astro';
+import T from '../../components/sheets/T.astro';
+import { CoatModel } from '../../sims/coat-patterns/model';
+import { ruleTable, runRule, singleCell } from '../../sims/cellular-automaton/model';
+import { cellsPath, seeded } from '../pixels';
+
+const levels: [string, string, string][] = [
+  ['Society', '10 km', 'customs, laws, languages'],
+  ['Group', '10 m', 'friendship, conversation'],
+  ['Individual', '1 m', 'seeing, wanting, feeling'],
+  ['Brain', '10 cm', 'areas with different jobs'],
+  ['Circuit', '1 mm', 'comparing, remembering'],
+  ['Neuron', '100 µm', 'the all-or-none spike'],
+  ['Synapse', '1 µm', 'a message to another cell'],
+  ['Molecule', '10 nm', 'a gate that lets ions through'],
+];
+
+// Rule 30 is the example of lesson 1.3
+const cards = ruleTable(30).map((on, i) => ({ see: [4, 2, 1].map((b) => !!(i & b)), on: !!on })).reverse();
+const thirty = runRule(singleCell(61), 30, 25);
+const CELLS_W = 60;
+const CELLS_H = 34;
+const start = (() => {
+  const r = seeded(5);
+  return Uint8Array.from({ length: CELLS_W }, () => (r() < 0.5 ? 1 : 0));
+})();
+const groups: { n: number; say: string; d: string }[] = [
+  [1, 'dies out', 160],
+  [2, 'stripes', 108],
+  [3, 'looks random', 30],
+  [4, 'things travel', 110],
+].map(([n, say, rule]) => {
+  const rows = runRule(start, rule as number, 60).slice(rule === 110 ? 26 : 0);
+  return { n: n as number, say: say as string, d: cellsPath(CELLS_W, CELLS_H, (x, y) => rows[y][x] === 1) };
+});
+
+const coat = (k: number, near: number, far: number, stretch: number) => {
+  const m = new CoatModel(96, 48, { k, near, far, stretch });
+  m.sprinkle(seeded(3));
+  for (let i = 0; i < 60; i++) m.step();
+  return cellsPath(96, 48, (x, y) => m.u[y * 96 + x] > 0.5);
+};
+const coats: [string, string][] = [
+  [coat(1.5, 3, 6, 1), 'much: spots'],
+  [coat(1, 3, 6, 1), 'less: stripes'],
+  [coat(0.86, 3, 7, 1), 'little: a net'],
+];
+const birds: [number, number, number][] = [[16, 18, 8], [34, 10, 0], [38, 28, 12], [56, 18, 4], [58, 36, 10], [76, 26, 2], [78, 10, 14], [96, 20, 6]];
+---
+
+<Box title="Why does the frog catch the fly? Five answers, and all are true" span={12} see={['1.1']}>
+  <div class="row mid">
+    <svg viewBox="0 0 168 112" style="width:15.500em;flex:none" role="group" aria-label="A frog catches a fly with its tongue">
+      <path d="M4,106 C40,98 120,98 164,106 L164,112 H4 Z" fill="#d8ecdf" />
+      <path d="M22,102 C10,80 22,58 46,52 C52,40 66,38 72,48 C86,52 92,62 88,70 C80,78 74,80 74,92 L76,102 Z" fill="#5f9f5a" stroke="#2f6b3a" stroke-width="1.8" />
+      <path d="M22,102 C28,84 48,80 58,90 C62,96 58,102 50,102 Z" fill="#79b56c" stroke="#2f6b3a" stroke-width="1.6" />
+      <path d="M66,98 L62,104 M72,98 L76,104" stroke="#2f6b3a" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="64" cy="50" r="7.500" fill="#fff" stroke="#2f6b3a" stroke-width="1.6" /><circle cx="66" cy="50" r="3.400" fill="#1b2233" />
+      <path d="M87,68 C104,60 122,40 138,30" fill="none" stroke="#d3607a" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="143" cy="27" rx="6" ry="4.200" fill="#1b2233" />
+      <path d="M141,23 C134,10 146,8 145,22 M146,23 C152,10 160,16 148,25" fill="#dfe7f2" stroke="#4a546a" />
+    </svg>
+    <table class="grow">
+      <thead><tr><th>Kind</th><th>It asks</th><th>The frog catches the fly because …</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><th><K>Molecular</K></th><td>Which parts did what?</td><td>calcium let myosin pull on actin in its tongue</td><td>milliseconds</td></tr>
+        <tr><th><K>Physiological</K></th><td>What happened before?</td><td>cells in the eye, the brain and the nerves fired</td><td>under a second</td></tr>
+        <tr><th><K>Functional</K></th><td>What is it good for?</td><td>it was hungry, and a fly is food</td><td>hours, days</td></tr>
+        <tr><th><K>Developmental</K></th><td>How did it grow up?</td><td>it grew from a tadpole, with the right wires</td><td>weeks to years</td></tr>
+        <tr><th><K>Evolutionary</K></th><td>How did its species get it?</td><td>ancestors that snapped left more offspring</td><td style="white-space:nowrap">very many years</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="say">Beware of the word <b>“<K>just</K>”</b>. “It is just chemistry” does not remove the other four. Two answers can only compete if they are of the <K>same kind</K>.</p>
+</Box>
+
+<Box title="Eight levels, from friends to molecules" span={6} see={['1.2']}>
+  <table>
+    <thead><tr><th>Level</th><th>About</th><th>New at this level</th></tr></thead>
+    <tbody>{levels.map(([a, b, c]) => <tr><th>{['Circuit', 'Neuron', 'Synapse'].includes(a) ? <K>{a}</K> : a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+  </table>
+  <p>Every level is made of the one below it. Causes run <K>both ways</K>: coffee changes a molecule and then your mood, and practice changes your synapses.</p>
+</Box>
+
+<div class="sheet-col" style="--span:6">
+  <Box title="Emergence: the whole that no part knows" see={['1.2']}>
+    <div class="row mid keep">
+      <svg viewBox="0 0 108 46" class="icon" style="width:10.800em;flex:none" role="img" aria-label="A flock of birds">
+        {birds.map(([x, y, a]) => <path d="M-7,-3 Q-3,-4 0,0 Q3,-4 7,-3 Q3,-1 0,4 Q-3,-1 -7,-3 Z" transform={`translate(${x} ${y}) rotate(${70 + a})`} fill="#1f7050" />)}
+      </svg>
+      <ul class="grow">
+        <li>Do not bump into your neighbours.</li>
+        <li>Fly in the same direction as they do.</li>
+        <li>Stay close to them.</li>
+      </ul>
+    </div>
+    <p>Three habits make a flock, and nobody leads it. A property is <K>emergent</K> when the whole has it, the parts do not, and it depends on <K>how the parts affect each other</K>.</p>
+    <p class="say"><b>Test:</b> shuffle the parts. Is it still there, like the weight of a bag of sand? Then it only <K>adds up</K>.</p>
+  </Box>
+  <Box title="Two words to use with care" see={['1.2']}>
+    <ul>
+      <li><b><K>Reductionism</K>:</b> explaining a whole by its parts. It helps a lot, but it is not enough.</li>
+      <li><b>“The brain decides”:</b> no. A <K>person</K> decides, with the help of a brain.</li>
+    </ul>
+  </Box>
+</div>
+
+<Box title="Cellular automata: one rule for every cell" span={7} see={['1.3']}>
+  <p>You need <b>cells</b> that are on or off, <b><K>neighbours</K></b>, and <b>one <K>rule</K></b>. Three cells can look in 8 ways, so a rule has <K>8</K> answers, and there are 2⁸ = <K>256</K> rules.</p>
+  <svg viewBox="0 0 370 52" style="width:37em" role="group" aria-label="The eight cards of rule 30, with their answers in binary">
+    {cards.map((c, i) => (
+      <g transform={`translate(${4 + i * 38} 2)`}>
+        {c.see.map((on, j) => <rect x={j * 10} y="0" width="10" height="10" fill={on ? '#1b2233' : '#fff'} stroke="#7d889f" stroke-width="0.8" />)}
+        <rect x="10" y="14" width="10" height="10" fill={c.on ? '#1f7050' : '#fff'} stroke="#1f7050" />
+        <text x="15" y="36" font-size="9.6" text-anchor="middle" font-weight="700">{c.on ? 1 : 0}</text>
+        <text x="15" y="48" font-size="8" text-anchor="middle" style="fill:#4a546a">{2 ** (7 - i)}</text>
+      </g>
+    ))}
+    <T x={308} y={38} t="16 + 8 + 4 + 2" s={8.6} />
+    <T x={308} y={50} t="= rule 30" s={9.6} b />
+  </svg>
+  <div class="row mid keep">
+    <svg viewBox="0 0 61 26" style="width:17em;flex:none" role="img" aria-label="Rule 30 from one cell: a triangle that looks random inside" shape-rendering="crispEdges"><path d={cellsPath(61, 26, (x, y) => thirty[y][x] === 1)} fill="#1f7050" /></svg>
+    <ul class="grow">
+      <li>Every single cell can be explained.</li>
+      <li>The picture still surprises you: you have to <K>run it</K>.</li>
+      <li>Same start, same picture: it is <K>deterministic</K>.</li>
+    </ul>
+  </div>
+</Box>
+
+<Box title="Four kinds of behaviour" span={5} see={['1.3']}>
+  <svg viewBox="0 0 252 152" style="width:25.200em" role="group" aria-label="Four automata, one for each kind of behaviour">
+    {groups.map((g, i) => (
+      <g transform={`translate(${(i % 2) * 130} ${Math.floor(i / 2) * 78})`}>
+        <rect width="120" height="62" fill="#f1f7f3" />
+        <svg x="0" y="0" width="120" height="62" viewBox={`0 0 ${CELLS_W} 31`} shape-rendering="crispEdges" overflow="hidden" style="overflow:hidden;max-width:none"><path d={g.d} fill="#1b2233" /></svg>
+        <T x={0} y={72} t={`${g.n}`} s={9.6} b c="#1f7050" />
+        <T x={10} y={72} t={g.say} s={9} k />
+      </g>
+    ))}
+  </svg>
+  <p>Kind <K>4</K> is the most like something alive. In the <b>Game of Life</b>, a cell is born with 3 neighbours and lives on with 2 or 3.</p>
+</Box>
+
+<Box title="Near helps, far holds back" span={7} see={['1.4']}>
+  <svg viewBox="0 0 370 74" style="width:37em" role="group" aria-label="Three coats: much inhibition gives spots, less gives stripes, little gives a net">
+    {coats.map(([d, say], i) => (
+      <g transform={`translate(${i * 124} 0)`}>
+        <rect width="118" height="59" rx="3" fill="#f0d9a8" />
+        <svg width="118" height="59" viewBox="0 0 96 48" style="max-width:none"><path d={d} fill="#5a3a1e" /></svg>
+        <T x={59} y={71} t={say} s={9.2} a="middle" k />
+      </g>
+    ))}
+  </svg>
+  <p>Pigment cells <K>help</K> the cells close by and <K>inhibit</K> those further away (Turing, 1952). How much they inhibit decides the pattern. Without inhibition, there is <K>no pattern</K>, only one plain colour.</p>
+</Box>
+
+<Box title="The same rule in the brain" span={5} see={['1.4']}>
+  <ul>
+    <li><b>Ocular dominance:</b> in the visual cortex, the two eyes compete, and <K>stripes</K> for the left and the right eye grow.</li>
+    <li><b>Cover one eye</b> of a kitten in the <K>critical period</K>: the open eye takes over its place. Later, hardly anything happens.</li>
+    <li><b>Lateral inhibition</b> in the retina makes edges <K>sharper</K>.</li>
+  </ul>
+</Box>
+
+<Ask span={12} items={[
+  ['“She is not really sad, it is just her brain chemistry.” What is wrong with that?', 'Two kinds of answer do not compete. Both can be true.'],
+  ['Is the weight of a brain emergent? And a traffic jam?', 'The weight only adds up. The jam is emergent: it depends on how the cars react to each other.'],
+  ['You know all eight answers of a rule. Do you know the picture?', 'Only after you have run it.'],
+]} />

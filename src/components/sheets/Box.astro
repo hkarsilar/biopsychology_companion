@@ -1,0 +1,23 @@
+---
+import { url } from '../../lib/url';
+import { lessonPath } from '../../sheets/sheets';
+interface Props {
+  title: string;
+  /** Columns out of twelve */
+  span?: number;
+  tint?: boolean;
+  ask?: boolean;
+  /** Also shown in the version with titles only */
+  always?: boolean;
+  /** Numbers of the lessons behind the box, such as "2.3" */
+  see?: string[];
+}
+const { title, span, tint = false, ask = false, always = false, see = [] } = Astro.props;
+---
+<section class:list={['sheet-box', { tint, ask, always }]} style={span ? `--span:${span}` : undefined}>
+  <header>
+    <h2>{title}</h2>
+    {see.length > 0 && <span class="see">{see.map((n, i) => <Fragment>{i > 0 && ' · '}<a href={url(lessonPath(n))} aria-label={`Lesson ${n}`}>{n}</a></Fragment>)}</span>}
+  </header>
+  <slot />
+</section>

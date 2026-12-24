@@ -1,0 +1,10 @@
+---
+/** The boxes of one sheet: src/sheets/pages/<Slug>.astro */
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+interface Props {
+  slug: string;
+}
+const drawn = import.meta.glob<{ default: AstroComponentFactory }>('../../sheets/pages/*.astro', { eager: true });
+const Page = Object.entries(drawn).find(([path]) => path.toLowerCase().endsWith(`/${Astro.props.slug}.astro`))![1].default;
+---
+<Page />

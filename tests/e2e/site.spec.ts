@@ -32,6 +32,10 @@ const pages = [
     'toolbox/study-guide/',
     'toolbox/detective/',
     'toolbox/where/',
+    // All cheat sheets are opened in sheets.spec.ts
+    'toolbox/sheets/',
+    'toolbox/sheets/neuron/',
+    'toolbox/sheets/depression/',
     // All pages of the atlas are opened in atlas.spec.ts
     'atlas/',
     'atlas/amygdala/',

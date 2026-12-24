@@ -33,6 +33,7 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/content/cases/` | The case files: one MDX file for each patient |
 | `src/cases/` | The code of the case files: the examination, the question about the place, and the table for double dissociations |
 | `src/detective/` | The game “Neuro detective” and the tool “Where is the lesion?”: `model.ts` (30 places and what fails without each of them), `tests.ts` (22 bedside tests), `patient.ts` (a patient from a number) |
+| `src/sheets/` | The cheat sheets: `sheets.ts` (titles and colours), `pages/` (one file for each sheet), `gaps.ts` (the three versions) |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |
 | `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Yourself (an experiment without a computer), Notice, CheckYourself, Faq, Term, Math… |
@@ -90,6 +91,12 @@ Every file in `src/content/cases/` is one page at `/cases/<file name>/`. The tex
 ### Changing the detective game
 
 `src/detective/model.ts` is the only place with the medical facts: every place has its `signs`, such as `weak:arm:other` (`same` and `other` mean the side of the damage). The tests in `tests.ts` read these signs, and the tool “Where is the lesion?” turns them round, so both change by themselves. `npx vitest run src/detective` checks that the tests can tell all places apart, that every test is useful on its level, and that every sign has a name in `words.ts`. The patient with number 1234 on level 2 is the same for everybody: `/toolbox/detective/?level=2&patient=1234`.
+
+### Changing a cheat sheet
+
+Every file in `src/sheets/pages/` is one A4 page of `<Box>`es on twelve columns (`span`). In a sheet, `1em` is 8 points on paper, and the page looks the same on a wide screen and on paper. Inside the boxes, `<K>` marks a key word, and in drawings `<T k />` does: the version with gaps hides exactly these words. `<Ask>` prints the answers upside down.
+
+The page has a fixed size, so a longer text can push something over the edge. `npx playwright test tests/e2e/sheets.spec.ts` checks after a build that every sheet fits on one page in all three versions.
 
 ### The sorter
 

@@ -1,0 +1,151 @@
+---
+import Ask from '../../components/sheets/Ask.astro';
+import Box from '../../components/sheets/Box.astro';
+import K from '../../components/sheets/K.astro';
+import T from '../../components/sheets/T.astro';
+
+const corners: [number, number][] = [[0, 0], [0, 1], [1, 0], [1, 1]];
+const maps: { name: string; yes: string[]; line?: string; fill?: string }[] = [
+  { name: 'AND', yes: ['11'], line: 'M20,0 L62,42', fill: 'M20,0 L62,42 V0 Z' },
+  { name: 'OR', yes: ['01', '10', '11'], line: 'M0,20 L42,62', fill: 'M0,20 L42,62 H62 V0 H0 Z' },
+  { name: 'XOR', yes: ['01', '10'] },
+];
+const bar = [2, 7, 12, 17, 22];
+---
+
+<Box title="A neuron takes a vote" span={7} see={['3.1']}>
+  <svg viewBox="0 0 370 96" style="width:37em" role="group" aria-label="Three inputs with weights go into one neuron. It adds them up and compares the sum with its threshold.">
+    <defs><marker id="nn-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4a546a" /></marker></defs>
+    {([[14, '1', '+0.6', '#c2570c'], [48, '1', '+0.5', '#c2570c'], [82, '0', '−0.8', '#1f6fb0']] as const).map(([y, on, w, c]) => (
+      <g>
+        <path d={`M44,${y} L160,${48 + (y - 48) * 0.35}`} stroke={c} stroke-width={w === '−0.8' ? 3 : 2.4} fill="none" />
+        <circle cx="32" cy={y} r="11" fill={on === '1' ? '#0f6a86' : '#fff'} stroke="#0f6a86" stroke-width="2" />
+        <text x="32" y={y + 4} font-size="11" font-weight="700" text-anchor="middle" style={`fill:${on === '1' ? '#fff' : '#1b2233'}`}>{on}</text>
+        <rect x="74" y={48 + (y - 48) * 0.76 - 7} width="32" height="13" rx="3" fill="#fff" />
+        <text x="90" y={48 + (y - 48) * 0.76 + 3.4} font-size="10" font-weight="700" text-anchor="middle" style={`fill:${c}`}>{w}</text>
+      </g>
+    ))}
+    <T x={90} y={93} t="weights" s={9.4} a="middle" k />
+    <circle cx="190" cy="48" r="30" fill="#e3f0f4" stroke="#0f6a86" stroke-width="2.4" />
+    <T x={190} y={45} t="1.1" s={13} a="middle" b />
+    <T x={190} y={57} t="sum" s={9} a="middle" />
+    <path d="M222,48 H252" stroke="#4a546a" stroke-width="2" marker-end="url(#nn-a)" />
+    <rect x="256" y="32" width="50" height="32" rx="5" fill="#fff" stroke="#0f6a86" stroke-width="2" />
+    <T x={281} y={52} t="≥ 1 ?" s={11.5} a="middle" b />
+    <T x={281} y={79} t="threshold" s={9.4} a="middle" k />
+    <path d="M308,48 H334" stroke="#4a546a" stroke-width="2" marker-end="url(#nn-a)" />
+    <circle cx="350" cy="48" r="12" fill="#0f6a86" /><text x="350" y="52" font-size="11" font-weight="700" text-anchor="middle" style="fill:#fff">1</text>
+    <T x={350} y={76} t="it fires" s={9.4} a="middle" b />
+  </svg>
+  <ul>
+    <li>A <K>positive</K> weight excites, a <K>negative</K> one inhibits. Add the weights of the active inputs. If the sum <K>reaches the threshold</K>, the neuron fires.</li>
+    <li>What comes out is only <K>1 or 0</K>, never the sum.</li>
+  </ul>
+</Box>
+
+<Box title="Weights are a wish" span={5} see={['3.1']}>
+  <div class="row mid keep">
+    <svg viewBox="0 0 76 76" class="icon" style="width:7.600em;flex:none" role="img" aria-label="Twenty-five points: plus in the middle column, minus beside it">
+      {Array.from({ length: 25 }, (_, i) => {
+        const x = i % 5, y = Math.floor(i / 5), plus = bar.includes(i), minus = x === 1 || x === 3;
+        return <g><rect x={1 + x * 15} y={1 + y * 15} width="14" height="14" fill={plus ? '#f6cfb4' : minus ? '#cfe2f1' : '#fff'} stroke="#c9d3dc" /><text x={8 + x * 15} y={11.6 + y * 15} font-size="11" font-weight="700" text-anchor="middle" style={`fill:${plus ? '#a3430a' : '#1a5c92'}`}>{plus ? '+' : minus ? '−' : ''}</text></g>;
+      })}
+    </svg>
+    <ul class="grow">
+      <li>The weights show the <K>favourite stimulus</K>: here an upright bar.</li>
+      <li><K>Inhibition</K> says what should <i>not</i> be there. It makes a detector specific.</li>
+    </ul>
+  </div>
+  <p><b>Hubel and Wiesel:</b> cells in V1 answer to <K>lines</K> of one angle. <K>Simple</K> cells want them in one place, <K>complex</K> cells anywhere nearby. Points make lines, lines make corners, corners make shapes.</p>
+</Box>
+
+<Box title="AND, OR, and the one that got away" span={7} see={['3.2']}>
+  <div class="row">
+    <table style="width:17em;flex:none">
+      <thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th></tr></thead>
+      <tbody>{corners.map(([a, b]) => <tr><td>{a}</td><td>{b}</td><td><b>{a & b}</b></td><td><b>{a | b}</b></td><td><b>{a ^ b}</b></td></tr>)}</tbody>
+    </table>
+    <svg viewBox="0 0 206 78" style="width:20.600em;flex:none" role="group" aria-label="The four situations on a map. One line is enough for AND and for OR, but not for XOR.">
+      {maps.map((m, i) => (
+        <g transform={`translate(${i * 72} 0)`}>
+          <rect width="62" height="62" fill="#fff" stroke="#9aa2b4" />
+          {m.fill && <path d={m.fill} fill="#d9ecf1" />}
+          {m.line && <path d={m.line} stroke="#0f6a86" stroke-width="2.4" />}
+          {corners.map(([a, b]) => <circle cx={13 + a * 36} cy={49 - b * 36} r="6" fill={m.yes.includes(`${a}${b}`) ? '#0f6a86' : '#fff'} stroke="#0f6a86" stroke-width="2" />)}
+          {!m.line && <text x="31" y="37" font-size="17" font-weight="800" text-anchor="middle" style="fill:#b3261e">?</text>}
+          <T x={31} y={75} t={m.name} s={9.6} a="middle" b />
+        </g>
+      ))}
+    </svg>
+  </div>
+  <p class="small">On the maps, A goes to the right and B goes up. A full circle means: the neuron should fire.</p>
+  <ul>
+    <li><b>AND</b> has a <K>high</K> threshold: both are needed. <b>OR</b> has a <K>low</K> one: one is enough.</li>
+    <li><b>NOT</b> needs <K>inhibition</K>, and a neuron that fires by itself.</li>
+    <li>One neuron can only draw <K>one straight line</K>. Tasks that this solves are <K>linearly separable</K>. XOR (“one, but not both”) is not.</li>
+  </ul>
+</Box>
+
+<Box title="XOR needs a layer in between" span={5} see={['3.3']}>
+  <svg viewBox="0 0 250 104" style="width:25em" role="group" aria-label="Two inputs, two hidden neurons for OR and AND, one output">
+    {([[24, 24, 118, 24, 0], [24, 24, 118, 80, 0], [24, 80, 118, 24, 0], [24, 80, 118, 80, 0], [118, 24, 214, 52, 0], [118, 80, 214, 52, 1]] as const).map(([a, b, c, d, no]) => <line x1={a} y1={b} x2={c} y2={d} stroke={no ? '#1f6fb0' : '#c2570c'} stroke-width="2.4" />)}
+    {([[24, 24, 'A'], [24, 80, 'B'], [118, 24, 'OR'], [118, 80, 'AND'], [214, 52, 'out']] as const).map(([x, y, t]) => <g><circle cx={x} cy={y} r="16" fill={t === 'OR' || t === 'AND' ? '#e3f0f4' : '#fff'} stroke="#0f6a86" stroke-width="2" /><text x={x} y={y + 3.6} font-size="10" font-weight="700" text-anchor="middle">{t}</text></g>)}
+    <T x={174} y={29} t="+" s={13} b c="#a3430a" />
+    <T x={170} y={86} t="−" s={15} b c="#1a5c92" />
+    <T x={118} y={56} t="hidden" s={9.6} a="middle" k />
+  </svg>
+  <p>“At least one is on, <b>but not</b> both.” The hidden layer does not solve the task. It <K>re-describes</K> it, so that one line is enough for the output.</p>
+  <p>How do hidden neurons learn? The error is sent backwards: <K>backpropagation</K> (1986).</p>
+</Box>
+
+<Box title="Learning from mistakes: the perceptron" span={7} see={['3.4']}>
+  <p class="say">new weight = old weight + <K>learning rate × error × input</K> &nbsp;·&nbsp; <K>error</K> = what it should be − what it was</p>
+  <table>
+    <thead><tr><th>It was …</th><th>Error</th><th>Weights of active inputs</th><th>Threshold</th></tr></thead>
+    <tbody>
+      <tr><th>too eager: fired, but should not</th><td>−1</td><td><K>smaller</K></td><td><K>higher</K></td></tr>
+      <tr><th>too careful: silent, but should fire</th><td>+1</td><td><K>larger</K></td><td><K>lower</K></td></tr>
+      <tr><th>right</th><td>0</td><td colspan="2">nothing changes</td></tr>
+    </tbody>
+  </table>
+  <p><b>By hand:</b> weights 0.3 and 0.5, threshold 0.4, inputs 0.2 and 0.8. Sum 0.06 + 0.40 = <b>0.46</b>: it fires, but should not. With rate 0.1, the weights become 0.3 − 0.02 = <b>0.28</b> and 0.5 − 0.08 = <b>0.42</b>, the threshold <b>0.5</b>.</p>
+  <p>If one straight line can do it, the rule <K>will find one</K>. If not, it <K>never stops</K>. A place in the brain that may learn like this: the <K>cerebellum</K>.</p>
+</Box>
+
+<Box title="From pixels to letters" span={5} see={['3.5']}>
+  <ul>
+    <li><b><K>Template</K>:</b> compare with a stored picture. Fails when the letter moves or grows.</li>
+    <li><b><K>Features</K>:</b> count lines and corners. Survives that, but forgets how they are arranged.</li>
+    <li><b>Learned:</b> hidden neurons find their own features. They look like nothing in particular.</li>
+    <li><K>Bottom-up</K>: from the light to the letter. <K>Top-down</K>: what you expect changes what you see.</li>
+  </ul>
+  <p><b><K>Local</K> code:</b> one cell for one thing. <b><K>Distributed</K> code:</b> a pattern over many cells. If some die, it gets worse only slowly: <K>graceful degradation</K>.</p>
+</Box>
+
+<Box title="Is the brain a computer?" span={12} see={['3.6']}>
+  <table>
+    <thead><tr><th></th><th>One part</th><th>At the same time</th><th>Memory</th><th>A new task</th><th>One part breaks</th><th>Power</th></tr></thead>
+    <tbody>
+      <tr><th>Your computer</th><td>billions of steps per second</td><td>a few processors</td><td>in a separate place</td><td>install a program</td><td>often, everything stops</td><td>50–500 watts</td></tr>
+      <tr><th>Your brain</th><td>at most a few hundred spikes</td><td>86 billion neurons</td><td>in the <K>synapses</K></td><td><K>practice</K></td><td>you do not notice</td><td>about 20 watts</td></tr>
+    </tbody>
+  </table>
+</Box>
+
+<Box title="Marr: three questions about every system" span={7} see={['3.6']}>
+  <table>
+    <thead><tr><th>Level</th><th>Question</th><th>Adding two numbers</th></tr></thead>
+    <tbody>
+      <tr><th><K>Computational</K></th><td>What is calculated, and why?</td><td>two numbers in, their sum out</td></tr>
+      <tr><th><K>Algorithmic</K></th><td>Which steps?</td><td>counting on, or columns with a carry</td></tr>
+      <tr><th><K>Implementational</K></th><td>What is it made of?</td><td>fingers, neurons, a chip</td></tr>
+    </tbody>
+  </table>
+  <p>Answers alone tell you about the first level. <K>Times and mistakes</K> tell you about the second one. For the third, you have to <K>open the box</K>.</p>
+</Box>
+
+<Ask span={5} items={[
+  ['The weights are 0.6 and 0.5. For which thresholds is it an AND?', 'Above 0.6, and at most 1.1.'],
+  ['Why can nobody see from outside how a network solves XOR?', 'Different networks give the same answers.'],
+  ['Which of Marr’s levels does a brain scan look at?', 'The third.'],
+]} />

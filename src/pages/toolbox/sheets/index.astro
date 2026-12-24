@@ -1,0 +1,161 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Drawing from '../../../components/sheets/Drawing.astro';
+import Paper from '../../../components/sheets/Paper.astro';
+import { SHEETS } from '../../../sheets/sheets';
+import { url } from '../../../lib/url';
+---
+
+<Base title="Cheat sheets" description="Each chapter of the course on one page: to print, to fill in, or to draw again from memory.">
+  <div class="container page">
+    <div class="no-print">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+      <h1>Cheat sheets</h1>
+      <p class="lede">Each chapter on one page. Print it, or use it here. Every sheet comes in three versions, because the best use of a summary is to find out what you can write down without it.</p>
+      <ol class="ways">
+        <li><strong>Only titles.</strong> The boxes are empty. Fill them from memory, with words and drawings. This is the hard version, and it teaches you the most.</li>
+        <li><strong>With gaps.</strong> The key words are missing. Good for a second round, a few days later.</li>
+        <li><strong>Everything.</strong> To check yourself, and to look something up. If you only read it, it <a href={url('/toolbox/study-guide/')}>feels better than it works</a>.</li>
+      </ol>
+      <div class="pile-tools" role="group" aria-label="Print all nine sheets">
+        <span>Print all nine:</span>
+        <button type="button" data-version="full">everything</button>
+        <button type="button" data-version="gaps">with gaps</button>
+        <button type="button" data-version="titles">only titles</button>
+      </div>
+    </div>
+    <ul class="sheet-pile">
+      {
+        SHEETS.map((s) => (
+          <li>
+            <div class="mini" inert aria-hidden="true"><Paper sheet={s} mini><Drawing slug={s.slug} /></Paper></div>
+            <div class="about no-print">
+              <h2><a class="stretch" href={url(`/toolbox/sheets/${s.slug}/`)}><span class="n">{s.n}</span> {s.title}</a></h2>
+              <p class="muted">On it: {s.has}.</p>
+              <p class="more"><a href={url(`/toolbox/sheets/${s.slug}/?version=titles`)} aria-label={`Sheet ${s.n}, only titles`}>Only titles</a> <a href={url(`/toolbox/sheets/${s.slug}/?version=gaps`)} aria-label={`Sheet ${s.n}, with gaps`}>With gaps</a></p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<script>
+  import { setUpPile } from '../../../sheets/gaps';
+  setUpPile();
+</script>
+
+<style>
+  .page {
+    padding-top: 1.5rem;
+  }
+  .crumbs {
+    margin-bottom: 1rem;
+  }
+  .ways {
+    max-width: 46rem;
+  }
+  .pile-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.8rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .pile-tools span {
+    font-weight: 600;
+  }
+  .pile-tools button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.4rem 1.1rem;
+    cursor: pointer;
+  }
+  .pile-tools button:hover {
+    border-color: var(--accent);
+  }
+  .sheet-pile {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sheet-pile li {
+    margin: 0;
+  }
+  @media screen {
+    .sheet-pile {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap: 2.2rem 2rem;
+    }
+    .sheet-pile li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .mini {
+      pointer-events: none;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+    .sheet-pile li:hover .mini {
+      transform: translateY(-4px) rotate(-0.6deg);
+    }
+    .sheet-pile li:has(.stretch:focus-visible) .mini {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+  }
+  .about h2 {
+    font-size: var(--step-1);
+    margin: 0 0 0.3rem;
+  }
+  .about p {
+    margin: 0 0 0.4rem;
+  }
+  .n {
+    color: var(--accent);
+  }
+  .stretch {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .stretch::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .more {
+    display: flex;
+    gap: 1.2rem;
+  }
+  .more a {
+    position: relative;
+    z-index: 1;
+    padding-block: 0.2rem;
+  }
+  @media print {
+    .page {
+      width: auto;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .sheet-pile li:not(:last-child) {
+      break-after: page;
+    }
+  }
+</style>
+
+<style is:global>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+</style>

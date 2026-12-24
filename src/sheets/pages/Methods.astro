@@ -1,0 +1,164 @@
+---
+import Ask from '../../components/sheets/Ask.astro';
+import Box from '../../components/sheets/Box.astro';
+import K from '../../components/sheets/K.astro';
+import T from '../../components/sheets/T.astro';
+import { METHODS } from '../../sims/method-map/model';
+import { echo } from '../../sims/slow-echo/model';
+import { seeded } from '../pixels';
+
+// The map of lesson 5.6: the same numbers as in the lab
+const X = (t: number) => 40 + ((Math.log10(t) + 3.3) / 12.8) * 322;
+const Y = (s: number) => 176 - ((Math.log10(s) + 2) / 4.3) * 168;
+const KIND = { electric: ['#c48a00', '#f7e6bd'], blood: ['#c0392b', '#f8dad5'], structure: ['#2a6fb0', '#d6e6f5'], cause: ['#2c7a47', '#d8edde'] } as const;
+const LABEL: Record<string, [number, number]> = { cell: [6, 12], eeg: [6, 13], fmri: [6, 72], pet: [6, 57], mri: [116, 80], ct: [6, 90], tms: [6, 13], lesion: [7, 14] };
+// Magnetic fields (MEG) are nearly in the same place as EEG, and they are not in the table below
+const boxes = METHODS.filter((m) => m.id !== 'meg').map((m) => ({ id: m.id, name: m.name.replace('Electrode at one cell', 'electrode at a cell').replace('MRI and DTI', 'MRI, DTI').replace('Lesions', 'lesions'), x: X(m.t[0]), y: Y(m.s[1]), w: X(m.t[1]) - X(m.t[0]), h: Y(m.s[0]) - Y(m.s[1]), c: KIND[m.kind] }));
+const times: [string, number][] = [['1 ms', 0.001], ['1 s', 1], ['1 min', 60], ['1 day', 86400], ['10 years', 3.15e8]];
+const sizes: [string, number][] = [['0.01 mm', 0.01], ['1 mm', 1], ['1 cm', 10], ['10 cm', 100]];
+
+// An answer that hides in the noise, and the same answer after more and more trials
+const r = seeded(11);
+const gauss = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+const signal = (t: number) => -0.75 * Math.exp(-(((t - 100) / 26) ** 2)) + 1.5 * Math.exp(-(((t - 310) / 62) ** 2));
+const wave = (n: number, x0: number) => {
+  let last = 0;
+  return Array.from({ length: 51 }, (_, i) => {
+    last = 0.5 * last + gauss() * 1.05;
+    return `${i ? 'L' : 'M'}${(x0 + i * 2.1).toFixed(1)},${(38 - 13 * (signal(i * 10) + last / Math.sqrt(n))).toFixed(1)}`;
+  }).join(' ');
+};
+const erps: [number, string][] = [[1, '1 beep'], [16, 'mean of 16'], [256, 'mean of 256']];
+// Schematic slices: which tissue is how bright
+const heads = [
+  { say: 'CT', skin: '#4d4f54', bone: '#ffffff', fluid: '#2b2d33', grey: '#7b7e86', white: '#6e7179' },
+  { say: 'T1', skin: '#e8e8e8', bone: '#1a1b20', fluid: '#0b0d12', grey: '#7f8289', white: '#dcdee2' },
+  { say: 'T2', skin: '#b9bbc0', bone: '#121318', fluid: '#f4f5f7', grey: '#a3a6ad', white: '#565960' },
+];
+const GYRI = Array.from({ length: 145 }, (_, i) => {
+  const a = (i / 144) * 2 * Math.PI;
+  const k = 1 - 0.075 * Math.max(0, Math.cos(a * 18)) ** 3;
+  return `${i ? 'L' : 'M'}${(19.4 * k * Math.sin(a)).toFixed(2)},${(-25.4 * k * Math.cos(a)).toFixed(2)}`;
+}).join(' ') + 'Z';
+const top = Math.max(...Array.from({ length: 200 }, (_, i) => echo(i / 10)));
+const bold = Array.from({ length: 81 }, (_, i) => `${i ? 'L' : 'M'}${14 + i * 1.95},${(52 - (38 * echo(i / 4)) / top).toFixed(1)}`).join(' ');
+---
+
+<Box title="The map: how fast, and how small?" span={7} see={['5.6']}>
+  <svg viewBox="0 0 370 204" style="width:37em" role="group" aria-label="A map of eight methods: time from a millisecond to years, size from a hundredth of a millimetre to the whole brain">
+    {times.map(([t, s]) => <g><line x1={X(s)} x2={X(s)} y1="4" y2="180" stroke="#dcd7ca" stroke-width="0.8" /><T x={X(s)} y={190} t={t} s={8} a="middle" /></g>)}
+    {sizes.map(([t, s]) => <g><line x1="40" x2="362" y1={Y(s)} y2={Y(s)} stroke="#dcd7ca" stroke-width="0.8" /><T x={36} y={Y(s) + 3} t={t} s={8} a="end" /></g>)}
+    {['mri', 'ct', 'fmri', 'pet', 'lesion', 'eeg', 'tms', 'cell'].map((id) => {
+      const b = boxes.find((q) => q.id === id)!;
+      return <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="4" fill={b.c[1]} fill-opacity="0.8" stroke={b.c[0]} stroke-width="1.5" />;
+    })}
+    {boxes.map((b) => <T x={b.x + LABEL[b.id][0]} y={b.y + LABEL[b.id][1]} t={b.name} s={9.2} k halo c={b.c[0] === '#c48a00' ? '#7a5600' : b.c[0]} />)}
+    <T x={201} y={202} t="how close together in time?" s={8.4} a="middle" c="#4a546a" />
+  </svg>
+  <p class="small">Yellow: <b>electricity</b> · red: <b>blood and chemistry</b> · blue: <b>structure</b> · green: <b>shows what is needed</b></p>
+</Box>
+
+<div class="sheet-col" style="--span:5">
+<Box title="Which method? Five questions" see={['5.6']}>
+  <ol>
+    <li><b>What do I want to know?</b> What is there: CT, MRI, DTI. What is busy: EEG, fMRI, PET. Which substance: <K>PET</K>. What is <i>needed</i>: <K>TMS</K>, <K>lesions</K>.</li>
+    <li><b>How fast is it?</b> Under a second: <K>fMRI</K> and <K>PET</K> are out.</li>
+    <li><b>How small, how deep?</b> <K>EEG</K> and <K>TMS</K> are not for deep places.</li>
+    <li><b>Who is it?</b> A baby, a patient in danger, a healthy student.</li>
+    <li><b><K>Compared with what?</K></b> Without a good comparison, you only get a pretty picture.</li>
+  </ol>
+</Box>
+<Box title="One head, three pictures" see={['5.3']}>
+  <svg viewBox="0 0 250 82" style="width:25em" role="group" aria-label="The same slice through a head as a CT, a T1 and a T2 picture">
+    {heads.map((h, i) => (
+      <g transform={`translate(${42 + i * 83} 34)`}>
+        <rect x="-38" y="-33" width="76" height="66" rx="4" fill="#0b0d12" />
+        <ellipse rx="25" ry="31" fill={h.skin} /><ellipse rx="23.5" ry="29.5" fill={h.bone} /><ellipse rx="20.500" ry="26.500" fill={h.fluid} />
+        <path d={GYRI} fill={h.grey} /><path d={GYRI} fill={h.white} transform="scale(0.8 0.84)" />
+        <path d="M-1.500,-2 C-3,-14 -10,-15 -9,-9 C-8,-5 -4,-2 -4,2 C-6,8 -10,12 -7,14 C-3,15 -1.500,6 -1.500,2 Z M1.500,-2 C3,-14 10,-15 9,-9 C8,-5 4,-2 4,2 C6,8 10,12 7,14 C3,15 1.500,6 1.500,2 Z" fill={h.fluid} />
+        <T x={-34} y={-22} t={h.say} s={9.4} b c="#ffffff" />
+      </g>
+    ))}
+    {['bone is white', 'fluid is black', 'fluid is white'].map((t, i) => <T x={42 + i * 83} y={78} t={t} s={9.2} a="middle" k />)}
+  </svg>
+</Box>
+</div>
+
+<Box title="Eight methods in one table" span={12} see={['5.1', '5.2', '5.3', '5.4', '5.5']}>
+  <table>
+    <thead><tr><th>Method</th><th>What it really measures</th><th>Time</th><th>Place</th><th>Needed?</th><th>Mind this</th></tr></thead>
+    <tbody>
+      <tr><th>Lesions</th><td>what goes wrong <K>without</K> a place</td><td>–</td><td>mm to cm, any depth</td><td><b>yes</b></td><td>nobody chooses the place, few patients</td></tr>
+      <tr><th>EEG, ERP</th><td>voltage of millions of <K>synapses</K></td><td><b>ms</b></td><td>cm, a guess</td><td>no</td><td>cheap and silent, good with babies</td></tr>
+      <tr><th>CT</th><td>how much tissue stops <K>X-rays</K></td><td>–</td><td>under 1 mm</td><td>no</td><td>radiation, but ready in minutes: bone, fresh blood</td></tr>
+      <tr><th>MRI</th><td><K>water</K> in the tissue</td><td>–</td><td>about 1 mm</td><td>no</td><td>no metal, and you have to lie still for 20 minutes</td></tr>
+      <tr><th>DTI</th><td>in which <K>direction</K> water moves</td><td>–</td><td>about 2 mm</td><td>no</td><td>shows bundles of axons, gets lost at crossings</td></tr>
+      <tr><th>PET</th><td>where a <K>tracer</K> collects</td><td>minutes</td><td>about 5 mm</td><td>no</td><td>radiation, expensive, but knows chemistry</td></tr>
+      <tr><th>fMRI</th><td><K>oxygen</K> in the blood (BOLD)</td><td>seconds</td><td><b>2–3 mm</b></td><td>no</td><td>loud and narrow, needs a subtraction</td></tr>
+      <tr><th>TMS</th><td>what a <K>disturbance</K> does</td><td><b>ms</b></td><td>1–2 cm, only the surface</td><td><b>yes</b></td><td>not with epilepsy or metal in the head</td></tr>
+    </tbody>
+  </table>
+</Box>
+
+<Box title="EEG: small answers in much noise" span={6} see={['5.2']}>
+  <svg viewBox="0 0 318 74" style="width:31.800em" role="group" aria-label="The answer to one beep, and the mean of 16 and of 256 beeps">
+    {erps.map(([n, say], i) => (
+      <g>
+        <line x1={i * 108} x2={i * 108 + 100} y1="38" y2="38" stroke="#c9cfda" />
+        <line x1={i * 108 + 2} x2={i * 108 + 2} y1="12" y2="62" stroke="#c9cfda" stroke-dasharray="2 2" />
+        <path d={wave(n, i * 108 + 2)} fill="none" stroke="#3f5385" stroke-width="1.8" stroke-linejoin="round" />
+        <T x={i * 108 + 50} y={73} t={say} s={8.8} a="middle" />
+      </g>
+    ))}
+    <T x={282} y={10} t="P300" s={9.2} k />
+  </svg>
+  <ul>
+    <li>Play it again and again and take the <K>mean</K>: this is an <K>event-related potential</K>. <K>Four</K> times as many trials, half the noise.</li>
+    <li><b><K>P300</K>:</b> something rare matters to you. <b><K>N400</K>:</b> a word does not fit.</li>
+    <li>From the scalp back to the place: the <K>inverse problem</K>.</li>
+    <li>Awake: small, fast waves. Eyes closed: <K>alpha</K> (8–13 per second). Deep sleep: <K>delta</K> (below 4).</li>
+  </ul>
+</Box>
+
+<Box title="fMRI: the slow echo of the blood" span={6} see={['5.4']}>
+  <div class="row mid">
+    <svg viewBox="0 0 176 72" style="width:17.600em;flex:none" role="group" aria-label="The BOLD signal after one short picture: it rises after two seconds and is highest after about five">
+      <line x1="14" x2="172" y1="52" y2="52" stroke="#9aa2b4" />
+      <rect x="13" y="50" width="4" height="6" fill="#1b2233" />
+      <path d={bold} fill="none" stroke="#c0392b" stroke-width="2.4" />
+      {[0, 5, 10, 15, 20].map((t) => <T x={14 + t * 7.8} y={64} t={`${t}${t === 20 ? ' s' : ''}`} s={8} a="middle" />)}
+      <T x={86} y={18} t="after about 5 s" s={9} b c="#c0392b" />
+    </svg>
+    <ul class="grow">
+      <li>Busy cells need <K>oxygen</K>. More fresh blood comes than they use, so the signal <K>rises</K>.</li>
+      <li>It changes by 1 or 2 percent.</li>
+    </ul>
+  </div>
+  <p><b><K>Subtraction</K>:</b> task A minus task B. B must have <K>everything that A has</K>, except for the one step that you want to know about (Donders, 1868).</p>
+  <p class="say"><b>False alarms:</b> with p &lt; .05 and 50,000 voxels, <K>2,500</K> light up by luck alone, even in a dead salmon. So correct for <K>multiple comparisons</K>. But too strict means: you miss what is real.</p>
+</Box>
+
+<Box title="Busy is not the same as needed" span={7} see={['5.1', '5.5']}>
+  <div class="row">
+    <table style="width:16.5em;flex:none">
+      <thead><tr><th></th><th>Words</th><th>Numbers</th></tr></thead>
+      <tbody>
+        <tr><th>Patient 1</th><td style="color:#b3261e"><b>✗ gone</b></td><td>✓ fine</td></tr>
+        <tr><th>Patient 2</th><td>✓ fine</td><td style="color:#b3261e"><b>✗ gone</b></td></tr>
+      </tbody>
+    </table>
+    <p class="grow">Together, they are a <b><K>double dissociation</K></b>: two abilities that need different places. One patient alone could just mean that one task is <K>harder</K>.</p>
+  </div>
+  <ul>
+    <li>A scan shows a <K>correlation</K>. Only when you change something, you see a <K>cause</K>.</li>
+    <li><b>TMS</b> makes a <K>virtual lesion</K> for a moment, in healthy people. You need a second place or <K>sham</K> stimulation, and a second task.</li>
+    <li>“Needed for it” does not mean “it <K>lives</K> there”. Think of a fuse and a lamp.</li>
+    <li><b>Gall</b> had a good idea, <K>localisation</K>, and a bad method: he only counted the cases that fitted.</li>
+  </ul>
+</Box>
+
+<Ask span={5} items={[
+  ['When does a five-month-old baby notice a wrong note? Which method?', 'EEG: fast, silent, and babies may move.'],
+  ['An area lights up in fMRI when you read. Is it needed for reading?', 'Nobody knows until you disturb it with TMS or find patients.'],
+  ['Why did Gall need the visitors without a bump?', 'Only all four boxes together can show a link.'],
+]} />

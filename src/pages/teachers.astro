@@ -26,6 +26,12 @@ const example = new URL(url('/lab/action-potential/'), Astro.site).toString();
       and how many minutes they needed.
     </p>
 
+    <h2>Hand something out</h2>
+    <p>
+      The <a href={url('/toolbox/sheets/')}>cheat sheets</a> put each chapter on one A4 page. Print the version with nothing but the titles for the first ten minutes of a class: everybody fills the boxes from memory, compares
+      with a neighbour, and gets the full version afterwards. You see at once which box stays empty.
+    </p>
+
     <h2>Embed on Brightspace or any page</h2>
     <p>Each lab page has an embed code. It shows only the simulation, with no site menus:</p>
     <pre class="embed"><code>{`<iframe src="${example}?embed=1" width="100%" height="900" style="border:0" title="Action potential lab" loading="lazy"></iframe>`}</code></pre>

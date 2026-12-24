@@ -1,0 +1,15 @@
+---
+/** Three questions without the answers beside them: those stand on their head below, as on a puzzle page. */
+interface Props {
+  span?: number;
+  /** Question and short answer */
+  items: [string, string][];
+  title?: string;
+}
+const { span = 12, items, title = 'Ask yourself' } = Astro.props;
+---
+<section class:list={['sheet-box ask always', { wide: span === 12 }]} style={`--span:${span}`}>
+  <header><h2>{title}</h2><span class="see">answers: turn the page</span></header>
+  <ol>{items.map(([q]) => <li>{q}</li>)}</ol>
+  <p class="flip"><span class="visually-hidden">Answers: </span>{items.map(([, a], i) => <span><b>{i + 1}</b> {a} </span>)}</p>
+</section>

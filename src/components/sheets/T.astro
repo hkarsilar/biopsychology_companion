@@ -1,0 +1,37 @@
+---
+/**
+ * Words in a drawing. `t` may have several lines, divided by "|".
+ * With `k`, they are key words: the version with gaps shows an empty box in their place.
+ */
+import { textWidth } from '../../sheets/measure';
+interface Props {
+  x: number;
+  y: number;
+  t: string;
+  /** Size in units of the drawing: 10 is as large as the text of the sheet */
+  s?: number;
+  a?: 'start' | 'middle' | 'end';
+  b?: boolean;
+  c?: string;
+  k?: boolean;
+  /** Turned by so many degrees around its own place */
+  r?: number;
+  /** A white edge, for words on top of lines */
+  halo?: boolean;
+}
+const { x, y, t, s = 9.4, a = 'start', b = false, c, k = false, r, halo = false } = Astro.props;
+const lines = t.split('|');
+const w = Math.max(...lines.map((l) => textWidth(l, b || k))) * s + s * 0.9;
+const left = a === 'start' ? x - s * 0.45 : a === 'middle' ? x - w / 2 : x - w + s * 0.45;
+const style = [c && `fill:${c}`, halo && 'paint-order:stroke;stroke:#fff;stroke-width:2.6;stroke-linejoin:round'].filter(Boolean).join(';') || undefined;
+const turn = r === undefined ? undefined : `rotate(${r} ${x} ${y})`;
+const rows = lines.length;
+---
+{k ? (
+  <g class="k" transform={turn}>
+    <rect x={left} y={y - s * 0.98} width={w} height={s * (1.32 + 1.14 * (rows - 1))} rx={s * 0.22} />
+    <text x={x} y={y} font-size={s} text-anchor={a} font-weight="700" style={style}>{lines.map((l, i) => <tspan x={x} dy={i ? s * 1.14 : 0}>{l}</tspan>)}</text>
+  </g>
+) : (
+  <text x={x} y={y} font-size={s} text-anchor={a} font-weight={b ? 700 : undefined} style={style} transform={turn}>{lines.map((l, i) => <tspan x={x} dy={i ? s * 1.14 : 0}>{l}</tspan>)}</text>
+)}
