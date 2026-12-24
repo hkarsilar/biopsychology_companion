@@ -50,6 +50,33 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  # How fast and how clean each kind of page is. Advisory: it does not gate "test",
+  # because a score measured on a shared runner moves a few points between runs.
+  speed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Lighthouse
+        run: |
+          CHROME_PATH=$(node -e "console.log(require('playwright').chromium.executablePath())") \
+            npx lhci autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 7
+
   # One name for all of them
   test:
     needs: [models, browser]

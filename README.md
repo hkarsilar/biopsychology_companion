@@ -16,7 +16,16 @@ npm test           # model tests (vitest)
 npm run check      # type and template checks
 npm run build      # build the static site into dist/
 npm run test:e2e   # browser tests against a built site (Playwright + axe)
+npm run speed      # Lighthouse on five kinds of page (needs CHROME_PATH)
 ```
+
+`npm run speed` serves `dist/` and scores the home page, a lesson, a lab, the flashcards
+and the atlas, three runs each. Every page has to reach 0.9 for performance and 0.95 for
+accessibility. The atlas is the exception: it has to unpack a 441 KB brain model before
+anything is on screen, which costs about 0.2 of its score on a two-core machine and much
+less on a fast one, so there its performance score is only reported and the gate is the
+weight of the page instead. The settings are in `lighthouserc.json`, and the same check
+runs on every pull request as the `speed` job.
 
 ## How it is organised
 
@@ -47,6 +56,8 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/sims/travelling-wave/` | “The cochlea, unrolled”: Greenwood's map of the human cochlea, the asymmetric envelope of the travelling wave, two tones at once and a patch of dead hair cells |
 | `src/sims/which-ear-first/` | “Which ear first?”: Woodworth's formula for the difference in arrival time, a head shadow that grows with frequency, and the cone of confusion |
 | `src/sims/speech-banana/` | “What a hearing loss takes away”: an audiogram you can bend, the sounds of speech plotted on it, and a sentence rendered as it arrives through the loss |
+| `src/sims/best-guess/` | “The brain's best guess”: a measurement whose width depends on contrast, a prior for standing still, and the posterior the two make. The arithmetic is in `model.ts` |
+| `src/sims/light-from-above/` | “Bumps and dents”: shaded discs as accessible buttons, the whole grid turnable, and Ramachandran's search task timed on the reader |
 | `src/data/classes.ts` | What each of the 15 classes is about, what trips people up, and the questions to answer afterwards. The schedule itself stays in `schedule.ts`; the pages are `/course/class-<n>/` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |

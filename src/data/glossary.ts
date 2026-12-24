@@ -301,6 +301,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['H.2'],
   },
   {
+    id: 'bayesian-inference',
+    term: 'Bayesian inference',
+    definition: 'Combining a measurement with an expectation, each weighted by how reliable it is, to get the best available estimate. The noisier the measurement, the more the answer leans on the expectation.',
+    roots: 'After Thomas Bayes, who set out the rule in the 1760s',
+    lessons: ['P.1'],
+  },
+  {
     id: 'behavioural-activation',
     term: 'Behavioural activation',
     definition: 'A psychological treatment of depression. One plans small, clear activities and carries them out although the mood is low. The mood follows the activity, and not the other way round.',
@@ -1165,6 +1172,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.7', '8.3', '8.4', '9.2'],
   },
   {
+    id: 'hollow-face-illusion',
+    term: 'Hollow face illusion',
+    definition: 'A mask seen from behind, so that it is concave, looks like a normal convex face. The expectation that faces stick out overrules the depth the two eyes report.',
+    lessons: ['P.2'],
+  },
+  {
     id: 'homeostasis',
     term: 'Homeostasis',
     definition: 'Keeping the inside of the body the same, although the world outside changes: temperature, sugar, salt, water.',
@@ -1419,10 +1432,22 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['1.2'],
   },
   {
+    id: 'light-from-above',
+    term: 'Light-from-above assumption',
+    definition: 'The visual system treats shading as though the light came from above, so a disc light at the top is a bump and one light at the bottom is a dent.',
+    lessons: ['P.2'],
+  },
+  {
     id: 'lightness-constancy',
     term: 'Lightness constancy',
     definition: 'A white page looks white in the sun and in the shade, although the light that it sends into the eye is very different.',
-    lessons: ['6.4'],
+    lessons: ['6.4', 'P.2'],
+  },
+  {
+    id: 'likelihood',
+    term: 'Likelihood',
+    definition: 'How well each possible state of the world fits the signals that arrived. Its width is how trustworthy the measurement is, and in poor conditions it is wide.',
+    lessons: ['P.1'],
   },
   {
     id: 'limbic-system',
@@ -1581,6 +1606,12 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'The smallest glial cells and the immune cells of the brain and spinal cord. They swallow debris and microbes and trigger inflammation after damage.',
     lessons: ['2.1'],
+  },
+  {
+    id: 'mismatch-negativity',
+    term: 'Mismatch negativity',
+    definition: 'An electrical response of auditory cortex to a sound that breaks a pattern, recordable even when nobody is attending. It is often read as a prediction error.',
+    lessons: ['P.1'],
   },
   {
     id: 'missing-fundamental',
@@ -2014,6 +2045,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'pop-out',
+    term: 'Pop-out',
+    definition: 'A target found immediately, however many distractors surround it, because it differs in a feature the visual system has already computed. A bump among dents pops out; the same shading difference left against right does not.',
+    lessons: ['P.2'],
+  },
+  {
     id: 'positive-feedback',
     term: 'Positive feedback',
     definition: 'A loop in which a change makes itself larger, as when sodium that flows in opens more sodium channels. The word says nothing about good or bad.',
@@ -2049,8 +2086,14 @@ export const glossary: GlossaryEntry[] = [
   {
     id: 'prediction-error',
     term: 'Prediction error',
-    definition: 'The difference between what you expected and what you got. The brain learns most when this difference is large, and nothing when it is zero.',
-    lessons: ['8.4'],
+    definition: 'The difference between what you expected and what you got. The brain learns most when this difference is large, and nothing when it is zero. In the predictive account of perception it is also what one area sends to the next.',
+    lessons: ['8.4', 'P.1'],
+  },
+  {
+    id: 'predictive-coding',
+    term: 'Predictive coding',
+    definition: 'The proposal that cortex holds a model of the world, sends predictions downwards and passes only the errors upwards, with attention adjusting how much weight an error is given.',
+    lessons: ['P.1'],
   },
   {
     id: 'prefrontal-cortex',
@@ -2095,6 +2138,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Primary visual cortex',
     definition: 'The first part of the cortex to receive signals from the eyes, at the back of the occipital lobe. Also called V1 or striate cortex.',
     lessons: ['1.4', '4.6', '6.7'],
+  },
+  {
+    id: 'prior',
+    term: 'Prior',
+    definition: 'What the brain expects before the signals arrive, learned from the world it grew up in. A narrow prior pulls the answer strongly towards itself; a wide one barely pulls it at all.',
+    lessons: ['P.1'],
   },
   {
     id: 'procedural-memory',
@@ -2390,6 +2439,18 @@ export const glossary: GlossaryEntry[] = [
     term: 'Simultaneous contrast',
     definition: 'The same grey looks lighter on a dark ground and darker on a light ground.',
     lessons: ['6.4'],
+  },
+  {
+    id: 'size-constancy',
+    term: 'Size constancy',
+    definition: 'Seeing an object as the same size whatever its distance, by correcting the image on the retina for how far away the scene says it is. Misleading depth cues are what the Ponzo and Ames illusions exploit.',
+    lessons: ['P.2'],
+  },
+  {
+    id: 'slow-speed-prior',
+    term: 'Slow-speed prior',
+    definition: 'The expectation that things tend to be still rather than moving. It is why a dim or low-contrast moving object looks slower than it is.',
+    lessons: ['P.1'],
   },
   {
     id: 'smooth-pursuit',
@@ -2762,6 +2823,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Unconditioned stimulus (US)',
     definition: 'The thing that causes a reaction without any learning, such as a terribly loud horn.',
     lessons: ['8.4'],
+  },
+  {
+    id: 'unconscious-inference',
+    term: 'Unconscious inference',
+    definition: 'Helmholtz\'s term for perception as a conclusion drawn about the causes of sensory signals, rather than a reading of the signals themselves.',
+    lessons: ['P.1'],
   },
   {
     id: 'undershoot',

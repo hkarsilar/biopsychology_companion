@@ -1,0 +1,165 @@
+---
+title: The predictive brain
+number: 'P.1'
+chapter: prediction
+slug: predictive-brain
+summary: 'Perception as a guess: a measurement you cannot fully trust, an expectation about the world, and the arithmetic that puts them together.'
+objectives: [1]
+minutes: 50
+sims: [best-guess]
+updated: 2026-12-24
+---
+import BestGuess from '../../../components/sims/BestGuess.astro';
+
+<Hook title="A skull with no windows">
+Your brain has never seen anything. It sits in the dark, in fluid, inside bone, and the only thing that reaches it is a stream of action potentials, identical in kind whether they came from an eye, an ear or a finger.
+
+From that stream it has to work out what is out there. The signals are noisy, they are ambiguous, and they arrive late. Hermann von Helmholtz, in the 1860s, proposed the answer this chapter is about: perception is unconscious inference, a best guess about the cause of the signals rather than a reading of them.
+</Hook>
+
+## Two sources, one answer
+
+A guess has two ingredients.
+
+The first is the **measurement**: what the senses report this time. It is never exact. A photoreceptor fires or fails to fire partly at random, a spike arrives a millisecond early or late, and in dim light or at the edge of vision the noise swamps the signal.
+
+The second is the **expectation**: what the world is usually like. Things are usually still rather than moving. Light usually comes from above. Faces are usually convex. Objects are usually rigid. None of this is a conscious belief; it is built into how the system weighs what arrives.
+
+A good guess leans on whichever source is more trustworthy. If the measurement is sharp, follow it. If the measurement is vague, lean on the expectation. The arithmetic for doing this properly has been known since Thomas Bayes in the eighteenth century, and the useful part of it fits on one line: the answer sits between the two, closer to whichever is narrower.
+
+<Math display label="Combining a measurement with an expectation" tex="\text{guess} = \frac{\text{measurement}/\sigma_m^2 + \text{expectation}/\sigma_e^2}{1/\sigma_m^2 + 1/\sigma_e^2}" />
+
+Each source is weighted by how sure it is, which is one over its variance. That is the whole idea. The rest of this chapter is its consequences.
+
+<Predict
+  question="A patch of light crosses a screen at the same real speed twice: once in daylight, once in near-darkness. How does it look in the dark?"
+  options={['Faster', 'Slower', 'Exactly the same', 'Blurred, but the same speed']}
+  answer={1}
+  explain="In the dark the measurement of speed is noisy, so the guess leans on the expectation that things tend to be still, and the patch is seen as slower than it is."
+  sim="guess-sim"
+/>
+
+<BestGuess id="guess-sim" preset="start" />
+
+<TryIt sim="guess-sim" preset="start" title="1. Daylight">
+Full contrast. The measurement is narrow, the guess sits almost on top of it, and what is seen is close to the truth.
+</TryIt>
+
+<TryIt sim="guess-sim" preset="dim" title="2. Dusk">
+Fifteen per cent contrast. Watch the measurement flatten and the guess slide towards zero. The patch now looks about a third slower than it is.
+</TryIt>
+
+<TryIt sim="guess-sim" preset="sure" title="3. A brain very sure of stillness">
+The same dim patch, with a narrow expectation. The guess barely leaves zero: the system has stopped believing its own eyes. That is what a prior that is too strong does.
+</TryIt>
+
+<TryIt sim="guess-sim" preset="open" title="4. A brain with no expectations">
+Now a very wide expectation. The guess follows the measurement wherever it goes, noise and all. Neither extreme is a good way to see.
+</TryIt>
+
+This is not a thought experiment. Stone and Thompson measured the effect in 1992, and Weiss, Simoncelli and Adelson showed in 2002 that a single prior for slow speeds explains a whole family of motion illusions that had been treated as separate curiosities. The everyday version is that people drive faster than they think they are in fog, which is the kind of consequence that gets a theory taken seriously.
+
+<Notice>
+
+1. **Perception is a conclusion, not a recording.** What you see is the brain's best explanation of its input, not the input.
+2. **Noise moves the answer, not just its precision.** A vaguer measurement does not give a vaguer percept scattered around the truth; it gives a percept shifted towards what was expected.
+3. **Both extremes fail.** A system with no expectations is at the mercy of noise. A system with overwhelming expectations stops learning from the world.
+
+</Notice>
+
+## Prediction error, and what travels upwards
+
+The second half of the idea is about machinery. If the brain holds expectations, it can generate a prediction of what it is about to receive and compare that prediction with what arrives. Then it need only pass on the difference: the prediction error.
+
+This is a strange inversion of the textbook picture. In the standard story signals flow up from the senses and grow more elaborate at each stage. In the predictive story predictions flow down, and only the mismatch flows up. What ascends is not "here is a line" but "the line is not where you said it would be".
+
+Two reasons to take it seriously, beyond elegance.
+
+**The wiring does not fit the standard story.** Connections running back down from higher visual areas to V1 outnumber those running up. In a one-way pipeline they would be hard to explain. Lesson 6.4's what and where streams describe the upward flow; the downward flow is larger and gets far less attention.
+
+**The brain cannot afford the alternative.** It uses about a fifth of the body's energy, and action potentials are the expensive part. Sending only what was not predicted is the cheapest code there is for a world that mostly repeats.
+
+<UnderTheHood title="Where this goes too far, and where it is only a name">
+Predictive coding is a theory in the strong sense. It says that cortex holds distinct populations for predictions and for errors, that the two sit in different layers, and that attention works by adjusting how much weight an error is given. Some of this has support: error-like responses turn up everywhere, from the mismatch negativity in auditory cortex to surprise responses in V1.
+
+Two honest cautions. First, almost anything can be relabelled prediction error after the fact, and a theory that fits every result is in trouble rather than in triumph. The useful versions make quantitative predictions, like the speed prior above, and can fail. Second, finding that a region responds more to an unexpected stimulus does not establish the architecture: plain adaptation and repetition suppression produce the same pattern, and lesson 7.3's warning about reverse inference applies here in full.
+
+Keep the strong claim and the weak claim apart. The weak claim is that perception combines evidence with expectation roughly as the arithmetic above describes, and that is about as solid as psychophysics gets. The strong claim is that cortex implements that arithmetic in a specific layered circuit, and that is a live research programme, not a settled fact.
+</UnderTheHood>
+
+<Yourself title="Lose the measurement on purpose">
+Look straight at a word in the middle of this line and, without moving your eyes, try to read a word three lines below. You cannot: outside the fovea, as lesson 6.2 explains, the measurement is coarse.
+
+Now notice what you see anyway. The page does not look blurred, torn or missing. It looks like a page, evenly covered in text, evenly sharp. That sharpness is a guess, made from one small sharp patch and a very strong expectation about what pages are like, and it is so confident that you had to be told to doubt it.
+
+That is the thing to take away. The guess does not feel like a guess. It feels like looking.
+</Yourself>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why does a dim moving object look slower than a bright one at the same speed?',
+      options: [
+        'Photoreceptors respond more slowly in dim light',
+        'The measurement is noisier, so the guess is pulled towards the expectation of stillness',
+        'The eye tracks dim objects less well',
+        'Dim objects are usually further away',
+      ],
+      answer: 1,
+      explain: 'A vaguer measurement gets less weight, so the answer shifts towards the prior, which for speed sits near zero because most things are still.',
+      objective: 1,
+    },
+    {
+      q: 'In the predictive account, what does a lower area send to a higher one?',
+      options: [
+        'The whole signal, in more detail at each step',
+        'Only the part of the signal that was not predicted',
+        'The prediction itself',
+        'Nothing, the flow is entirely downwards',
+      ],
+      answer: 1,
+      explain: 'Predictions descend and the mismatch ascends. It is a cheap code for a world that largely repeats.',
+      objective: 1,
+    },
+    {
+      q: 'A system whose expectations are given overwhelming weight will:',
+      options: [
+        'Perceive the world more accurately',
+        'See what it expects, almost regardless of the input',
+        'Become unusually sensitive to noise',
+        'Stop generating predictions',
+      ],
+      answer: 1,
+      explain: 'The guess collapses onto the prior. Several accounts of hallucination in psychosis are built on exactly this imbalance.',
+      objective: 1,
+    },
+    {
+      q: 'Which observation is the weakest evidence for predictive coding as an account of cortical circuitry?',
+      options: [
+        'A quantitative speed prior that predicts how much slower a dim patch looks',
+        'A region responding more strongly to an unexpected stimulus',
+        'Layer-specific differences between predicted and unpredicted inputs',
+        'Descending connections outnumbering ascending ones',
+      ],
+      answer: 1,
+      explain: 'Plain adaptation produces the same pattern, so a larger response to something unexpected fits several accounts. A number that could have come out wrong is worth far more.',
+      objective: 1,
+    },
+  ]}
+/>
+
+<Faq q="Is this the same as top-down processing from the first classes?">
+It is that idea made quantitative. Top-down processing names the fact that knowledge influences perception; the predictive account says how much it should influence it, namely in proportion to how unreliable the sensory evidence is. That is a claim you can test with a number rather than a demonstration.
+</Faq>
+
+<Faq q="Does the brain really do the arithmetic?">
+Not with symbols. The claim is that the system behaves as the arithmetic describes, which populations of neurons can manage if their gain depends on how reliable their input is. Compare lesson 3.6: no synapse is multiplying anything, and the network still computes a weighted sum.
+</Faq>
+
+<Faq q="If perception is a guess, how can we be sure of anything?">
+The guesses are extremely good, because the expectations were learned from the same world they are used on, and because action tests them continuously: you move your head, and a wrong prediction is found out at once. Perception is a guess in the way a careful measurement is an estimate, not in the way a free invention is. The next lesson is about the particular, repeatable conditions under which it goes wrong.
+</Faq>
+
+<FinePrint>
+This chapter goes beyond the course and is not examined. The simulation uses a Gaussian prior on speed in linear units; the published models use a prior on log speed and a likelihood derived from contrast-dependent neural noise, which changes the numbers but not the story.
+</FinePrint>

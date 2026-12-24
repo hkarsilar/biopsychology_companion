@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'best-guess-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-best-guess id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/best-guess/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-best-guess>
+
+<script>
+  import '../../sims/best-guess/element';
+</script>

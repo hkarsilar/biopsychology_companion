@@ -286,6 +286,17 @@ th {
   margin: 0.5rem 0 1rem;
 }
 
+/* ---------- Simulations before their script arrives ---------- */
+
+/* A simulation element has no height until its script has run, and everything below it
+   would jump down when the element is upgraded. Reserve most of a screen until then, so
+   the page settles where it started. */
+.lesson-body > *:not(:defined),
+.stage > *:not(:defined) {
+  display: block;
+  min-height: min(70vh, 34rem);
+}
+
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
