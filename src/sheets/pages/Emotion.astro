@@ -1,0 +1,155 @@
+---
+import Ask from '../../components/sheets/Ask.astro';
+import Box from '../../components/sheets/Box.astro';
+import K from '../../components/sheets/K.astro';
+import T from '../../components/sheets/T.astro';
+const C = '#b4430f';
+const FAST = '#b4430f';
+const SLOW = '#3f5385';
+const INK = '#4a546a';
+// Pleasant to the right, excited upwards, from -1 to 1
+const faces: [string, number, number, 'start' | 'middle' | 'end'][] = [
+  ['fear', -0.58, 0.72, 'start'],
+  ['anger', -0.72, 0.5, 'start'],
+  ['disgust', -0.66, 0.14, 'start'],
+  ['sadness', -0.7, -0.45, 'start'],
+  ['surprise', 0.14, 0.78, 'start'],
+  ['happiness', 0.76, 0.36, 'end'],
+];
+---
+
+<Box title="Three theories of one snake" span={7} see={['8.2']}>
+  <svg viewBox="0 0 380 116" style="width:38em" role="group" aria-label="James–Lange: snake, body, feeling. Cannon–Bard: the snake starts body and feeling at the same time. Two-factor: the body gives the strength, the situation gives the name.">
+    <defs><marker id="em-a" viewBox="0 0 8 8" refX="6.500" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill={INK} /></marker></defs>
+    {[2, 41, 80].map((y, i) => (
+      <g>
+        <T x={0} y={y + 13} t={['James–Lange', 'Cannon–Bard', 'Two-factor'][i]} s={10} b k />
+        <T x={0} y={y + 26} t={['1884', '1927', '1962'][i]} s={8.600} c={INK} />
+        <path d={`M80,${y + 18} q6,-12 12,0 t12,0 t10,-4`} fill="none" stroke="#19754f" stroke-width="4" stroke-linecap="round" /><circle cx="115" cy={y + 13} r="1" fill="#fff" />
+      </g>
+    ))}
+    <g fill="none" stroke={INK} stroke-width="1.800">
+      <path d="M124,18 H146" marker-end="url(#em-a)" /><path d="M206,18 H244" marker-end="url(#em-a)" />
+      <path d="M124,57 H158 V49 H198" marker-end="url(#em-a)" /><path d="M158,57 V66 H198" marker-end="url(#em-a)" />
+      <path d="M124,96 H146" marker-end="url(#em-a)" /><path d="M206,96 H244" marker-end="url(#em-a)" />
+    </g>
+    {([[150, 7, 54, 'the body'], [248, 7, 56, 'the feeling'], [202, 39, 54, 'the body'], [202, 57, 56, 'the feeling'], [150, 85, 54, 'the body'], [248, 85, 56, 'the feeling']] as const).map(([x, y, w, t], i) => <g><rect x={x} y={y} width={w} height={i === 2 || i === 3 ? 16 : 22} rx="5" fill={t === 'the body' ? '#fbdccb' : '#dfe6ee'} /><T x={x + w / 2} y={y + (i === 2 || i === 3 ? 11.5 : 14.6)} t={t} s={9.4} a="middle" /></g>)}
+    <T x={225} y={90} t="+ a name" s={8.800} a="middle" b c={C} /><T x={225} y={108} t="from the|situation" s={8} a="middle" c={INK} />
+    <T x={310} y={16} t="I am afraid|because I tremble" s={8.200} c={INK} /><T x={266} y={56} t="both at the|same time" s={8.200} c={INK} /><T x={310} y={94} t="how strong ×|what I call it" s={8.200} c={INK} />
+  </svg>
+  <ul>
+    <li>A good test is a case where the theories <K>disagree</K>. You run, and then you meet somebody. Only the <K>two-factor</K> theory says that you will like them more than usual.</li>
+    <li>No theory wins everywhere. But the body does take part, and it reports to the <K>insula</K> (interoception).</li>
+  </ul>
+</Box>
+
+<Box title="Six boxes or one map?" span={5} see={['8.2']}>
+  <svg viewBox="0 0 260 112" style="width:26em" role="group" aria-label="The map of Russell: from unpleasant to pleasant, and from calm to excited, with six emotions on it">
+    <rect x="24" y="6" width="212" height="98" rx="10" fill="#fdf1e9" /><path d="M24,55 H236 M130,6 V104" stroke="#d9b9a6" stroke-width="1.200" />
+    {faces.map(([t, x, y, a]) => <g><circle cx={130 + x * 104} cy={55 - y * 48} r="3.200" fill={C} /><T x={130 + x * 104 + (a === 'end' ? -6 : 6)} y={58.300 - y * 48} t={t} s={9.400} a={a} /></g>)}
+    <T x={232} y={67} t="valence: pleasant" s={8.200} a="end" b c={INK} k={false} /><T x={134} y={101} t="arousal: calm" s={8.200} b c={INK} />
+  </svg>
+  <ul>
+    <li><b><K>Ekman</K>:</b> six basic emotions, with the same face everywhere.</li>
+    <li><b><K>Russell</K>:</b> every feeling is a place on two axes, <K>valence</K> and <K>arousal</K>.</li>
+    <li>How you <K>ask</K> decides what you find.</li>
+  </ul>
+</Box>
+
+<Box title="Two alarms" span={7} see={['8.3']}>
+  <div class="row">
+    <svg viewBox="0 0 196 168" style="width:19.600em;flex:none" role="group" aria-label="The slow alarm: hypothalamus, pituitary gland, adrenal cortex. Cortisol brakes the first two.">
+      <defs><marker id="em-b" viewBox="0 0 8 8" refX="6.500" refY="4" markerWidth="4.600" markerHeight="4.600" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill={SLOW} /></marker><marker id="em-c" viewBox="0 0 8 8" refX="6.500" refY="4" markerWidth="4.600" markerHeight="4.600" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill={FAST} /></marker></defs>
+      <path d="M54,168 C50,150 58,132 101,132 C144,132 152,150 148,168 Z" fill="#eadfd2" />
+      {([[4, 'hypothalamus'], [58, 'pituitary gland']] as const).map(([y, t]) => <g><rect x="58" y={y} width="86" height="24" rx="6" fill="#dfe4f1" stroke={SLOW} /><T x={101} y={y + 15.500} t={t} s={9.800} a="middle" k /></g>)}
+      <path d="M58,130 C58,108 78,110 100,110 C124,110 144,108 144,130 C144,140 58,140 58,130 Z" fill="#dfe4f1" stroke={SLOW} /><path d="M80,130 C80,121 90,121 101,121 C112,121 122,121 122,130 C122,135 80,135 80,130 Z" fill="#fbdccb" stroke={FAST} />
+      <T x={101} y={156} t="kidney" s={8.600} a="middle" c={INK} />
+      <g fill="none" stroke={SLOW} stroke-width="2.200"><path d="M101,29 V55" marker-end="url(#em-b)" /><path d="M101,83 V107" marker-end="url(#em-b)" /></g>
+      <T x={107} y={45} t="CRH" s={9.600} b c={SLOW} k /><T x={107} y={99} t="ACTH" s={9.600} b c={SLOW} k />
+      <path d="M146,126 H168 V16 H150 M168,70 H150" fill="none" stroke={SLOW} stroke-width="2.200" stroke-dasharray="5 3" /><path d="M148,9 V23 M148,63 V77" stroke={SLOW} stroke-width="3.400" />
+      <g transform="translate(182 98) rotate(-90)"><T x={0} y={0} t="cortisol brakes" s={9.400} b c={SLOW} /></g>
+      <path d="M58,12 H26 V128 H76" fill="none" stroke={FAST} stroke-width="2.200" marker-end="url(#em-c)" /><g transform="translate(18 108) rotate(-90)"><T x={0} y={0} t="nerves: at once" s={9.400} b c={FAST} /></g>
+    </svg>
+    <div class="grow">
+      <p style={`color:${FAST}`}><b>Fast: <K>sympathetic</K> nerves</b></p>
+      <p>In seconds, to the heart and to the <K>inside</K> of the adrenal glands: <K>adrenaline</K>.</p>
+      <p style={`color:${SLOW}`}><b>Slow: the <K>HPA axis</K></b></p>
+      <p>Only hormones. The <K>outside</K> of the adrenal glands makes <K>cortisol</K>, with a peak after 20 to 30 minutes.</p>
+      <p>Cortisol stops its own production: <K>negative feedback</K>.</p>
+      <p><b>The rule:</b> if cortisol goes up, ACTH should go <K>down</K>. If not, something is broken.</p>
+    </div>
+  </div>
+</Box>
+
+<div class="sheet-col" style="--span:5">
+  <Box title="Good for an hour, bad for a year" see={['8.3']}>
+    <table>
+      <thead><tr><th>Cortisol, within an hour</th><th>After months</th></tr></thead>
+      <tbody>
+        <tr><td>sugar into the blood</td><td>risk of diabetes</td></tr>
+        <tr><td>supports blood pressure</td><td>damaged vessels</td></tr>
+        <tr><td>holds back the immune system</td><td>more infections</td></tr>
+        <tr><td>you remember the danger</td><td>harms the <K>hippocampus</K></td></tr>
+      </tbody>
+    </table>
+    <p>The price of always adapting is called <K>allostatic load</K>.</p>
+  </Box>
+  <Box title="What makes it stressful?" see={['8.3']}>
+    <p>It is <K>new</K>, you cannot <K>predict</K> it, you have no <K>control</K>, or <K>others</K> judge you.</p>
+  </Box>
+</div>
+
+<Box title="Fear is learned in the amygdala" span={7} see={['8.4']}>
+  <svg viewBox="0 0 380 96" style="width:38em" role="group" aria-label="The fast road goes from the thalamus to the amygdala. The slow road takes the way over the cortex. In the amygdala, the message goes from the lateral to the central nucleus.">
+    <defs><marker id="em-d" viewBox="0 0 8 8" refX="6.500" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill={INK} /></marker></defs>
+    <path d="M176,58 C196,40 246,40 270,56 C274,74 250,92 222,92 C194,92 172,78 176,58 Z" fill="#fbdccb" stroke={C} stroke-width="1.600" />
+    <g fill="none" stroke={INK} stroke-width="2"><path d="M40,68 H58" marker-end="url(#em-d)" /><path d="M116,68 H180" marker-end="url(#em-d)" /><path d="M88,56 V24 H104" marker-end="url(#em-d)" /><path d="M152,20 C180,20 194,34 200,52" marker-end="url(#em-d)" /><path d="M214,68 H228" marker-end="url(#em-d)" /><path d="M262,68 H288" marker-end="url(#em-d)" /></g>
+    <path d="M286,20 H242 V51" fill="none" stroke={SLOW} stroke-width="2.200" stroke-dasharray="5 3" /><path d="M235,53 H249" stroke={SLOW} stroke-width="3.400" />
+    <T x={0} y={65} t="light,|sound" s={9.400} />
+    <rect x="62" y="57" width="52" height="22" rx="5" fill="#f6e0b5" /><T x={88} y={71.600} t="thalamus" s={9.600} a="middle" k />
+    <rect x="108" y="9" width="42" height="22" rx="5" fill="#f3cfc4" /><T x={129} y={23.600} t="cortex" s={9.600} a="middle" k />
+    <circle cx="199" cy="68" r="14" fill="#fff" stroke={C} /><T x={199} y={71} t="lateral" s={8} a="middle" k /><circle cx="246" cy="68" r="15" fill="#fff" stroke={C} /><T x={246} y={71} t="central" s={8} a="middle" k />
+    <rect x="290" y="9" width="44" height="22" rx="5" fill="#dfe4f1" /><T x={312} y={23.600} t="vmPFC" s={9.600} a="middle" k /><T x={338} y={18} t="“it is|over”" s={8.600} c={SLOW} />
+    <T x={294} y={58} t="heart, sweat," s={9.200} /><T x={294} y={70} t="freezing," s={9.200} /><T x={294} y={82} t="HPA axis" s={9.200} />
+    <T x={146} y={62} t="fast, rough" s={8.600} a="middle" b c={C} /><T x={84} y={41} t="slow, sharp" s={8.600} a="end" b c={C} />
+  </svg>
+  <ul>
+    <li><b><K>CS</K></b> (a picture, harmless) meets <b><K>US</K></b> (a horn). Their synapses get stronger in the <K>lateral</K> nucleus. The <K>central</K> nucleus is the exit.</li>
+    <li><b><K>Extinction</K></b> does not delete the fear. It is a <K>second</K> memory, tied to one room, and it fades.</li>
+    <li>Without an amygdala (S.M.): no fear of snakes, but joy, sadness, and panic from bad <K>air</K>.</li>
+  </ul>
+</Box>
+
+<Box title="Three parts of the prefrontal cortex" span={5} see={['8.1']}>
+  <svg viewBox="0 0 260 92" style="width:26em" role="group" aria-label="The brain from the front: dorsolateral up and to the side, orbitofrontal above the eyes, ventromedial below and in the middle">
+    <path d="M128,8 C104,0 74,10 66,34 C58,56 66,76 84,80 C100,84 118,82 128,76 Z M132,8 C156,0 186,10 194,34 C202,56 194,76 176,80 C160,84 142,82 132,76 Z" fill="#f3e4da" stroke={C} stroke-width="1.600" />
+    <path d="M108,13 C90,14 78,22 72,38 C70,46 72,54 78,56 C90,52 98,38 108,13 Z M152,13 C170,14 182,22 188,38 C190,46 188,54 182,56 C170,52 162,38 152,13 Z" fill="#a9cdea" stroke="#1f6fb0" />
+    <path d="M74,64 C78,74 84,78 92,79 C102,80 108,80 112,78 C108,68 88,62 74,64 Z M186,64 C182,74 176,78 168,79 C158,80 152,80 148,78 C152,68 172,62 186,64 Z" fill="#cfe3cf" stroke="#19754f" />
+    <path d="M127,50 C116,52 110,62 114,78 C120,78 124,77 127,75 Z M133,50 C144,52 150,62 146,78 C140,78 136,77 133,75 Z" fill="#f2b8a0" stroke={C} />
+    <T x={0} y={26} t="dorso-|lateral" s={9.400} b c="#1f6fb0" k /><T x={0} y={74} t="orbito-|frontal" s={9.400} b c="#19754f" k /><T x={258} y={62} t="ventromedial" s={9.400} a="end" b c={C} k />
+    <path d="M44,28 L80,34 M42,74 L84,72 M196,60 L142,64" stroke={INK} stroke-width="1" fill="none" />
+  </svg>
+  <table>
+    <tbody>
+      <tr><th><K>Dorsolateral</K></th><td>plans, keeps in mind, changes the rule. Damage: <K>perseveration</K></td></tr>
+      <tr><th><K>Orbitofrontal</K></th><td>what is it worth <i>now</i>?</td></tr>
+      <tr><th><K>Ventromedial</K></th><td>brings feelings into decisions, calms fear</td></tr>
+    </tbody>
+  </table>
+  <p><b>Phineas Gage</b>, 1848: a rod through the left frontal lobe. He could think and speak, but he was “no longer Gage”: <K>disinhibition</K>. The best records are about his body, not his character.</p>
+</Box>
+
+<Box title="You need feelings to choose" span={7} see={['8.5']}>
+  <ul>
+    <li><b>Elliot</b> lost his vmPFC. IQ and memory were normal, but he could not <K>decide</K>.</li>
+    <li><b><K>Somatic marker</K>:</b> after a loss, the body keeps a feeling. Next time, a weak copy of it warns you.</li>
+    <li><b><K>Iowa Gambling Task</K>:</b> two decks pay double and ruin you. Healthy hands <K>sweat</K> before a bad card. With vmPFC damage, there is no sweat, and people stay with the bad decks.</li>
+    <li><b><K>Trolley problem</K>:</b> hurt one person to save five? With vmPFC damage, people say yes more often.</li>
+  </ul>
+</Box>
+
+<Ask span={5} items={[
+  ['High cortisol, but ACTH is high too. Where is the fault?', 'In the pituitary gland (or another source of ACTH). It should be silent.'],
+  ['Blood is taken 30 minutes after an exam. Which alarm shows?', 'The slow one, as cortisol.'],
+  ['A fear comes back in a new room. Why?', 'Extinction belongs to the old room.'],
+]} />

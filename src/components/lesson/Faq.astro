@@ -1,14 +1,28 @@
 ---
+import { faqId } from '../../search/mdx';
+
 interface Props {
   q: string;
 }
 const { q } = Astro.props;
 ---
 
-<details class="faq">
+<details class="faq" id={faqId(q)}>
   <summary>{q}</summary>
   <div class="faq-body"><slot /></div>
 </details>
+
+<script>
+  // The search box leads to a question: open it
+  const show = () => {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!(el instanceof HTMLDetailsElement) || !el.classList.contains('faq')) return;
+    el.open = true;
+    el.scrollIntoView({ block: 'center' });
+  };
+  show();
+  addEventListener('hashchange', show);
+</script>
 
 <style>
   .faq {

@@ -1,0 +1,161 @@
+---
+import Ask from '../../components/sheets/Ask.astro';
+import Box from '../../components/sheets/Box.astro';
+import K from '../../components/sheets/K.astro';
+import T from '../../components/sheets/T.astro';
+import { PARTS } from '../../sims/homunculus-builder/model';
+const B = '#1f6fb0';
+const O = '#c2570c';
+const even = (n: number, a: number, b: number) => Array.from({ length: n }, (_, i) => a + ((b - a) * (i + 0.5)) / n);
+// What each receptor sends when the skin is pressed, held and let go
+const trains: [string, string, number[]][] = [
+  ['Meissner', '#a86200', [...even(5, 0, 12), ...even(5, 56, 68)]],
+  ['Merkel', '#1f6fb0', [...even(6, 0, 12), ...even(10, 14, 56)]],
+  ['Pacinian', '#a3325f', [1, 3.5, 57, 59.5]],
+  ['Ruffini', '#19754f', even(12, 0, 56)],
+];
+const strips = PARTS.map((p) => ({ ...p, name: p.name.replace('Rest of the face', 'Face') }));
+---
+
+<Box title="Four receptors in the skin" span={7} see={['7.2']}>
+  <div class="row">
+    <svg viewBox="0 0 226 116" style="width:22.600em;flex:none" role="group" aria-label="A cut through the skin of a fingertip with four receptors: Meissner and Merkel near the surface, Ruffini and the Pacinian corpuscle deep">
+      <path d="M0,16 C14,6 26,6 40,14 C54,6 66,6 80,14 C94,6 106,6 120,14 C134,6 146,6 160,14 C174,6 186,6 200,14 C210,8 218,8 226,12 V116 H0 Z" fill="#fbe9df" />
+      <path d="M0,16 C14,6 26,6 40,14 C54,6 66,6 80,14 C94,6 106,6 120,14 C134,6 146,6 160,14 C174,6 186,6 200,14 C210,8 218,8 226,12 V34 C214,44 206,30 194,42 C182,30 172,44 160,36 C146,30 138,46 124,40 C112,30 104,46 90,40 C76,30 66,44 54,38 C42,30 28,46 16,40 C10,34 4,36 0,38 Z" fill="#edc3ad" />
+      <g fill="none" stroke-width="2"><path d="M38,52 C38,74 44,96 48,116" stroke="#a86200" /><path d="M94,50 C96,72 92,96 90,116" stroke="#1f6fb0" /><path d="M140,86 C130,96 128,104 128,116" stroke="#19754f" /><path d="M196,92 C186,102 176,106 172,116" stroke="#a3325f" /></g>
+      <ellipse cx="38" cy="45" rx="7" ry="10" fill="#f6d79c" stroke="#a86200" stroke-width="1.600" /><path d="M32,41 h12 M31.500,45 h13 M32,49 h12" stroke="#a86200" />
+      {[-9, 0, 9].map((d) => <ellipse cx={94 + d} cy={46 + Math.abs(d) * 0.25} rx="4.200" ry="3" fill="#a9cdea" stroke="#1f6fb0" stroke-width="1.400" />)}
+      <ellipse cx="146" cy="82" rx="17" ry="5.500" fill="#bfe0cd" stroke="#19754f" stroke-width="1.600" transform="rotate(-14 146 82)" /><path d="M132,86 L160,78" stroke="#19754f" />
+      {[13, 10, 7, 4].map((r) => <ellipse cx="198" cy="82" rx={r * 1.15} ry={r} fill={r === 13 ? '#f3d3e0' : 'none'} stroke="#a3325f" stroke-width="1.200" />)}
+      <T x={50} y={78} t="Meissner" s={9.2} k /><T x={102} y={62} t="Merkel" s={9.2} k /><T x={154} y={104} t="Ruffini" s={9.2} a="middle" k /><T x={198} y={64} t="Pacinian" s={9.2} a="middle" k />
+    </svg>
+    <svg viewBox="0 0 146 116" style="width:14.600em;flex:none" role="group" aria-label="What each receptor sends while the skin is pressed, held and let go">
+      <path d="M58,22 H66 L70,8 H122 L126,22 H140" fill="none" stroke="#1b2233" stroke-width="1.800" /><T x={0} y={18} t="press and hold" s={8.200} />
+      {trains.map(([name, c, at], i) => <g transform={`translate(0 ${46 + i * 21})`}><T x={0} y={0} t={name} s={9} b c={c} /><line x1="58" x2="140" y1="1" y2="1" stroke={c} stroke-width="0.800" />{at.map((t) => <line x1={68 + t} x2={68 + t} y1="1" y2="-10" stroke={c} stroke-width="1.500" />)}</g>)}
+    </svg>
+  </div>
+  <table>
+    <thead><tr><th></th><th>Small field, near the surface</th><th>Large field, deep</th></tr></thead>
+    <tbody>
+      <tr><th>Adapts <K>quickly</K>: reports a change</th><td><b>Meissner</b>: stroking, small slips</td><td><b>Pacinian corpuscle</b>: fine vibration</td></tr>
+      <tr><th>Adapts <K>slowly</K>: reports a state</th><td><b>Merkel</b>: edges, shapes, Braille</td><td><b>Ruffini</b>: stretched skin</td></tr>
+    </tbody>
+  </table>
+  <p>Pressing opens <K>mechanically gated</K> channels (PIEZO2). The cell bodies lie in the <K>dorsal root ganglion</K>.</p>
+</Box>
+
+<div class="sheet-col" style="--span:5">
+  <Box title="Many senses, four cables" see={['7.1', '7.4']}>
+    <table>
+      <thead><tr><th>Fibre</th><th>Myelin</th><th>m/s</th><th>Brings</th></tr></thead>
+      <tbody>
+        <tr><th>Aα</th><td>much</td><td>80–120</td><td>position (<K>proprioception</K>)</td></tr>
+        <tr><th><K>Aβ</K></th><td>yes</td><td>35–75</td><td>touch</td></tr>
+        <tr><th><K>Aδ</K></th><td>a little</td><td>5–30</td><td><K>first</K>, sharp pain; cold</td></tr>
+        <tr><th><K>C</K></th><td>none</td><td>0.5–2</td><td><K>second</K>, dull pain; warmth; itch</td></tr>
+      </tbody>
+    </table>
+    <p>Position comes from <K>muscle spindles</K>. Without it, you have to watch every movement (Ian Waterman).</p>
+  </Box>
+  <Box title="One point or two?" see={['7.3']}>
+    <p>The <K>two-point threshold</K> is about 2.5 mm on the fingertip and 46 mm on the lower leg. A place is sharp when it has <K>small</K> fields and <K>many</K> of them. <K>Lateral inhibition</K> helps.</p>
+  </Box>
+</div>
+
+<Box title="Two ways up" span={7} see={['7.4']}>
+  <div class="row">
+    <svg viewBox="0 0 208 168" style="width:20.800em;flex:none" role="group" aria-label="Touch goes up on the same side and crosses in the medulla. Pain crosses at once in the spinal cord.">
+      {([[0, 38, 'S1', '#f3cfc4'], [44, 26, 'thalamus', '#f6e0b5'], [76, 30, 'medulla', '#ddd2ee'], [112, 50, 'spinal cord', '#e9e4da']] as const).map(([y, h, t, c]) => <g><rect x="46" y={y} width="116" height={h} rx="6" fill={c} /><T x={42} y={y + h / 2 + 3} t={t} s={9} a="end" k={t !== 'spinal cord'} /></g>)}
+      <line x1="104" x2="104" y1="0" y2="162" stroke="#8b8471" stroke-dasharray="4 3" />
+      <path d="M206,136 H124 V93 C124,86 84,84 84,72 V57 L70,20" fill="none" stroke={B} stroke-width="3" stroke-linejoin="round" />
+      <path d="M206,148 H134 C124,146 98,142 94,132 V57 L80,20" fill="none" stroke={O} stroke-width="3" stroke-linejoin="round" />
+      {[[124, 92, B], [84, 57, B], [70, 21, B], [134, 148, O], [94, 57, O], [80, 21, O]].map(([x, y, c]) => <circle cx={x} cy={y} r="4.400" fill="#fff" stroke={c as string} stroke-width="2.200" />)}
+      <T x={206} y={131} t="touch" s={9.4} a="end" b c={B} /><T x={206} y={160} t="pain" s={9.4} a="end" b c={O} />
+      <T x={112} y={17} t="← the other|side" s={8.400} c="#4a546a" />
+    </svg>
+    <div class="grow">
+      <p style={`color:${B}`}><b><K>Dorsal columns</K></b></p>
+      <p>touch, vibration, position: up on the same side, first synapse and crossing in the <K>medulla</K>.</p>
+      <p style={`color:${O}`}><b><K>Spinothalamic tract</K></b></p>
+      <p>pain, temperature: first synapse and crossing <K>at once</K>, in the cord.</p>
+      <p>The face has its own nerve, the <K>trigeminal</K>. It enters at the pons.</p>
+    </div>
+  </div>
+</Box>
+
+<Box title="Cotton and pin: where is it?" span={5} see={['7.4']}>
+  <table>
+    <thead><tr><th>What fails</th><th>Damage</th></tr></thead>
+    <tbody>
+      <tr><td>both, in socks and gloves</td><th>the <K>ends</K> of the nerves</th></tr>
+      <tr><td>both, in one hand</td><th>one <K>nerve</K></th></tr>
+      <tr><td>cotton only, on both sides</td><th>the <K>back</K> of the cord</th></tr>
+      <tr><td>cotton on one side, pin on the other</td><th><K>half</K> of the cord</th></tr>
+      <tr><td>both, on one half, with the face</td><th><K>thalamus</K>, other side</th></tr>
+    </tbody>
+  </table>
+  <p>Only one of the two fails? Then it is where they travel <K>apart</K>: cord or medulla.</p>
+</Box>
+
+<Box title="S1 and S2: the map" span={6} see={['7.5']}>
+  <svg viewBox="0 0 318 64" style="width:31.800em" role="group" aria-label="How much skin and how much of S1 each part of the body has">
+    {(['skin', 'cortex'] as const).map((row, r) => {
+      let x = 40;
+      return <g><T x={36} y={r * 34 + 13} t={r ? 'S1' : 'skin'} s={9.2} a="end" b />{strips.map((p, i) => {
+        const w = (p[row] / strips.reduce((s, q) => s + q[row], 0)) * 276;
+        const at = x;
+        x += w;
+        const fill = ['#f0a9c2', '#f7cbd9', '#e6b3d1', '#f3d6c0', '#d9d4ea', '#c5ddea', '#cfe3cf', '#eee2a8'][i];
+        return <g><rect x={at} y={r * 34} width={w} height="20" fill={fill} stroke="#fff" />{w > 19 && <T x={at + w / 2} y={r * 34 + 13} t={p.name} s={w > 24 ? 8.2 : 7} a="middle" />}</g>;
+      })}</g>;
+    })}
+  </svg>
+  <ul>
+    <li>Large on the map is what feels <K>finely</K>, not what is large: the <K>homunculus</K>. The order is called <K>somatotopy</K>.</li>
+    <li><b>3a</b> muscles · <b><K>3b</K></b> skin, the entrance · <b>1</b> texture · <b>2</b> size and shape. Then <b><K>S2</K></b>: both hands, and attention.</li>
+    <li>You feel a thing, but do not know what it is: <K>tactile agnosia</K>.</li>
+  </ul>
+</Box>
+
+<Box title="Maps that change" span={6} see={['7.6']}>
+  <svg viewBox="0 0 318 46" style="width:31.800em" role="group" aria-label="The place of five fingers in S1: before, when finger 3 is silent, and when fingers 3 and 4 are always touched together">
+    {([['before', [[1, 20], [2, 20], [3, 20], [4, 20], [5, 14]]], ['finger 3 is silent', [[1, 21], [2, 29], [4, 29], [5, 15]]], ['3 and 4 always together', [[1, 20], [2, 20], ['3 + 4', 40], [5, 14]]]] as [string, [number | string, number][]][]).map(([say, parts], i) => {
+      let x = 2 + i * 110;
+      return <g><T x={x + 47} y={42} t={say} s={8.600} a="middle" />{parts.map(([n, w]) => { const at = x; x += w; return <g><rect x={at} y="2" width={w} height="28" fill={({ 1: '#f7cbd9', 2: '#f3d6c0', 3: '#cfe3cf', 4: '#c5ddea', 5: '#d9d4ea' } as Record<string, string>)[String(n)] ?? '#cae0dd'} stroke="#a3325f" stroke-width="1.200" /><text x={at + w / 2} y="19.500" font-size="10" font-weight="700" text-anchor="middle">{n}</text></g>; })}</g>;
+    })}
+  </svg>
+  <ul>
+    <li>What is active <K>together</K> comes to lie together. If one finger is silent, its <K>neighbours</K> move in.</li>
+    <li><b><K>Phantom limb</K>:</b> the hand is gone, its place in the cortex is not. Where you feel something is decided in the <K>brain</K>.</li>
+    <li><b><K>Rubber hand</K>:</b> seeing and feeling at the same time make it yours.</li>
+    <li>In people blind from birth, <K>visual</K> cortex reads Braille: cross-modal plasticity.</li>
+  </ul>
+</Box>
+
+<Box title="Pain is more than a message" span={7} see={['7.7']}>
+  <div class="row mid">
+    <svg viewBox="0 0 176 74" style="width:17.600em;flex:none" role="group" aria-label="The gate in the spinal cord: touch wakes a small cell that inhibits the cell for pain">
+      <defs><marker id="to-g" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4a546a" /></marker></defs>
+      <path d="M34,14 H76" stroke={B} stroke-width="2.600" /><path d="M34,58 H112" stroke={O} stroke-width="2.600" /><path d="M88,23 L112,48" stroke="#1b2233" stroke-width="2" /><path d="M107,51 L116,43" stroke="#1b2233" stroke-width="3" />
+      <circle cx="83" cy="17" r="9" fill="#dfe6ee" stroke="#1b2233" stroke-width="1.600" /><text x="83" y="20.500" font-size="11" font-weight="800" text-anchor="middle">−</text>
+      <circle cx="123" cy="57" r="11" fill="#f8e0d2" stroke={O} stroke-width="2" /><path d="M134,57 H158" stroke="#4a546a" stroke-width="2" marker-end="url(#to-g)" /><T x={176} y={49} t="brain" s={9} a="end" b />
+      <path d="M150,10 H96" stroke="#4a546a" stroke-width="2" marker-end="url(#to-g)" /><T x={176} y={13} t="brain" s={9} a="end" b />
+      <T x={0} y={17} t="touch" s={9.200} b c={B} /><T x={0} y={61} t="pain" s={9.200} b c={O} />
+      <T x={78} y={40} t="the gate" s={9} a="end" />
+    </svg>
+    <ul class="grow">
+      <li><K>Nociception</K> is the message. <K>Pain</K> is what you make of it.</li>
+      <li><b><K>Gate control</K>:</b> touch closes the gate, so rubbing helps. The brain can close it too, from the <K>periaqueductal grey</K>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li><b>How strong?</b> S1 and S2. <b>How bad?</b> <K>Insula</K> and <K>anterior cingulate</K>.</li>
+    <li>A <K>placebo</K> works through your own <K>opioids</K>. Naloxone stops it.</li>
+  </ul>
+</Box>
+
+<Ask span={5} items={[
+  ['Why do you not feel your socks all day?', 'Quick receptors only report changes, and the brain ignores the rest.'],
+  ['A pin feels blunt on the left leg, cotton is gone on the right. Where?', 'Half of the cord, on the right.'],
+  ['Why does the foot move before it hurts?', 'The reflex is in the cord. C fibres take a second to the brain.'],
+]} />

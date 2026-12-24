@@ -1,0 +1,29 @@
+---
+import '../../styles/sheet.css';
+import Mascot from '../Mascot.astro';
+import type { Sheet } from '../../sheets/sheets';
+interface Props {
+  sheet: Sheet;
+  /** One of many on the overview, where the page has its own heading */
+  mini?: boolean;
+}
+const { sheet, mini = false } = Astro.props;
+const Title = mini ? 'div' : 'h1';
+---
+<div class="sheet-frame">
+  <article class="sheet" style={`--c:${sheet.colour}`} aria-label={`Cheat sheet: ${sheet.title}`}>
+    <div class="sheet-top">
+      <span class="sheet-n" aria-hidden="true">{sheet.n}</span>
+      <div>
+        <Title class="sheet-title">{sheet.title}</Title>
+        <p>{sheet.idea}</p>
+      </div>
+      {!sheet.calm && <span class="face" aria-hidden="true"><Mascot pose="head" size={60} title="" /></span>}
+    </div>
+    <div class="sheet-grid"><slot /></div>
+    <footer class="sheet-foot">
+      <span>NeuroCapybara · the small numbers are lessons: hkarsilar.github.io/biopsychology_companion</span>
+      <span>Free to copy and share (CC BY 4.0)</span>
+    </footer>
+  </article>
+</div>

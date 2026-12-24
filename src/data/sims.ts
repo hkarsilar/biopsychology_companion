@@ -158,6 +158,21 @@ export const sims: SimInfo[] = [
     ],
   },
   {
+    slug: 'row-by-row',
+    title: 'Row by row',
+    blurb: 'Draw a cellular automaton by hand on squared paper, turn a rule number into its eight cards, or find the rule behind a picture.',
+    lessons: ['1.3'],
+    chapter: 'foundations',
+    status: 'ready',
+    params: ['level', 'rule', 'seed'],
+    youCan: [
+      'Draw a picture row by row, and see the reason for every cell that is not right.',
+      'Work out which of the eight cards are black from nothing but the number of the rule.',
+      'Go the other way: look at a finished picture and find its rule.',
+      'Copy a link to an exercise and give the same one to somebody else.',
+    ],
+  },
+  {
     slug: 'coat-patterns',
     title: 'Coat pattern lab',
     blurb: 'Leopard spots, zebra stripes and a fish that grows new stripes, all from skin cells that only know their neighbours.',

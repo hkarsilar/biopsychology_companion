@@ -1,0 +1,158 @@
+---
+import Ask from '../../components/sheets/Ask.astro';
+import Box from '../../components/sheets/Box.astro';
+import K from '../../components/sheets/K.astro';
+import T from '../../components/sheets/T.astro';
+const B = '#1f6fb0';
+const O = '#c2670c';
+/** A view through both eyes; each eye has four quarters: upper left, upper right, lower left, lower right. 1 = lost */
+const cuts: { n: number; at: [number, number]; where: string; lost: [string, string]; spare?: boolean; name: string }[] = [
+  { n: 1, at: [70, 80], where: 'left optic nerve', lost: ['1111', '0000'], name: 'one eye blind' },
+  { n: 2, at: [100, 97], where: 'middle of the chiasm', lost: ['1010', '0101'], name: 'bitemporal|hemianopia' },
+  { n: 3, at: [77, 115], where: 'left optic tract', lost: ['0101', '0101'], name: 'homonymous|hemianopia' },
+  { n: 4, at: [52, 148], where: 'a part of the radiation', lost: ['0100', '0100'], name: 'quadrantanopia' },
+  { n: 5, at: [84, 181], where: 'left V1', lost: ['0101', '0101'], spare: true, name: 'half the world,|not the centre' },
+];
+const quarter = ['M0,0 V-13 A13,13 0 0 0 -13,0 Z', 'M0,0 V-13 A13,13 0 0 1 13,0 Z', 'M0,0 V13 A13,13 0 0 1 -13,0 Z', 'M0,0 V13 A13,13 0 0 0 13,0 Z'];
+const cone = (peak: number, wide: number) => Array.from({ length: 64 }, (_, i) => {
+  const nm = 385 + i * 5;
+  return `${i ? 'L' : 'M'}${(4 + (nm - 385) * 0.42).toFixed(1)},${(42 - 34 * Math.exp(-(((nm - peak) / wide) ** 2))).toFixed(1)}`;
+}).join(' ');
+---
+
+<Box title="From the eye to V1: where is the cut?" span={7} see={['6.6']}>
+  <div class="row">
+    <svg viewBox="4 0 192 200" style="width:19.200em;flex:none" role="group" aria-label="The visual pathway from above, with five numbered places for a cut">
+      <path d="M100,34 L22,34 A78,34 0 0 1 100,2 Z" fill="#d2e4f4" /><path d="M100,34 L178,34 A78,34 0 0 0 100,2 Z" fill="#f8dfc4" />
+      <T x={60} y={25} t="left field" s={9} a="middle" b c={B} /><T x={140} y={25} t="right field" s={9} a="middle" b c={O} />
+      {[60, 140].map((x) => <g><circle cx={x} cy="53" r="15" fill="#fff" stroke="#1b2233" stroke-width="1.600" /><path d={`M${x - 6},39.500 a8,5 0 0 1 12,0`} fill="#cfd7e3" stroke="#1b2233" stroke-width="1.200" /></g>)}
+      <path d="M47.500,61 A15,15 0 0 0 60,68" fill="none" stroke={O} stroke-width="4" /><path d="M60,68 A15,15 0 0 0 72.500,61" fill="none" stroke={B} stroke-width="4" />
+      <path d="M127.500,61 A15,15 0 0 0 140,68" fill="none" stroke={O} stroke-width="4" /><path d="M140,68 A15,15 0 0 0 152.500,61" fill="none" stroke={B} stroke-width="4" />
+      <g fill="none" stroke-width="3">
+        <path d="M58,68 C64,84 84,92 88,100 C84,112 72,118 66,128" stroke={O} /><path d="M142,68 C136,84 116,92 112,100 C116,112 128,118 134,128" stroke={B} />
+        <path d="M63,68 C70,82 94,88 106,102 C116,112 122,118 129,128" stroke={B} /><path d="M137,68 C130,82 106,88 94,102 C84,112 78,118 71,128" stroke={O} />
+        <path d="M68,134 C48,146 50,164 84,184" stroke={O} /><path d="M68,134 C62,152 72,170 88,182" stroke={O} />
+        <path d="M132,134 C152,146 150,164 116,184" stroke={B} /><path d="M132,134 C138,152 128,170 112,182" stroke={B} />
+      </g>
+      <ellipse cx="67" cy="131" rx="11" ry="6" fill="#f8dfc4" stroke={O} stroke-width="1.600" /><ellipse cx="133" cy="131" rx="11" ry="6" fill="#d2e4f4" stroke={B} stroke-width="1.600" />
+      <path d="M72,186 C80,178 92,178 97,184 V194 H80 Z" fill="#f8dfc4" stroke={O} stroke-width="1.600" /><path d="M128,186 C120,178 108,178 103,184 V194 H120 Z" fill="#d2e4f4" stroke={B} stroke-width="1.600" />
+      <T x={156} y={92} t="chiasm" s={9.4} a="middle" k /><path d="M138,90 L116,96" stroke="#4a546a" />
+      <T x={150} y={134} t="LGN" s={9.4} k />
+      <T x={156} y={166} t="radiation" s={9.4} k />
+      <T x={134} y={193} t="V1" s={9.4} k />
+      {cuts.map((c) => <g><circle cx={c.at[0]} cy={c.at[1]} r="6.600" fill="#1b2233" stroke="#fff" /><text x={c.at[0]} y={c.at[1] + 3.2} font-size="9" font-weight="800" text-anchor="middle" style="fill:#fff">{c.n}</text></g>)}
+    </svg>
+    <svg viewBox="0 0 172 200" style="width:17.200em;flex:none" role="group" aria-label="What is lost after each of the five cuts, for the left and the right eye">
+      <T x={24} y={8} t="left eye" s={8.200} a="middle" c="#4a546a" /><T x={58} y={8} t="right eye" s={8.200} a="middle" c="#4a546a" />
+      {cuts.map((c, i) => (
+        <g transform={`translate(0 ${28 + i * 38})`}>
+          <text x="0" y="3.500" font-size="10" font-weight="800">{c.n}</text>
+          {[24, 57].map((x, eye) => <g transform={`translate(${x} 0)`}><circle r="13" fill="#fff" />{quarter.map((d, q) => c.lost[eye][q] === '1' && <path d={d} fill="#1b2233" />)}{c.spare && <circle r="4" fill="#fff" />}<circle r="13" fill="none" stroke="#1b2233" stroke-width="1.400" /></g>)}
+          <T x={77} y={c.name.includes('|') ? -5 : -1} t={c.name} s={9} k />
+          <T x={77} y={c.name.includes('|') ? 17 : 11} t={c.where} s={8.200} c="#4a546a" />
+        </g>
+      ))}
+    </svg>
+  </div>
+  <p><b>Before</b> the chiasm, a cut takes an <K>eye</K>. <b>Behind</b> it, a cut takes half of the <K>world</K>: always the side <K>opposite</K> to the damage. Only the fibres from the <K>nasal</K> half of each retina cross.</p>
+</Box>
+
+<div class="sheet-col" style="--span:5">
+  <Box title="Two eyes in one" see={['6.2']}>
+    <table>
+      <thead><tr><th></th><th><K>Rods</K></th><th><K>Cones</K></th></tr></thead>
+      <tbody>
+        <tr><th>How many</th><td>100 million</td><td>5 million, three types</td></tr>
+        <tr><th>Where</th><td>not in the fovea</td><td>above all in the <K>fovea</K></td></tr>
+        <tr><th>Light</th><td>one photon is enough</td><td>daylight</td></tr>
+        <tr><th>Wiring</th><td>many <K>share</K> one cell</td><td>one line each</td></tr>
+        <tr><th>So they are</th><td><K>sensitive</K></td><td><K>sharp</K>, and see colour</td></tr>
+      </tbody>
+    </table>
+    <p>Where the nerve leaves, there are no receptors: the <K>blind spot</K>. The brain fills it in.</p>
+  </Box>
+  <Box title="A lens and a hole" see={['6.1']}>
+    <p>Light is a wave of <b>380 to 700 nm</b>. For something <K>near</K>, the ciliary muscle pulls together and the lens gets round: <K>accommodation</K>. The <K>pupil</K> does only a small part of the work with bright and dark.</p>
+  </Box>
+</div>
+
+<Box title="One photon, five steps" span={6} see={['6.3']}>
+  <p><b>In the dark,</b> <K>cGMP</K> holds channels open, Na⁺ streams in (dark current, −40 mV), and the rod releases <K>glutamate</K> all the time.</p>
+  <ol>
+    <li>Light changes the shape of <K>rhodopsin</K>.</li>
+    <li>It switches on many <K>transducins</K> (a G protein).</li>
+    <li>They switch on an enzyme, which breaks down <K>cGMP</K>.</li>
+    <li>The channels <K>close</K>: the cell gets more <K>negative</K>.</li>
+    <li>It releases <K>less</K> glutamate. That is the message.</li>
+  </ol>
+  <p><b>OFF</b> bipolar cells are active when it gets <K>darker</K>, <b>ON</b> cells when it gets lighter. The first action potentials come from the <K>ganglion cells</K>.</p>
+</Box>
+
+<Box title="Only differences count" span={6} see={['6.4']}>
+  <svg viewBox="0 0 318 72" style="width:31.800em" role="group" aria-label="An ON-centre cell: a small spot of light excites it, a large one hardly, a ring of light silences it">
+    {([['centre lit', 1, 0, 11], ['all lit', 1, 1, 4], ['ring lit', 0, 1, 0]] as const).map(([say, c, s, n], i) => (
+      <g transform={`translate(${26 + i * 108} 28)`}>
+        <circle r="25" fill={s ? '#ffe9a3' : '#c9ced9'} stroke="#1b2233" stroke-width="1.200" /><circle r="11" fill={c ? '#ffe9a3' : '#c9ced9'} stroke="#1b2233" stroke-width="1.200" />
+        <text y="4" font-size="13" font-weight="800" text-anchor="middle">+</text>{[[-18, 4], [18, 4], [0, -14.5], [0, 22]].map(([x, y]) => <text x={x} y={y} font-size="12" font-weight="800" text-anchor="middle">−</text>)}
+        <line x1="32" x2="76" y1="14" y2="14" stroke="#1b2233" stroke-width="1.200" />
+        {Array.from({ length: n }, (_, j) => <line x1={34 + (j * 41) / n} x2={34 + (j * 41) / n} y1="14" y2="-6" stroke="#1b2233" stroke-width="1.600" />)}
+        <T x={0} y={43} t={say} s={9} a="middle" />
+      </g>
+    ))}
+  </svg>
+  <ul>
+    <li>A <K>receptive field</K> is the place where light can change a cell’s firing. Here: <K>centre and surround</K>.</li>
+    <li><K>Horizontal cells</K> give inhibition to the neighbours: <K>lateral inhibition</K>. So edges get stronger, and even light nearly disappears.</li>
+    <li>White stays white in the shade: <K>lightness constancy</K>.</li>
+  </ul>
+</Box>
+
+<Box title="Colour: three numbers, then differences" span={6} see={['6.5']}>
+  <div class="row mid">
+    <svg viewBox="0 0 142 56" style="width:14.200em;flex:none" role="group" aria-label="The three kinds of cones: S at 440, M at 535 and L at 565 nanometres">
+      {([[440, 28, '#2a5fc4', 'S'], [535, 40, '#1f8a4c', 'M'], [565, 44, '#c0392b', 'L']] as const).map(([p, w, c, t]) => <g><path d={cone(p, w)} fill="none" stroke={c} stroke-width="2.200" /><T x={4 + (p - 385) * 0.42 + (t === 'M' ? -5 : t === 'L' ? 5 : 0)} y={5} t={t} s={9.4} a="middle" b c={c} /></g>)}
+      <line x1="4" x2="138" y1="43" y2="43" stroke="#9aa2b4" />
+      {[440, 535, 565].map((n, i) => <T x={4 + (n - 385) * 0.42 + [0, -7, 9][i]} y={53} t={`${n}`} s={8} a="middle" />)}
+    </svg>
+    <ul class="grow">
+      <li><b><K>Trichromatic</K> theory:</b> three kinds of cones. Different lights can look the same: <K>metamers</K>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li><b><K>Opponent-process</K> theory:</b> red against <K>green</K>, blue against <K>yellow</K>. It explains <K>afterimages</K>, and why nothing is reddish green. Both theories are right, one after the other.</li>
+  </ul>
+</Box>
+
+<Box title="V1: a map of lines" span={6} see={['6.7']}>
+  <ul>
+    <li><b><K>Simple</K> cells</b> want a line of one angle in one place, <b><K>complex</K> cells</b> anywhere in a larger field.</li>
+    <li>Below each other: the same angle (<K>orientation column</K>).</li>
+    <li>The map is turned, and it is stretched: the fovea gets the most room (<K>cortical magnification</K>).</li>
+    <li>Tired cells shift the vote: the <K>tilt aftereffect</K>.</li>
+  </ul>
+</Box>
+
+<Box title="Two streams" span={6} see={['6.8']}>
+  <table>
+    <thead><tr><th></th><th><K>Ventral</K> (temporal)</th><th><K>Dorsal</K> (parietal)</th></tr></thead>
+    <tbody>
+      <tr><th>Asks</th><td><K>What</K> is it?</td><td>Where is it, <K>how</K> do I take it?</td></tr>
+      <tr><th>Areas</th><td>V4, LOC, face area</td><td>MT, intraparietal sulcus</td></tr>
+      <tr><th>Without it</th><td>D.F.: hand right, answer wrong</td><td><K>optic ataxia</K>: the reverse</td></tr>
+    </tbody>
+  </table>
+</Box>
+
+<Box title="When vision breaks" span={6} see={['6.9']}>
+  <ul>
+    <li><b>Colour:</b> <K>achromatopsia</K> (V4). <b>Movement:</b> <K>akinetopsia</K> (MT). <b>Faces:</b> <K>prosopagnosia</K>. <b>Things:</b> <K>agnosia</K>.</li>
+    <li><b><K>Neglect</K>:</b> the left side is not missing, but nobody attends to it. Damage: parietal, on the <K>right</K>.</li>
+    <li><b><K>Blindsight</K>:</b> no V1, “I see nothing”, and still good guesses.</li>
+  </ul>
+</Box>
+
+<Ask span={12} items={[
+  ['Both eyes have lost the left half. Is it the eyes?', 'No. The damage is behind the chiasm, on the right.'],
+  ['Why do you see a weak star better when you look beside it?', 'Beside the fovea, there are rods, and many of them share one cell.'],
+  ['Red, then a white wall: which colour do you see, and why?', 'Green. The cells for red are tired, and their opponents win.'],
+]} />

@@ -17,7 +17,7 @@ const demo: [string, number][] = [
   ['Predicted first, then watched', 30],
   ['Predicted, watched and discussed', 32],
 ];
-const tools = { quiz: url('/toolbox/quiz/'), cards: url('/toolbox/flashcards/'), plan: url('/toolbox/plan/'), exam: url('/toolbox/exam/'), essays: url('/toolbox/essays/') };
+const tools = { quiz: url('/toolbox/quiz/'), cards: url('/toolbox/flashcards/'), plan: url('/toolbox/plan/'), exam: url('/toolbox/exam/'), essays: url('/toolbox/essays/'), sheets: url('/toolbox/sheets/') };
 ---
 
 <Base title="Study guide" description="How to study Biopsychology so that it stays: recall instead of reading again, growing gaps, predictions before simulations, and an experiment with your own memory.">
@@ -80,7 +80,7 @@ const tools = { quiz: url('/toolbox/quiz/'), cards: url('/toolbox/flashcards/'),
       <ul>
         <li>After a lesson, close it and write down three things that you learned. Then take a <a href={tools.quiz}>quiz</a> about it.</li>
         <li>Say the answer on a <a href={tools.cards}>flashcard</a> before you turn it. If you turn it first, you are only reading.</li>
-        <li>Draw it from memory: a synapse, the way from the eye to V1, the loop of the stress hormones. Then compare.</li>
+        <li>Draw it from memory: a synapse, the way from the eye to V1, the loop of the stress hormones. Then compare. The <a href={tools.sheets}>cheat sheets</a> have a version with empty boxes for this.</li>
         <li>Mark a quiz answer as “I am not sure” when this is true. A lucky guess is not knowledge.</li>
       </ul>
 
@@ -166,6 +166,7 @@ const tools = { quiz: url('/toolbox/quiz/'), cards: url('/toolbox/flashcards/'),
             <tr><td>On the same evening</td><td>Write down from memory what the class was about. Five lines are enough.</td><td>5 minutes</td></tr>
             <tr><td>Two days later</td><td>A quiz about these lessons, and the flashcards that are due.</td><td>15 minutes</td></tr>
             <tr><td>On the weekend</td><td>A quiz with all chapters until now. Read again only what you missed.</td><td>30 minutes</td></tr>
+            <tr><td>After each chapter</td><td>Print its <a href={tools.sheets}>cheat sheet</a> with titles only, and fill it from memory.</td><td>20 minutes</td></tr>
             <tr><td>Before the exam</td><td>A <a href={tools.exam}>mock exam</a> about ten days before, and another one about four days before.</td><td>1 to 2 hours each</td></tr>
           </tbody>
         </table>

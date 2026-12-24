@@ -1,0 +1,175 @@
+---
+import Ask from '../../components/sheets/Ask.astro';
+import Box from '../../components/sheets/Box.astro';
+import K from '../../components/sheets/K.astro';
+import T from '../../components/sheets/T.astro';
+const C = { tel: '#f3cfc4', di: '#e3a03c', mes: '#5fa777', met: '#6aa3d5', myel: '#a98bd0' };
+const L = { f: '#f6d9a8', p: '#c5dff0', t: '#cfe6cd', o: '#e6cfe6' };
+---
+
+<Box title="The brain cut in the middle: five divisions" span={7} see={['4.1', '4.5', '4.8']}>
+  <div class="row">
+    <svg viewBox="4 4 206 172" style="width:19.500em;flex:none" role="group" aria-label="The right half of a brain, seen from the middle, with the nose on the left">
+      <path d="M34,96 C20,84 18,56 38,36 C60,14 104,6 144,14 C184,22 208,48 208,80 C208,98 196,108 178,106 C164,104 150,98 142,90 C132,78 120,70 104,72 C90,74 84,84 82,94 C72,104 46,106 34,96 Z" fill={C.tel} stroke="#9c3f2a" stroke-width="1.6" />
+      <path d="M40,70 q8,-6 12,2 M50,44 q8,4 6,12 M78,26 q2,10 12,10 M118,18 q-2,10 8,14 M156,24 q-6,8 2,16 M186,46 q-10,2 -8,14 M196,78 q-12,-4 -18,6" fill="none" stroke="#c88473" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M72,76 C68,58 92,49 116,50 C138,51 152,62 152,77" fill="none" stroke="#9c3f2a" stroke-width="8.600" stroke-linecap="round" /><path d="M72,76 C68,58 92,49 116,50 C138,51 152,62 152,77" fill="none" stroke="#fff6e6" stroke-width="6.400" stroke-linecap="round" />
+      <path d="M94,82 C98,72 126,70 132,80 C130,90 116,92 108,92 C106,100 98,104 92,102 C90,96 92,88 94,82 Z" fill={C.di} stroke="#7a5200" stroke-width="1.200" />
+      <path d="M93,102 L89,110" stroke="#7a5200" stroke-width="2" /><ellipse cx="88" cy="112" rx="4.500" ry="3.600" fill={C.di} stroke="#7a5200" />
+      <path d="M112,93 L130,86 C136,88 142,94 142,99 L136,108 L118,112 Z" fill={C.mes} stroke="#215c38" stroke-width="1.200" />
+      <path d="M118,112 L136,108 C140,114 141,122 138,132 L124,136 C108,136 102,116 118,112 Z" fill={C.met} stroke="#1f4e7a" stroke-width="1.200" />
+      <path d="M146,112 C160,102 192,106 194,122 C196,140 170,150 152,140 C144,134 141,120 146,112 Z" fill={C.met} stroke="#1f4e7a" stroke-width="1.200" />
+      <path d="M144,124 H182 M156,124 L166,112 M156,124 L168,138 M168,124 L180,114 M168,124 L182,134" stroke="#eaf3fb" stroke-width="1.800" fill="none" />
+      <path d="M124,136 L138,132 C139,142 137,152 135,162 L125,162 C124,152 123,144 124,136 Z" fill={C.myel} stroke="#56398a" stroke-width="1.200" />
+      <path d="M125,162 H135 V176 H125 Z" fill="#e9e4da" stroke="#8b8471" stroke-width="1.200" />
+      <T x={112} y={33} t="cortex" s={9.6} a="middle" k halo />
+      <T x={112} y={65} t="corpus callosum" s={8} a="middle" k />
+      <T x={113} y={84.6} t="thalamus" s={7.8} a="middle" k />
+      <T x={84} y={99} t="hypothalamus" s={8.6} a="end" k halo />
+      <T x={80} y={116} t="pituitary" s={8.6} a="end" />
+      <T x={106} y={126} t="pons" s={9.4} a="end" k />
+      <T x={119} y={150} t="medulla" s={9.4} a="end" k />
+      <T x={170} y={158} t="cerebellum" s={9.4} a="middle" k />
+      <T x={152} y={98} t="midbrain" s={8.6} k halo />
+      <T x={140} y={174} t="spinal cord" s={9} />
+    </svg>
+    <ul class="grow plain">
+      <li><i class="dot" style={`background:${C.tel}`}></i><b><K>Telencephalon</K></b>: cortex, basal ganglia, hippocampus, amygdala. Inside: the lateral ventricles.</li>
+      <li><i class="dot" style={`background:${C.di}`}></i><b><K>Diencephalon</K></b>: thalamus, hypothalamus. Third ventricle.</li>
+      <li><i class="dot" style={`background:${C.mes}`}></i><b><K>Mesencephalon</K></b>: tectum (roof), tegmentum (floor). The aqueduct.</li>
+      <li><i class="dot" style={`background:${C.met}`}></i><b><K>Metencephalon</K></b>: pons, cerebellum. Fourth ventricle.</li>
+      <li><i class="dot" style={`background:${C.myel}`}></i><b><K>Myelencephalon</K></b>: medulla. Fourth ventricle.</li>
+    </ul>
+  </div>
+  <p><b>Midbrain:</b> eyes and head turn to what moves. <b>Pons:</b> bridge to the cerebellum. <b>Medulla:</b> <K>breathing</K>, heart, blood pressure. The <b><K>reticular formation</K></b> keeps the cortex awake. <b>Cerebellum:</b> smooth, exact movements, for the <K>same</K> side of the body.</p>
+  <p><b>Why a brain?</b> A net of neurons shouts “something!”, <K>ganglia</K> say “here!”, a brain says “let’s go there!”. New levels are added, and the old ones stay: a <K>reflex</K> still needs no brain.</p>
+</Box>
+
+<Box title="Which way?" span={5} see={['4.2']}>
+  <table>
+    <tbody>
+      <tr><th><K>Rostral</K></th><td>to the nose</td><th><K>Caudal</K></th><td>to the tail</td></tr>
+      <tr><th><K>Dorsal</K></th><td>to the back</td><th><K>Ventral</K></th><td>to the belly</td></tr>
+      <tr><th><K>Medial</K></th><td>to the middle</td><th><K>Lateral</K></th><td>to the side</td></tr>
+      <tr><th>Anterior</th><td>front</td><th>Posterior</th><td>back</td></tr>
+      <tr><th><K>Ipsilateral</K></th><td>same side</td><th>Contralateral</th><td>other side</td></tr>
+    </tbody>
+  </table>
+  <p>You stand up, so your axis has a <K>bend</K>: dorsal is the <K>top</K> of your brain, but the <K>back</K> of your cord.</p>
+  <svg viewBox="0 0 250 64" style="width:25em" role="group" aria-label="In a rat, the line from the brain to the end of the cord is straight. In you, it bends by ninety degrees below the brain.">
+    <defs><marker id="an-a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#9c3f2a" /></marker></defs>
+    <path d="M22,32 H104" stroke="#d9a797" stroke-width="7" stroke-linecap="round" /><ellipse cx="24" cy="31" rx="17" ry="10" fill={C.tel} stroke="#9c3f2a" stroke-width="1.400" />
+    {["M24,19 V8", "M78,26 V12", "M166,8 V-2", "M196,46 H210"].map((d) => <path d={d} stroke="#9c3f2a" stroke-width="1.600" marker-end="url(#an-a)" />)}
+    <T x={51} y={13} t="dorsal" s={9} a="middle" b c="#9c3f2a" /><T x={60} y={56} t="a rat" s={9} a="middle" />
+    <path d="M176,24 C188,26 190,34 190,60" stroke="#d9a797" stroke-width="7" stroke-linecap="round" fill="none" /><ellipse cx="166" cy="24" rx="22" ry="14" fill={C.tel} stroke="#9c3f2a" stroke-width="1.400" />
+    <T x={174} y={5} t="dorsal" s={9} b c="#9c3f2a" /><T x={214} y={49} t="dorsal" s={9} b c="#9c3f2a" /><T x={184} y={58} t="you" s={9} a="end" />
+  </svg>
+  <svg viewBox="0 0 250 66" style="width:25em" role="group" aria-label="Three ways to cut a brain: coronal, horizontal, sagittal">
+    {[0, 1, 2].map((i) => <g transform={`translate(${42 + i * 83} 24)`}>
+      {i === 0 && <g><path d="M-26,6 C-30,-10 -14,-20 2,-20 C20,-20 30,-8 28,6 C24,14 -20,16 -26,6 Z" fill={C.tel} stroke="#9c3f2a" stroke-width="1.400" /><rect x="-3" y="-24" width="7" height="42" fill="#9c3f2a" fill-opacity="0.6" /></g>}
+      {i === 1 && <g><path d="M-26,6 C-30,-10 -14,-20 2,-20 C20,-20 30,-8 28,6 C24,14 -20,16 -26,6 Z" fill={C.tel} stroke="#9c3f2a" stroke-width="1.400" /><rect x="-32" y="-7" width="66" height="7" fill="#9c3f2a" fill-opacity="0.6" /></g>}
+      {i === 2 && <g><ellipse cy="-2" rx="17" ry="22" fill={C.tel} stroke="#9c3f2a" stroke-width="1.400" /><rect x="-3" y="-26" width="6" height="48" fill="#9c3f2a" fill-opacity="0.6" /></g>}
+    </g>)}
+    {[['coronal', 'bread'], ['horizontal', 'burger'], ['sagittal', 'left from right']].map(([a, b], i) => <g><T x={42 + i * 83} y={54} t={a} s={9.4} a="middle" k /><text x={42 + i * 83} y="65" font-size="8.200" text-anchor="middle" style="fill:#4a546a">{b}</text></g>)}
+  </svg>
+</Box>
+
+<Box title="The cortex from the left" span={6} see={['4.6']}>
+  <div class="row">
+    <svg viewBox="8 2 212 142" style="width:17.500em;flex:none" role="group" aria-label="The left side of the brain with its four lobes">
+      <ellipse cx="176" cy="122" rx="28" ry="15" fill="#e4ded2" stroke="#8b8471" /><path d="M136,112 L152,112 L148,144 H136 Z" fill="#e9e4da" stroke="#8b8471" />
+      <path d="M18,84 C12,52 40,18 96,12 L122,10 C116,30 108,52 100,76 L62,92 C44,98 24,98 18,84 Z" fill={L.f} stroke="#fff" stroke-width="1.500" />
+      <path d="M122,10 C160,10 186,28 196,42 L178,80 L146,66 L100,76 C108,52 116,30 122,10 Z" fill={L.p} stroke="#fff" stroke-width="1.500" />
+      <path d="M196,42 C212,60 218,92 206,104 C200,110 190,110 186,110 L178,80 Z" fill={L.o} stroke="#fff" stroke-width="1.500" />
+      <path d="M62,92 L100,76 L146,66 L178,80 L186,110 C170,114 150,112 140,118 C116,130 76,130 58,114 C52,108 54,98 62,92 Z" fill={L.t} stroke="#fff" stroke-width="1.500" />
+      <path d="M18,84 C12,52 40,18 96,12 C150,6 204,28 214,72 C218,92 206,108 186,110 C170,114 150,112 140,118 C116,130 76,130 58,114 C52,108 54,98 62,92 C44,98 24,98 18,84 Z" fill="none" stroke="#5a4a3a" stroke-width="1.500" />
+      <path d="M122,10 C116,30 108,52 100,76" fill="none" stroke="#5a4a3a" stroke-width="2" /><path d="M62,92 L100,76 L146,66" fill="none" stroke="#5a4a3a" stroke-width="2" />
+      <path d="M112,16 C107,34 100,54 92,74" fill="none" stroke="#c2570c" stroke-width="6" stroke-opacity="0.75" stroke-linecap="round" /><path d="M131,17 C125,36 117,54 110,69" fill="none" stroke="#1f6fb0" stroke-width="6" stroke-opacity="0.75" stroke-linecap="round" />
+      <T x={53} y={48} t="frontal" s={10} a="middle" k /><T x={160} y={44} t="parietal" s={10} a="middle" k />
+      <T x={108} y={110} t="temporal" s={10} a="middle" k /><T x={199} y={84} t="occipital" s={8.6} a="middle" k halo />
+      <ellipse cx="70" cy="77" rx="12" ry="8" fill="#fff" stroke="#9c3f2a" stroke-width="1.500" stroke-dasharray="3 2" /><T x={70} y={80} t="B" s={9} a="middle" b />
+      <ellipse cx="150" cy="80" rx="12" ry="8" fill="#fff" stroke="#9c3f2a" stroke-width="1.500" stroke-dasharray="3 2" /><T x={150} y={83} t="W" s={9} a="middle" b />
+    </svg>
+    <ul class="grow">
+      <li><b>Frontal:</b> planning, moving. <b>Parietal:</b> touch, space. <b>Temporal:</b> hearing, language, faces. <b>Occipital:</b> seeing.</li>
+      <li>The <K>central sulcus</K> has the map for <span style="color:#a3430a"><K>moving</K></span> in front and the map for <span style="color:#1f6fb0"><K>feeling</K></span> behind. The toes are at the <K>top</K>.</li>
+    </ul>
+  </div>
+  <table>
+    <thead><tr><th>Aphasia</th><th>Speech</th><th>Understands</th><th>Repeats</th></tr></thead>
+    <tbody>
+      <tr><th>B: <K>Broca’s</K></th><td>slow, few words</td><td>mostly</td><td>poorly</td></tr>
+      <tr><th>W: <K>Wernicke’s</K></th><td>fluent, wrong words</td><td>poorly</td><td>poorly</td></tr>
+      <tr><th><K>Conduction</K></th><td>fluent</td><td>well</td><td><b>very poorly</b></td></tr>
+    </tbody>
+  </table>
+</Box>
+
+<div class="sheet-col" style="--span:6">
+  <Box title="Under the cortex" see={['4.7']}>
+    <table>
+      <tbody>
+        <tr><th><K>Thalamus</K></th><td>the station: passes the senses on to the cortex (not smell)</td></tr>
+        <tr><th><K>Hypothalamus</K></th><td>the thermostat: warmth, water, food, sleep, hormones</td></tr>
+        <tr><th><K>Basal ganglia</K></th><td>the gatekeeper: which movement may start, and habits. Too little dopamine: <K>Parkinson’s</K> disease</td></tr>
+        <tr><th><K>Hippocampus</K></th><td>the diary: new memories of facts and events (H.M.)</td></tr>
+        <tr><th><K>Amygdala</K></th><td>the alarm: notices danger, learns fears</td></tr>
+        <tr><th>Nucleus accumbens</th><td>the push: makes you try hard for a reward</td></tr>
+      </tbody>
+    </table>
+  </Box>
+  <Box title="The split brain" see={['4.9']}>
+    <p>Without the <K>corpus callosum</K>, the halves cannot tell each other. What you see on the left goes to the <K>right</K> half, and so does the left hand. But speech sits on the <K>left</K>. So the person says “I saw nothing”, and the <K>left hand</K> finds the thing.</p>
+  </Box>
+</div>
+
+<Box title="Three cables in the spinal cord" span={7} see={['4.8']}>
+  <div class="row mid">
+    <svg viewBox="0 0 156 104" style="width:15.600em;flex:none" role="group" aria-label="A cut through the spinal cord, with the back at the top">
+      <ellipse cx="82" cy="54" rx="56" ry="42" fill="#fdfaf3" stroke="#8b8471" stroke-width="1.600" />
+      <path d="M82,14 V44 M70,15 C72,28 76,38 81,44 L83,44 C88,38 92,28 94,15 Z" fill="#9cc7ea" stroke="#1f6fb0" stroke-width="1.200" />
+      <path d="M58,26 C64,36 70,46 76,50 H88 C94,46 100,36 106,26 L110,30 C108,44 104,54 108,64 C112,76 100,82 94,72 C92,64 88,60 82,60 C76,60 72,64 70,72 C64,82 52,76 56,64 C60,54 56,44 54,30 Z" fill="#d9cfc4" stroke="#8b8471" stroke-width="1.200" />
+      <ellipse cx="40" cy="50" rx="7" ry="11" fill="#f1b48f" stroke="#a3430a" /><ellipse cx="124" cy="50" rx="7" ry="11" fill="#f1b48f" stroke="#a3430a" />
+      <ellipse cx="46" cy="76" rx="9" ry="5" fill="#a9d6b4" stroke="#215c38" transform="rotate(38 46 76)" /><ellipse cx="118" cy="76" rx="9" ry="5" fill="#a9d6b4" stroke="#215c38" transform="rotate(-38 118 76)" />
+      <path d="M2,14 C20,12 40,18 56,28" fill="none" stroke="#1f6fb0" stroke-width="2.600" /><circle cx="22" cy="14" r="5" fill="#1f6fb0" />
+      <path d="M58,78 C44,92 24,98 4,98" fill="none" stroke="#a3430a" stroke-width="2.600" />
+      <T x={4} y={30} t="in" s={9.4} b /><T x={6} y={92} t="out" s={9.4} b />
+      <text x="82" y="30" font-size="8.600" font-weight="800" text-anchor="middle">2</text><text x="40" y="53" font-size="8.600" font-weight="800" text-anchor="middle">1</text><text x="46" y="79" font-size="8.600" font-weight="800" text-anchor="middle">3</text>
+      <T x={82} y={8} t="back" s={8.400} a="middle" c="#4a546a" /><T x={82} y={104} t="front" s={8.400} a="middle" c="#4a546a" />
+    </svg>
+    <table class="grow">
+      <thead><tr><th>Cable</th><th>Carries</th><th>Crosses</th></tr></thead>
+      <tbody>
+        <tr><th>1 <K>Corticospinal</K></th><td>commands, down</td><td>in the <K>medulla</K></td></tr>
+        <tr><th>2 <K>Dorsal columns</K></th><td>fine touch, position, up</td><td>in the <K>medulla</K></td></tr>
+        <tr><th>3 <K>Spinothalamic</K></th><td>pain, warm and cold, up</td><td><K>at once</K>, in the cord</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Half of the cord is cut (<K>Brown-Séquard</K>): movement and fine touch are gone on the <K>same</K> side, pain and temperature on the <K>other</K> side.</p>
+</Box>
+
+<Box title="The two pedals" span={5} see={['4.3']}>
+  <table>
+    <thead><tr><th><K>Sympathetic</K></th><th><K>Parasympathetic</K></th></tr></thead>
+    <tbody>
+      <tr><td>gas: fight, flight, freeze</td><td>brake: rest and digest</td></tr>
+      <tr><td>from the middle of the cord</td><td>from the brainstem (<K>vagus</K>) and the end of the cord</td></tr>
+      <tr><td>heart faster, pupils wide</td><td>heart slower, gut busy</td></tr>
+    </tbody>
+  </table>
+  <p>Both are <K>autonomic</K>. The <b>somatic</b> system moves muscles and brings news from the skin. <b><K>Afferent</K></b>: to the CNS. <b><K>Efferent</K></b>: away from it. 12 pairs of cranial nerves, <K>31</K> of spinal nerves.</p>
+</Box>
+
+<Box title="Skins, water and blood" span={7} see={['4.4']}>
+  <ul>
+    <li><b>From outside:</b> skull, <K>dura</K>, <K>arachnoid</K>, fluid with vessels, <K>pia</K>, cortex.</li>
+    <li><b><K>CSF</K></b> is made by the choroid plexus: lateral ventricles → third → <K>aqueduct</K> → fourth → outside. If a passage is blocked, everything <K>before</K> it swells.</li>
+    <li><b>Arteries:</b> <K>anterior</K>: leg. <K>Middle</K>: face, arm, language. <K>Posterior</K>: seeing.</li>
+    <li><b>Stroke:</b> face, arm, speech, time. The <K>penumbra</K> is silent, but can still be saved.</li>
+  </ul>
+</Box>
+
+<Ask span={5} items={[
+  ['A stroke takes the right leg. Which artery, on which side?', 'The anterior one, on the left.'],
+  ['One side feels no pain, the other no fine touch. Where is the damage?', 'In the cord, on the side without touch.'],
+]} />

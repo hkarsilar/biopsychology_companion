@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'row-by-row-sim', preset = 'rows', present = false } = Astro.props;
+---
+
+<nc-row-by-row id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/row-by-row/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-row-by-row>
+
+<script>
+  import '../../sims/row-by-row/element';
+</script>

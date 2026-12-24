@@ -5,6 +5,7 @@ import { schedule } from '../../../data/schedule';
 import { readySims } from '../../../data/sims';
 import { caseFiles } from '../../../lib/cases';
 import { lessonLinks } from '../../../lib/lessons';
+import { SHEETS } from '../../../sheets/sheets';
 import { url } from '../../../lib/url';
 
 export function getStaticPaths() {
@@ -17,6 +18,7 @@ const ready = lessons.filter((l) => l.ready).length;
 const classes = schedule.filter((c) => c.chapter === chapter.slug);
 const sims = readySims.filter((s) => s.chapter === chapter.slug);
 const cases = (await caseFiles()).filter((c) => c.chapter.slug === chapter.slug);
+const sheet = SHEETS.find((s) => s.slug === chapter.slug);
 const i = chapters.indexOf(chapter);
 const prev = chapters[i - 1];
 const next = chapters[i + 1];
@@ -53,6 +55,7 @@ const next = chapters[i + 1];
               <ul>
                 <li><a href={url(`/toolbox/quiz/?chapter=${chapter.n}`)}>Quiz for this chapter</a></li>
                 <li><a href={url(`/toolbox/flashcards/?chapter=${chapter.n}`)}>Flashcards for this chapter</a></li>
+                {sheet && <li><a href={url(`/toolbox/sheets/${sheet.slug}/`)}>Cheat sheet: this chapter on one page</a></li>}
               </ul>
             </div>
           )
