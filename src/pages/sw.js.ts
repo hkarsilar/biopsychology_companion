@@ -25,11 +25,15 @@ self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(PAGES).then((c) => c.addAll([OFFLINE, BASE])).catch(() => undefined).then(() => self.skipWaiting()));
 });
 
+/* Cache storage belongs to the whole origin, and hkarsilar.github.io carries other projects too.
+   Only this site's own caches from older builds are thrown away. */
+const mine = (n) => (n.startsWith('pages-') || n.startsWith('files-')) && !n.endsWith(VERSION);
+
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((names) => Promise.all(names.filter((n) => !n.endsWith(VERSION)).map((n) => caches.delete(n))))
+      .then((names) => Promise.all(names.filter(mine).map((n) => caches.delete(n))))
       .then(() => self.clients.claim()),
   );
 });
@@ -55,7 +59,9 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(request)
         .then((res) => {
-          if (res.ok && res.type === 'basic') void keep(PAGES, request, res.clone());
+          // The worker may be stopped as soon as the page has its answer, so the write is
+          // tied to the event: without this a page you just opened may not be there offline.
+          if (res.ok && res.type === 'basic') e.waitUntil(keep(PAGES, request, res.clone()));
           return res;
         })
         .catch(async () => (await caches.match(request)) ?? (await caches.match(OFFLINE)) ?? Response.error()),
@@ -68,10 +74,12 @@ self.addEventListener('fetch', (e) => {
     caches.match(request).then((hit) => {
       const live = fetch(request)
         .then((res) => {
-          if (res.ok && res.type === 'basic') void keep(FILES, request, res.clone());
+          if (res.ok && res.type === 'basic') e.waitUntil(keep(FILES, request, res.clone()));
           return res;
         })
         .catch(() => hit ?? Response.error());
+      // When the copy is served at once, the fresh fetch still has to finish on its own.
+      if (hit) e.waitUntil(live.catch(() => undefined));
       return hit ?? live;
     }),
   );
