@@ -1045,6 +1045,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.2'],
   },
   {
+    id: 'foveal-duration-bias',
+    term: 'Foveal duration bias',
+    definition: 'The same duration is judged longer when the thing is in the middle of your gaze than when it is out in the periphery. Most of it, though not all, follows from the periphery also seeing motion as slower.',
+    lessons: ['T.2'],
+  },
+  {
     id: 'functional-explanation',
     term: 'Functional explanation',
     definition: 'An answer to “why” that points to what a behaviour is good for here and now, such as getting food.',

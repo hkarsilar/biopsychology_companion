@@ -51,9 +51,11 @@ const labs = entry.data.sims.map((s) => readySims.find((x) => x.slug === s)).fil
       </p>
       <p class="muted small">
         {
-          paper.open
-            ? 'Free to read for everybody, under a Creative Commons licence.'
-            : 'The publisher asks for a subscription. From a university network, or through your library, it opens; the abstract is free for everybody.'
+          paper.state === 'preprint'
+            ? 'A preprint: written up, but not yet published and not yet through peer review, so the numbers may still change. The data and the analysis scripts are archived for anybody to download, and the link above goes to them.'
+            : paper.open
+              ? 'Free to read for everybody, under a Creative Commons licence.'
+              : 'The publisher asks for a subscription. From a university network, or through your library, it opens; the abstract is free for everybody.'
         }
       </p>
     </section>

@@ -1,0 +1,116 @@
+---
+title: Taking one explanation away to see what is left
+slug: speed-and-the-corner-of-your-eye
+order: 3
+line: Things in the corner of your eye look slower, and they also feel shorter. The third study cancelled the slower, one person at a time, and measured how much of the shorter went with it.
+question: Peripheral vision underestimates both speed and duration. Are those two the same fault seen twice, or two faults that happen to live together?
+paper:
+  authors: Hakan Karsilar, Hedderik van Rijn and Sebastiaan Mathôt
+  year: 2026
+  title: 'Testing the speed-duration link: Perceptual equalization of motion speed reduces the foveal duration bias'
+  where: 'Preprint, University of Groningen. Data and analysis scripts on Zenodo'
+  url: https://doi.org/10.5281/zenodo.23889612
+  open: false
+  state: preprint
+lessons: ['T.1', 'T.2', '6.2', 'P.1']
+sims: [bisection, best-guess]
+updated: 2026-12-24
+---
+
+The edge of your visual field is not a smaller copy of the middle. It is a different instrument. Out there, detail is coarse
+(lesson 6.2 explains why: the cones thin out and the wiring pools), contrast is weaker, things move more slowly than they really
+do, and a moment lasts less long than it really does.
+
+That last pair is the interesting one. Peripheral motion is underestimated, and peripheral duration is underestimated, and both
+get worse the further out you go. Two underestimations, same direction, same gradient. The obvious thought is that they are one
+thing: the periphery is a sluggish, low-grade channel, and both symptoms follow from that. The other possibility is that they are
+two separate faults that happen to look alike.
+
+For most of a century nobody could tell these apart, because the two always arrived together. You cannot have peripheral motion
+without peripheral vision. This study gets at it a different way, by removing one of the two by hand and seeing whether the other
+one goes with it.
+
+## The trick: cancel the slowness, one person at a time
+
+Speed underestimation is not the same size in everybody, so you cannot cancel it with one number for the whole group. So the
+experiment runs in two phases, and the first phase measures each participant separately.
+
+**Phase one, the calibration.** A patch of moving dots sat in the middle of the screen, going at 11.6 degrees of visual angle per
+second, and a second patch sat out to one side, at 11.4 degrees from the middle (near) or 22.0 degrees (far). The participant
+said which one looked faster, over and over, while an adaptive procedure hunted for the peripheral speed that felt the same as
+the middle one. An eye tracker watched that they really kept their eyes in the middle, so "peripheral" meant peripheral.
+
+The answer was large. To feel as fast as the middle patch, the far patch had to physically move **33% faster**, and the near patch
+**17% faster**. Every participant's own two numbers were carried into phase two.
+
+**Phase two, the durations.** Now two patches of dots appeared one after the other, one in the middle and one out to the side,
+each for somewhere between 100 and 1,600 ms, and the participant said which of the two lasted longer. Crucially, on most trials
+the two lasted exactly the same time, so there was no right answer, and the answers show the bias with nothing else in them. The
+trials where one really was 20% longer were there to check that people were still paying attention, and they were.
+
+Each of those equal-duration trials came in one of two conditions:
+
+1. **Physically equal.** Both patches moving at the same speed on the screen. This is what every earlier experiment did.
+2. **Perceptually equal.** The peripheral patch sped up to that person's own calibrated number, so that the two patches now
+   *looked* equally fast, while differing on the screen.
+
+If the shortness of peripheral time is just the slowness of peripheral motion wearing a different hat, condition 2 should wipe
+out the duration bias. If something else is also at work, part of the bias should survive.
+
+## What came out
+
+Sixty-six people, about 15,500 equal-duration trials.
+
+With both patches physically equal, the middle one was called longer on **57.4%** of trials. Chance is 50%, so there it is: the
+same duration, judged longer in the middle of your eye than in the corner of it. A little stronger at the far position than the
+near one.
+
+With perceived speed equalised, that dropped to **53.1%**. In plain terms the bias went from about 7.4 points above chance to
+about 3.1, so **roughly 59% of it disappeared** when the only thing that changed was how fast the peripheral patch looked. And
+the people whose speed needed the biggest correction were the people whose duration bias fell the most, which is the pattern you
+want to see before believing that the correction is what did it.
+
+But 3.1 points is not nothing, and it was reliably above chance. The bias was reduced, not abolished.
+
+<Notice>
+Both halves of that result matter, and students usually only quote the exciting one. "Speed carries most of the effect" is the
+headline. "Something that is not speed carries the rest" is the sentence that sets up the next five years of work.
+</Notice>
+
+## Why a residue is the interesting part
+
+A clean zero would have been a tidier story: one mechanism, one explanation, done. What the data say instead is that the
+asymmetries of the visual field are not one fault with many symptoms. Perceived speed is doing most of the work for duration, and
+then there is a smaller, separate contribution from something else, which might be how long the periphery takes to integrate what
+it is given, or how much processing it gets, or where attention sits by default.
+
+This is worth holding on to as a habit of mind. Subtracting one candidate explanation and measuring what survives is a stronger
+move than adding evidence for the candidate you like. It is also the only version of the experiment that can come out
+inconvenient.
+
+## This one has not been reviewed yet
+
+The other two pieces in this corner describe published papers. This one is a preprint: the study is finished and written up, but
+it has not yet been through peer review, so another psychologist has not yet gone through it looking for the hole in it.
+
+That makes it a useful thing for you to look at while you are learning. Peer review is not a stamp of truth, and a preprint is not
+a rumour. What you have is exactly what a reviewer has: a design, a sample, some numbers and an argument. The data and the
+analysis scripts are archived publicly, which is more than many published papers give you. If you want to practise reading a
+paper critically, read one that nobody has corrected yet, and write down the question you would ask the authors.
+
+## Try it on yourself
+
+The lab linked at the foot of this page, "How long was that?", is the same family of task: learn a short duration and a long one,
+then judge new ones. Run it looking straight at the screen, and the numbers it gives you are from your fovea, not your periphery.
+
+The other lab, "The brain's best guess", is about the first half of the finding from a different direction. It shows why a dim
+patch looks slower than a bright one going the same speed, which is the inference side of the story in lesson P.1. Put the two
+together and you have the question this study asks: if slower and shorter travel together, what happens when you make them part
+company?
+
+## What is still open
+
+Which part of the residue is attention and which part is slower temporal integration, for one. Whether the same thing holds for
+stimuli that are not moving at all, for another, since dots moving coherently give the brain a much steadier cue to duration than
+a flash does. And the direction of the whole effect reverses in some published work at very brief durations, which somebody will
+have to reconcile with this.
