@@ -21,6 +21,7 @@ const tools = [
   { title: 'Case files', blurb: `${(await caseFiles()).length} people who taught us something about the brain. Examine them, find the place, and see what the case really shows.`, href: url('/cases/'), ready: true },
   { title: 'Neuro detective', blurb: `A patient sits in front of you, and one of ${PLACES.length} places is damaged. Test, cross out, and find it. There is a new patient every day.`, href: url('/toolbox/detective/'), ready: true },
   { title: 'Where is the lesion?', blurb: 'The other way round: mark what does not work, and see which place would explain it, and what else should then fail.', href: url('/toolbox/where/'), ready: true },
+  { title: 'Which method?', blurb: 'EEG, fMRI, PET or a magnetic coil? Say what you want to know, and the methods that cannot tell you are crossed out, with the reason.', href: url('/toolbox/method/'), ready: true },
   { title: 'Cheat sheets', blurb: `${SHEETS.length} chapters on ${SHEETS.length} pages, to print or to use here: with everything, with gaps, or with nothing but the titles.`, href: url('/toolbox/sheets/'), ready: true },
   { title: 'Exam warm-ups', blurb: 'Six mock exams for the midterm and the final, half or whole, with a clock, explanations and good answers for each essay.', href: url('/toolbox/exam/'), ready: true },
   { title: 'Essay trainer', blurb: `${TRAINER.length} essays in small steps: plan your answer, write it, mark it with a checklist, and compare it with a good one.`, href: url('/toolbox/essays/'), ready: true },

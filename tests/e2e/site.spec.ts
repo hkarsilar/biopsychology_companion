@@ -32,6 +32,7 @@ const pages = [
     'toolbox/study-guide/',
     'toolbox/detective/',
     'toolbox/where/',
+    'toolbox/method/',
     // All cheat sheets are opened in sheets.spec.ts
     'toolbox/sheets/',
     'toolbox/sheets/neuron/',

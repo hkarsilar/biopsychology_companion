@@ -33,6 +33,7 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/content/cases/` | The case files: one MDX file for each patient |
 | `src/cases/` | The code of the case files: the examination, the question about the place, and the table for double dissociations |
 | `src/detective/` | The game “Neuro detective” and the tool “Where is the lesion?”: `model.ts` (30 places and what fails without each of them), `tests.ts` (22 bedside tests), `patient.ts` (a patient from a number) |
+| `src/methods/` | The tool “Which method?”: `model.ts` has ten methods, what they can do and why they fail |
 | `src/sheets/` | The cheat sheets: `sheets.ts` (titles and colours), `pages/` (one file for each sheet), `gaps.ts` (the three versions) |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |

@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { lessonLinks } from '../../lib/lessons';
+import { url } from '../../lib/url';
+import { METHODS } from '../../methods/model';
+
+const all = await lessonLinks();
+const links = Object.fromEntries(
+  [...new Set(METHODS.map((m) => m.lesson))].map((n) => {
+    const l = all.find((x) => x.n === n && x.ready);
+    if (!l) throw new Error(`src/methods/model.ts: there is no lesson ${n}`);
+    return [n, [l.href, l.title]];
+  }),
+);
+---
+
+<Base title="Which method?" description="EEG, fMRI, PET, TMS or something else? Say what you want to know, and the methods that cannot tell you are crossed out one by one.">
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <h1>Which method?</h1>
+    <p class="lede">
+      First the question, then the machine. Say what you want to know and about whom, and see which methods of brain research can tell you, and why the others cannot.
+    </p>
+    <nc-method links={JSON.stringify(links)}>
+      <noscript><p class="callout">This tool needs JavaScript. The <a href={url('/toolbox/sheets/methods/')}>cheat sheet for chapter 5</a> has all methods in one table.</p></noscript>
+    </nc-method>
+
+    <div class="text">
+      <h2>What no machine can do for you</h2>
+      <p>
+        The best method does not help without a good comparison. “The amygdala was active” says nothing until you add: more than in what? In the lab
+        <a href={url('/lab/grant/')}>Convince the committee</a>, you have to choose both, and three capybaras check them.
+      </p>
+      <p>
+        The prices are rough numbers for research in Europe, and the limits are those of ordinary machines. There are special ones that can do more: MRI scanners in which people sit
+        up, helmets with sensors for babies, and tracers for almost everything.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../methods/picker';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  nc-method {
+    display: block;
+    min-height: 60rem;
+  }
+  .text {
+    max-width: var(--content-width);
+    margin-top: 2.5rem;
+  }
+</style>

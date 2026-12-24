@@ -8,6 +8,7 @@ import { neighbours, lessonLinks, type LessonEntry } from '../lib/lessons';
 import { partsIn } from '../lib/atlas';
 import { casesOf } from '../lib/cases';
 import { PLACES } from '../detective/model';
+import { SHEETS } from '../sheets/sheets';
 import { url } from '../lib/url';
 
 interface Props {
@@ -26,6 +27,8 @@ const parts = await partsIn(d.number);
 const cases = await casesOf(d.number);
 // Lessons that teach several of the places in the detective game
 const places = PLACES.filter((p) => p.lesson === d.number).length;
+// At the end of a chapter, all of it on one page
+const sheet = siblings.at(-1)?.n === d.number ? SHEETS.find((s) => s.slug === chapter.slug) : undefined;
 const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -153,6 +156,8 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
           <a class="way" href={url(`/toolbox/quiz/?lesson=${d.number}`)}>Quiz for {d.number}</a>
           <a class="way" href={url(`/toolbox/flashcards/?lesson=${d.number}`)}>Flashcards for {d.number}</a>
           {places > 1 && <a class="way" href={url('/toolbox/detective/')}>Neuro detective: find the damage</a>}
+          {d.number === '5.6' && <a class="way" href={url('/toolbox/method/')}>Which method? Ask your own question</a>}
+          {sheet && <a class="way" href={url(`/toolbox/sheets/${sheet.slug}/`)}>Chapter {sheet.n} on one page</a>}
         </p>
       </section>
 
