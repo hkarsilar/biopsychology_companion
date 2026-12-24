@@ -1,0 +1,160 @@
+---
+title: Hearing loss
+number: 'H.4'
+chapter: hearing
+slug: hearing-loss
+summary: Why a high-frequency loss takes the consonants and leaves the vowels, why turning the volume up does not fix it, and what an implant can and cannot give back.
+objectives: [2]
+minutes: 50
+sims: [speech-banana]
+updated: 2026-12-24
+---
+import SpeechBanana from '../../../components/sims/SpeechBanana.astro';
+
+<Hook title="I can hear you, I just can't understand you">
+It is the commonest sentence in an audiology clinic, and read literally it sounds like a contradiction. It is not. The vowels of speech are low in frequency and loud; the consonants that tell words apart are high and quiet. Lose the top of your hearing and you keep the volume of speech and lose its information, which is exactly what "I can hear you but I can't understand you" describes.
+</Hook>
+
+## Where it breaks
+
+Losses are divided by where the problem is, and the division matters because the two kinds behave differently and are treated differently.
+
+A **conductive** loss is a problem getting the sound into the cochlea: wax, a perforated eardrum, fluid behind the eardrum from an infection, or stiffened ossicles. The cochlea itself is fine. Because the middle ear's job is to add a fixed amount of pressure, losing it tends to cost about the same at every frequency, so the audiogram is flat, and it rarely goes beyond about 60 decibels, because at some point sound reaches the cochlea through the skull anyway.
+
+A **sensorineural** loss is a problem in the cochlea or the nerve, usually the hair cells. It is rarely flat, usually worse at high frequencies, and it does not stop at 60 decibels.
+
+One old test separates them in seconds. Put a vibrating tuning fork on the bone behind the ear and then beside the ear. Normally the sound through the air is louder, because the middle ear is good at its job. If bone beats air, the sound is getting in through the skull better than through the middle ear, and the problem is conductive. Lesson H.2's spoon on a string is the same trick.
+
+<Predict
+  question="Someone has lost the top of their hearing. Which word is more likely to be misheard?"
+  options={['"ball", heard as "mall"', '"fish", heard as "dish"', 'Both equally', 'Neither, context fixes both']}
+  answer={1}
+  explain="The f in fish lives around 4,000 Hz at about 20 decibels: high and quiet, the first thing to go. The b and m of ball are low and loud and survive almost any high-frequency loss."
+  sim="gram-sim"
+/>
+
+<SpeechBanana id="gram-sim" preset="normal" />
+
+<TryIt sim="gram-sim" preset="age" title="1. An ear that has aged">
+The commonest audiogram in the world: gentle at the bottom, steep at the top. Watch which letters go grey, and read what the second sentence turns into.
+</TryIt>
+
+<TryIt sim="gram-sim" preset="noise" title="2. A few loud years">
+The notch at 4 kHz, with hearing recovering at 8. The shape is the fingerprint of noise, for reasons lesson H.2 goes into.
+</TryIt>
+
+<TryIt sim="gram-sim" preset="conductive" title="3. A middle ear problem">
+The same 45 decibels everywhere. Compare the two sentences now: both are gone, vowels and all. This is the loss that a plain amplifier really does fix.
+</TryIt>
+
+<TryIt sim="gram-sim" title="4. Build the worst possible loss for speech">
+Set every slider yourself. What shape of loss destroys the most speech sounds for the smallest average loss? The answer is not a flat one.
+</TryIt>
+
+## Why turning it up is not enough
+
+If a loss were just a quieter world, a hearing aid would be a volume knob and the problem would have been solved in 1930. Three things get in the way.
+
+**The loss is uneven.** Amplify everything and the frequencies that still work become painfully loud before the damaged ones become audible. Aids therefore amplify by frequency, following the shape of the audiogram.
+
+**Loudness grows too fast.** In a damaged cochlea the range between "I can just hear it" and "that is uncomfortably loud" is squeezed, sometimes from a hundred decibels down to forty. A sound can be inaudible and then, twenty decibels later, too loud. This is called recruitment, and it is why an aid compresses: quiet sounds get a lot of gain and loud ones get almost none.
+
+**Tuning is blurred.** The outer hair cells sharpened the travelling wave, and without them each place on the membrane answers a wide range of frequencies. Sounds smear into each other. No amount of amplification unblurs them, which is why people with a sensorineural loss struggle most in exactly the situation they care about most: several people talking at once.
+
+<UnderTheHood title="What an implant actually does">
+A cochlear implant does not amplify anything. A microphone splits the sound into frequency bands, and each band drives an electrode on an array threaded into the cochlea, stimulating the auditory nerve directly at the place that belongs to those frequencies. The hair cells are skipped entirely.
+
+The whole thing works because of tonotopy, lesson H.2's map. Place is the code; an implant writes to the code directly.
+
+The numbers are startling. A typical array has around twenty electrodes, against a cochlea's thousands of inner hair cells, and the current spreads so that neighbouring electrodes overlap, leaving perhaps eight genuinely independent channels. With eight channels, in a quiet room, most adults who lost their hearing after learning to speak understand speech well, often on the telephone. Speech is extraordinarily redundant.
+
+What eight channels do not give you is music, which needs fine frequency detail, or a conversation in a noisy room, which needs the ability to separate voices. Those remain the hard problems.
+
+An implant is also a decision about a life, not only an ear, and that is not a neutral matter. Many Deaf people regard deafness as a difference with a language and a culture rather than a defect to be corrected, and the question of implanting a deaf child born to Deaf parents has been argued for decades. It is worth knowing that the argument exists and is serious, rather than meeting it for the first time in a clinic.
+</UnderTheHood>
+
+## Noise, and the fact that it does not come back
+
+A bird that loses its hair cells grows new ones. A mammal does not. Every hair cell you will ever have was there at birth, and hearing loss from noise is cumulative over a lifetime.
+
+What counts is energy, not just loudness: roughly, eighty-five decibels for eight hours is the limit used in workplace rules, and every three decibels louder halves the time. Ninety-one decibels gives you two hours. A loud club at 100 decibels gives you about fifteen minutes. Headphones at full volume on a phone are often around 100 decibels too.
+
+After a loud night, hearing is usually dulled and often ringing, and usually it comes back within a day or two. That recovery is real, but it is not innocent: a temporary shift is a sign that cells were strained, and work in the last fifteen years suggests that the synapses between inner hair cells and the nerve can be permanently lost even when the audiogram returns to normal. The term for it is hidden hearing loss, and it is one explanation for people who hear perfectly in a test booth and cannot follow a conversation in a restaurant.
+
+<Notice>
+
+1. **High and quiet goes first.** Consonants carry most of the information in speech and sit exactly where most losses begin.
+2. **Shape matters more than average.** Two ears with the same average loss can differ enormously in how much speech they get, depending on where the loss is.
+3. **Louder is not the same as clearer.** Amplification restores audibility, not resolution.
+
+</Notice>
+
+<Yourself title="Lose your consonants for a page">
+Read a paragraph of this page aloud to yourself, but silently skip every s, f, th, sh and t. Do not replace them with anything; just leave a gap of the same length.
+
+Two things happen. The first is how much you still understand, because language is redundant and your brain fills gaps for a living, which is also lesson P.1's subject. The second is how much work it is, and that is the part people underestimate about hearing loss. The listening still succeeds; it just costs attention that used to be free, all day, which is why hearing loss is tiring long before it is disabling.
+</Yourself>
+
+<CheckYourself
+  questions={[
+    {
+      q: "An audiogram shows the same 40 decibel loss at every frequency, and bone conduction is normal. What kind of loss is it?",
+      options: ['Sensorineural', 'Conductive', 'Noise-induced', 'Age-related'],
+      answer: 1,
+      explain: 'A flat loss with intact bone conduction points at the middle ear: the sound is not getting into a cochlea that itself works.',
+      objective: 2,
+    },
+    {
+      q: 'Why does a hearing aid compress loud sounds instead of amplifying everything equally?',
+      options: [
+        'To save battery',
+        'Because the range between just audible and too loud is squeezed in a damaged ear',
+        'Because loud sounds are always speech',
+        'To protect the eardrum',
+      ],
+      answer: 1,
+      explain: 'Recruitment. Quiet sounds need a lot of gain and loud ones need almost none, or the aid becomes painful.',
+      objective: 2,
+    },
+    {
+      q: 'A cochlear implant with about twenty electrodes supports good speech understanding in quiet. Why is that possible?',
+      options: [
+        'Because the electrodes regrow hair cells',
+        'Because speech carries far more information than it strictly needs',
+        'Because the brain stops using the place code',
+        'Because twenty is close to the number of hair cells',
+      ],
+      answer: 1,
+      explain: 'Speech is highly redundant, so a coarse version of the place code is enough in quiet. Music and noisy rooms, which need finer detail, remain difficult.',
+      objective: 2,
+    },
+    {
+      q: 'Someone leaves a concert with dulled hearing and ringing, which is gone by the next afternoon. What is the fairest conclusion?',
+      options: [
+        'No damage occurred, since hearing returned',
+        'They have lost most of their hair cells',
+        'Thresholds recovered, but the exposure may still have cost something permanent',
+        'Ringing is unrelated to noise',
+      ],
+      answer: 2,
+      explain: 'A temporary threshold shift means the cochlea was strained. The audiogram can recover while synapses between hair cells and nerve fibres do not, which is what hidden hearing loss describes.',
+      objective: 2,
+    },
+  ]}
+/>
+
+<Faq q="What actually makes the ringing?">
+Tinnitus is a sound with no sound, and the best current account is that it is generated centrally rather than in the ear. When a region of the cochlea stops sending input, the auditory pathway turns up its own gain, much as an amplifier with nothing plugged in starts to hiss, and the spontaneous activity that results is heard as a tone. The pitch of the ringing usually matches the region of the loss. It is the same logic as the phantom limb in lesson 5.4: the brain is not reporting silence, it is reporting what is left of a map.
+</Faq>
+
+<Faq q="Is listening through headphones worse than listening to a room?">
+Not in itself, but two things make it riskier. One is duration: a phone can play for hours, where a concert ends. The other is that people turn the volume up to beat background noise, so a noisy train pushes the listening level up by exactly the amount of the noise. Noise-cancelling headphones genuinely help, because they let you listen quietly.
+</Faq>
+
+<Faq q="Does the course examine any of this?">
+No. The hearing chapter is an extension, written because the ear is the best mechanical device in the body and it seemed a waste to leave it out. Nothing in it appears on the exam.
+</Faq>
+
+<FinePrint>
+The positions of the speech sounds in the simulation come from the familiar-sounds audiogram used in audiology clinics, which is a teaching summary of many measurements rather than a measurement of any one voice. Real thresholds are measured per ear, and a real audiogram marks air and bone conduction separately.
+</FinePrint>

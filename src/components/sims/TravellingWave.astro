@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'travelling-wave-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-travelling-wave id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/travelling-wave/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-travelling-wave>
+
+<script>
+  import '../../sims/travelling-wave/element';
+</script>

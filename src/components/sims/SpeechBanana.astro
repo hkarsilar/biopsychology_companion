@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'speech-banana-sim', preset = 'normal', present = false } = Astro.props;
+---
+
+<nc-speech-banana id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/speech-banana/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-speech-banana>
+
+<script>
+  import '../../sims/speech-banana/element';
+</script>

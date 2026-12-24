@@ -236,6 +236,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.8'],
   },
   {
+    id: 'audiogram',
+    term: 'Audiogram',
+    definition: 'A chart of the quietest sound an ear can hear at each frequency, in decibels hearing level. Zero is the average threshold of a healthy young adult, so the numbers say how much louder than normal a sound must be.',
+    lessons: ['H.4'],
+  },
+  {
     id: 'autonomic-nervous-system',
     term: 'Autonomic nervous system',
     definition: 'The part of the peripheral nervous system that looks after the inner organs, without asking you: heart, smooth muscle and glands. It has a sympathetic and a parasympathetic division, and the enteric nervous system is often counted as a third.',
@@ -287,6 +293,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Basic emotions',
     definition: 'A small number of emotions that are thought to have the same face everywhere. Ekman’s six are happiness, surprise, fear, sadness, disgust and anger. How universal they are is still discussed.',
     lessons: ['8.2'],
+  },
+  {
+    id: 'basilar-membrane',
+    term: 'Basilar membrane',
+    definition: 'The strip running the length of the cochlea that carries the hair cells. It is narrow and stiff at the base and wide and floppy at the apex, which is what sorts sound by frequency.',
+    lessons: ['H.2'],
   },
   {
     id: 'behavioural-activation',
@@ -473,6 +485,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.4'],
   },
   {
+    id: 'cochlear-implant',
+    term: 'Cochlear implant',
+    definition: 'A device that skips the hair cells: a microphone splits sound into bands and an electrode array in the cochlea stimulates the auditory nerve at the place that belongs to each band.',
+    lessons: ['H.4'],
+  },
+  {
     id: 'cognitive-therapy',
     term: 'Cognitive therapy',
     definition: 'A psychological treatment, first developed by Aaron Beck. One learns to notice quick, automatic thoughts, to test them against the facts, and to change them where they are wrong. Together with changes in behaviour, it is called cognitive behavioural therapy (CBT).',
@@ -536,10 +554,22 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.4'],
   },
   {
+    id: 'conductive-hearing-loss',
+    term: 'Conductive hearing loss',
+    definition: 'A loss caused by sound failing to reach a working cochlea, from wax, fluid, a perforated eardrum or stiff ossicles. It is usually about the same at every frequency.',
+    lessons: ['H.4'],
+  },
+  {
     id: 'cone',
     term: 'Cone',
     definition: 'A receptor of the retina for bright light, colour and fine detail. There are three types.',
     lessons: ['6.2'],
+  },
+  {
+    id: 'cone-of-confusion',
+    term: 'Cone of confusion',
+    definition: 'The set of directions that give the two ears exactly the same difference in time and level, so that they cannot be told apart from those clues alone. Front and back is the everyday case.',
+    lessons: ['H.3'],
   },
   {
     id: 'connectionism',
@@ -812,6 +842,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.1'],
   },
   {
+    id: 'duplex-theory',
+    term: 'Duplex theory',
+    definition: 'Rayleigh\'s account of sound localisation: low frequencies are placed by the difference in arrival time between the ears, high frequencies by the difference in level.',
+    lessons: ['H.3'],
+  },
+  {
     id: 'duplexity-theory',
     term: 'Duplexity theory',
     definition: 'The idea that we have two visual systems in one eye: rods for dim light and cones for bright light, detail and colour.',
@@ -988,6 +1024,13 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['4.5'],
   },
   {
+    id: 'fourier-analysis',
+    term: 'Fourier analysis',
+    definition: 'Any repeating sound can be written as a sum of pure sine waves, and the ear does that sum physically, one frequency to one place on the basilar membrane.',
+    roots: 'After Joseph Fourier, who proved it in 1822',
+    lessons: ['H.1'],
+  },
+  {
     id: 'fovea',
     term: 'Fovea',
     definition: 'The small pit in the middle of the retina where cones stand most densely. Only here do you see really sharply.',
@@ -1005,6 +1048,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Functional MRI (fMRI)',
     definition: 'A series of MRI pictures that shows where the blood carries more oxygen than a moment ago. It tells us indirectly where cells have been busy.',
     lessons: ['5.4'],
+  },
+  {
+    id: 'fundamental-frequency',
+    term: 'Fundamental frequency',
+    definition: 'The lowest frequency in a harmonic sound and the one whose period the whole sound repeats at. Pitch follows it even when it has been removed.',
+    lessons: ['H.1'],
   },
   {
     id: 'fusiform-face-area',
@@ -1070,6 +1119,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A hill on the surface of the cortex. Plural: gyri.',
     roots: 'Greek gyros, ring or circle',
     lessons: ['4.6'],
+  },
+  {
+    id: 'hair-cell',
+    term: 'Hair cell',
+    definition: 'The receptor of the inner ear. Bending its bundle of stereocilia pulls tip links that open channels directly, which is fast enough to follow a sound of several thousand hertz.',
+    lessons: ['H.2'],
   },
   {
     id: 'heart-rate-variability',
@@ -1195,6 +1250,18 @@ export const glossary: GlossaryEntry[] = [
     definition: 'A part of the cortex hidden in the depth of the lateral fissure. It has to do with the state of your own body: pain, warmth, disgust, hunger, heartbeat.',
     roots: 'Latin insula, island',
     lessons: ['7.7', '8.2'],
+  },
+  {
+    id: 'interaural-level-difference',
+    term: 'Interaural level difference',
+    definition: 'How much louder a sound is at the near ear, because the head shadows the far one. It is useful only above about 1,500 Hz, where the wavelength is short enough for the head to be an obstacle.',
+    lessons: ['H.3'],
+  },
+  {
+    id: 'interaural-time-difference',
+    term: 'Interaural time difference',
+    definition: 'How much sooner a sound reaches the near ear. It runs from zero straight ahead to about 650 microseconds at the side, and is the main clue for low frequencies.',
+    lessons: ['H.3'],
   },
   {
     id: 'interneuron',
@@ -1516,6 +1583,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.1'],
   },
   {
+    id: 'missing-fundamental',
+    term: 'Missing fundamental',
+    definition: 'Remove the lowest harmonic of a sound and the pitch does not change, because pitch follows the spacing of the harmonics rather than the presence of any one of them.',
+    lessons: ['H.1'],
+  },
+  {
     id: 'molecular-explanation',
     term: 'Molecular explanation',
     definition: 'An answer to “why” that points to molecules and what they do, such as actin and myosin in a muscle.',
@@ -1773,6 +1846,18 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.7'],
   },
   {
+    id: 'otoacoustic-emission',
+    term: 'Otoacoustic emission',
+    definition: 'A faint sound produced by the outer hair cells and measurable in the ear canal. Its presence shows the cochlear amplifier is working, which is how newborn hearing is screened.',
+    lessons: ['H.2'],
+  },
+  {
+    id: 'outer-hair-cell',
+    term: 'Outer hair cell',
+    definition: 'A cell of the organ of Corti that acts as a motor rather than a receptor: it shortens and lengthens in step with the sound and amplifies the travelling wave at its peak.',
+    lessons: ['H.2'],
+  },
+  {
     id: 'p300',
     term: 'P300 (P3)',
     definition: 'A positive wave in the ERP about 300 ms or more after something rare that matters to the person.',
@@ -1860,6 +1945,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Phantom limb',
     definition: 'The feeling that a lost arm or leg is still there. It often has a position and can move, itch or hurt.',
     lessons: ['7.6'],
+  },
+  {
+    id: 'phase-locking',
+    term: 'Phase locking',
+    definition: 'Auditory nerve fibres firing at the same point in each cycle of a sound, which carries frequency as timing up to about 4,000 Hz and gives pitch a second code alongside place.',
+    lessons: ['H.2'],
   },
   {
     id: 'phosphene',
@@ -1950,6 +2041,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['2.5'],
   },
   {
+    id: 'precedence-effect',
+    term: 'Precedence effect',
+    definition: 'When two copies of a sound arrive within about 40 milliseconds, the direction heard is that of the first, and the later copies are not heard as separate sounds.',
+    lessons: ['H.3'],
+  },
+  {
     id: 'prediction-error',
     term: 'Prediction error',
     definition: 'The difference between what you expected and what you got. The brain learns most when this difference is large, and nothing when it is zero.',
@@ -1960,6 +2057,13 @@ export const glossary: GlossaryEntry[] = [
     term: 'Prefrontal cortex',
     definition: 'The part of the frontal lobe in front of the motor areas. It is needed for planning, keeping things in mind, changing from one rule to another, and bringing feelings into decisions.',
     lessons: ['8.1'],
+  },
+  {
+    id: 'presbycusis',
+    term: 'Presbycusis',
+    definition: 'Age-related hearing loss: gentle at low frequencies and steep at high ones, so consonants go before vowels.',
+    roots: 'Greek presbys, old, and akousis, hearing',
+    lessons: ['H.4'],
   },
   {
     id: 'presynaptic',
@@ -2063,6 +2167,12 @@ export const glossary: GlossaryEntry[] = [
     term: 'Receptor potential',
     definition: 'The change in membrane potential with which a sensory receptor answers. It is graded: a stronger stimulus makes a larger change.',
     lessons: ['6.1', '7.2'],
+  },
+  {
+    id: 'recruitment',
+    term: 'Recruitment',
+    definition: 'In a damaged cochlea, loudness grows abnormally fast above threshold, so the range between just audible and uncomfortably loud is squeezed. It is why hearing aids compress.',
+    lessons: ['H.4'],
   },
   {
     id: 'reductionism',
@@ -2246,6 +2356,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['7.7'],
   },
   {
+    id: 'sensorineural-hearing-loss',
+    term: 'Sensorineural hearing loss',
+    definition: 'A loss caused by damage to the hair cells or the auditory nerve. It is usually worse at high frequencies and blurs frequency tuning as well as reducing sensitivity.',
+    lessons: ['H.4'],
+  },
+  {
     id: 'sensory-neuron',
     term: 'Sensory neuron',
     definition: 'A neuron that carries information from the senses into the brain and spinal cord.',
@@ -2401,6 +2517,12 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.6', '6.9'],
   },
   {
+    id: 'superior-olive',
+    term: 'Superior olive',
+    definition: 'The first place in the pathway that receives both ears. Its medial part compares arrival times and its lateral part compares levels, which is where sound localisation begins.',
+    lessons: ['H.3'],
+  },
+  {
     id: 'supervised-learning',
     term: 'Supervised learning',
     definition: 'Learning with a teacher: after every example, the learner is told what the right answer would have been and corrects itself.',
@@ -2512,11 +2634,38 @@ export const glossary: GlossaryEntry[] = [
     lessons: ['6.7'],
   },
   {
+    id: 'timbre',
+    term: 'Timbre',
+    definition: 'What makes two instruments playing the same note sound different: the mixture of harmonics, and how that mixture changes as the note starts and dies.',
+    roots: 'French timbre, a bell struck by a hammer',
+    lessons: ['H.1'],
+  },
+  {
     id: 'time-constant',
     term: 'Time constant',
     definition:
       'How quickly a membrane’s voltage settles after a change: the time it takes to get about 63 percent of the way to its new level. Written τ (tau).',
     lessons: ['2.6'],
+  },
+  {
+    id: 'tinnitus',
+    term: 'Tinnitus',
+    definition: 'A sound heard with no sound present, usually matching the frequency region of a hearing loss. The pathway appears to turn up its own gain where input has been lost.',
+    roots: 'Latin tinnire, to ring',
+    lessons: ['H.4'],
+  },
+  {
+    id: 'tip-link',
+    term: 'Tip link',
+    definition: 'The fine protein thread joining the tip of one stereocilium to its taller neighbour. Shearing the bundle pulls the thread and opens an ion channel mechanically.',
+    lessons: ['H.2'],
+  },
+  {
+    id: 'tonotopy',
+    term: 'Tonotopy',
+    definition: 'The arrangement of frequency as a map in space, laid down along the basilar membrane and kept all the way to the auditory cortex.',
+    roots: 'Greek tonos, tone, and topos, place',
+    lessons: ['H.2'],
   },
   {
     id: 'tracer',
@@ -2550,6 +2699,12 @@ export const glossary: GlossaryEntry[] = [
     definition: 'Turning energy from the world (light, pressure, heat, a molecule) into a change of a receptor’s membrane potential. Every sense starts with it.',
     roots: 'Latin trans-, across + ducere, to lead',
     lessons: ['6.1'],
+  },
+  {
+    id: 'travelling-wave',
+    term: 'Travelling wave',
+    definition: 'The wave that runs along the basilar membrane from base to apex, growing as it goes, peaking where the membrane is tuned to its frequency and dying just past it.',
+    lessons: ['H.2'],
   },
   {
     id: 'trichromacy',
