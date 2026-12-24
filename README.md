@@ -27,6 +27,7 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/data/sims.ts` | Simulations that get their own page in the lab |
 | `src/practice/` | Flashcards and quizzes. Questions are in `bank/1.ts` to `bank/9.ts`, one file for each chapter; pictures in `parts.ts`, calculations in `numbers.ts` |
 | `src/exam/` | Exam warm-ups. Mock exams are in `sets/` (three midterms, three finals), essays for the trainer in `trainer.ts` |
+| `src/study/` | The study plan (`plan-model.ts` has the rules) and the memory experiment of the study guide |
 | `src/content/atlas/` | The brain atlas: one Markdown file for each part of the brain |
 | `src/atlas/` | The code of the atlas: `places.ts` (groups, and small places that the model brain has no shape for), `tasks.ts` (everyday tasks), `search.ts` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |

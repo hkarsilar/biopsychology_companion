@@ -63,7 +63,7 @@ const byNumber = new Map(links.map((l) => [l.n, l]));
                 {c.note && <p class="nt muted">{c.note}</p>}
                 {c.kind === 'exam' && (
                   <p class="as">
-                    <a href={url(`/toolbox/exam/?exam=${c.title.startsWith('Final') ? 'final' : 'midterm'}`)}>Take a mock {c.title.toLowerCase()}</a>
+                    <a href={url(`/toolbox/exam/?exam=${c.title.startsWith('Final') ? 'final' : 'midterm'}`)}>Take a mock {c.title.toLowerCase()}</a> or <a href={url(`/toolbox/plan/?exam=${c.title.startsWith('Final') ? 'final' : 'midterm'}`)}>make a study plan</a>
                   </p>
                 )}
               </div>

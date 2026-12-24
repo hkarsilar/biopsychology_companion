@@ -1,0 +1,327 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+/** Roediger and Karpicke (2006), experiment 1: percent of the ideas in a text that were recalled */
+const waits = ['after 5 minutes', 'after 2 days', 'after 1 week'];
+const again = [81, 54, 42];
+const recalled = [75, 68, 56];
+const X = [110, 290, 470];
+const Y = (p: number) => 268 - (p - 30) * 4.2;
+const line = (v: number[]) => v.map((p, i) => `${i ? 'L' : 'M'}${X[i]} ${Y(p).toFixed(1)}`).join(' ');
+
+/** Crouch and colleagues (2004): percent of students who could explain a demonstration later */
+const demo: [string, number][] = [
+  ['Did not see it', 22],
+  ['Only watched it', 24],
+  ['Predicted first, then watched', 30],
+  ['Predicted, watched and discussed', 32],
+];
+const tools = { quiz: url('/toolbox/quiz/'), cards: url('/toolbox/flashcards/'), plan: url('/toolbox/plan/'), exam: url('/toolbox/exam/'), essays: url('/toolbox/essays/') };
+---
+
+<Base title="Study guide" description="How to study Biopsychology so that it stays: recall instead of reading again, growing gaps, predictions before simulations, and an experiment with your own memory.">
+  <div class="container page">
+    <div class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+      <h1>Study guide</h1>
+      <p class="lede">
+        Most students read their notes again before an exam. It feels good, and it is one of the weakest things that you can do with your time. Here is what works
+        better, how we know, and how to do it with this site.
+      </p>
+
+      <div class="callout">
+        <p class="callout-title">The short version</p>
+        <ol class="short">
+          <li><strong>Recall.</strong> Close the page and say what you remember. Only then look.</li>
+          <li><strong>Wait.</strong> Repeat after some days, and wait longer each time.</li>
+          <li><strong>Predict.</strong> Before you press play in a simulation, say what will happen.</li>
+          <li><strong>Mix and explain.</strong> Take questions from several chapters, and ask why.</li>
+          <li><strong>Sleep.</strong> Before you study, and after.</li>
+        </ol>
+      </div>
+
+      <h2 id="recall">Recall instead of reading again</h2>
+      <p>
+        In a famous study, 120 students read two short texts. They read one of them a second time. For the other one, they got an empty sheet and wrote down what
+        they remembered. Both took the same time. Then they waited: some for five minutes, some for two days, and some for a week.
+      </p>
+      <figure class="fig">
+        <svg viewBox="0 0 620 330" role="img" aria-labelledby="rk-t">
+          <title id="rk-t">After five minutes, students remembered 81 percent of the text that they had read again, and 75 percent of the text that they had recalled. After two days it was 54 against 68 percent, and after one week 42 against 56 percent.</title>
+          {[40, 60, 80].map((p) => <g><path d={`M70 ${Y(p)}H520`} class="grid" /><text x="60" y={Y(p) + 5} text-anchor="end">{p}%</text></g>)}
+          {waits.map((w, i) => <text x={X[i]} y="300" text-anchor="middle">{w}</text>)}
+          <path d={line(again)} class="again" />
+          <path d={line(recalled)} class="recalled" />
+          {again.map((p, i) => <g><rect x={X[i] - 6} y={Y(p) - 6} width="12" height="12" class="again-dot" /><text x={X[i]} y={Y(p) + (i ? 24 : -14)} text-anchor="middle" class="v">{p}</text></g>)}
+          {recalled.map((p, i) => <g><circle cx={X[i]} cy={Y(p)} r="7" class="recalled-dot" /><text x={X[i]} y={Y(p) + (i ? -14 : 26)} text-anchor="middle" class="v">{p}</text></g>)}
+          <text x="486" y={Y(56) + 5} class="name rec">recalled</text>
+          <text x="486" y={Y(42) + 5} class="name">read again</text>
+        </svg>
+        <figcaption>How much of the text the students remembered. Data: Roediger and Karpicke (2006), experiment 1.</figcaption>
+      </figure>
+      <p>
+        After five minutes, reading again wins. This is why it fools us: you put your notes away, everything is still there, and you feel ready. After a week, the
+        students knew a third more of the text that they had recalled.
+      </p>
+      <p>
+        In a second experiment, the students also had to guess how well they would remember the text. Those who had read it four times were the most confident. A week
+        later, they knew the least of all groups.
+      </p>
+    </div>
+
+    <h2 id="try" class="wide-h">Try it on yourself</h2>
+    <nc-recall course={JSON.stringify({ chapters: [], exams: [] })}>
+      <noscript><p class="callout">This experiment needs JavaScript.</p></noscript>
+    </nc-recall>
+
+    <div class="prose">
+      <h3>How to do it here</h3>
+      <ul>
+        <li>After a lesson, close it and write down three things that you learned. Then take a <a href={tools.quiz}>quiz</a> about it.</li>
+        <li>Say the answer on a <a href={tools.cards}>flashcard</a> before you turn it. If you turn it first, you are only reading.</li>
+        <li>Draw it from memory: a synapse, the way from the eye to V1, the loop of the stress hormones. Then compare.</li>
+        <li>Mark a quiz answer as “I am not sure” when this is true. A lucky guess is not knowledge.</li>
+      </ul>
+
+      <h2 id="wait">Wait before you repeat</h2>
+      <p>
+        Six hours in one night are worth less than six times one hour. How long should you wait? A group of researchers taught facts to more than 1,350 people, and
+        varied both the gap before the second lesson and the time until the test.
+      </p>
+      <ul>
+        <li>For a test after <strong>one week</strong>, the best gap was 20 to 40% of this time: about two days.</li>
+        <li>For a test after <strong>one year</strong>, it was 5 to 10%: about three to five weeks.</li>
+      </ul>
+      <p>
+        So the further away your exam is, the longer you wait. You will have forgotten a part of it by then, and this is the point: the effort of getting it back
+        makes the memory stronger.
+      </p>
+      <p>
+        You do not have to calculate this. The flashcards do it with their boxes, and the <a href={tools.plan}>study plan</a> does it for whole lessons: it asks for
+        your exam date and gives you a list for every day. Nobody has tested the one best rule for three repeats, so its gaps are a compromise.
+      </p>
+      <p><a class="button" href={tools.plan}>Make my study plan</a></p>
+
+      <h2 id="predict">Predict, then press play</h2>
+      <p>
+        This site is full of simulations, and it is easy to use them in the wrong way: press play, nod, go on. A study of physics lectures with live
+        demonstrations shows what this is worth. Later, the students had to explain what they had seen.
+      </p>
+      <figure class="fig">
+        <div class="bars" role="img" aria-label={`Percent of students with a correct explanation. ${demo.map(([n, p]) => `${n}: ${p}`).join('. ')}.`}>
+          {demo.map(([name, p], i) => <div class="b"><span>{name}</span><span class="track"><i class:list={{ weak: i < 2 }} style={`width:${(p / 40) * 100}%`}></i></span><b>{p}%</b></div>)}
+        </div>
+        <figcaption>Students with a correct explanation, all demonstrations together. Data: Crouch and colleagues (2004).</figcaption>
+      </figure>
+      <p>
+        Watching alone added almost nothing. A prediction helped, even though most predictions were wrong. It takes a few seconds, and it turns a film into a question.
+        But look at the numbers again: even in the best group, only one of three could explain it. So take the steps after the prediction as well.
+      </p>
+      <ol class="steps">
+        <li><strong>Predict.</strong> Say it aloud or write it down. “It gets bigger” is fine, “something happens” is not.</li>
+        <li><strong>Change one thing.</strong> If you move three sliders at once, you do not know which of them did it.</li>
+        <li><strong>Explain the difference</strong> between your prediction and what you saw, in one sentence with “because”.</li>
+        <li><strong>Break it.</strong> Block a channel, cut a nerve, remove an area. What is missing now tells you what the part was for.</li>
+        <li><strong>Close it and draw it.</strong> If you can draw the curve without looking, you have it.</li>
+      </ol>
+      <p>
+        Try all five now: <a href={url('/lab/action-potential/?drugs=ttx')}>here is a neuron with pufferfish poison</a>. What happens when you zap it?
+      </p>
+
+      <h2 id="mix">Mix chapters, and ask why</h2>
+      <p>
+        A review of ten study techniques gave the best marks to the two that you have just read about: recalling and waiting. Three others came next. One is to
+        <strong>mix</strong> the topics instead of finishing one after the other. The other two are to <strong>ask why</strong> something is true, and to
+        <strong>explain it to yourself</strong>.
+      </p>
+      <ul>
+        <li>Choose several chapters in the <a href={tools.quiz}>quiz</a>. It feels harder than one chapter at a time, because you also have to find out what the question is about. In the exam, you have to do that as well.</li>
+        <li>Ask “why?” after each sentence in your notes. “Myelin makes axons faster.” Why? If you have no answer, you have found your next lesson.</li>
+        <li>Tell somebody who does not take this course. If you need words that they do not know, explain these first.</li>
+        <li>Half of the exam is written. The <a href={tools.essays}>essay trainer</a> makes you explain in whole sentences.</li>
+      </ul>
+
+      <h2 id="sleep">Sleep is part of studying</h2>
+      <p>
+        When you put many experiments together, a night without sleep harms memory in two ways. If you stay awake <em>before</em> you learn, less goes in. If you
+        stay awake <em>after</em> you have learned, less stays. The first effect is about twice as large as the second. So a night of work before the exam costs
+        you both what you try to learn on that night and a part of what you knew already.
+      </p>
+
+      <h2 id="skip">What you can leave out</h2>
+      <ul>
+        <li><strong>Reading everything again.</strong> You know why now.</li>
+        <li><strong>Highlighting.</strong> It helps very little, because choosing a colour is not thinking. Write a question in the margin instead.</li>
+        <li><strong>Finding out your learning style.</strong> People do prefer pictures or words, but there is no good evidence that they learn more when the lesson fits this preference. Everybody learns the brain better with pictures <em>and</em> words.</li>
+      </ul>
+
+      <h2 id="week">A week in this course</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="A week in this course">
+        <table>
+          <thead><tr><th>When</th><th>What</th><th>How long</th></tr></thead>
+          <tbody>
+            <tr><td>Before the class</td><td>Read the lessons of the class, with predictions. The <a href={url('/course/')}>course page</a> lists them.</td><td>30 to 60 minutes for each lesson</td></tr>
+            <tr><td>In the class</td><td>Bring the question that you could not answer.</td><td></td></tr>
+            <tr><td>On the same evening</td><td>Write down from memory what the class was about. Five lines are enough.</td><td>5 minutes</td></tr>
+            <tr><td>Two days later</td><td>A quiz about these lessons, and the flashcards that are due.</td><td>15 minutes</td></tr>
+            <tr><td>On the weekend</td><td>A quiz with all chapters until now. Read again only what you missed.</td><td>30 minutes</td></tr>
+            <tr><td>Before the exam</td><td>A <a href={tools.exam}>mock exam</a> about ten days before, and another one about four days before.</td><td>1 to 2 hours each</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="late">If you are late</h2>
+      <p>
+        It happens. Do not start on page one. Take a quiz about all lessons first, even if you know very little. It shows you where you lose most, and trying to
+        answer before you read helps you to learn the answer. Then read the lessons in which you missed the most, and leave out the parts with the title “Under the
+        hood”. Recall each lesson once on the next day. And go to bed.
+      </p>
+      <p>
+        If it is not the course but life that is in the way, talk to your study advisor early. They have heard it before, and they can do more for you in the third
+        week than in the ninth.
+      </p>
+
+      <h2 id="sources">Where this comes from</h2>
+      <ul class="sources">
+        <li>Roediger, H. L., &amp; Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <em>Psychological Science, 17</em>, 249–255.</li>
+        <li>Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., &amp; Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. <em>Psychological Science, 19</em>, 1095–1102.</li>
+        <li>Crouch, C. H., Fagen, A. P., Callan, J. P., &amp; Mazur, E. (2004). Classroom demonstrations: Learning tools or entertainment? <em>American Journal of Physics, 72</em>, 835–838.</li>
+        <li>Dunlosky, J. (2013). Strengthening the student toolbox: Study strategies to boost learning. <em>American Educator, 37</em>(3), 12–21.</li>
+        <li>Newbury, C. R., Crowley, R., Rastle, K., &amp; Tamminen, J. (2021). Sleep deprivation and memory: Meta-analytic reviews of studies on sleep deprivation before and after learning. <em>Psychological Bulletin, 147</em>, 1215–1240.</li>
+        <li>Richland, L. E., Kornell, N., &amp; Kao, L. S. (2009). The pretesting effect: Do unsuccessful retrieval attempts enhance learning? <em>Journal of Experimental Psychology: Applied, 15</em>, 243–257.</li>
+        <li>Pashler, H., McDaniel, M., Rohrer, D., &amp; Bjork, R. (2008). Learning styles: Concepts and evidence. <em>Psychological Science in the Public Interest, 9</em>, 105–119.</li>
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../study/recall';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+  }
+  .page > * {
+    margin-inline: auto;
+  }
+  .wide-h,
+  nc-recall {
+    max-width: var(--content-width);
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  .short {
+    margin: 0;
+    padding-left: 1.4rem;
+  }
+  .short li,
+  .steps li {
+    margin: 0.35rem 0;
+  }
+  .fig {
+    margin: 1.5rem 0;
+  }
+  .fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .fig text {
+    font-family: var(--font-body);
+    font-size: 16px;
+    fill: var(--text-muted);
+  }
+  .fig .v {
+    fill: var(--text);
+    font-weight: 700;
+  }
+  .fig .name {
+    fill: var(--text);
+    font-weight: 700;
+  }
+  .fig .name.rec {
+    fill: var(--accent);
+  }
+  .fig .grid {
+    stroke: var(--border);
+  }
+  .again,
+  .recalled {
+    fill: none;
+    stroke-width: 3.5;
+    stroke: var(--text-muted);
+  }
+  .again {
+    stroke-dasharray: 8 6;
+  }
+  .recalled {
+    stroke: var(--accent);
+  }
+  .again-dot {
+    fill: var(--text-muted);
+  }
+  .recalled-dot {
+    fill: var(--accent);
+  }
+  figcaption {
+    font-size: 0.9em;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+  }
+  .bars {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .b {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem 0.8rem;
+    align-items: center;
+  }
+  .b span:first-child {
+    grid-column: 1 / -1;
+  }
+  .track {
+    height: 1.1rem;
+    border-radius: 4px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+  }
+  .track i.weak {
+    background: var(--text-faint);
+  }
+  @media (min-width: 40rem) {
+    .b {
+      grid-template-columns: 16rem 1fr auto;
+    }
+    .b span:first-child {
+      grid-column: auto;
+    }
+  }
+  .sources {
+    font-size: 0.9em;
+    padding-left: 1.2rem;
+  }
+  .sources li {
+    margin: 0.4rem 0;
+  }
+  @media (max-width: 40rem) {
+    .fig text {
+      font-size: 21px;
+    }
+  }
+</style>

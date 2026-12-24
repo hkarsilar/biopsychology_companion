@@ -166,6 +166,8 @@ test.describe('mock exams', () => {
       await page.reload();
       await page.locator('nc-exam[ready]').waitFor();
       await page.getByRole('button', { name: 'Continue' }).click();
+      // The questions come over the network: wait until the clock runs before moving it
+      await expect(page.locator('.clock')).toHaveText(/\d/);
     };
     await later(111 * 60);
     await page.clock.runFor(2000);

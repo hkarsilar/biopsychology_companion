@@ -19,7 +19,7 @@ for (const q of all) (counts[q.lesson] ??= KINDS.map(() => 0))[KINDS.indexOf(kin
       Mock exams in the format of the real ones. All questions were written for this site, and you find them nowhere else on it. So the result tells
       you what you know, and not which quiz you have done before.
     </p>
-    <nc-exam course={JSON.stringify(data)} counts={JSON.stringify(counts)} essays={url('/toolbox/essays/')} quiz={url('/toolbox/quiz/')}>
+    <nc-exam course={JSON.stringify(data)} counts={JSON.stringify(counts)} essays={url('/toolbox/essays/')} quiz={url('/toolbox/quiz/')} plan={url('/toolbox/plan/')}>
       <noscript><p class="callout">The mock exams need JavaScript. Every <a href={url('/chapters/')}>lesson</a> ends with a few questions as well.</p></noscript>
     </nc-exam>
   </div>
