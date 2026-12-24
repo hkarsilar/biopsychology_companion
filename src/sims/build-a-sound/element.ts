@@ -188,9 +188,11 @@ export class BuildASoundElement extends SimElement {
       else ctx.lineTo(x, y);
     });
     ctx.stroke();
-    // One period, so the eye can find the fundamental
-    const period = (1 / this.s.f0) * 1000;
-    if (period < ms) {
+    // One period of the pitch that is actually heard, which is not the fundamental when the
+    // harmonics that are left share a divisor: 2 and 4 alone repeat twice as fast.
+    const pitch = heard(this.s.amps, this.s.f0);
+    const period = pitch.hz > 0 ? (1 / pitch.hz) * 1000 : 0;
+    if (period > 0 && period < ms) {
       ctx.save();
       ctx.setLineDash([4, 4]);
       ctx.strokeStyle = withAlpha(pal.muted, 0.8);
