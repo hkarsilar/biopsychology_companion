@@ -10,6 +10,8 @@ import { casesOf } from '../lib/cases';
 import { PLACES } from '../detective/model';
 import { SHEETS } from '../sheets/sheets';
 import { readySims } from '../data/sims';
+import { videosFor } from '../data/videos';
+import Video from '../components/Video.astro';
 import { url } from '../lib/url';
 
 interface Props {
@@ -31,6 +33,7 @@ const places = PLACES.filter((p) => p.lesson === d.number).length;
 // At the end of a chapter, all of it on one page
 const sheet = siblings.at(-1)?.n === d.number ? SHEETS.find((s) => s.slug === chapter.slug) : undefined;
 const labs = readySims.filter((s) => s.lessons.includes(d.number));
+const clips = videosFor(d.number);
 const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -147,6 +150,19 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
                 </li>
               ))}
             </ul>
+          </section>
+        )
+      }
+
+      {
+        clips.length > 0 && (
+          <section class="clips" aria-labelledby="clips-h">
+            <h2 id="clips-h">Watch</h2>
+            <div class="clip-list">
+              {clips.map((v) => (
+                <Video video={v} />
+              ))}
+            </div>
           </section>
         )
       }
@@ -570,3 +586,12 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
     targets.forEach((t) => io.observe(t));
   }
 </script>
+
+<style>
+  .clip-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+/** Every video picked for the course, chapter by chapter. Nothing loads until a reader presses Play. */
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import { chapters } from '../data/chapters';
+import { videos, videosIn } from '../data/videos';
+import { url } from '../lib/url';
+
+const withVideos = chapters.map((c) => ({ chapter: c, list: videosIn(c.slug) })).filter((g) => g.list.length > 0);
+const empty = chapters.filter((c) => videosIn(c.slug).length === 0);
+const fromLectures = videos.filter((v) => v.source === 'lecture').length;
+---
+
+<Base
+  title="Videos"
+  description="Videos worth the minutes for each chapter of the course, with nothing loaded from YouTube until you press Play."
+>
+  <div class="container page">
+    <p class="eyebrow">Videos</p>
+    <h1>{videos.length} videos worth the minutes</h1>
+    <p class="lede">
+      A patient speaking, a coil stopping a sentence, an animation that gets the order right: some things are easier to watch
+      than to read. {fromLectures} of these are the ones played in the lectures, and the rest were picked to fill the gaps.
+    </p>
+    <p class="callout notice">
+      <span class="callout-title">Nothing is loaded until you press Play</span>
+      This page asks YouTube for nothing while you read it, not even a thumbnail, so no cookie is set and no view is counted.
+      The first press loads that one video from youtube-nocookie.com, and only then does anything leave the page.
+      More about that on the <a href={url('/privacy/')}>privacy page</a>.
+    </p>
+
+    <nav class="jump" aria-label="Chapters with videos">
+      {withVideos.map((g) => <a href={`#${g.chapter.slug}`}>{g.chapter.short}</a>)}
+    </nav>
+
+    {
+      withVideos.map((g) => (
+        <section class="group" aria-labelledby={`${g.chapter.slug}-h`}>
+          <h2 id={`${g.chapter.slug}-h`}>
+            <span class="num">{g.chapter.extension ? 'Extension' : `Chapter ${g.chapter.n}`}</span>
+            <a href={url(`/chapters/${g.chapter.slug}/`)}>{g.chapter.title}</a>
+          </h2>
+          <div class="grid">
+            {g.list.map((v) => <Video video={v} />)}
+          </div>
+        </section>
+      ))
+    }
+
+    {
+      empty.length > 0 && (
+        <section class="group" aria-labelledby="none-h">
+          <h2 id="none-h"><span class="num">Still empty</span> No video yet</h2>
+          <p>
+            Nothing has been picked yet for {empty.map((c) => c.title).join(', ')}. If you come across one that is worth the minutes,
+            tell Hakan in class and it can go here.
+          </p>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: var(--content-width);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .jump a {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .group {
+    margin-top: 2.5rem;
+  }
+  .group h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+</style>

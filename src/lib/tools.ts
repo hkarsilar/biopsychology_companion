@@ -7,6 +7,7 @@ import { CARDS } from '../practice/cards';
 import { loadBank } from '../practice/quiz-model';
 import { SHEETS } from '../sheets/sheets';
 import { assignments } from '../data/assignments';
+import { videos } from '../data/videos';
 import { caseFiles } from './cases';
 
 export interface Tool {
@@ -26,6 +27,12 @@ export async function allTools(): Promise<Tool[]> {
     { title: 'Practice quizzes', blurb: `${questions} questions with explanations: choose, calculate, point at the brain, or answer in your own words.`, path: '/toolbox/quiz/', find: 'questions, test yourself, multiple choice, exercises, practice' },
     { title: 'Brain atlas', blurb: `${ATLAS_IDS.length} parts of the brain in three dimensions: where each one is, what it does, what it talks to, and what is lost without it.`, path: '/atlas/', find: 'brain map, regions, anatomy, 3D brain, brodmann' },
     { title: 'Case files', blurb: `${(await caseFiles()).length} people who taught us something about the brain. Examine them, find the place, and see what the case really shows.`, path: '/cases/', find: 'patients, famous cases, stories' },
+    {
+      title: 'Videos',
+      blurb: `${videos.length} videos worth the minutes, chapter by chapter: patients speaking, animations that get the order right, and the ones played in the lectures. Nothing loads until you press Play.`,
+      path: '/videos/',
+      find: 'video, videos, youtube, watch, clips, films, lecture videos, animations',
+    },
     { title: 'Neuro detective', blurb: `A patient sits in front of you, and one of ${PLACES.length} places is damaged. Test, cross out, and find it. There is a new patient every day.`, path: '/toolbox/detective/', find: 'game, puzzle, patient, diagnosis, clinical' },
     { title: 'Where is the lesion?', blurb: 'The other way round: mark what does not work, and see which place would explain it, and what else should then fail.', path: '/toolbox/where/', find: 'damage, stroke, symptoms, localise' },
     { title: 'Which method?', blurb: 'EEG, fMRI, PET or a magnetic coil? Say what you want to know, and the methods that cannot tell you are crossed out, with the reason.', path: '/toolbox/method/', find: 'methods, brain imaging, scanner, compare methods, EEG, fMRI, PET, TMS' },
