@@ -1,6 +1,6 @@
 import { SimElement } from '../shared/sim-element';
 import { footer, head, seg } from '../shared/kit';
-import { GRID, say, scene, shape, summarise, turnOver, type Axis, type Scene, type Trial } from './model';
+import { GRID, lightWord, say, scene, shape, summarise, turnOver, type Axis, type Scene, type Trial } from './model';
 
 /**
  * <nc-light-from-above>: shaded discs that are bumps or dents depending on one assumption,
@@ -75,7 +75,23 @@ export class LightFromAboveElement extends SimElement {
       this.paint();
     });
     this.on('.again', 'click', () => this.nextTrial());
-    this.setMode((this.getAttribute('mode') as Mode) ?? 'look');
+    const preset = this.getAttribute('preset');
+    if (preset) this.applyPreset(preset);
+    else this.setMode((this.getAttribute('mode') as Mode) ?? 'look');
+  }
+
+  /** The lesson's "Set it up" cards: 'above', 'side', 'one' and 'find'. */
+  applyPreset(name: string): void {
+    const p = name || 'above';
+    if (p === 'find') {
+      this.setMode('find');
+      return;
+    }
+    this.setMode('look');
+    this.lit = p === 'side' ? LIGHT.left : LIGHT.above;
+    this.odd = p === 'one' ? Math.floor((GRID.columns * GRID.rows) / 2) + GRID.columns / 2 : null;
+    this.setRadio('light', p === 'side' ? 'left' : 'above');
+    this.paint();
   }
 
   reset(): void {
@@ -137,7 +153,10 @@ export class LightFromAboveElement extends SimElement {
       // A smooth ramp from the lit side to the dark one, which is the classic stimulus
       const css = (((270 - seen) % 360) + 360) % 360;
       el.style.background = `linear-gradient(${css.toFixed(0)}deg, #f2f2f2 0%, #9a9a9a 50%, #3f3f3f 100%)`;
-      el.setAttribute('aria-label', `Disc ${i + 1}, ${shape(seen) === 'unclear' ? 'lit from the side' : `looks like a ${shape(seen)}`}`);
+      // Left and right shading has no shape, so the label names the direction instead:
+      // without it the odd disc of a left-right search would be invisible to a screen reader.
+      const look = shape(seen) === 'unclear' ? `lit ${lightWord(seen)}, with no shape` : `looks like a ${shape(seen)}`;
+      el.setAttribute('aria-label', `Disc ${i + 1}, ${look}`);
     });
     this.readOut();
   }

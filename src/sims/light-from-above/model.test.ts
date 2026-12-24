@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dice, GRID, say, scene, shape, summarise, turnOver, type Trial } from './model';
+import { dice, GRID, lightWord, say, scene, shape, summarise, turnOver, type Trial } from './model';
 
 describe('what a shaded disc looks like', () => {
   it('is a bump when the light is above and a dent when it is below', () => {
@@ -96,5 +96,25 @@ describe('the dice', () => {
       expect(x).toBeLessThan(1);
       expect(x).toBe(b());
     }
+  });
+});
+
+describe('lightWord', () => {
+  it('names the four directions', () => {
+    expect(lightWord(90)).toBe('from above');
+    expect(lightWord(270)).toBe('from below');
+    expect(lightWord(180)).toBe('from the left');
+    expect(lightWord(0)).toBe('from the right');
+  });
+
+  it('is the same for an angle that has gone round the circle', () => {
+    expect(lightWord(360)).toBe(lightWord(0));
+    expect(lightWord(-180)).toBe('from the left');
+  });
+
+  it('tells left from right where shape() cannot', () => {
+    expect(shape(0)).toBe('unclear');
+    expect(shape(180)).toBe('unclear');
+    expect(lightWord(0)).not.toBe(lightWord(180));
   });
 });

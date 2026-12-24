@@ -1903,7 +1903,7 @@ export const sims: SimInfo[] = [
     lessons: ['P.2'],
     chapter: 'prediction',
     status: 'ready',
-    params: ['mode'],
+    params: ['mode', 'preset'],
     youCan: [
       'light a grid of discs from above, below or the side, and see which way they pop.',
       'turn the whole picture over and watch every bump become a dent.',

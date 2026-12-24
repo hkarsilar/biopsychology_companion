@@ -48,6 +48,15 @@ export function shape(lit: number): 'bump' | 'dent' | 'unclear' {
   return 'unclear';
 }
 
+/** Where the light is coming from, in words, for a reader who cannot see the disc. */
+export function lightWord(lit: number): string {
+  const a = ((Math.round(lit) % 360) + 360) % 360;
+  if (a > 45 && a < 135) return 'from above';
+  if (a > 225 && a < 315) return 'from below';
+  if (a >= 135 && a <= 225) return 'from the left';
+  return 'from the right';
+}
+
 /**
  * A grid of discs lit the same way, with one lit the opposite way along the given axis.
  * On the up-down axis the odd disc has the opposite shape; on the left-right axis it has
