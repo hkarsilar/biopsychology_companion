@@ -14,6 +14,7 @@ function builtPages(): string[] {
   }
   for (const sim of sub('lab')) found.push(`lab/${sim}/`);
   for (const c of sub('course')) if (c.startsWith('class-')) found.push(`course/${c}/`);
+  for (const r of sub('research')) found.push(`research/${r}/`);
   return found;
 }
 
@@ -51,6 +52,7 @@ const pages = [
     'cases/john-dalton/',
     'cases/depression/',
     'search/',
+    'research/',
     'about/',
     'teachers/',
     'accessibility/',

@@ -1,5 +1,5 @@
 /** Collects everything that the search box can find. Runs when the site is built. */
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { coreChapters } from '../data/chapters';
 import { classNotes } from '../data/classes';
 import { glossary } from '../data/glossary';
@@ -90,6 +90,11 @@ async function build(): Promise<{ items: Item[]; texts: Text[] }> {
     texts.push([n, -1, [notes.watch, ...notes.ask].join(' ')]);
   }
   for (const p of PAGES) add({ kind: 'page', title: p.title, href: short(p.path), about: p.about, more: p.find });
+
+  for (const r of await getCollection('research')) {
+    const n = add({ kind: 'page', title: r.data.title, href: `research/${r.data.slug}/`, about: r.data.line, more: `research | study | paper | ${r.data.paper.authors} | ${r.data.paper.title}` });
+    texts.push([n, -1, [r.data.question, ...read(r.body ?? '').sections.map((s) => s.text)].join(' ')]);
+  }
 
   const seen = new Set<string>();
   for (const i of items) {

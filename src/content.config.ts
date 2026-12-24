@@ -110,4 +110,34 @@ const cases = defineCollection({
   }),
 });
 
-export const collections = { lessons, atlas, cases };
+/** The research corner: a short plain piece about one real study. */
+const research = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/research' }),
+  schema: z.object({
+    title: z.string(),
+    /** URL segment */
+    slug: z.string(),
+    /** Where it stands in the list, lowest first */
+    order: z.number().int(),
+    /** One sentence for the list */
+    line: z.string(),
+    /** The question the study asked, in the words of somebody who has not read it */
+    question: z.string(),
+    paper: z.object({
+      authors: z.string(),
+      year: z.number().int(),
+      title: z.string(),
+      where: z.string(),
+      url: z.url(),
+      /** Free to read for everybody */
+      open: z.boolean().default(false),
+    }),
+    /** Lessons of this site that it belongs with */
+    lessons: z.array(z.string()).default([]),
+    /** Labs that go with it */
+    sims: z.array(z.string()).default([]),
+    updated: z.coerce.date(),
+  }),
+});
+
+export const collections = { lessons, atlas, cases, research };
