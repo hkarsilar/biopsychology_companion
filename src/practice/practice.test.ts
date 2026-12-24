@@ -4,7 +4,7 @@ import { codeOf, infoOf } from '../sims/shared/brain/regions';
 import { blank, CARDS } from './cards';
 import { coming, count, future, grade, pile, putBack, recall, sitting, WAIT } from './leitner';
 import { PRACTICE_PARTS } from './parts';
-import { dayOf, empty, merge, parse, type CardState } from './store';
+import { dayOf, empty, merge, mergeOpen, parse, type CardState } from './store';
 
 const lessons = new Set(coreChapters.flatMap((c) => c.lessons.map((l) => l.n)));
 
@@ -100,6 +100,13 @@ describe('stored progress', () => {
       expect(m.essays.t).toEqual({ marks: 8, last: 4 });
       expect(m.dates).toEqual({ midterm: '2027-04-29', final: '2027-05-28' });
     }
+  });
+  it('takes open work along, and never replaces an open exam', () => {
+    const mine = { exam: { v: 1 }, last: { at: 5 }, essay: [{ id: 'a', at: 1, text: 'old' }, { id: 'b', at: 9 }] };
+    const file = { exam: { v: 2 }, last: { at: 7 }, essay: [{ id: 'a', at: 2, text: 'new' }, { id: 'c', at: 1 }, null] };
+    expect(mergeOpen(mine, file)).toEqual({ exam: { v: 1 }, last: { at: 7 }, essay: [{ id: 'a', at: 2, text: 'new' }, { id: 'b', at: 9 }, { id: 'c', at: 1 }] });
+    expect(mergeOpen({}, file)).toEqual({ ...file, essay: file.essay.filter(Boolean) });
+    expect(mergeOpen(mine, {})).toEqual(mine);
   });
   it('counts days on the clock of the student', () => {
     expect(dayOf(new Date(2027, 3, 12, 23, 59)) + 1).toBe(dayOf(new Date(2027, 3, 13, 0, 1)));

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
 
 /** The exam warm-ups: mock exams and the essay trainer. */
 
@@ -176,6 +177,34 @@ test.describe('mock exams', () => {
     await page.getByRole('button', { name: 'Throw it away' }).click();
     await expect(page.locator('.unfinished')).toBeHidden();
     expect(await page.evaluate(() => localStorage.getItem('nc-exam-draft'))).toBeNull();
+  });
+
+  test('an open exam and an open essay travel in the file to another device', async ({ page, browser, baseURL }) => {
+    await page.goto('toolbox/essays/?essay=t-phantom');
+    await page.getByRole('button', { name: 'Write without a plan' }).click();
+    await page.locator('#text').fill('A first sentence.');
+    await open(page);
+    await start(page);
+    await page.keyboard.press('4');
+    await page.getByRole('button', { name: 'Pause' }).click();
+    await page.getByRole('button', { name: 'Continue another time' }).click();
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save to a file' }).click()]);
+    const buffer = readFileSync(await file.path());
+    const other = await browser.newContext({ baseURL });
+    const there = await other.newPage();
+    await there.goto('toolbox/exam/');
+    await there.locator('nc-exam[ready]').waitFor();
+    const read = () => there.locator('input[type="file"]').setInputFiles({ name: 'neurocapybara-progress.json', mimeType: 'application/json', buffer });
+    await read();
+    await expect(there.locator('.data .done')).toContainText('Your open exam is here as well.');
+    await expect(there.locator('.un-text')).toContainText('You have answered 1 of 32');
+    await read();
+    await expect(there.locator('.data .done')).toContainText('there is already one on this device');
+    await there.getByRole('button', { name: 'Continue' }).click();
+    await expect(there.locator('.ask .opt input').nth(3)).toBeChecked();
+    await there.goto('toolbox/essays/');
+    await expect(there.locator('.un-text')).toContainText('3 words so far');
+    await other.close();
   });
 
   test('a question with a picture shows it, and shows it again in the review', async ({ page }) => {

@@ -154,6 +154,53 @@ export function canStore(): boolean {
     return false;
   }
 }
+
+// ---------- The file ----------
+
+type Raw = { at?: unknown; id?: unknown };
+/** What is stored under the keys in DRAFTS. The pages check it when they read it, so here it is only carried around. */
+function drafts(): Partial<Record<keyof typeof DRAFTS, unknown>> {
+  const out: Partial<Record<keyof typeof DRAFTS, unknown>> = {};
+  for (const [k, key] of Object.entries(DRAFTS) as [keyof typeof DRAFTS, string][]) {
+    try {
+      const x = JSON.parse(localStorage.getItem(key) ?? 'null') as unknown;
+      if (x) out[k] = x;
+    } catch {
+      /* not readable, so it stays out of the file */
+    }
+  }
+  return out;
+}
+/** Everything as text, also an open exam and essays that are not finished: a student can go on with them on another device. */
+export const toFile = (): string => JSON.stringify({ ...load(), open: drafts() });
+
+const newer = (a: unknown, b: unknown): unknown => (Number((b as Raw).at) > Number((a as Raw).at) ? b : a);
+/** Two collections of open work together. An open exam on this device is never replaced. */
+export function mergeOpen(mine: ReturnType<typeof drafts>, file: ReturnType<typeof drafts>): ReturnType<typeof drafts> {
+  const out = { ...file, ...mine };
+  if (mine.last && file.last) out.last = newer(mine.last, file.last);
+  const essays = new Map<unknown, unknown>();
+  for (const e of [mine.essay, file.essay].filter(Array.isArray).flat() as Raw[]) if (e && typeof e === 'object') essays.set(e.id, essays.has(e.id) ? newer(essays.get(e.id), e) : e);
+  if (essays.size) out.essay = [...essays.values()];
+  return out;
+}
+/** Read a file and put it together with what is here. Null when it is no progress file. */
+export function fromFile(text: string): { file: Progress; kept: boolean; exam: 'none' | 'taken' | 'left' } | null {
+  const file = parse(text);
+  if (!file) return null;
+  const raw = (JSON.parse(text) as { open?: unknown }).open;
+  const open: ReturnType<typeof drafts> = {};
+  if (raw && typeof raw === 'object') for (const k of Object.keys(DRAFTS) as (keyof typeof DRAFTS)[]) if ((raw as Record<string, unknown>)[k] && typeof (raw as Record<string, unknown>)[k] === 'object') open[k] = (raw as Record<string, unknown>)[k];
+  const mine = drafts();
+  let kept = save(merge(load(), file));
+  try {
+    for (const [k, x] of Object.entries(mergeOpen(mine, open)) as [keyof typeof DRAFTS, unknown][]) localStorage.setItem(DRAFTS[k], JSON.stringify(x));
+  } catch {
+    kept = false;
+  }
+  return { file, kept, exam: !open.exam ? 'none' : mine.exam ? 'left' : 'taken' };
+}
+
 export function forget(): void {
   try {
     for (const k of [KEY, ...Object.values(DRAFTS)]) localStorage.removeItem(k);
