@@ -44,17 +44,22 @@ test.describe('without a connection', () => {
   test('leaves the caches of other sites on the same address alone', async ({ page }) => {
     // Several of the lecturer's projects share one github.io address, and cache storage is shared with them
     await page.goto('');
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
     await page.evaluate(async () => {
       const other = await caches.open('some-other-project');
       await other.put(new Request('/biopsychology_companion/not-ours'), new Response('theirs'));
       // An older build of this site, which should go
       await caches.open('pages-200001010000');
+      // The helper only sweeps when it starts up, which is what a new deploy does
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
     });
-    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
     await page.reload();
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+    await expect
+      .poll(async () => (await page.evaluate(() => caches.keys())).join(' '), { message: 'an old build of this site is cleared' })
+      .not.toContain('pages-200001010000');
     const names = await page.evaluate(() => caches.keys());
     expect(names, 'the other project keeps its copies').toContain('some-other-project');
-    expect(names, 'an old build of this site is cleared').not.toContain('pages-200001010000');
   });
 });
