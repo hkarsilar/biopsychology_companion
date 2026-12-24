@@ -1,5 +1,5 @@
 /**
- * "Make it that long again": a short production task you run on yourself.
+ * "Make it that long again": a short reproduction task you run on yourself.
  *
  * You watch a flash, then mark out the same duration with two presses. Five durations,
  * three times each. The numbers that come out of it are the ones a laboratory looks at:
@@ -99,14 +99,17 @@ export function fit(answers: readonly Answer[]): Line | null {
 
 /**
  * The duration where the line crosses the truth: shorter ones come out too long,
- * longer ones too short. Null when the line never crosses inside the durations shown.
+ * longer ones too short. Null unless the crossing falls inside the durations that were
+ * actually shown, because outside them it is an extrapolation and says nothing about
+ * what this person did: a line can be flatter than the truth and still sit below it
+ * everywhere that was tested.
  */
 export function crossing(line: Line | null): number | null {
   if (!line || line.slope >= 0.995) return null;
   const at = line.intercept / (1 - line.slope);
-  const lo = TARGETS[0];
+  const lo = TARGETS[0]!;
   const hi = TARGETS.at(-1)!;
-  return at > lo * 0.6 && at < hi * 1.6 ? at : null;
+  return at >= lo && at <= hi ? at : null;
 }
 
 export interface Verdict {
@@ -141,10 +144,14 @@ export function read(answers: readonly Answer[]): Verdict {
     parts.push(
       `Your line is nearly flat, at a slope of ${num(line.slope)}: what you made hardly followed what you saw. That usually means the presses were not marking out the flash, so the run is worth doing again rather than reading.`,
     );
-  else if (line.slope < 0.9)
+  else if (line.slope < 0.9 && at !== null)
     parts.push(
       `Your line is flatter than the truth: a slope of ${num(line.slope)} instead of 1. Short durations came out too long and long ones too short, which is what Karl von Vierordt found in 1868.` +
-        (at ? ` Your two lines cross at about ${secs(at)}, so that is the one duration you reproduced faithfully.` : ''),
+        ` Your two lines cross at about ${secs(at)}, so that is the one duration you reproduced faithfully.`,
+    );
+  else if (line.slope < 0.9)
+    parts.push(
+      `Your line is flatter than the truth: a slope of ${num(line.slope)} instead of 1, so the long durations were squeezed towards the short ones. The two lines do not cross inside the durations you saw, though, so every one of them came back ${line.intercept + line.slope * TARGETS[0]! > TARGETS[0]! ? 'too long' : 'too short'} and this run does not show Vierordt's crossing point.`,
     );
   else if (line.slope > 1.1) parts.push(`Your line is steeper than the truth: a slope of ${num(line.slope)}. You stretched the long durations more than the short ones, which is unusual.`);
   else parts.push(`Your line runs almost along the truth: a slope of ${num(line.slope)}. You reproduced all five durations about as they came.`);

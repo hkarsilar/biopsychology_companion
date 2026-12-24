@@ -204,7 +204,7 @@ export class ThatLongAgainElement extends PracticeElement {
       </p>
       <p class="small muted">
         Two minutes on your own screen cannot settle anything, and the two presses carry your reaction time as well as your
-        timing. What the run does show is the shape of the data that every production experiment starts from.
+        timing. What the run does show is the shape of the data that every reproduction experiment starts from.
       </p>
       <details>
         <summary>Your numbers</summary>

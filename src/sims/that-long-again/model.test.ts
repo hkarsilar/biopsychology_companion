@@ -79,6 +79,15 @@ describe('the verdict', () => {
     expect(v.text).toContain('1.8 seconds');
   });
 
+  it('will not name the crossing when it falls outside the durations shown', () => {
+    // Flatter than the truth, but every duration from 500 ms up came back short
+    const v = read(run((ms) => 200 + 0.5 * ms));
+    expect(v.at).toBeNull();
+    expect(v.text).toContain('do not cross');
+    expect(v.text).toContain('too short');
+    expect(v.text).not.toContain('reproduced faithfully');
+  });
+
   it('says so when the durations came back as they were shown', () => {
     const v = read(run((ms, i) => ms + (i - 1) * 20));
     expect(v.text).toContain('almost along the truth');
