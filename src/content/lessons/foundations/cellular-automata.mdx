@@ -6,7 +6,7 @@ slug: cellular-automata
 summary: Rows of cells that follow one tiny rule. A hands-on way to see how simple parts, talking only to their neighbours, build patterns nobody designed.
 objectives: [2]
 minutes: 30
-sims: [cellular-automaton]
+sims: [cellular-automaton, row-by-row]
 readings:
   - book: Interdisciplinary Explorations of Neuroscience (May)
     section: 'the chapter “Greater than the Sum of its Parts”'
@@ -14,6 +14,7 @@ readings:
 updated: 2026-12-21
 ---
 
+import RowByRow from '../../../components/sims/RowByRow.astro';
 import CellularAutomaton from '../../../components/sims/CellularAutomaton.astro';
 
 <Hook title="A shell with a pattern nobody drew">
@@ -60,6 +61,12 @@ The top row is the start. Press **Step** to make the next row, which is drawn un
 Eight answers, each on or off, can be chosen in 2<sup>8</sup> = 256 ways. So there are exactly 256 rules of this kind. To name them, line up the cards from "all three on" to "all three off", write 1 for on and 0 for off, and read the result as a binary number.
 
 For rule 30 the eight answers are 0 0 0 1 1 1 1 0, and in binary 00011110 is 16 + 8 + 4 + 2 = 30.
+
+## Try it: by hand
+
+A computer draws a hundred rows before you can blink. But the idea sits deeper when your own hand has done it. Here is squared paper, a rule and a pencil. If a cell is not right, you see why. Then try the other two exercises: from the number to the rule, and from the picture back to the rule.
+
+<RowByRow id="row-by-row-sim" />
 
 ## Four kinds of behaviour
 
