@@ -1,0 +1,338 @@
+---
+import Support from '../../components/lesson/Support.astro';
+import Base from '../../layouts/Base.astro';
+import { chapterBySlug } from '../../data/chapters';
+import { classNotes } from '../../data/classes';
+import { assignments } from '../../data/assignments';
+import { objectives } from '../../data/objectives';
+import { course, schedule, type ClassEntry } from '../../data/schedule';
+import { readySims } from '../../data/sims';
+import { lessonLinks, writtenLessons } from '../../lib/lessons';
+import { url } from '../../lib/url';
+import { SHEETS } from '../../sheets/sheets';
+
+export function getStaticPaths() {
+  const meetings = schedule.filter((c) => c.n !== null);
+  return meetings.map((c, i) => ({
+    params: { n: String(c.n) },
+    props: { entry: c, prev: meetings[i - 1], next: meetings[i + 1] },
+  }));
+}
+
+interface Props {
+  entry: ClassEntry;
+  prev?: ClassEntry;
+  next?: ClassEntry;
+}
+
+const { entry, prev, next } = Astro.props;
+const n = entry.n!;
+const notes = classNotes[n]!;
+const chapter = entry.chapter ? chapterBySlug(entry.chapter) : undefined;
+const sheet = chapter ? SHEETS.find((s) => s.n === chapter.n) : undefined;
+const assignment = assignments.find((a) => a.class === n);
+
+const links = await lessonLinks();
+const written = await writtenLessons();
+const numbers = entry.lessons ?? [];
+const lessons = numbers.map((num) => ({ num, link: links.find((l) => l.n === num), data: written.get(num)?.data }));
+const ready = lessons.filter((l) => l.link?.ready);
+const minutes = lessons.reduce((sum, l) => sum + (l.data?.minutes ?? 0), 0);
+
+/** The open textbook sections behind this class, gathered under each book */
+const readings = new Map<string, { url: string; sections: string[] }>();
+for (const r of lessons.flatMap((l) => l.data?.readings ?? [])) {
+  const book = readings.get(r.book) ?? { url: r.url, sections: [] };
+  if (!book.sections.includes(r.section)) book.sections.push(r.section);
+  readings.set(r.book, book);
+}
+/** The simulations that belong to these lessons, each listed once, in course order */
+const labs = readySims.filter((s) => s.lessons.some((num) => numbers.includes(num)));
+const goals = [...new Set(lessons.flatMap((l) => l.data?.objectives ?? []))].sort((a, b) => a - b);
+/** The practice tools take a comma separated list of lessons */
+const practice = ready.length ? `?lesson=${ready.map((l) => l.num).join(',')}` : '';
+const depression = entry.chapter === 'depression';
+---
+
+<Base
+  title={`Class ${n}: ${entry.title}`}
+  description={`What class ${n} of ${course.code} covers, which lessons prepare you for it, and how to practise afterwards.`}
+>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={url('/course/')}>Course</a>
+    </nav>
+    <p class="eyebrow">
+      Class {n}
+      {entry.week && <> · Week {entry.week}</>}
+      {entry.kind === 'self-study' && <> · Self-study</>}
+    </p>
+    <h1>{entry.title}</h1>
+    <p class="lede">{notes.about}</p>
+    {depression && <Support />}
+    {
+      chapter && (
+        <p class="ch">
+          Chapter: <a href={url(`/chapters/${chapter.slug}/`)}>{chapter.n}. {chapter.title}</a>
+        </p>
+      )
+    }
+    {entry.note && <p class="callout notice"><span class="callout-title">Note</span>{entry.note}</p>}
+
+    <section aria-labelledby="before-h">
+      <h2 id="before-h">Before the class</h2>
+      {
+        ready.length > 0 ? (
+          <p class="muted small">
+            {ready.length === 1 ? 'One lesson' : `${ready.length} lessons`}, about {minutes} minutes of reading and clicking in total.
+          </p>
+        ) : (
+          <p class="muted small">These lessons are still being written.</p>
+        )
+      }
+      <ul class="lessons">
+        {
+          lessons.map((l) => (
+            <li>
+              {l.link?.ready ? (
+                <a href={l.link.href}>
+                  <span class="ln">{l.num}</span> {l.link.title}
+                </a>
+              ) : (
+                <span class="soon">
+                  <span class="ln">{l.num}</span> {l.link?.title ?? ''} <span class="muted">(coming)</span>
+                </span>
+              )}
+              {l.data && <span class="mins">{l.data.minutes} min</span>}
+              {l.data && <p class="muted">{l.data.summary}</p>}
+            </li>
+          ))
+        }
+      </ul>
+      {
+        readings.size > 0 && (
+          <div class="readings">
+            <h3>In the books</h3>
+            <p class="muted small">The course has no textbook. These are the matching sections of the free, open textbooks.</p>
+            <ul>
+              {[...readings].map(([book, r]) => (
+                <li>
+                  <a href={r.url} rel="noopener">{book}</a>: {r.sections.join('; ')}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="watch-h">
+      <h2 id="watch-h">What trips people up</h2>
+      <p class="watch">{notes.watch}</p>
+    </section>
+
+    {
+      assignment && (
+        <section aria-labelledby="as-h">
+          <h2 id="as-h">The assignment that starts here</h2>
+          <p>
+            <a href={url(`/toolbox/assignments/#${assignment.id}`)}>{assignment.title}</a>: {assignment.skill}
+          </p>
+          <p class="muted small">
+            The instructions and the deadline are on Brightspace. This site never does an assignment for you; it points you at practice with other
+            content.
+          </p>
+        </section>
+      )
+    }
+
+    {
+      labs.length > 0 && (
+        <section aria-labelledby="labs-h">
+          <h2 id="labs-h">Try it yourself</h2>
+          <ul class="labs">
+            {labs.map((s) => (
+              <li>
+                <a href={url(`/lab/${s.slug}/`)}>{s.title}</a>
+                <p class="muted">{s.blurb}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section aria-labelledby="after-h">
+      <h2 id="after-h">After the class</h2>
+      <p>Answer these out loud, without looking. One or two sentences is a full answer.</p>
+      <ol class="ask">
+        {notes.ask.map((q) => <li>{q}</li>)}
+      </ol>
+      {
+        ready.length > 0 && (
+          <p class="go">
+            <a class="btn" href={`${url('/toolbox/quiz/')}${practice}`}>Quiz on these lessons</a>
+            <a class="btn" href={`${url('/toolbox/flashcards/')}${practice}`}>Flashcards on these lessons</a>
+            {sheet && <a class="btn" href={url(`/toolbox/sheets/${sheet.slug}/`)}>Cheat sheet {sheet.n}</a>}
+          </p>
+        )
+      }
+      {
+        goals.length > 0 && (
+          <div class="goals">
+            <h3>Learning objectives this class serves</h3>
+            <ul>
+              {goals.map((g) => <li><span class="gn">{g}</span> {objectives[g]}</li>)}
+            </ul>
+          </div>
+        )
+      }
+    </section>
+
+    <nav class="around" aria-label="Other classes">
+      {prev?.n ? <a class="prev" href={url(`/course/class-${prev.n}/`)}><span class="muted small">Class {prev.n}</span>{prev.title}</a> : <span />}
+      {next?.n ? <a class="next" href={url(`/course/class-${next.n}/`)}><span class="muted small">Class {next.n}</span>{next.title}</a> : <span />}
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 52rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .small {
+    font-size: var(--step--1);
+  }
+  .ch {
+    margin: 0 0 1.5rem;
+  }
+  section {
+    margin: 2.5rem 0;
+  }
+  h2 {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+  .lessons,
+  .labs,
+  .goals ul,
+  .readings ul {
+    list-style: none;
+    padding: 0;
+  }
+  .lessons > li {
+    border-left: 3px solid var(--border);
+    padding: 0.1rem 0 0.1rem 0.9rem;
+    margin: 0.9rem 0;
+  }
+  .lessons a,
+  .labs a {
+    font-weight: 600;
+  }
+  .ln {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--text-muted);
+  }
+  .mins {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+    white-space: nowrap;
+  }
+  .lessons p,
+  .labs p {
+    margin: 0.15rem 0 0;
+    font-size: 0.95rem;
+  }
+  .labs > li {
+    margin: 0.75rem 0;
+  }
+  .readings {
+    margin-top: 1.75rem;
+  }
+  .readings li {
+    margin: 0.4rem 0;
+  }
+  .watch {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .ask {
+    padding-left: 1.2rem;
+  }
+  .ask li {
+    margin: 0.5rem 0;
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  .btn {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.45rem 0.85rem;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+  .goals {
+    margin-top: 2rem;
+  }
+  .goals li {
+    margin: 0.4rem 0;
+    display: flex;
+    gap: 0.6rem;
+  }
+  .gn {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .around {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .around a {
+    display: block;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .around a:hover {
+    text-decoration: underline;
+  }
+  .around .next {
+    text-align: right;
+  }
+  .around span.small {
+    display: block;
+    font-weight: 400;
+  }
+</style>

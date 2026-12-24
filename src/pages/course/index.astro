@@ -15,7 +15,10 @@ const byNumber = new Map(links.map((l) => [l.n, l]));
   <div class="container page">
     <p class="eyebrow">{course.code} · {course.institution}</p>
     <h1>The course, class by class</h1>
-    <p class="lede">What each class covers, which lessons prepare you for it, and when the assignments start. The course has no textbook: the readings are free, open textbooks.</p>
+    <p class="lede">
+      What each class covers, which lessons prepare you for it, and when the assignments start. The course has no textbook: the readings are free, open
+      textbooks. Every class title below opens a page of its own, with what to read first, what trips people up, and questions to answer afterwards.
+    </p>
     {
       !course.datesConfirmed && (
         <p class="callout notice">
@@ -38,7 +41,7 @@ const byNumber = new Map(links.map((l) => [l.n, l]));
                 {c.date && <span class="wk">{c.date}</span>}
               </div>
               <div class="what">
-                <h3 class="ct">{c.title}</h3>
+                <h3 class="ct">{c.n !== null ? <a href={url(`/course/class-${c.n}/`)}>{c.title}</a> : c.title}</h3>
                 {chapter && (
                   <p class="ch">
                     <a href={url(`/chapters/${chapter.slug}/`)}>

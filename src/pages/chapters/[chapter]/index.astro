@@ -67,7 +67,7 @@ const next = chapters[i + 1];
               <ul>
                 {classes.map((c) => (
                   <li>
-                    <strong>Class {c.n}</strong>: {c.title}
+                    <strong>Class {c.n}</strong>: {c.n !== null ? <a href={url(`/course/class-${c.n}/`)}>{c.title}</a> : c.title}
                     {c.assignment && <span class="muted"> · {c.assignment}</span>}
                   </li>
                 ))}

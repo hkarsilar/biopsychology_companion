@@ -73,6 +73,8 @@ test.describe('what can be found', () => {
       ['broca', 'atlas/broca/'],
       ['phantom limb', 'cases/phantom-limb/'],
       ['depresion', 'chapters/depression/'],
+      ['class 11', 'course/class-11/'],
+      ['what should i read before class 7', 'course/class-7/'],
     ];
     const wrong = wanted.flatMap(([q, href]) => {
       const first = library.find(q).hits.slice(0, 4).map((h) => h.item.href);

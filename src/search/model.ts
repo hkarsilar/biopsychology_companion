@@ -9,6 +9,7 @@ export const KINDS = {
   lab: { name: 'Lab', many: 'Labs' },
   case: { name: 'Case file', many: 'Case files' },
   tool: { name: 'Tool', many: 'Tools' },
+  class: { name: 'Class', many: 'Classes' },
   page: { name: 'Page', many: 'Other pages' },
 } as const;
 export type Kind = keyof typeof KINDS;
@@ -90,7 +91,7 @@ const ALSO: Record<string, string> = {
 
 const WEIGHT = { title: 10, more: 7, heading: 5, about: 3, text: 1.4 };
 /** A good answer of one of these kinds goes a little before the others */
-const LIKED: Record<Kind, number> = { lesson: 1.12, question: 1, word: 1.1, part: 1.1, lab: 1, case: 0.95, tool: 1.3, page: 0.95 };
+const LIKED: Record<Kind, number> = { lesson: 1.12, question: 1, word: 1.1, part: 1.1, lab: 1, case: 0.95, tool: 1.3, class: 0.85, page: 0.95 };
 
 interface Unit {
   item: number;

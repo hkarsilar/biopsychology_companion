@@ -13,6 +13,7 @@ function builtPages(): string[] {
     for (const lesson of sub(`chapters/${chapter}`)) found.push(`chapters/${chapter}/${lesson}/`);
   }
   for (const sim of sub('lab')) found.push(`lab/${sim}/`);
+  for (const c of sub('course')) if (c.startsWith('class-')) found.push(`course/${c}/`);
   return found;
 }
 

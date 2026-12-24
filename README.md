@@ -38,6 +38,7 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/data/assignments.ts` | The six portfolio assignments and the practice that matches each one, shown on `/toolbox/assignments/`. A test checks that every lab and page it names exists |
 | `src/sims/row-by-row/` | “Row by row”: a cellular automaton by hand, for the first assignment. `RULES` in `model.ts` leaves out the rules that are drawn in class |
 | `src/search/` | The search of the whole site: `collect.ts` (what can be found), `model.ts` (how the best pages are found, and everyday words such as “memory loss” for amnesia), `pages.ts` (pages that are not made from a list), `box.ts` |
+| `src/data/classes.ts` | What each of the 15 classes is about, what trips people up, and the questions to answer afterwards. The schedule itself stays in `schedule.ts`; the pages are `/course/class-<n>/` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |
 | `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Yourself (an experiment without a computer), Notice, CheckYourself, Faq, Term, Math… |
