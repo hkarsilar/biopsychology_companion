@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ATLAS_IDS } from '../atlas/places';
 import { chapters } from '../data/chapters';
 import { lesions, LEVELS, nameOf, PLACES, signsOf, ZONES, type Lesion, type Level } from './model';
+import { type State, summary } from './chart';
 import { against, fitting, minutes, next, resultOf, shortest, stars, TESTS, testsFor, worth } from './tests';
 import { fill, patient, today } from './patient';
 import { explain, pair, PATTERNS, SIGNS, tell } from './words';
@@ -124,5 +125,17 @@ describe('Where is the lesion?', () => {
     expect(best(signs)).toEqual([]);
     expect(pair(signs)).toEqual({ two: [{ place: 'fusiform', hit: 'both' }, { place: 'mt', hit: 'both' }], extra: [] });
     expect(pair(['lost:faces', 'lost:motion', 'lost:fear'])).toBeNull();
+  });
+});
+
+describe('the chart in words', () => {
+  const parts = ['face', 'arm'];
+  const say = (seen: Record<string, State>) => summary('numb', parts, (sign) => seen[sign] ?? 'open');
+  it('says "everywhere" only when every part has been tested', () => {
+    expect(say({})).toBe('not tested');
+    expect(say({ 'numb:arm:left': 'ok' })).toBe('works on left arm; not tested on right half of the face, left half of the face, right arm');
+    expect(say({ 'numb:arm:left': 'bad', 'numb:arm:right': 'ok' })).toBe('fails on left arm; works on right arm; not tested on right half of the face, left half of the face');
+    expect(say({ 'numb:arm:left': 'ok', 'numb:arm:right': 'ok', 'numb:face:left': 'ok', 'numb:face:right': 'ok' })).toBe('works everywhere');
+    expect(say({ 'numb:arm:left': 'bad', 'numb:arm:right': 'ok', 'numb:face:left': 'ok', 'numb:face:right': 'ok' })).toBe('fails on left arm');
   });
 });

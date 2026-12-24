@@ -64,18 +64,29 @@ export const CHART_CSS = /* css */ `
 `;
 export const KEY_HTML = `<p class="key"><span><i></i>not tested</span><span class="ok"><i></i>works</span><span class="bad"><i></i>fails</span></p>`;
 
+/** The picture in words. As long as some parts have not been tested, it says which ones, and never "everywhere". */
+export function summary(kind: Kind, parts: string[], state: (sign: string) => State): string {
+  const places = (wanted: State): string[] =>
+    parts.flatMap((part) => {
+      const sides = SIDES.filter((side) => state(`${kind}:${part}:${side}`) === wanted);
+      return sides.map((side) => `${side} ${PART_NAME[part]}`);
+    });
+  const [bad, ok, open] = [places('bad'), places('ok'), places('open')];
+  if (!bad.length && !ok.length) return 'not tested';
+  if (!open.length) return bad.length ? `fails on ${bad.join(', ')}` : 'works everywhere';
+  return [bad.length && `fails on ${bad.join(', ')}`, ok.length && `works on ${ok.join(', ')}`, `not tested on ${open.join(', ')}`].filter(Boolean).join('; ');
+}
+
 /** One of the three bodies. With `pick`, every part is a box that can be ticked. */
 export function body(kind: Kind, state: (sign: string) => State, pick = false, finger = true): string {
   const id = `h${++uid}`;
   const name = KINDS.find((k) => k.id === kind)!;
   const parts = kind === 'weak' ? ['brow', 'face', 'arm', 'leg'] : ['face', 'arm', 'leg', ...(finger ? ['finger'] : [])];
-  const bad: string[] = [];
   const groups = SIDES.map((side) => {
     const one = parts
       .map((part) => {
         const sign = `${kind}:${part}:${side}`;
         const s = state(sign);
-        if (s === 'bad') bad.push(`${side} ${PART_NAME[part]}`);
         const paint = s === 'bad' ? `url(#${id})` : '';
         const l = LIMB[part];
         const shape = l
@@ -87,8 +98,7 @@ export function body(kind: Kind, state: (sign: string) => State, pick = false, f
       .join('');
     return `<g${side === 'left' ? ' transform="scale(-1 1)"' : ''}>${one}</g>`;
   }).join('');
-  const any = parts.some((p) => state(`${kind}:${p}:left`) !== 'open');
-  const label = bad.length ? `${name.name}: fails on ${bad.join(', ')}` : `${name.name}: ${any ? 'works everywhere' : 'not tested'}`;
+  const label = `${name.name}: ${summary(kind, parts, state)}`;
   return `<figure><figcaption>${name.name}</figcaption><svg class="body" viewBox="-60 0 120 234"${pick ? ` role="group" aria-label="${name.name}: click on what does not work"` : ` role="img" aria-label="${label}"`}>
     <defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#ffd9d9"/><rect width="2.9" height="5" fill="#e5484d"/></pattern></defs>
     <path class="torso" d="${TORSO}"/>${groups}<text x="-58" y="20" aria-hidden="true">R</text><text x="50" y="20" aria-hidden="true">L</text></svg></figure>`;
