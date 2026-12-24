@@ -20,10 +20,12 @@ npm run speed      # Lighthouse on five kinds of page (needs CHROME_PATH)
 ```
 
 `npm run speed` serves `dist/` and scores the home page, a lesson, a lab, the flashcards
-and the atlas. Every page has to reach 0.9 for performance and 0.95 for accessibility;
-the atlas is held to 0.8, because its point is a 441 KB brain model that the browser has to
-unpack before anything is on screen. The settings are in
-`lighthouserc.json`, and the same check runs on every pull request as the `speed` job.
+and the atlas, three runs each. Every page has to reach 0.9 for performance and 0.95 for
+accessibility. The atlas is the exception: it has to unpack a 441 KB brain model before
+anything is on screen, which costs about 0.2 of its score on a two-core machine and much
+less on a fast one, so there its performance score is only reported and the gate is the
+weight of the page instead. The settings are in `lighthouserc.json`, and the same check
+runs on every pull request as the `speed` job.
 
 ## How it is organised
 

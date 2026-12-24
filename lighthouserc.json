@@ -21,31 +21,86 @@
         {
           "matchingUrlPattern": "^(?!.*atlas).*$",
           "assertions": {
-            "categories:performance": ["error", { "minScore": 0.9 }],
-            "categories:accessibility": ["error", { "minScore": 0.95 }],
-            "categories:best-practices": ["error", { "minScore": 0.9 }],
-            "categories:seo": ["error", { "minScore": 0.9 }],
-            "total-byte-weight": ["warn", { "maxNumericValue": 900000 }],
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "total-byte-weight": [
+              "warn",
+              {
+                "maxNumericValue": 900000
+              }
+            ],
             "unused-javascript": "off",
             "uses-long-cache-ttl": "off",
-            "csp-xss": "off"
+            "csp-xss": "off",
+            "cache-insight": "off"
           }
         },
         {
           "matchingUrlPattern": ".*atlas.*",
           "assertions": {
-            "categories:performance": ["error", { "minScore": 0.8 }],
-            "categories:accessibility": ["error", { "minScore": 0.95 }],
-            "categories:best-practices": ["error", { "minScore": 0.9 }],
-            "categories:seo": ["error", { "minScore": 0.9 }],
-            "total-byte-weight": ["warn", { "maxNumericValue": 1300000 }],
+            "categories:performance": [
+              "warn",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 0.9
+              }
+            ],
+            "total-byte-weight": [
+              "error",
+              {
+                "maxNumericValue": 1300000
+              }
+            ],
             "unused-javascript": "off",
             "uses-long-cache-ttl": "off",
-            "csp-xss": "off"
+            "csp-xss": "off",
+            "cache-insight": "off"
           }
         }
       ]
     },
-    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
   }
 }
