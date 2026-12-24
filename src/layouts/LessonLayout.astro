@@ -6,6 +6,7 @@ import { objectives } from '../data/objectives';
 import { schedule } from '../data/schedule';
 import { neighbours, lessonLinks, type LessonEntry } from '../lib/lessons';
 import { partsIn } from '../lib/atlas';
+import { casesOf } from '../lib/cases';
 import { url } from '../lib/url';
 
 interface Props {
@@ -21,6 +22,7 @@ const toc = headings.filter((h) => h.depth === 2);
 const { prev, next } = await neighbours(d.number);
 const siblings = (await lessonLinks()).filter((l) => l.chapter.slug === chapter.slug);
 const parts = await partsIn(d.number);
+const cases = await casesOf(d.number);
 const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
@@ -118,6 +120,22 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
                     <i style={`background: ${p.color}`} aria-hidden="true" />
                     {p.name}
                   </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        cases.length > 0 && (
+          <section class="cases" aria-labelledby="cases-h">
+            <h2 id="cases-h">Case files for this lesson</h2>
+            <ul>
+              {cases.map((c) => (
+                <li>
+                  <a href={c.href}>{c.data.title}</a>
+                  <span>{c.data.line}</span>
                 </li>
               ))}
             </ul>
@@ -401,6 +419,45 @@ const updated = d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: '
     height: 0.75rem;
     border-radius: 50%;
     flex: none;
+  }
+  .cases {
+    margin-top: 3rem;
+  }
+  .cases ul {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .cases li {
+    position: relative;
+    margin: 0;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+  }
+  .cases li:hover {
+    border-color: var(--accent);
+  }
+  .cases a {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .cases a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .cases span {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: var(--text-muted);
   }
   .readings {
     margin-top: 3rem;

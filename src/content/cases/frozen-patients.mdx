@@ -1,0 +1,65 @@
+---
+title: The frozen patients
+name: The frozen patients
+year: 1982
+when: San José, California, July 1982
+chapter: 4
+line: A man of about forty sat like a statue. The day before, he had been healthy.
+lessons: ['4.7']
+labs: [action-gate]
+tests:
+  - ask: You ask him to stand up. Can he do it?
+    short: stand up when he wants to
+    works: false
+    ability: start
+    say: Nothing happens, or something begins after a very long time. He wants to, and the movement does not start.
+  - ask: Is he awake?
+    short: be awake and follow everything
+    works: true
+    say: When somebody put a pencil into his hand, he slowly wrote that he could not move, and that he knew what he wanted to say.
+  - ask: You lift his arm and let go. Does it fall down?
+    short: let an arm fall
+    works: false
+    say: It stays where you left it, like the arm of a wax doll. All muscles are tense at the same time.
+  - ask: Does he feel it when you touch his arm?
+    short: feel a touch
+    works: true
+    ability: touch
+    say: The way in is fine. The muscles and their nerves are healthy, too.
+  - ask: He gets L-dopa, from which the brain makes dopamine. Can he move an hour later?
+    short: move after a dose of L-dopa
+    works: true
+    say: He gets up, walks and talks. For the doctors it was like seeing somebody come back to life.
+where:
+  ask: He is awake, his muscles are healthy, and dopamine sets him free. Which small structure has died?
+  options: ['The hippocampus', 'The substantia nigra', 'The primary motor cortex', 'The cerebellum']
+  answer: 1
+  say: The substantia nigra in the midbrain sends dopamine to the basal ganglia. Without it, the brake of the basal ganglia stays on, and no movement gets through.
+  parts: [substantia-nigra, putamen, caudate]
+  look: [62, 6]
+sources:
+  - { text: 'Langston (2017), The MPTP story, Journal of Parkinson’s Disease', url: 'https://doi.org/10.3233/JPD-179006' }
+  - { text: 'Langston et al. (1983), Chronic Parkinsonism in humans due to a product of meperidine-analog synthesis, Science' }
+---
+
+## What happened
+
+In July 1982, the neurologist William Langston was called to a patient who did not move and did not speak. It looked like <Term id="parkinsons-disease">**Parkinson's disease**</Term> in its last stage. But Parkinson's needs many years for this, and the patient was in his early forties. His symptoms had come overnight. A few days later, his girlfriend was brought in with the same picture, and then others.
+
+They all had taken the same drug. Somebody had tried to make a new kind of heroin in a private laboratory and had worked carelessly. The powder contained a by-product with the name MPTP. Langston found a forgotten report about a chemistry student who had made the same mistake some years before.
+
+L-dopa helped at once. But after some weeks the side effects were severe, and the patients stayed ill for the rest of their lives.
+
+<Examine case="frozen-patients" />
+
+<Where case="frozen-patients" />
+
+## What it teaches
+
+**Wanting to move and moving are two steps.** Between them sit the <Term id="basal-ganglia">basal ganglia</Term>. They hold back all movements and let one through. Dopamine helps them to let go. In lesson 4.7, you can turn the dopamine down and see it.
+
+**A catastrophe became a tool.** MPTP is harmless itself. Inside the brain it is changed into a substance that looks like dopamine to the cells of the substantia nigra. They pull it in with their own pumps, and it poisons their power plants. For the first time, researchers could copy the illness in animals and test treatments. Operations in which an electrode calms a small nucleus deep in the brain, called deep brain stimulation, were tried out in this way.
+
+## Be careful
+
+These patients did not have Parkinson's disease. They had the same loss of cells, from another cause, and all at once. In the real illness, the loss begins many years before the first tremor, and other cells die, too. Many patients lose their sense of smell first, which the dopamine story does not explain.

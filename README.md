@@ -30,6 +30,8 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/study/` | The study plan (`plan-model.ts` has the rules) and the memory experiment of the study guide |
 | `src/content/atlas/` | The brain atlas: one Markdown file for each part of the brain |
 | `src/atlas/` | The code of the atlas: `places.ts` (groups, and small places that the model brain has no shape for), `tasks.ts` (everyday tasks), `search.ts` |
+| `src/content/cases/` | The case files: one MDX file for each patient |
+| `src/cases/` | The code of the case files: the examination, the question about the place, and the table for double dissociations |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |
 | `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Yourself (an experiment without a computer), Notice, CheckYourself, Faq, Term, Math… |
@@ -72,6 +74,17 @@ Every file in `src/content/atlas/` is one page. The name of the file is the name
 - `lessons`: only for lessons that teach the part without its name. All others are found by themselves: the build counts how often a lesson mentions each part, and links both ways.
 
 Name, one-line description and colour come from `src/sims/shared/brain/regions.ts`, or from `src/atlas/places.ts` for small places such as the locus coeruleus. The everyday tasks on the front page ("What does it take to catch a ball?") are in `src/atlas/tasks.ts`; every step says what the part does and what is lost without it. `npx vitest run src/atlas` checks that all names and connections exist.
+
+### Adding a case file
+
+Every file in `src/content/cases/` is one page at `/cases/<file name>/`. The text has always the same order: "What happened", the examination (`<Examine case="…" />`), the question about the place (`<Where case="…" />`), "What it teaches" and "Be careful". The examination and the question are data at the top of the file:
+
+- `tests`: 4 to 7 tests with `ask`, `short` (for the two lists), `works` and `say` (what really happened). `ability` names an entry of `src/cases/abilities.ts`; the table on the front page finds double dissociations with it.
+- `where`: the question with 3 to 5 `options`, the `answer` (0 is the first), and `parts` of the brain atlas that light up. Leave `parts` out when the damage is not in the brain.
+- `lessons`, the most important first. The lessons, chapters and atlas pages link back by themselves.
+- `sources`. Write only what a source says, and mark an invented person with `invented: true`.
+
+`npx vitest run src/cases` and the build check that all lessons, labs, brain parts and words exist. **No patients from an assignment of the course**: the students have to solve those themselves.
 
 ### The sorter
 

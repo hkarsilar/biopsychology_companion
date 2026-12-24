@@ -53,4 +53,61 @@ const atlas = defineCollection({
   }),
 });
 
-export const collections = { lessons, atlas };
+/** A test in a case file: guess first, then see */
+const test = z.strictObject({
+  /** What the person is asked to do. Reads well after "Can they do this?" */
+  ask: z.string(),
+  /** The same in a few words, for the two lists: 'repeat a number' */
+  short: z.string(),
+  works: z.boolean(),
+  /** What really happened */
+  say: z.string(),
+  /** Entry of src/cases/abilities.ts, or several, for comparing patients */
+  ability: z.union([z.string(), z.array(z.string())]).optional(),
+});
+
+/** One file per case. The text stands below; the examination and the question about the place are data. */
+const cases = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/content/cases' }),
+  schema: z.strictObject({
+    title: z.string(),
+    /** How the person is called in the books, for lists and small spaces */
+    name: z.string(),
+    /** When it happened, for the order by year */
+    year: z.number().int(),
+    /** Place and time in words */
+    when: z.string(),
+    chapter: z.number().int().min(1).max(9),
+    /** One sentence that makes you want to open the file */
+    line: z.string(),
+    /** A typical course with an invented person */
+    invented: z.boolean().default(false),
+    /** Shows the note on where to find help */
+    support: z.boolean().default(false),
+    lessons: z.array(z.string()).min(1),
+    labs: z.array(z.string()).default([]),
+    tests: z.array(test).min(4).max(7),
+    /** Buttons of the examination, when "Can" and "Cannot" do not fit */
+    words: z.tuple([z.string(), z.string()]).optional(),
+    /** Heading of the examination, when there is nobody to examine */
+    examine: z.string().optional(),
+    where: z.strictObject({
+      /** Heading, when the question is not about the place or the cause */
+      title: z.string().optional(),
+      ask: z.string(),
+      options: z.array(z.string()).min(3).max(5),
+      answer: z.number().int().min(0),
+      say: z.string(),
+      /** Parts of the atlas that are damaged, the most important first; empty when the damage is not in the brain */
+      parts: z.array(z.string()).default([]),
+      side: z.enum(['left', 'right']).optional(),
+      /** Turn and tilt of the first view, in degrees */
+      look: z.tuple([z.number(), z.number()]).optional(),
+      /** Look through the cortex, because not all of the parts can be seen from outside */
+      glass: z.boolean().optional(),
+    }),
+    sources: z.array(z.strictObject({ text: z.string(), url: z.url().optional() })).min(1),
+  }),
+});
+
+export const collections = { lessons, atlas, cases };

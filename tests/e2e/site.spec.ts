@@ -36,6 +36,11 @@ const pages = [
     'atlas/broca/',
     'atlas/raphe-nuclei/',
     'atlas/lateral-ventricle/',
+    // All case files are opened in cases.spec.ts
+    'cases/',
+    'cases/hm/',
+    'cases/john-dalton/',
+    'cases/depression/',
     'about/',
     'teachers/',
     'accessibility/',

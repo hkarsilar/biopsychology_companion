@@ -1,0 +1,23 @@
+---
+import type { Question } from '../../cases/where';
+import { caseFile, inScript } from '../../lib/cases';
+import { url } from '../../lib/url';
+
+interface Props {
+  case: string;
+}
+const { data } = await caseFile(Astro.props.case);
+const w: Question = data.where;
+---
+
+<nc-where class="bleed" base={url('/atlas/')}>
+  <script type="application/json" is:inline set:html={inScript(w)} />
+  <noscript>
+    <h3>{w.ask}</h3>
+    <p><strong>{w.options[w.answer]}.</strong> {w.say}</p>
+  </noscript>
+</nc-where>
+
+<script>
+  import '../../cases/where';
+</script>

@@ -1,0 +1,246 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Examine from '../../components/cases/Examine.astro';
+import Where from '../../components/cases/Where.astro';
+import Support from '../../components/lesson/Support.astro';
+import Term from '../../components/lesson/Term.astro';
+import { caseFiles, type CaseFile } from '../../lib/cases';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const all = await caseFiles();
+  return all.map((file, i) => ({ params: { case: file.id }, props: { file, prev: all[i - 1], next: all[i + 1] } }));
+}
+interface Props {
+  file: CaseFile;
+  prev?: CaseFile;
+  next?: CaseFile;
+}
+const { file, prev, next } = Astro.props;
+const { data, lessons, labs, parts, chapter } = file;
+const { Content } = await render(file.entry);
+---
+
+<Base title={`${data.title}: case file`} description={data.line}>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a> <span aria-hidden="true">/</span> <a href={url('/cases/')}>Case files</a></nav>
+    <header class="folder">
+      <p class="eyebrow">Case file · {data.when}</p>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.line}</p>
+      <p class="tags">
+        <a class="chip" href={url(`/chapters/${chapter.slug}/`)}>Chapter {chapter.n}: {chapter.title}</a>
+        {data.invented && <span class="chip">An invented person with a typical story</span>}
+      </p>
+    </header>
+    {data.support && <Support />}
+
+    <div class="text">
+      <Content components={{ Examine, Where, Term }} />
+
+      <section class="meet" aria-labelledby="meet">
+        <h2 id="meet">Read and try</h2>
+        <ul class="lessons">
+          {
+            lessons.map((l) => (
+              <li>
+                <a href={l.href}>
+                  <b>{l.n}</b> {l.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        {labs.length > 0 && <p>Labs: {labs.map((s, i) => <>{i > 0 && ', '}<a href={url(`/lab/${s.slug}/`)}>{s.title}</a></>)}.</p>}
+        {parts.length > 0 && <p>In the brain atlas: {parts.map((p, i) => <>{i > 0 && ', '}<a href={p.href} title={p.job}>{p.name}</a></>)}.</p>}
+        <p class="ways">
+          <a class="way" href={url(`/toolbox/quiz/?lesson=${lessons[0].n}`)}>Quiz for {lessons[0].n}</a>
+          <a class="way" href={url(`/toolbox/flashcards/?lesson=${lessons[0].n}`)}>Flashcards for {lessons[0].n}</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ul class="sources">
+          {data.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.text}</a> : s.text}</li>)}
+        </ul>
+      </section>
+    </div>
+
+    <nav class="prevnext" aria-label="More case files">
+      {
+        prev ? (
+          <a class="pn" href={prev.href}>
+            <span>← Before</span>
+            <b>{prev.data.name}</b>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a class="pn next" href={next.href}>
+            <span>Next →</span>
+            <b>{next.data.name}</b>
+          </a>
+        ) : (
+          <a class="pn next" href={url('/cases/')}>
+            <span>Back to the start</span>
+            <b>Case files</b>
+          </a>
+        )
+      }
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 60rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.6rem;
+    color: var(--text-faint);
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  /* A paper folder with a tab */
+  .folder {
+    position: relative;
+    padding: 1.4rem 1.6rem 1.2rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 0 var(--radius) var(--radius) var(--radius);
+    background: var(--surface);
+    margin-bottom: 1.5rem;
+  }
+  .folder::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: -0.75rem;
+    width: 9rem;
+    height: 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-bottom: 0;
+    border-radius: var(--radius-s) var(--radius-s) 0 0;
+    background: var(--surface);
+  }
+  .folder h1 {
+    margin: 0.2rem 0 0.6rem;
+  }
+  .folder .lede {
+    margin: 0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.9rem 0 0;
+  }
+  .text {
+    max-width: var(--content-width);
+    margin-inline: auto;
+  }
+  .text :global(h2) {
+    font-size: var(--step-2);
+    margin: 2rem 0 0.5rem;
+  }
+  .text :global(nc-examine),
+  .text :global(nc-where) {
+    display: block;
+    margin-block: 1.8rem;
+  }
+  /* As wide as the folder, when there is room */
+  @media (min-width: 64rem) {
+    .text :global(nc-examine),
+    .text :global(nc-where) {
+      margin-inline: calc((var(--content-width) - 57rem) / 2);
+    }
+  }
+  .lessons {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.8rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .lessons li {
+    margin: 0;
+  }
+  .lessons a {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .lessons a:hover {
+    border-color: var(--accent);
+  }
+  .lessons b {
+    color: var(--accent);
+    margin-right: 0.35rem;
+  }
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0;
+  }
+  .way {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0.3rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .way:hover {
+    background: var(--accent-soft);
+  }
+  .sources {
+    font-size: 0.93rem;
+    padding-left: 1.2rem;
+  }
+  .prevnext {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 3rem auto 0;
+    max-width: var(--content-width);
+  }
+  .pn {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .pn:hover {
+    border-color: var(--accent);
+  }
+  .pn span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .pn b {
+    font-family: var(--font-display);
+  }
+  .next {
+    text-align: right;
+    grid-column: 2;
+  }
+</style>

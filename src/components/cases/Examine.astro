@@ -1,0 +1,25 @@
+---
+import type { Examination } from '../../cases/examine';
+import { caseFile, inScript } from '../../lib/cases';
+
+interface Props {
+  case: string;
+}
+const { data } = await caseFile(Astro.props.case);
+const words = data.words ?? ['Can', 'Cannot'];
+const x: Examination = { who: data.name, title: data.examine, words, tests: data.tests.map(({ ask, short, works, say }) => ({ ask, short, works, say })) };
+---
+
+<nc-examine class="bleed">
+  <script type="application/json" is:inline set:html={inScript(x)} />
+  <noscript>
+    <h3>The examination</h3>
+    <ul>
+      {x.tests.map((t) => <li><strong>{t.ask}</strong> {words[t.works ? 0 : 1]}. {t.say}</li>)}
+    </ul>
+  </noscript>
+</nc-examine>
+
+<script>
+  import '../../cases/examine';
+</script>

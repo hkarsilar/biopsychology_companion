@@ -7,6 +7,7 @@ import { loadBank } from '../../practice/quiz-model';
 import { TRAINER } from '../../exam/trainer';
 import { ATLAS_IDS } from '../../atlas/places';
 import { coreChapters } from '../../data/chapters';
+import { caseFiles } from '../../lib/cases';
 
 const questions = (await Promise.all(coreChapters.map((c) => loadBank(c.n!)))).flat().length;
 
@@ -15,6 +16,7 @@ const tools = [
   { title: 'Flashcards', blurb: `${CARDS.length} cards with words and pictures of the brain. The ones that you find hard come back sooner.`, href: url('/toolbox/flashcards/'), ready: true },
   { title: 'Practice quizzes', blurb: `${questions} questions with explanations: choose, calculate, point at the brain, or answer in your own words.`, href: url('/toolbox/quiz/'), ready: true },
   { title: 'Brain atlas', blurb: `${ATLAS_IDS.length} parts of the brain in three dimensions: where each one is, what it does, what it talks to, and what is lost without it.`, href: url('/atlas/'), ready: true },
+  { title: 'Case files', blurb: `${(await caseFiles()).length} people who taught us something about the brain. Examine them, find the place, and see what the case really shows.`, href: url('/cases/'), ready: true },
   { title: 'Exam warm-ups', blurb: 'Six mock exams for the midterm and the final, half or whole, with a clock, explanations and good answers for each essay.', href: url('/toolbox/exam/'), ready: true },
   { title: 'Essay trainer', blurb: `${TRAINER.length} essays in small steps: plan your answer, write it, mark it with a checklist, and compare it with a good one.`, href: url('/toolbox/essays/'), ready: true },
   { title: 'Study plan', blurb: 'From today to your exam: what to read, what to repeat, and when. If you miss a day, the plan moves by itself.', href: url('/toolbox/plan/'), ready: true },

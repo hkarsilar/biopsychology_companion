@@ -1,0 +1,65 @@
+---
+title: The woman who played tennis in the scanner
+name: The woman in the scanner
+year: 2005
+when: Cambridge, England, late 2005
+chapter: 5
+line: For five months, she had shown no sign that she was there. Then somebody asked her to imagine a game of tennis.
+lessons: ['5.4', '5.6', '4.8']
+labs: [a-minus-b, method-map, brainstem-cut]
+tests:
+  - ask: Does she open her eyes, and does she sleep at night?
+    short: be awake and asleep in turns
+    works: true
+    say: She has days and nights. This is what separates her state from a coma.
+  - ask: Can she squeeze your hand when you ask her to?
+    short: squeeze a hand on request
+    works: false
+    say: Never, although it was tried again and again. So the diagnosis was a vegetative state, awake but not aware.
+  - ask: She hears the sentence “Imagine that you play tennis” in the scanner. Does her motor system answer?
+    short: imagine a game of tennis on request
+    works: true
+    say: The supplementary motor area became active, and it stayed active for half a minute, until she was told to rest.
+  - ask: She is asked to walk through her house in her mind. Is the pattern the same as for tennis?
+    short: the same pattern for both requests
+    works: false
+    say: It is a different one, with an area for places. It looks just like the pattern of twelve healthy volunteers.
+  - ask: Can anybody hold a conversation in this way?
+    short: answer yes and no (another patient)
+    works: true
+    say: Some years later, a man used tennis for “yes” and the house for “no”. He answered five of six questions about his family, all five correctly.
+where:
+  ask: The body does not answer. Which area told the researchers that she was imagining tennis?
+  options: ['The supplementary motor area', 'The primary visual cortex', 'The cerebellum', 'The medulla']
+  answer: 0
+  say: The supplementary motor area prepares movements that come from yourself, also when you only imagine them. The lit area shows activity here and not damage. The other lit area, the parahippocampal cortex, answers to places.
+  parts: [sma, parahippocampal]
+  glass: true
+  look: [55, 40]
+sources:
+  - { text: 'Owen et al. (2006), Detecting awareness in the vegetative state, Science' }
+  - { text: 'Monti et al. (2010), Willful modulation of brain activity in disorders of consciousness, New England Journal of Medicine', url: 'https://doi.org/10.1056/NEJMoa0905370' }
+  - { text: 'Hopkin (2006), Thoughts of woman in “waking coma” revealed, Nature News', url: 'https://www.nature.com/news/2006/060904/full/news060904-11.html' }
+---
+
+## What happened
+
+In July 2005, a woman of 23 was badly hurt in a car accident. She survived. She opened her eyes, but she did not follow anything with them, and she did not answer to any request. After five months, nothing had changed.
+
+The neuroscientist Adrian Owen put her into an <Term id="fmri">fMRI</Term> scanner and gave her two tasks: play tennis, and walk through all the rooms of your house. He had chosen them because in healthy people they look completely different on the scan, and because nobody does either of them by accident.
+
+<Examine case="playing-tennis" />
+
+<Where case="playing-tennis" />
+
+## What it teaches
+
+**A method can open a door that behaviour cannot.** Doctors decide whether somebody is conscious by looking for movements. Whoever is aware and cannot move at all will be missed. In 2010, five of 54 patients could do the task, and four of these five had been classified as vegetative.
+
+**The control condition is everything.** The two tasks were each other's control: the same scanner, the same voice, the same ears, and a different thought. This is the logic of lesson 5.4.
+
+## Be careful
+
+One critic asked: perhaps the brain only reacted to the *word* "tennis", without anybody at home? Owen's answer was the time: a reaction to a word lasts for some seconds and not for thirty. Most researchers find this convincing, but not all.
+
+And the other direction is just as important. If a patient shows *nothing* in the scanner, this does not prove that nobody is there. She may be deaf, asleep, or unable to concentrate. In similar tests with EEG, even some healthy volunteers show no clear signal.

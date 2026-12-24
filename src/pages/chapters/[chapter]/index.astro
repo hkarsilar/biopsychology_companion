@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import { chapters, type Chapter } from '../../../data/chapters';
 import { schedule } from '../../../data/schedule';
 import { readySims } from '../../../data/sims';
+import { caseFiles } from '../../../lib/cases';
 import { lessonLinks } from '../../../lib/lessons';
 import { url } from '../../../lib/url';
 
@@ -15,6 +16,7 @@ const lessons = (await lessonLinks()).filter((l) => l.chapter.slug === chapter.s
 const ready = lessons.filter((l) => l.ready).length;
 const classes = schedule.filter((c) => c.chapter === chapter.slug);
 const sims = readySims.filter((s) => s.chapter === chapter.slug);
+const cases = (await caseFiles()).filter((c) => c.chapter.slug === chapter.slug);
 const i = chapters.indexOf(chapter);
 const prev = chapters[i - 1];
 const next = chapters[i + 1];
@@ -68,6 +70,20 @@ const next = chapters[i + 1];
                 ))}
               </ul>
               <a href={url('/course/')}>See the whole schedule</a>
+            </div>
+          )
+        }
+        {
+          cases.length > 0 && (
+            <div class="card">
+              <h2 class="side-h">Case files</h2>
+              <ul>
+                {cases.map((c) => (
+                  <li>
+                    <a href={c.href}>{c.data.title}</a>
+                  </li>
+                ))}
+              </ul>
             </div>
           )
         }

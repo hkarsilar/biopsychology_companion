@@ -1,0 +1,70 @@
+---
+title: The man who wrote a book with one eyelid
+name: Jean-Dominique Bauby
+year: 1995
+when: France, December 1995
+chapter: 4
+line: Everybody thought that he was in a coma. He heard every word.
+lessons: ['4.8']
+labs: [brainstem-cut]
+tests:
+  - ask: Can he understand what the doctors say next to his bed?
+    short: understand what people say
+    works: true
+    ability: understand
+    say: Every word. This is the most important thing to know about this state.
+  - ask: Can he move a finger?
+    short: move a finger
+    works: false
+    ability: start
+    say: Neither fingers nor toes, neither lips nor tongue. The orders leave the cortex and do not arrive.
+  - ask: Can he look up and down and blink?
+    short: look up and down, and blink
+    works: true
+    say: These movements are controlled in the midbrain, above the damage. In his case, only the left eyelid was left. The right eye had to be closed to protect it.
+  - ask: Can he remember the smell of the kitchen at home?
+    short: remember his life
+    works: true
+    ability: episodes
+    say: He filled a whole book with memories, dreams and jokes.
+  - ask: Can he feel a fly on his nose?
+    short: feel a fly on his nose
+    works: true
+    ability: touch
+    say: He describes it in his book. He shakes his head as well as he can, and the fly stays.
+  - ask: Can he breathe and stay awake?
+    short: be awake and breathe
+    works: true
+    say: The parts for breathing and for being awake lie further back in the brainstem.
+where:
+  ask: The cortex works. Being awake works. All orders to the body are cut, except for those to the eyes. Where is the damage?
+  options: ['In the motor cortex of both sides', 'In the front of the pons', 'At the back of the medulla', 'In the upper spinal cord']
+  answer: 1
+  say: The orders for the whole body run through the front of the pons, tightly packed. One blocked artery is enough. If the damage were in the spinal cord, he could still speak and swallow.
+  parts: [pons]
+sources:
+  - { text: 'Bauby (1997), Le scaphandre et le papillon (The Diving Bell and the Butterfly)' }
+  - { text: 'Laureys et al. (2005), The locked-in syndrome: what is it like to be conscious but paralyzed and voiceless?, Progress in Brain Research' }
+---
+
+## What happened
+
+Jean-Dominique Bauby was 43 and ran a big fashion magazine in Paris. On 8 December 1995, he had a stroke in the brainstem. He woke up twenty days later and could move his head a little and his left eyelid. Nothing else.
+
+A speech therapist found the way out. She recited the alphabet, not from A to Z, but sorted by how often the letters are used in French: E, S, A, R, I, N, T, U, L. When she came to the right letter, he blinked. In this way he dictated a book, about 200,000 blinks long. At night he composed the sentences in his head and learned them by heart.
+
+The book came out in March 1997. Two days later, he died of pneumonia.
+
+<Examine case="jean-dominique-bauby" />
+
+<Where case="jean-dominique-bauby" />
+
+## What it teaches
+
+**Consciousness and movement are separate.** This state is called <Term id="locked-in-syndrome">locked-in syndrome</Term>. From outside, it looks like a coma. The whole difference is a few millimetres: damage in the front of the pons cuts the orders to the body, and damage further back takes away being awake.
+
+So the first test for somebody who does not move should be a question: "If you can hear me, look up."
+
+## Be careful
+
+Most people think that such a life must be unbearable. When researchers asked people with locked-in syndrome, many of them said that they were content, above all those who could talk with others through a computer. Healthy people are bad at guessing this. It is one more reason to ask the person and not to answer for them.
