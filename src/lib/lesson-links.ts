@@ -19,7 +19,8 @@ export function lessonLinks(options: { base: string }): MdastPluginEntry {
       if (existsSync(file)) byNumber.set(l.n, { href: `${base}/chapters/${c.slug}/${l.slug}/`, file });
     }
   }
-  const pattern = /\b([Ll]essons? )(\d+\.\d+)\b/g;
+  // "lesson 2.4" and the extension chapters' "lesson T.1"
+  const pattern = /\b([Ll]essons? )(\d+\.\d+|[A-Z]\.\d+)\b/g;
 
   return (factory: PluginFactoryContext) => {
     const here = factory.fileURL ? fileURLToPath(factory.fileURL) : '';

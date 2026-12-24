@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'pulse-clock-sim', preset = 'start', present = false } = Astro.props;
+---
+
+<nc-pulse-clock id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/pulse-clock/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-pulse-clock>
+
+<script>
+  import '../../sims/pulse-clock/element';
+</script>

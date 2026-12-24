@@ -41,6 +41,8 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/pages/sw.js.ts` | The offline helper, written out with a new cache name on every build. Pages ask the network first, so a deploy is never hidden behind an old copy; `src/pages/offline.astro` is what a page that was never opened shows |
 | `src/content/research/` | The research corner: one MDX file for each short piece about a real study. The frontmatter carries the paper, the lessons it touches and the labs that go with it |
 | `src/sims/bisection/` | “How long was that?”: a temporal bisection task the reader runs on themselves. `model.ts` has the probe durations, the point of subjective equality and what one run may and may not say |
+| `src/sims/pulse-clock/` | “A clock made of pulses”: the pacemaker, gate and accumulator of scalar timing. `model.ts` holds the clock itself, and the tests pin down the scalar property and what a pure counter would predict instead |
+| `src/sims/that-long-again/` | “Make it that long again”: five durations reproduced three times each, with the line through them and Vierordt's crossing point |
 | `src/data/classes.ts` | What each of the 15 classes is about, what trips people up, and the questions to answer afterwards. The schedule itself stays in `schedule.ts`; the pages are `/course/class-<n>/` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |

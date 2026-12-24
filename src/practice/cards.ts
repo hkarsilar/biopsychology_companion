@@ -20,8 +20,11 @@ const byNumber = (a: string, b: string) => {
   return x[0] - y[0] || x[1] - y[1];
 };
 
+/** The extension chapters (T.1, P.2, H.3…) are not examined, so their words stay out of the flashcards. */
+const examined = (n: string) => /^\d/.test(n);
+
 const wordCard = (e: GlossaryEntry): Card | null => {
-  const lessons = [...(e.lessons ?? [])].sort(byNumber);
+  const lessons = (e.lessons ?? []).filter(examined).sort(byNumber);
   return lessons.length ? { id: `w:${e.id}`, lesson: lessons[0], lessons, word: e.term, meaning: e.definition, roots: e.roots } : null;
 };
 const pictureCard = (p: PracticePart): Card => {

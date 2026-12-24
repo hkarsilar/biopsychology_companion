@@ -1,0 +1,162 @@
+---
+title: Judging time
+number: 'T.2'
+chapter: time
+slug: time-judgement
+summary: Why a wait drags and a holiday vanishes, how attention and fear bend a duration, and a bisection task you can run on yourself in three minutes.
+objectives: [2, 3]
+minutes: 50
+sims: [bisection]
+updated: 2026-12-24
+---
+import Bisection from '../../../components/sims/Bisection.astro';
+
+<Hook title="Two complaints that contradict each other">
+The lecture dragged. The term flew by. Both of those are about the same fortnight, and most people say both without noticing. A clock cannot be right and wrong at once, so something other than a clock is being reported here. Lesson T.1 built the clock. This lesson is about everything that bends what it reads.
+</Hook>
+
+## Did you know you were being timed?
+
+The single biggest thing that decides how long something feels is whether you knew in advance that you would be asked.
+
+- <Term id="prospective-timing">**Prospective timing**</Term>: you know. You are waiting for a kettle, or an experimenter has told you to watch the duration. Here you can spend attention on the duration itself, and the more you spend, the longer it feels.
+- <Term id="retrospective-timing">**Retrospective timing**</Term>: you did not know, and you are asked afterwards. You cannot go back and count, so you work it out from what you can remember happening.
+
+These two come apart. Give somebody a hard puzzle to solve while timing a two-minute wait prospectively, and the wait feels short, because the gate of lesson T.1 was shut while they were thinking about the puzzle. Ask afterwards, with no warning, how long that same busy two minutes was, and now it feels long, because so much happened in it. Dan Zakay and Richard Block gathered dozens of such experiments and found the two effects go reliably in opposite directions, which is why a holiday full of new places drags while you are queueing and feels huge when you look back at it.
+
+<Notice title="The holiday paradox, in one line">
+
+While it is happening, a duration is as long as the attention you give it. Afterwards, it is as long as the number of things you can remember in it.
+
+</Notice>
+
+## Attention is the gate
+
+Attention is the knob the attentional gate model makes explicit: pulses only reach the accumulator while you are attending to time, so any task that takes attention away loses pulses. The practical consequences are easy to test on yourself.
+
+| What you do | What the clock reads | How the duration feels |
+| --- | --- | --- |
+| Wait with nothing to do | Most pulses get through | Long |
+| Wait while solving something hard | Many pulses are lost | Short |
+| Watch the kettle, deliberately | Most pulses get through | Very long |
+| Be interrupted mid-wait | The gate shuts and reopens | Shorter, and harder to judge |
+
+This is also the reason that "a watched pot never boils" and "time flies when you are having fun" are the same finding in two moods. Neither has anything to do with enjoyment as such; both are about where attention was pointing.
+
+## Fear, surprise and other things that stretch a second
+
+**Frightening events feel longer.** Pictures of angry faces are judged to last longer than neutral ones of the same duration, and so is the moment of a fall. In 2007 David Eagleman's group had volunteers drop backwards about thirty metres into a net and estimate the duration of their own fall. They overestimated it by around a third. But the same volunteers wore a wrist display flashing digits slightly too fast to read, and falling did not help them read it. So there is no slow motion in perception during fear: the event is laid down richly in memory and is reconstructed afterwards as having taken longer.
+
+**The odd one out feels longer.** Show a run of identical shapes, each for half a second, and slip in one that differs. That one looks as if it stayed on the screen longer, by up to a fifth. The <Term id="oddball-effect">oddball effect</Term> appears whether the deviant is bigger, brighter or just unexpected, and the usual explanation is that a surprising stimulus recruits more processing, and more processing reads as more time.
+
+**A filled interval feels longer than an empty one.** Two clicks a second apart feel further apart if there is a tone between them. The <Term id="filled-duration-illusion">filled-duration illusion</Term> is old, robust, and the reason that silence on a telephone line feels interminable.
+
+**Your own eye movements hide time from you.** Look at an analogue clock with a second hand and jump your eyes to it. The first second often seems to stand still. During the jump itself you are nearly blind, and the brain fills the gap by backdating what you see afterwards, so the first glimpse is stamped with a time from before the jump. This is <Term id="chronostasis">chronostasis</Term>, and it is the reason the second hand seems to hesitate.
+
+**Brighter and stronger stimuli feel longer.** A bright flash is judged to last longer than a dim one of the same duration, and this is one of the findings the research corner on this site covers, with the two published papers behind it and an experiment you can run.
+
+<Predict
+  question="You are shown a dim flash and a bright flash, both lasting exactly 400 ms, and asked which lasted longer. What do most people say?"
+  options={['The dim one', 'The bright one', 'They say the two are the same', 'It depends entirely on the person']}
+  answer={1}
+  explain="Brighter stimuli are usually judged longer. How large the effect is, and whether attention is what causes it, is still being argued about, which is why the task below is worth running."
+  sim="bisection-sim"
+/>
+
+## How a laboratory asks the question
+
+You cannot ask "how long did that feel?" and get a number you can compare across people, because nobody's seconds mean the same thing in words. So the field asks in four ways, and each has its own bias.
+
+| Method | What you do | What it is good for | Its weakness |
+| --- | --- | --- | --- |
+| Verbal estimation | Say how many seconds it was | Quick, intuitive | Rounded to familiar numbers; depends on what "a second" means to you |
+| Production | Make an interval of a named length | No memory of a shown duration needed | Needs you to know what the words mean |
+| Reproduction | Copy a duration you have just seen | No words at all | Carries your reaction time twice, and Vierordt's law bends it |
+| <Term id="temporal-bisection">Bisection</Term> | Learn a short and a long duration, then judge the ones in between | Gives a whole curve, and one number from it | Depends on the two anchors you were given |
+
+Bisection is the workhorse, because the thing it delivers, the duration you call "long" half of the time, can be compared between conditions, between people and between species. Run it below.
+
+<Bisection id="bisection-sim" />
+
+<TryIt sim="bisection-sim" preset="start" title="Run it, then read your own curves">
+Keep your eyes on the middle of the black square and do not count. At the end you get two curves, one for the dim flashes and one for the bright ones, and the duration at which each crossed half.
+</TryIt>
+
+<Notice>
+
+1. **Prospective and retrospective judgements of the same interval go in opposite directions.** Always check which one an experiment, or a complaint about a boring film, is about.
+2. **Attention sets prospective duration.** Taking attention away shortens it; pointing attention at it lengthens it.
+3. **Arousal and surprise stretch single events.** Fear, oddballs and strong stimuli all read as longer, and in the case of fear the stretching happens in the retelling rather than in the moment.
+4. **Every method has a bias, so a finding that only survives in one of them is not yet a finding.**
+
+</Notice>
+
+<Yourself title="The two-minute film review">
+Find two people who have not read this lesson. Ask the first, before you start, to tell you afterwards how long a short clip lasted. Ask the second nothing, play the same clip, and only then ask. Three or four pairs is enough to see the pattern that half a century of experiments found: the person who knew usually answers with a rounder, shorter number, and the person who did not know leans on how much happened.
+
+This is also a small lesson in design. Your two groups differ in one thing you controlled and about ten you did not, which is why real experiments randomise who gets which instruction.
+</Yourself>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Someone does a demanding memory task for three minutes, having been told in advance to time it. How will the three minutes feel?',
+      options: ['Longer than three minutes', 'Shorter than three minutes', 'Exactly three minutes', 'Longer, then shorter'],
+      answer: 1,
+      explain: 'Prospective timing with attention taken away: pulses are lost while the gate is shut, so the interval feels short.',
+      objective: 2,
+    },
+    {
+      q: 'The same person is asked a week later, with no warning, how long that task took. What changes?',
+      options: [
+        'Nothing: the estimate is stored once',
+        'It gets shorter still, because memories fade',
+        'It gets longer, because a busy interval leaves more to remember',
+        'It becomes impossible to answer',
+      ],
+      answer: 2,
+      explain: 'Retrospective judgements lean on remembered events, and a demanding task leaves plenty of them.',
+      objective: 2,
+    },
+    {
+      q: 'Volunteers overestimated the duration of a frightening fall but could not read a fast display any better during it. What does that pair of results rule out?',
+      options: [
+        'That fear affects duration judgements at all',
+        'That perception itself runs in slow motion during fear',
+        'That memory is involved in duration judgements',
+        'That the fall was frightening',
+      ],
+      answer: 1,
+      explain: 'Genuine slow motion would improve the reading of a fast display. It did not, so the stretching is in how the event is laid down and recalled.',
+      objective: 3,
+    },
+    {
+      q: 'Why is bisection preferred to verbal estimation for comparing two conditions?',
+      options: [
+        'It is faster to run',
+        'It gives a number that does not depend on what seconds mean to the person',
+        'It needs no training trials',
+        'It removes attention from the task',
+      ],
+      answer: 1,
+      explain: 'The point at which somebody calls a flash long half of the time is in milliseconds of stimulus, not in the words they would use, so it can be compared across people and species.',
+      objective: 3,
+    },
+  ]}
+/>
+
+<Faq q="Does time really slow down in an emergency?">
+Your report afterwards says it did, and that report is real and worth taking seriously. What does not happen is an increase in the rate at which you take in information: tested during the frightening event itself, people see no more frames per second than usual. The best current account is that danger makes the brain record much more detail, and a richer record reads as a longer stretch when you look back at it.
+</Faq>
+
+<Faq q="Why do the same two seconds feel different at twenty and at seventy?">
+Several things change at once, and nobody has separated them cleanly. Older adults tend to produce shorter intervals in laboratory tasks, consistent with a slightly slower clock, while also reporting that years pass more quickly, which is a retrospective judgement about how much was new. Attention and memory both change with age, and the two kinds of judgement point in different directions, so a single answer would be suspicious.
+</Faq>
+
+<Faq q="Is any of this examined?">
+No. This chapter goes beyond the course. It is here because timing is where the clean behavioural laws of lesson T.1 meet the messy business of attention and memory, and because the lecturer works on it.
+</Faq>
+
+<FinePrint>
+The bisection task above is a teaching version: one person, 28 trials, an uncalibrated screen and no eye tracker. The published work it is modelled on used thirty participants and several hundred trials each, and still needed statistics to see the effect. Treat your curves as a picture of a method, not as evidence about brightness and time.
+</FinePrint>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string;
+  present?: boolean;
+}
+const { id = 'that-long-again-sim', present = false } = Astro.props;
+---
+
+<nc-that-long-again id={id} class="bleed" present={present ? '' : undefined}>
+  <noscript>
+    <p class="callout">
+      This task needs JavaScript, because it has to time a flash and your two presses on your own screen. The lesson explains
+      what the task measures and what it usually finds.
+    </p>
+  </noscript>
+</nc-that-long-again>
+
+<script>
+  import '../../sims/that-long-again/element';
+</script>
