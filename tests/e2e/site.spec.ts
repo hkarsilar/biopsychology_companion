@@ -53,6 +53,7 @@ const pages = [
     'cases/depression/',
     'search/',
     'research/',
+    'offline/',
     'about/',
     'teachers/',
     'accessibility/',
