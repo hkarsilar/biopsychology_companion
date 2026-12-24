@@ -50,9 +50,14 @@ export class Marking {
     private readonly host: HTMLElement,
     private readonly essay: Essay,
     private readonly text: string,
-    private readonly changed: (sum: number, complete: boolean) => void,
+    private readonly changed: (sum: number, marks: (number | null)[]) => void,
+    /** Marks from an earlier visit */
+    before: (number | null)[] = [],
   ) {
-    this.marks = essay.points.map(() => null);
+    this.marks = essay.points.map((p, i) => {
+      const m = before[i] ?? null;
+      return m !== null && m >= 0 && m <= p.marks ? m : null;
+    });
     this.build();
   }
 
@@ -75,7 +80,7 @@ export class Marking {
                 .map(
                   (p, i) => `<li data-p="${i}">
                 <button type="button" class="look" aria-pressed="false"><span class="no" aria-hidden="true">${i + 1}</span><span class="say">${esc(p.say)}</span></button>
-                <div class="give"><div class="seg" role="radiogroup" aria-label="Marks for point ${i + 1}">${Array.from({ length: p.marks + 1 }, (_, m) => `<label><input type="radio" name="p${this.id}-${i}" value="${m}" />${m}</label>`).join('')}</div><span class="small muted found"></span></div>
+                <div class="give"><div class="seg" role="radiogroup" aria-label="Marks for point ${i + 1}">${Array.from({ length: p.marks + 1 }, (_, m) => `<label><input type="radio" name="p${this.id}-${i}" value="${m}" ${this.marks[i] === m ? 'checked' : ''} />${m}</label>`).join('')}</div><span class="small muted found"></span></div>
               </li>`,
                 )
                 .join('')}
@@ -97,7 +102,7 @@ export class Marking {
       li.querySelectorAll<HTMLInputElement>('input').forEach((r) =>
         r.addEventListener('change', () => {
           this.marks[i] = Number(r.value);
-          this.sum();
+          this.changed(this.sum(), this.marks);
         }),
       );
       if (n) {
@@ -138,12 +143,12 @@ export class Marking {
     this.write();
   }
 
-  private sum(): void {
+  private sum(): number {
     const given = this.marks.filter((m) => m !== null);
     const sum = given.reduce((a, b) => a + b, 0);
     const left = this.marks.length - given.length;
     this.host.querySelector('.sum-line')!.innerHTML = given.length ? `<b>${sum}</b> of ${MARKS} marks${left ? `, <span class="muted">${left} ${left === 1 ? 'point is' : 'points are'} still open</span>` : ''}` : `<span class="muted">Decide for each point how many marks your answer earns.</span>`;
-    if (given.length) this.changed(sum, !left);
+    return sum;
   }
 }
 

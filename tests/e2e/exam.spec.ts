@@ -111,6 +111,20 @@ test.describe('mock exams', () => {
     await expect(page.locator('.sets input:checked')).toHaveValue('b');
     await expect(page.locator('.unfinished')).toBeHidden();
     await axe(page);
+    // The last exam is still there after the page was closed, with the text and the marks
+    await page.reload();
+    await page.locator('nc-exam[ready]').waitFor();
+    await page.getByRole('button', { name: 'Look at the last one again' }).click();
+    await expect(page.locator('.big')).toHaveText(`${p.exams[0]!.right} of 30 right`);
+    await expect(page.locator('.essay-line')).toContainText('10 of 10 marks, 1 not marked yet');
+    await page.getByRole('button', { name: 'Essays', exact: true }).click();
+    await expect(first.locator('.sum-line')).toHaveText('10 of 10 marks');
+    await expect(first.locator('.paper-text')).toContainText('A threshold unit adds up its inputs.');
+    await first.locator('.give').first().locator('label').first().click();
+    const now = await stored(page);
+    expect(now.exams).toHaveLength(1);
+    expect(now.exams[0]!.guess).toBe(1);
+    expect(Object.values(now.exams[0]!.essays)[0]).toBeLessThan(10);
   });
 
   test('an open exam survives a closed page, and the clock goes on from there', async ({ page }) => {
@@ -259,7 +273,15 @@ test.describe('essay trainer', () => {
     await page.getByRole('button', { name: 'Now write' }).click();
     await page.locator('#text').fill('The hypothalamus releases CRH. The pituitary gland answers with ACTH, and then the adrenal glands make cortisol.');
     await axe(page);
-    // The page is closed by accident
+    // A look at another essay deletes nothing, and neither does a closed page
+    await page.getByRole('button', { name: 'Back to the list' }).click();
+    await page.locator('[data-essay="t-phantom"]').click();
+    await page.getByRole('button', { name: 'Write without a plan' }).click();
+    await page.locator('#text').fill('A first sentence.');
+    await page.getByRole('button', { name: 'Back to the list' }).click();
+    await expect(page.locator('.un-text')).toContainText('3 words so far');
+    await expect(page.getByRole('button', { name: /An alarm that ends itself/ })).toContainText('Open: 17 words so far');
+    await page.getByRole('button', { name: 'Throw it away' }).click();
     await page.reload();
     await page.locator('nc-essay[ready]').waitFor();
     await expect(page.locator('.un-text')).toContainText('“An alarm that ends itself”, 17 words so far.');

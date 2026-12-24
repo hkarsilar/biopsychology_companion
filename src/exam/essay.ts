@@ -15,6 +15,7 @@ import { ESSAY_KINDS, MARKS, type EssayKind, type ExamId, type Trained } from '.
 const STEPS = ['plan', 'write', 'mark'] as const;
 type Step = (typeof STEPS)[number];
 const STEP_NAMES: Record<Step, string> = { plan: 'Plan', write: 'Write', mark: 'Compare' };
+const find = (id: string): Trained | undefined => TRAINER.find((t) => t.essay.id === id)?.essay;
 /** In the real exam, there are about 15 minutes for each essay */
 const MINUTES = 15;
 
@@ -23,6 +24,8 @@ interface Draft {
   plan: string[];
   text: string;
   secs: number;
+  /** When it was last changed */
+  at: number;
 }
 
 export class EssayElement extends PracticeElement {
@@ -30,6 +33,7 @@ export class EssayElement extends PracticeElement {
   private ideas: string[] = [];
   private plan: string[] = [];
   private checked = false;
+  private marked = false;
   private text = '';
   private secs = 0;
   private timer = 0;
@@ -98,59 +102,73 @@ export class EssayElement extends PracticeElement {
       </section>
       <div class="end" hidden></div>`);
     this.wireData();
-    this.all<HTMLElement>('[data-essay]').forEach((b) => b.addEventListener('click', () => this.open(TRAINER.find((t) => t.essay.id === b.dataset.essay)!.essay)));
+    this.all<HTMLElement>('[data-essay]').forEach((b) => b.addEventListener('click', () => this.start(b.dataset.essay)));
     this.listen('.stop', 'click', () => this.leave());
     this.listen('.drop', 'click', () => {
-      this.write(null);
+      this.drop(this.newest()?.id);
       this.refresh();
     });
-    this.listen('.resume', 'click', () => {
-      const d = this.stored();
-      const e = d && TRAINER.find((t) => t.essay.id === d.id)?.essay;
-      if (d && e) this.open(e, d);
-    });
+    this.listen('.resume', 'click', () => this.start(this.newest()?.id));
     addEventListener('pagehide', () => this.save());
     const asked = new URLSearchParams(location.search).get('essay');
-    const e = TRAINER.find((t) => t.essay.id === asked)?.essay;
-    if (e) queueMicrotask(() => this.open(e));
+    if (asked) queueMicrotask(() => this.start(asked));
   }
 
   protected refresh(): void {
     const { essays } = load();
+    const open = this.stored();
+    const far = (d: Draft) => `${words(d.text)} ${words(d.text) === 1 ? 'word' : 'words'} so far`;
     this.all<HTMLElement>('[data-essay]').forEach((b) => {
-      const s = essays[b.dataset.essay!];
-      b.querySelector('.best')!.textContent = s ? `Your last marks: ${s.marks} of ${MARKS}` : '';
+      const [s, d] = [essays[b.dataset.essay!], open[b.dataset.essay!]];
+      b.querySelector('.best')!.textContent = [d ? `Open: ${far(d)}` : '', s ? `Your last marks: ${s.marks} of ${MARKS}` : ''].filter(Boolean).join('. ');
     });
-    const d = this.stored();
-    const e = TRAINER.find((t) => t.essay.id === d?.id)?.essay;
-    this.$('.unfinished').hidden = !d || !e;
-    if (d && e) this.$('.un-text').textContent = `“${e.title}”, ${words(d.text)} words so far.`;
+    const d = this.newest();
+    this.$('.unfinished').hidden = !d;
+    if (d) this.$('.un-text').textContent = `“${find(d.id)!.title}”, ${far(d)}.`;
   }
 
   // ---------- What is not finished ----------
 
-  private stored(): Draft | null {
+  /** Every essay keeps its own text, so that a look at another one deletes nothing */
+  private stored(): Record<string, Draft> {
+    const out: Record<string, Draft> = {};
     try {
-      const d = JSON.parse(localStorage.getItem(DRAFTS.essay) ?? '') as Draft;
-      return typeof d.id === 'string' && typeof d.text === 'string' && Array.isArray(d.plan) && d.plan.every((x) => typeof x === 'string') && Number.isFinite(d.secs) ? d : null;
+      const all = JSON.parse(localStorage.getItem(DRAFTS.essay) ?? '[]') as Draft[];
+      for (const d of all) if (find(d.id) && typeof d.text === 'string' && Array.isArray(d.plan) && d.plan.every((x) => typeof x === 'string') && Number.isFinite(d.secs) && Number.isFinite(d.at)) out[d.id] = d;
     } catch {
-      return null;
+      /* nothing there, or nothing that we can read */
     }
+    return out;
   }
-  private write(d: Draft | null): void {
+  private newest(): Draft | undefined {
+    return Object.values(this.stored()).sort((a, b) => b.at - a.at)[0];
+  }
+  private write(all: Record<string, Draft>): void {
     try {
-      if (d) localStorage.setItem(DRAFTS.essay, JSON.stringify(d));
+      if (Object.keys(all).length) localStorage.setItem(DRAFTS.essay, JSON.stringify(Object.values(all)));
       else localStorage.removeItem(DRAFTS.essay);
     } catch {
       /* this browser stores nothing */
     }
   }
+  private drop(id = ''): void {
+    const all = this.stored();
+    delete all[id];
+    this.write(all);
+  }
   private save(): void {
-    if (this.essay && this.timer && words(this.text)) this.write({ id: this.essay.id, plan: this.plan, text: this.text, secs: Math.round(this.secs) });
+    const e = this.essay;
+    if (!e || !this.timer) return;
+    if (!words(this.text)) this.drop(e.id);
+    else this.write({ ...this.stored(), [e.id]: { id: e.id, plan: this.plan, text: this.text, secs: Math.round(this.secs), at: Date.now() } });
   }
 
   // ---------- The steps ----------
 
+  private start(id = ''): void {
+    const e = find(id);
+    if (e) this.open(e, this.stored()[id]);
+  }
   private open(e: Trained, from?: Draft): void {
     this.essay = e;
     this.ideas = shuffle([...e.use, ...e.leave.map(([t]) => t)], Math.random);
@@ -166,9 +184,15 @@ export class EssayElement extends PracticeElement {
   }
   private leave(): void {
     this.save();
+    this.finish();
     this.stopClock();
     this.essay = null;
     this.turnTo('home');
+  }
+  /** The text stays until the student has marked it and goes on, also if the page is closed before that */
+  private finish(): void {
+    if (this.marked) this.drop(this.essay?.id);
+    this.marked = false;
   }
   private step(s: Step): void {
     this.all<HTMLElement>('.steps li').forEach((li) => (li.dataset.step === s ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
@@ -211,6 +235,7 @@ export class EssayElement extends PracticeElement {
       b.querySelector('.at')!.textContent = at >= 0 ? `Number ${at + 1}: ` : 'Not in your plan: ';
     });
     this.$<HTMLButtonElement>('.check').disabled = this.plan.length < 2;
+    this.$('.to-write').textContent = this.plan.length ? 'Write with this plan' : 'Write without a plan';
   }
   private checkIt(): void {
     const e = this.essay!;
@@ -294,22 +319,22 @@ export class EssayElement extends PracticeElement {
     const e = this.essay!;
     this.save();
     this.stopClock();
+    this.marked = false;
     this.$('.step').innerHTML = `<div class="host"></div><div class="foot"><button type="button" class="again">Write it once more</button><button type="button" class="home-again">Choose another essay</button></div>`;
     new Marking(this.$('.host'), e, this.text, (marks) => {
+      this.marked = true;
       update((p) => (p.essays[e.id] = { marks, last: dayOf() }));
-      this.write(null);
     });
+
     this.listen('.again', 'click', () => {
+      this.finish();
       // A second try from memory teaches more than repairing the first one
       this.text = '';
       this.secs = 0;
       this.step('write');
       this.$('#text').focus();
     });
-    this.listen('.home-again', 'click', () => {
-      this.essay = null;
-      this.turnTo('home');
-    });
+    this.listen('.home-again', 'click', () => this.leave());
     this.$('#et').focus({ preventScroll: true });
     if (this.getBoundingClientRect().top < 0) this.scrollIntoView({ block: 'start', behavior: this.still ? 'auto' : 'smooth' });
   }

@@ -58,8 +58,8 @@ export interface Progress {
 }
 
 const KEY = 'nc-practice';
-/** An exam or an essay that is not finished yet; deleted together with everything else */
-export const DRAFTS = { exam: 'nc-exam-draft', essay: 'nc-essay-draft' };
+/** What is not finished yet, and the last exam to look at again; deleted together with everything else */
+export const DRAFTS = { exam: 'nc-exam-draft', last: 'nc-exam-last', essay: 'nc-essay-draft' };
 const EXAMS_KEPT = 60;
 export const FILE_NAME = 'neurocapybara-progress.json';
 

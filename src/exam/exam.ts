@@ -24,13 +24,16 @@ import {
   outcomes,
   pickOf,
   readDraft,
+  readLast,
   setName,
   SIZES,
   spoken,
   weakest,
   words,
   writeDraft,
+  writeLast,
   type Draft,
+  type Handed,
   type Outcome,
   type Size,
 } from './model';
@@ -176,6 +179,7 @@ export class ExamElement extends PracticeElement {
         <section class="panel past" aria-labelledby="past-h" hidden>
           <h2 id="past-h">Your mock exams</h2>
           <div class="scroll" tabindex="0" role="region" aria-labelledby="past-h"><table class="rows"><thead><tr><th scope="col">Day</th><th scope="col">Exam</th><th scope="col">Questions</th><th scope="col">Your guess</th><th scope="col">Essays</th><th scope="col">Time</th></tr></thead><tbody></tbody></table></div>
+          <p class="last" style="margin:1rem 0 0"><button type="button" class="again">Look at the last one again</button> <span class="small muted">With all questions and your essays. It stays here until you hand in the next exam.</span></p>
         </section>
         <section class="panel" aria-labelledby="tr-h">
           <h2 id="tr-h">Practise one essay at a time</h2>
@@ -251,6 +255,7 @@ export class ExamElement extends PracticeElement {
     });
     this.listen('.start', 'click', () => void this.begin());
     this.listen('.resume', 'click', () => void this.resume());
+    this.listen('.again', 'click', () => void this.reopen());
     this.listen('.drop', 'click', () => {
       writeDraft(null);
       this.refresh();
@@ -335,6 +340,8 @@ export class ExamElement extends PracticeElement {
     const p = load();
     const past = this.$('.past');
     past.hidden = !p.exams.length;
+    const last = readLast();
+    this.$('.last').hidden = !last || !p.exams.some((r) => r.at === last.at);
     past.querySelector('tbody')!.innerHTML = [...p.exams]
       .reverse()
       .map((r) => {
@@ -410,6 +417,25 @@ export class ExamElement extends PracticeElement {
       return;
     }
     this.sit(set, d);
+  }
+
+  /** The result of the last exam once more, also after the page was closed */
+  private async reopen(): Promise<void> {
+    const last = readLast();
+    const run = load().exams.find((r) => r.at === last?.at);
+    if (!last || !run) return;
+    const set = await this.fetch(last.draft.exam, last.draft.letters);
+    if (!set) return;
+    if (!fits(last.draft, set)) {
+      this.$('.last').innerHTML = '<span class="muted">The questions of this exam have changed since then, so it cannot be shown again.</span>';
+      return;
+    }
+    this.set = set;
+    this.draft = last.draft;
+    this.run = run;
+    this.list = outcomes(last.draft, set);
+    this.turnTo('end');
+    this.result(run.guess, last.given);
   }
 
   private sit(set: ExamSet, d: Draft): void {
@@ -593,7 +619,8 @@ export class ExamElement extends PracticeElement {
   }
 
   private key(e: KeyboardEvent): void {
-    if (e.altKey || e.ctrlKey || e.metaKey || !this.draft || this.$('.desk').hidden) return;
+    // e.repeat: a key that is held down must not run through the exam
+    if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || !this.draft || this.$('.desk').hidden) return;
     const el = e.composedPath()[0] as HTMLElement;
     if (el.tagName === 'TEXTAREA') return;
     if (/^[1-4]$/.test(e.key) && this.question) {
@@ -644,6 +671,8 @@ export class ExamElement extends PracticeElement {
     this.run = { exam: d.exam, sets: d.letters.join(''), at: Date.now(), right, of: this.list.length, guess: null, secs: Math.round(d.total), essays: {} };
     const run = this.run;
     update((p) => p.exams.push(run));
+    // First the copy, then the draft: at no moment is the text in none of them
+    writeLast({ draft: d, at: run.at, given: {} });
     writeDraft(null);
     const g = this.$<HTMLInputElement>('#guess');
     g.max = String(run.of);
@@ -666,7 +695,7 @@ export class ExamElement extends PracticeElement {
     });
   }
 
-  private result(guess: number | null): void {
+  private result(guess: number | null, given: Handed['given'] = {}): void {
     this.keep((r) => (r.guess = guess));
     const d = this.draft!;
     this.$('#end-h').textContent = `${NAMES[d.exam]}, ${setName(d.letters)}`;
@@ -684,10 +713,19 @@ export class ExamElement extends PracticeElement {
       card.className = 'card-e';
       card.innerHTML = `${kindLine(e)}<h2 tabindex="-1">${esc(e.title)}</h2><div class="host"></div>`;
       box.append(card);
-      new Marking(card.querySelector('.host')!, e, d.texts[e.id] ?? '', (sum) => {
-        this.keep((r) => (r.essays[e.id] = sum));
-        this.essayLine();
-      });
+      const at = this.run!.at;
+      new Marking(
+        card.querySelector('.host')!,
+        e,
+        d.texts[e.id] ?? '',
+        (sum, marks) => {
+          this.keep((r) => (r.essays[e.id] = sum));
+          given[e.id] = marks;
+          writeLast({ draft: d, at, given });
+          this.essayLine();
+        },
+        given[e.id],
+      );
     }
     this.tab('score');
     this.$('#end-h').focus({ preventScroll: true });

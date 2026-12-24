@@ -104,21 +104,44 @@ export const fits = (d: Draft, set: ExamSet): boolean => {
   const ids = new Set<string>([...set.questions, ...set.essays].map((x) => x.id));
   return d.order.every((id) => ids.has(id)) && set.questions.every((q) => q.id in d.places);
 };
-export function readDraft(): Draft | null {
+/** The last exam that was handed in. It stays until the next one, so that a closed page does not cost anybody an essay. */
+export interface Handed {
+  draft: Draft;
+  /** The name of its result in the store (ExamRun.at) */
+  at: number;
+  /** For each essay, the marks that the student gave to each point */
+  given: Record<string, (number | null)[]>;
+}
+export function parseLast(text: string | null): Handed | null {
   try {
-    return parseDraft(localStorage.getItem(DRAFTS.exam));
+    const h = JSON.parse(text ?? '') as Handed;
+    const draft = parseDraft(JSON.stringify(h.draft));
+    if (!draft || !Number.isInteger(h.at) || !h.given || typeof h.given !== 'object') return null;
+    return Object.values(h.given).every((g) => Array.isArray(g) && g.every((m) => m === null || Number.isInteger(m))) ? { draft, at: h.at, given: h.given } : null;
   } catch {
     return null;
   }
 }
-export function writeDraft(d: Draft | null): void {
+
+const read = (key: string): string | null => {
   try {
-    if (d) localStorage.setItem(DRAFTS.exam, JSON.stringify(d));
-    else localStorage.removeItem(DRAFTS.exam);
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+const write = (key: string, value: unknown): void => {
+  try {
+    if (value) localStorage.setItem(key, JSON.stringify(value));
+    else localStorage.removeItem(key);
   } catch {
     /* this browser stores nothing: the exam lives as long as the page */
   }
-}
+};
+export const readDraft = (): Draft | null => parseDraft(read(DRAFTS.exam));
+export const writeDraft = (d: Draft | null): void => write(DRAFTS.exam, d);
+export const readLast = (): Handed | null => parseLast(read(DRAFTS.last));
+export const writeLast = (h: Handed): void => write(DRAFTS.last, h);
 
 /** 3725 seconds as 1:02:05 */
 export function clock(seconds: number): string {

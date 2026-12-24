@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aboutChanges, aboutDate, aboutGuess, aboutTime, begin, changes, checkPlan, choices, choose, clock, daysTo, findWords, fits, isDone, loadSets, optionsOf, outcomes, parseDraft, pickOf, SIZES, spoken, weakest, words, type Size } from './model';
+import { aboutChanges, aboutDate, aboutGuess, aboutTime, begin, changes, checkPlan, choices, choose, clock, daysTo, findWords, fits, isDone, loadSets, optionsOf, outcomes, parseDraft, parseLast, pickOf, SIZES, spoken, weakest, words, type Size } from './model';
 
 const seeded = (s = 1) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 
@@ -68,6 +68,10 @@ describe('a mock exam', () => {
     expect(parseDraft('{')).toBeNull();
     for (const bad of [{ v: 2 }, { exam: 'x' }, { letters: ['a', 'b'] }, { letters: ['z'] }, { at: 99 }, { order: [] }, { picks: { x: [7] } }, { places: { x: [0, 1, 1, 3] } }, { total: null }]) expect(parseDraft(JSON.stringify({ ...d, ...bad })), JSON.stringify(bad)).toBeNull();
     expect(fits(d, await loadSets('final', ['a']))).toBe(false);
+    const last = { draft: d, at: 1000, given: { [set.essays[0]!.id]: [2, null, 0] } };
+    expect(parseLast(JSON.stringify(last))).toEqual(last);
+    for (const bad of [{ draft: null }, { draft: { ...d, v: 2 } }, { at: '1' }, { given: null }, { given: { e: ['<b>'] } }]) expect(parseLast(JSON.stringify({ ...last, ...bad })), JSON.stringify(bad)).toBeNull();
+    expect(parseLast(null)).toBeNull();
   });
 });
 
