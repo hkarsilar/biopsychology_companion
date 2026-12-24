@@ -1,0 +1,232 @@
+/* The search box, on its own page and in the window that opens from the top of every page */
+
+nc-search {
+  display: block;
+}
+nc-search form {
+  position: relative;
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+}
+nc-search form svg {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+nc-search input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--step-1);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.6rem 1rem 0.6rem 2.9rem;
+}
+nc-search input:focus-visible {
+  border-radius: 999px;
+}
+nc-search input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+nc-search .s-say {
+  margin: 0.9rem 0 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+nc-search .s-say:empty {
+  margin: 0;
+}
+nc-search .s-help {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  padding: 0.8rem 1rem;
+  margin-top: 1rem;
+}
+nc-search .s-help p {
+  margin: 0;
+}
+nc-search .s-start {
+  margin-top: 1rem;
+}
+nc-search .s-start p {
+  margin: 0;
+  color: var(--text-muted);
+}
+nc-search .s-eg,
+nc-search .s-kinds button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  margin: 0.15rem 0.1rem;
+  cursor: pointer;
+}
+nc-search .s-eg:hover,
+nc-search .s-kinds button:hover {
+  border-color: var(--accent);
+}
+nc-search .s-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin: 0.4rem 0 0.8rem;
+}
+nc-search .s-kinds [hidden],
+nc-search .s-kinds[hidden] {
+  display: none;
+}
+nc-search .s-kinds button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+nc-search .s-kinds span {
+  font-variant-numeric: tabular-nums;
+  margin-left: 0.2em;
+}
+nc-search .s-hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nc-search .s-hits > li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0.8rem 0.2rem;
+  border-top: 1px solid var(--border);
+}
+nc-search .s-hits > li > svg {
+  box-sizing: content-box;
+  padding: 0.35rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+nc-search .s-t {
+  font-weight: 700;
+  font-size: 1.08em;
+  margin-right: 0.4rem;
+}
+nc-search .s-k {
+  display: inline-block;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+nc-search .s-hits p {
+  margin: 0.2rem 0 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+/* The first result answers the question right here */
+nc-search .s-hits .long p {
+  display: block;
+}
+nc-search mark {
+  background: var(--accent-soft);
+  color: inherit;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+nc-search .s-in {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+nc-search .s-in li {
+  margin: 0;
+}
+nc-search .s-in li::before {
+  content: '§ ';
+  color: var(--text-muted);
+}
+nc-search .s-more {
+  margin: 0.8rem 0 0;
+}
+nc-search .s-more a {
+  font-weight: 700;
+}
+
+.search-window {
+  width: min(46rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: min(44rem, calc(100dvh - 6rem));
+  margin: 4.5rem auto auto;
+  padding: 1rem 1.2rem 1.2rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow);
+}
+.search-window::backdrop {
+  background: rgba(5, 8, 16, 0.6);
+}
+.search-window form {
+  position: sticky;
+  top: -1rem;
+  z-index: 1;
+  background: var(--surface);
+  margin: -1rem -0.2rem 0;
+  padding: 1rem 5rem 0.6rem 0.2rem;
+}
+.search-window form svg {
+  left: 1.1rem;
+  top: calc(50% + 0.2rem);
+}
+.search-close {
+  position: fixed;
+  /* Beside the box, and it stays there when the results scroll */
+  inset: 5.7rem max(1.5rem, calc(50vw - 22.1rem)) auto auto;
+  z-index: 2;
+  min-height: 2.5rem;
+  padding: 0 0.7rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.search-close:hover {
+  background: var(--surface-2);
+}
+@media (max-width: 640px) {
+  .search-window {
+    margin-top: 0.75rem;
+    max-height: calc(100dvh - 1.5rem);
+    padding-inline: 0.9rem;
+  }
+  .search-close {
+    top: 1.95rem;
+    right: 1.1rem;
+  }
+}

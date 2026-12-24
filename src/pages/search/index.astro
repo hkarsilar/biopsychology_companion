@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+---
+
+<Base title="Search" description="Find a word, a brain part, a lab, a case or the answer to a question on NeuroCapybara.">
+  <div class="container page">
+    <h1>Search</h1>
+    <nc-search mode="page" base={url('/')}></nc-search>
+    <noscript>
+      <p class="callout">
+        The search needs JavaScript. Without it, you can look through the <a href={url('/chapters/')}>chapters</a>, the <a href={url('/toolbox/glossary/')}>glossary</a> and the
+        <a href={url('/atlas/')}>brain atlas</a>.
+      </p>
+    </noscript>
+    <p class="muted small">
+      The search runs on your own device. What you type is not sent anywhere. On every page, <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>) opens it.
+    </p>
+  </div>
+</Base>
+
+<script>
+  import '../../search/box';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 54rem;
+  }
+  .small {
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+  }
+</style>

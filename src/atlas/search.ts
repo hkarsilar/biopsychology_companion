@@ -1,4 +1,8 @@
 /** Search the atlas by name or by what a part does: "balance", "why am I hungry", "V1". */
+import { alike, EMPTY as COMMON, words } from '../search/words';
+
+export { words };
+
 export interface Entry {
   id: string;
   name: string;
@@ -10,30 +14,8 @@ export interface Entry {
   out: string[];
 }
 
-const EMPTY = new Set(
-  'a an the and or of in on at to for from with without my your me you i is are am be do does did can could it its this that what where which who why when how part parts brain area region cortex makes make lets let feel feeling something not no'.split(' '),
-);
-const BRITISH: [RegExp, string][] = [
-  [/color/g, 'colour'],
-  [/gray/g, 'grey'],
-  [/recogniz/g, 'recognis'],
-  [/odor/g, 'odour'],
-  [/flavor/g, 'flavour'],
-];
-export function words(text: string): string[] {
-  let t = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']s\b/g, '');
-  for (const [a, b] of BRITISH) t = t.replace(a, b);
-  return t.split(/[^a-z0-9]+/).filter(Boolean);
-}
-const ENDING = /^(|s|es|ies|d|ed|e|y|ry|er|ers|or|ing|ion|ions|al|ful|ness|ly|ity|ment)$/;
-/** 1 for the same word, less for the beginning of a word, and for hungry and hunger or remember and remembering */
-function alike(asked: string, word: string): number {
-  if (asked === word) return 1;
-  let n = 0;
-  while (asked[n] && asked[n] === word[n]) n++;
-  if (n >= 4 && ENDING.test(asked.slice(n)) && ENDING.test(word.slice(n))) return 0.8;
-  return asked.length >= 2 && n === asked.length ? 0.2 + (0.5 * n) / word.length : 0;
-}
+/** In the atlas, everything is a part of the brain, so these words say nothing either */
+const EMPTY = new Set([...COMMON, 'part', 'parts', 'brain', 'area', 'region', 'cortex']);
 const best = (asked: string, list: string[]): number => Math.max(0, ...list.map((w) => alike(asked, w)));
 
 export function search(query: string, entries: Entry[], most = 8): Entry[] {

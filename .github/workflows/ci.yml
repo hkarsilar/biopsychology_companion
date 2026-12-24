@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  models:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -22,15 +22,39 @@ jobs:
         run: npm test
       - name: Type and template checks
         run: npm run check
+
+  # The browser tests take long, so four machines share them
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Build
         run: npm run build
       - name: Install browser
         run: npx playwright install --with-deps chromium
       - name: Browser and accessibility tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --shard=${{ matrix.part }}/4
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.part }}
           path: playwright-report/
           retention-days: 7
+
+  # One name for all of them
+  test:
+    needs: [models, browser]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Did everything pass?
+        run: test "${{ needs.models.result }}" = success && test "${{ needs.browser.result }}" = success

@@ -1,33 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { glossary } from '../../data/glossary';
 import { url } from '../../lib/url';
-import { CARDS } from '../../practice/cards';
-import { loadBank } from '../../practice/quiz-model';
-import { TRAINER } from '../../exam/trainer';
-import { ATLAS_IDS } from '../../atlas/places';
-import { coreChapters } from '../../data/chapters';
-import { caseFiles } from '../../lib/cases';
-import { PLACES } from '../../detective/model';
-import { SHEETS } from '../../sheets/sheets';
+import { allTools } from '../../lib/tools';
 
-const questions = (await Promise.all(coreChapters.map((c) => loadBank(c.n!)))).flat().length;
-
-const tools = [
-  { title: 'Glossary', blurb: `${glossary.length} terms, each with a plain definition and where the word comes from.`, href: url('/toolbox/glossary/'), ready: true },
-  { title: 'Flashcards', blurb: `${CARDS.length} cards with words and pictures of the brain. The ones that you find hard come back sooner.`, href: url('/toolbox/flashcards/'), ready: true },
-  { title: 'Practice quizzes', blurb: `${questions} questions with explanations: choose, calculate, point at the brain, or answer in your own words.`, href: url('/toolbox/quiz/'), ready: true },
-  { title: 'Brain atlas', blurb: `${ATLAS_IDS.length} parts of the brain in three dimensions: where each one is, what it does, what it talks to, and what is lost without it.`, href: url('/atlas/'), ready: true },
-  { title: 'Case files', blurb: `${(await caseFiles()).length} people who taught us something about the brain. Examine them, find the place, and see what the case really shows.`, href: url('/cases/'), ready: true },
-  { title: 'Neuro detective', blurb: `A patient sits in front of you, and one of ${PLACES.length} places is damaged. Test, cross out, and find it. There is a new patient every day.`, href: url('/toolbox/detective/'), ready: true },
-  { title: 'Where is the lesion?', blurb: 'The other way round: mark what does not work, and see which place would explain it, and what else should then fail.', href: url('/toolbox/where/'), ready: true },
-  { title: 'Which method?', blurb: 'EEG, fMRI, PET or a magnetic coil? Say what you want to know, and the methods that cannot tell you are crossed out, with the reason.', href: url('/toolbox/method/'), ready: true },
-  { title: 'Cheat sheets', blurb: `${SHEETS.length} chapters on ${SHEETS.length} pages, to print or to use here: with everything, with gaps, or with nothing but the titles.`, href: url('/toolbox/sheets/'), ready: true },
-  { title: 'Exam warm-ups', blurb: 'Six mock exams for the midterm and the final, half or whole, with a clock, explanations and good answers for each essay.', href: url('/toolbox/exam/'), ready: true },
-  { title: 'Essay trainer', blurb: `${TRAINER.length} essays in small steps: plan your answer, write it, mark it with a checklist, and compare it with a good one.`, href: url('/toolbox/essays/'), ready: true },
-  { title: 'Study plan', blurb: 'From today to your exam: what to read, what to repeat, and when. If you miss a day, the plan moves by itself.', href: url('/toolbox/plan/'), ready: true },
-  { title: 'Study guide', blurb: 'What helps you to remember and what only feels like it, with an experiment on your own memory.', href: url('/toolbox/study-guide/'), ready: true },
-];
+const tools = await allTools();
 ---
 
 <Base title="Toolbox" description="Glossary, practice and study tools for Biopsychology.">
@@ -38,10 +14,9 @@ const tools = [
     <ul class="grid cols-3 tools">
       {
         tools.map((t) => (
-          <li class:list={['card', 'tool', { soon: !t.ready }]}>
-            <h2 class="tt">{t.ready && t.href ? <a class="stretch" href={t.href}>{t.title}</a> : t.title}</h2>
+          <li class="card tool">
+            <h2 class="tt"><a class="stretch" href={url(t.path)}>{t.title}</a></h2>
             <p class="muted">{t.blurb}</p>
-            {t.ready ? <span class="chip ready">Ready</span> : <span class="chip">Coming</span>}
           </li>
         ))
       }
@@ -62,11 +37,6 @@ const tools = [
     position: relative;
     margin: 0;
   }
-  .tool.soon {
-    background: transparent;
-    border-style: dashed;
-    box-shadow: none;
-  }
   .tt {
     font-size: var(--step-2);
     margin: 0 0 0.5rem;
@@ -80,7 +50,7 @@ const tools = [
     position: absolute;
     inset: 0;
   }
-  .tool:not(.soon):hover {
+  .tool:hover {
     border-color: var(--accent);
   }
 </style>

@@ -35,6 +35,7 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/detective/` | The game “Neuro detective” and the tool “Where is the lesion?”: `model.ts` (30 places and what fails without each of them), `tests.ts` (22 bedside tests), `patient.ts` (a patient from a number) |
 | `src/methods/` | The tool “Which method?”: `model.ts` has ten methods, what they can do and why they fail |
 | `src/sheets/` | The cheat sheets: `sheets.ts` (titles and colours), `pages/` (one file for each sheet), `gaps.ts` (the three versions) |
+| `src/search/` | The search of the whole site: `collect.ts` (what can be found), `model.ts` (how the best pages are found, and everyday words such as “memory loss” for amnesia), `pages.ts` (pages that are not made from a list), `box.ts` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |
 | `src/components/lesson/` | Lesson building blocks: Hook, Predict, TryIt, Yourself (an experiment without a computer), Notice, CheckYourself, Faq, Term, Math… |

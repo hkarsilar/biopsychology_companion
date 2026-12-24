@@ -48,6 +48,7 @@ const pages = [
     'cases/hm/',
     'cases/john-dalton/',
     'cases/depression/',
+    'search/',
     'about/',
     'teachers/',
     'accessibility/',
