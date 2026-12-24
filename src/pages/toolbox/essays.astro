@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { TRAINER } from '../../exam/trainer';
+import { courseData } from '../../lib/practice';
+import { url } from '../../lib/url';
+
+const data = await courseData();
+---
+
+<Base title="Essay trainer" description={`${TRAINER.length} essays to plan, write and mark yourself, with checklists and good answers. Your text stays in your browser.`}>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a> <span aria-hidden="true">/</span> <a href={url('/toolbox/exam/')}>Exam warm-ups</a></nav>
+    <h1>Essay trainer</h1>
+    <p class="lede">
+      Half of each exam is written. Knowing something and explaining it are two skills, and only one of them is trained by reading. Here you
+      train the other one.
+    </p>
+    <nc-essay course={JSON.stringify(data)}>
+      <noscript><p class="callout">The essay trainer needs JavaScript.</p></noscript>
+    </nc-essay>
+  </div>
+</Base>
+
+<script>
+  import '../../exam/essay';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 66rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  nc-essay {
+    display: block;
+    min-height: 40rem;
+  }
+</style>

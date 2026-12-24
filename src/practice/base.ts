@@ -1,6 +1,6 @@
 import { uiCss } from '../sims/shared/ui-css';
 import { prefersReducedMotion } from '../sims/shared/settings';
-import { canStore, FILE_NAME, forget, load, merge, parse, save } from './store';
+import { canStore, FILE_NAME, forget, fromFile, toFile } from './store';
 
 /** What the practice pages know about the course; the page puts it in the `course` attribute. */
 export interface CourseData {
@@ -50,7 +50,11 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .data .row { margin-top: 0.7rem; }
 .warn { border-left: 4px solid var(--warn); padding-left: 0.7rem; }
 input[type='file'] { display: none; }
+.help { padding: 0.5rem 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 1rem; }
 `;
+
+/** Shown with questions about depression */
+export const HELP = `<p class="help small" hidden>If this topic is about you, or about somebody you love: you can skip it. In the Netherlands, you can call <a href="tel:113">113</a> or <a href="tel:08000113">0800-0113</a> day and night, free. For other countries, see <a href="https://findahelpline.com/">findahelpline.com</a>.</p>`;
 
 let sheets: CSSStyleSheet[] | null = null;
 
@@ -210,7 +214,7 @@ export abstract class PracticeElement extends HTMLElement {
     return `
       <section class="panel data" aria-labelledby="data-h">
         <h2 id="data-h">Your progress is yours</h2>
-        <p class="stored">It is stored in this browser only. Nobody else can see it, and the site has no copy. Save it to a file when you change to another device, or before you clear your browser.</p>
+        <p class="stored">It is stored in this browser only. Nobody else can see it, and the site has no copy. Save it to a file when you change to another device (an exam or an essay that you have not finished goes with it), or before you clear your browser.</p>
         <div class="row">
           <button type="button" class="save">Save to a file</button>
           <button type="button" class="read">Read from a file</button>
@@ -225,7 +229,7 @@ export abstract class PracticeElement extends HTMLElement {
     const done = (t: string) => (this.$('.data .done').textContent = t);
     this.listen('.save', 'click', () => {
       const a = document.createElement('a');
-      const href = URL.createObjectURL(new Blob([JSON.stringify(load())], { type: 'application/json' }));
+      const href = URL.createObjectURL(new Blob([toFile()], { type: 'application/json' }));
       a.href = href;
       a.download = FILE_NAME;
       a.click();
@@ -238,10 +242,12 @@ export abstract class PracticeElement extends HTMLElement {
       const f = file.files?.[0];
       file.value = '';
       if (!f) return;
-      const p = parse(await f.text());
-      if (!p) return done('This is not a progress file of NeuroCapybara. Nothing was changed.');
-      const kept = save(merge(load(), p));
-      done(kept ? `Read ${Object.keys(p.cards).length} cards and ${Object.keys(p.quiz).length} quiz questions. Where both had an answer, the newest one counts.` : 'Your browser does not let this page store anything.');
+      const read = fromFile(await f.text());
+      if (!read) return done('This is not a progress file of NeuroCapybara. Nothing was changed.');
+      const { file: p, kept, exam } = read;
+      const open = { none: '', taken: ' Your open exam is here as well.', left: ' The file has an open exam too, but there is already one on this device, so we left it out.' }[exam];
+      const more = [p.exams.length ? `${p.exams.length} mock ${p.exams.length === 1 ? 'exam' : 'exams'}` : '', Object.keys(p.essays).length ? `${Object.keys(p.essays).length} essays` : ''].filter(Boolean);
+      done(kept ? `Read ${[`${Object.keys(p.cards).length} cards`, `${Object.keys(p.quiz).length} quiz questions`, ...more].join(', ').replace(/, ([^,]*)$/, ' and $1')}. Where both had an answer, the newest one counts.${open}` : 'Your browser does not let this page store anything.');
       this.refresh();
     });
     const wipe = this.$<HTMLButtonElement>('.wipe');

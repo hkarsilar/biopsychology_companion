@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { courseData } from '../../lib/practice';
+import { url } from '../../lib/url';
+import { kindOf, KINDS, loadBank } from '../../practice/quiz-model';
+
+const data = await courseData();
+const all = (await Promise.all(data.chapters.map((c) => loadBank(c.n)))).flat();
+/** For each lesson, how many quiz questions there are of each kind */
+const counts: Record<string, number[]> = {};
+for (const q of all) (counts[q.lesson] ??= KINDS.map(() => 0))[KINDS.indexOf(kindOf(q))]!++;
+---
+
+<Base title="Exam warm-ups" description="Mock exams for the midterm and the final of Biopsychology, with explanations, model answers and checklists. Your answers stay in your browser.">
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <h1>Exam warm-ups</h1>
+    <p class="lede">
+      Mock exams in the format of the real ones. All questions were written for this site, and you find them nowhere else on it. So the result tells
+      you what you know, and not which quiz you have done before.
+    </p>
+    <nc-exam course={JSON.stringify(data)} counts={JSON.stringify(counts)} essays={url('/toolbox/essays/')} quiz={url('/toolbox/quiz/')}>
+      <noscript><p class="callout">The mock exams need JavaScript. Every <a href={url('/chapters/')}>lesson</a> ends with a few questions as well.</p></noscript>
+    </nc-exam>
+  </div>
+</Base>
+
+<script>
+  import '../../exam/exam';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 66rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  nc-exam {
+    display: block;
+    min-height: 40rem;
+  }
+</style>
