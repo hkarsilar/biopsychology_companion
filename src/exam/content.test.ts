@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { schedule } from '../data/schedule';
 import { PRACTICE_PARTS } from '../practice/parts';
 import type { Question } from '../practice/question';
-import { LETTERS, MARKS, type Essay, type ExamId, type ExamSet, type Trained } from './types';
+import { TRAINER } from './trainer';
+import { LETTERS, MARKS, type Essay, type ExamId, type ExamSet } from './types';
 
 const files = import.meta.glob<{ default: ExamSet }>('./sets/*.ts', { eager: true });
 const sets = Object.entries(files).map(([path, m]) => {
@@ -109,5 +110,19 @@ describe('the exam warm-ups', () => {
     expect(same).toEqual([]);
     const twice = all.flatMap((q, i) => all.slice(i + 1).filter((x) => alike(x.q, q.q) > 0.5).map((x) => `${q.q} == ${x.q}`));
     expect(twice).toEqual([]);
+  });
+
+  it('trains with essays that are not in the mock exams', () => {
+    expect(TRAINER.flatMap(({ essay }) => faults(essay))).toEqual([]);
+    const ids = [...essays, ...TRAINER.map((t) => t.essay)].map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const { exam, essay } of TRAINER) {
+      for (const l of essay.lessons) expect(COVERS[exam], essay.id).toContain(l);
+      expect(essay.use.length, essay.id).toBeGreaterThanOrEqual(5);
+      expect(essay.leave.length, essay.id).toBe(3);
+      const texts = [...essay.use, ...essay.leave.flat()];
+      expect(texts.filter((t) => /[—"']|  /.test(t)), essay.id).toEqual([]);
+    }
+    expect(new Set(TRAINER.map((t) => t.essay.kind)).size).toBe(4);
   });
 });
