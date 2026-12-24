@@ -110,6 +110,12 @@ describe('stored progress', () => {
     expect(merge(a, b).plan).toEqual({ ...plan, minutes: 90, read: { '5.1': 8, '5.2': 12, '6.1': 20 }, reps: { '5.1': [11, 14, 20] } });
     expect(merge(a, empty()).plan).toEqual(plan);
     expect(merge(empty(), a).plan).toEqual(plan);
+    // Choices without a ticked lesson count, too: more than an untouched plan, less than one that is in use
+    const setUp = { ...empty(), plan: { ...empty().plan, exam: 'final' as const, minutes: 30, days: [6] } };
+    expect(merge(empty(), setUp).plan).toEqual(setUp.plan);
+    expect(merge(setUp, empty()).plan).toEqual(setUp.plan);
+    expect(merge(a, setUp).plan).toEqual(plan);
+    expect(merge(setUp, a).plan).toEqual(plan);
   });
   it('takes open work along, and never replaces an open exam', () => {
     const mine = { exam: { v: 1 }, last: { at: 5 }, essay: [{ id: 'a', at: 1, text: 'old' }, { id: 'b', at: 9 }] };

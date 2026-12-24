@@ -128,6 +128,13 @@ export function parse(text: string): Progress | null {
   return out;
 }
 
+/** 0: a plan that nobody has touched, 1: exam, days or minutes are chosen, 2: lessons are ticked off */
+function used(p: StudyPlan): number {
+  if (Object.keys(p.read).length || Object.keys(p.reps).length) return 2;
+  const { exam, days, minutes } = empty().plan;
+  return p.exam === exam && p.minutes === minutes && p.days.join() === days.join() ? 0 : 1;
+}
+
 /** Put two histories together: for each card and question, the one that was practised last wins. */
 export function merge(a: Progress, b: Progress): Progress {
   const out = empty();
@@ -149,8 +156,8 @@ export function merge(a: Progress, b: Progress): Progress {
   out.exams = [...runs.values()].sort((x, y) => x.at - y.at).slice(-EXAMS_KEPT);
   for (const id of new Set([...Object.keys(a.essays), ...Object.keys(b.essays)])) out.essays[id] = later(a.essays[id], b.essays[id], (e) => e.marks);
   out.dates = { ...a.dates, ...b.dates };
-  // The settings come from the side that has used the plan
-  const [p, q] = Object.keys(b.plan.read).length ? [a.plan, b.plan] : [b.plan, a.plan];
+  // The settings come from the side that has got further with the plan; if both are equally far, from the second one, which is the file
+  const [p, q] = used(b.plan) >= used(a.plan) ? [a.plan, b.plan] : [b.plan, a.plan];
   out.plan = { ...q, read: { ...p.read, ...q.read }, reps: {} };
   for (const n of Object.keys(p.read)) if (n in q.read) out.plan.read[n] = Math.min(p.read[n]!, q.read[n]!);
   for (const n of new Set([...Object.keys(p.reps), ...Object.keys(q.reps)])) out.plan.reps[n] = joinDays(p.reps[n], q.reps[n]);
