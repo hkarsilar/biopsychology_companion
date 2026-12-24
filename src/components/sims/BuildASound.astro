@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  preset?: string;
+  present?: boolean;
+}
+const { id = 'build-a-sound-sim', preset = 'pure', present = false } = Astro.props;
+---
+
+<nc-build-a-sound id={id} class="bleed" preset={preset} present={present ? '' : undefined} lab-href={url('/lab/build-a-sound/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-build-a-sound>
+
+<script>
+  import '../../sims/build-a-sound/element';
+</script>

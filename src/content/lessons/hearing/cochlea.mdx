@@ -1,0 +1,171 @@
+---
+title: The cochlea
+number: 'H.2'
+chapter: hearing
+slug: cochlea
+summary: How three small bones get a sound into water, why a wave peaks at a different place for every frequency, and what a hair cell does in ten microseconds.
+objectives: [2]
+minutes: 55
+sims: [travelling-wave]
+updated: 2026-12-24
+---
+import TravellingWave from '../../../components/sims/TravellingWave.astro';
+
+<Hook title="Shout at a swimming pool">
+Stand at the edge of a pool and shout at somebody underwater. They will hear almost nothing: about 99.9 per cent of the sound bounces off the surface, because air is light and water is heavy and a wave crossing between them mostly refuses to go. Your inner ear is full of liquid. The sound that reaches it travels through air. The middle ear exists to solve exactly that problem, and it solves it with three bones the size of grains of rice.
+</Hook>
+
+## Getting a sound into the water
+
+The outer ear funnels sound and its folds colour it slightly, which turns out to matter for telling up from down. At the end of the canal the eardrum moves, and three bones carry that movement to the oval window of the cochlea.
+
+The trick is pressure. The eardrum is about seventeen times larger than the oval window, and the lever action of the bones adds a little more, so the same force is concentrated into a much smaller area. The pressure arriving at the fluid is roughly twenty times the pressure at the eardrum, which is about what the mismatch between air and water costs. The middle ear is a matching device, nothing more.
+
+It also protects. A loud sound makes two small muscles pull on the bones and stiffen the chain, which damps low frequencies by around twenty decibels. The reflex takes tens of milliseconds, so it is useless against a gunshot and helpful against your own voice, which it damps every time you speak.
+
+## A map laid out along a membrane
+
+Inside, the cochlea is a coiled tube about 35 millimetres long, divided along its length by the basilar membrane. Unrolled, that membrane is the whole story of this lesson, because it is not the same all the way along.
+
+| At the base, by the oval window | At the apex, at the far end |
+| --- | --- |
+| Narrow | About five times wider |
+| Stiff | Around a hundred times floppier |
+| Answers high frequencies | Answers low frequencies |
+
+A stiff narrow strip resonates fast and a floppy wide one resonates slowly, exactly like the strings of a harp. So a sound entering at the base sets up a wave that runs along the membrane, grows as it goes, peaks where the membrane's own tuning matches the frequency, and then collapses within a millimetre or two. Georg von Békésy worked this out on cochleas from cadavers, with a microscope and extraordinary patience, and won a Nobel Prize for it in 1961.
+
+<Predict
+  question="A loud low tone and a quiet high tone are played at the same time. Which is more likely to hide the other?"
+  options={['The high tone hides the low one', 'The low tone hides the high one', 'Neither hides the other', 'They hide each other equally']}
+  answer={1}
+  explain="The wave of a low tone travels along the whole basal half of the membrane on its way to the apex, passing straight over the places the high tone needs. A high tone never reaches the apex at all."
+  sim="cochlea-sim"
+/>
+
+<TravellingWave id="cochlea-sim" preset="start" />
+
+<TryIt sim="cochlea-sim" preset="low" title="1. A low tone goes all the way">
+200 Hz. Watch the wave build along most of the membrane before it peaks near the apex and stops.
+</TryIt>
+
+<TryIt sim="cochlea-sim" preset="high" title="2. A high tone stops early">
+8 kHz. The peak is close to the base, and past it the membrane is still. Everything beyond that point never learns the tone was there.
+</TryIt>
+
+<TryIt sim="cochlea-sim" preset="close" title="3. How close is too close?">
+1,000 and 1,200 Hz. Two peaks, or one? Then move the second tone slowly towards the first and find the point where the picture gives up. That point is what a hearing test calls frequency resolution.
+</TryIt>
+
+<TryIt sim="cochlea-sim" preset="noise" title="4. A few loud years">
+A patch of dead hair cells at 4 kHz, with a tone there and another at 400 Hz. The low tone is untouched. The nerve still answers to the high one, but from the wrong place, so it arrives labelled with the wrong frequency.
+</TryIt>
+
+<Notice>
+
+1. **Place is the code.** A nerve fibre does not report a frequency. It reports that its own patch of membrane moved, and its place in the cochlea is what the frequency means.
+2. **The map is logarithmic.** Every doubling of frequency moves the peak by about five millimetres, which is why octaves feel evenly spaced and why the top octave, from 10 to 20 kHz, takes up as much room as the one from 1 to 2 kHz.
+3. **The wave is asymmetric, and so is masking.** Low drowns out high far more easily than the other way round.
+
+</Notice>
+
+## What a hair cell does
+
+At the peak of the wave, the membrane moves, and sitting on it is the organ of Corti with about 3,500 **inner hair cells** and 12,000 **outer hair cells**, each carrying a bundle of stiff hairs called stereocilia, arranged in rows like organ pipes.
+
+When the membrane moves, the bundle is sheared sideways. The tips of the hairs are joined to their taller neighbours by fine protein threads, the tip links, and shearing the bundle pulls on those threads. The threads pull channels open. That is the whole transduction step: no enzymes, no second messengers, nothing but a spring pulling a door.
+
+That matters for speed. Lesson 6.3's phototransduction takes tens of milliseconds and amplifies enormously through a chain of molecules. A hair cell has no time for that: it must follow a 3,000 Hz sound, so its channels open in about ten microseconds, a thousand times faster. The ear trades amplification by chemistry for raw speed.
+
+What rushes in is potassium, which is unusual. The fluid above the hair cells is unlike any other extracellular fluid in the body: it is rich in potassium and held at about +80 millivolts. Lesson 2.2 explained why a cell at rest sits near the potassium equilibrium; here the ear has deliberately built the opposite arrangement, so that opening a channel lets potassium *in* and depolarises the cell. The inner hair cell then releases glutamate onto the fibres of the auditory nerve, and about 30,000 fibres carry the result to the brainstem.
+
+<UnderTheHood title="The outer hair cells are not receptors">
+Only the inner hair cells really report sound: they take about ninety-five per cent of the fibres going to the brain. The twelve thousand outer hair cells mostly receive fibres coming *from* the brain, which is a strange thing for a sensory cell.
+
+They are motors. A protein in their walls called prestin makes them shorten and lengthen in step with the sound, hundreds or thousands of times a second, and by pushing on the membrane at exactly the right moment they amplify the travelling wave where it is already peaking. Von Békésy's dead cochleas gave a broad, blunt wave; a living one is far sharper and far more sensitive, and the difference is these cells.
+
+Two consequences. First, losing them costs around 40 to 50 decibels of sensitivity *and* blurs the tuning, which is why a hearing aid that only makes everything louder does not restore normal hearing. Second, a working cochlea leaks a little of this energy back out: hold a sensitive microphone in the ear canal and you record a faint sound coming from inside. These otoacoustic emissions are how newborn babies are screened, before they can tell anybody what they hear.
+</UnderTheHood>
+
+## Two codes for pitch, not one
+
+The place code cannot be the whole answer, for a simple reason: it is poor at low frequencies, where the peaks are broad and close together, and yet low frequencies are where we hear pitch best.
+
+The second code is timing. For frequencies up to about 4,000 Hz, auditory nerve fibres fire in step with the wave, not necessarily on every cycle but always at the same point in the cycle. A single fibre cannot fire at 3,000 Hz, but a group of them takes turns, and between them the volley carries the period of the sound exactly. Above about 5,000 Hz this breaks down, and the place code is all that is left.
+
+That boundary shows up in behaviour. Musical pitch, the sense that lets you recognise a melody, fades out above roughly 5,000 Hz. The top notes of a piccolo are near the limit, and nearly all music lives below it, even though we can hear a sound up to 20,000 Hz. Hearing it and knowing its pitch are not the same ability.
+
+<Yourself title="A spoon on a string">
+Tie a metal spoon in the middle of a loop of string about a metre long. Wind the ends of the string round your two index fingers, put those fingers gently in your ears, lean forward and let the spoon swing against the edge of a table.
+
+Through the air, a spoon on a table is a dull clink. Through the string and your finger bones, it is a deep bell, and it goes on far longer than you expect. The sound is the same; what changed is the route. Bone carries low frequencies to the cochlea well and bypasses the whole middle ear, which is exactly the trick used by a bone conduction hearing aid, and exactly why your own voice sounds different to you than on a recording.
+</Yourself>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why does the middle ear need to increase pressure rather than just passing the sound on?',
+      options: [
+        'Because the eardrum is too thin to move the fluid',
+        'Because sound crossing from air to water is almost entirely reflected',
+        'Because the cochlea is too far from the eardrum',
+        'Because high frequencies would otherwise be lost',
+      ],
+      answer: 1,
+      explain: 'Air and water differ enormously in impedance. The area difference between eardrum and oval window, plus the lever of the bones, recovers most of what would be reflected.',
+      objective: 2,
+    },
+    {
+      q: 'A tone at 8,000 Hz is played loudly. Which places on the basilar membrane move?',
+      options: [
+        'Only the apex',
+        'The whole membrane equally',
+        'The basal part up to the 8 kHz place, and almost nothing beyond it',
+        'The apical part up to the 8 kHz place',
+      ],
+      answer: 2,
+      explain: 'The wave enters at the base, builds to its own place and dies within a millimetre or two. Everything apical to that point stays still.',
+      objective: 2,
+    },
+    {
+      q: 'Why do hair cells use a mechanical link to the channel rather than a chain of messenger molecules?',
+      options: [
+        'Because the cochlea has no room for enzymes',
+        'Because speed matters more than amplification here',
+        'Because potassium channels cannot be opened chemically',
+        'Because the brain sends signals back to them',
+      ],
+      answer: 1,
+      explain: 'A chemical chain amplifies but takes milliseconds. To follow a sound of several thousand hertz, the channel has to open in microseconds, so a tip link pulls it open directly.',
+      objective: 2,
+    },
+    {
+      q: 'Someone loses their outer hair cells in a region. What goes wrong, beyond a loss of sensitivity?',
+      options: [
+        'The timing code fails completely',
+        'The tuning in that region becomes blunt, so sounds there are harder to tell apart',
+        'The middle ear reflex stops working',
+        'Low frequencies become inaudible',
+      ],
+      answer: 1,
+      explain: 'The outer hair cells sharpen the travelling wave as well as amplifying it. Without them the peak is broad, which is why simply turning the volume up does not restore normal hearing.',
+      objective: 2,
+    },
+  ]}
+/>
+
+<Faq q="If the place code is so good, why do we need timing at all?">
+Because the places for low frequencies are crowded and the peaks are broad: the whole range below 500 Hz takes up less than a third of the membrane. Timing is precise exactly where place is poor, and gives out exactly where place becomes good. The two codes between them cover the range, which is a pattern you see elsewhere in the senses.
+</Faq>
+
+<Faq q="Does a cochlear implant use the same map?">
+Yes, and that is what makes it possible. An implant lays an array of electrodes along the cochlea and stimulates the place that belongs to each band of frequencies, which is why an implanted person can understand speech from a device with twenty-two channels, while a sound has thousands of frequencies in it. Lesson H.4 looks at how well it works and what it cannot give back.
+</Faq>
+
+<Faq q="Why is 4 kHz the frequency that noise damage takes first?">
+Several things conspire. The ear canal resonates around 3 kHz, which adds energy there; the region is near the base, where every sound passes through on its way in; and its blood supply is less generous. Whatever the mixture of reasons, the notch in an audiogram after years of loud machinery or loud music is remarkably reliably at 3 to 6 kHz.
+</Faq>
+
+<FinePrint>
+This chapter goes beyond the course and is not examined. The simulation uses Greenwood's map of the human cochlea and a simple asymmetric envelope with the amplifier's sharpening already in it; a real travelling wave also depends on how loud the sound is, which this leaves out.
+</FinePrint>

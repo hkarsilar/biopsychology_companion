@@ -43,6 +43,10 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/sims/bisection/` | “How long was that?”: a temporal bisection task the reader runs on themselves. `model.ts` has the probe durations, the point of subjective equality and what one run may and may not say |
 | `src/sims/pulse-clock/` | “A clock made of pulses”: the pacemaker, gate and accumulator of scalar timing. `model.ts` holds the clock itself, and the tests pin down the scalar property and what a pure counter would predict instead |
 | `src/sims/that-long-again/` | “Make it that long again”: five durations reproduced three times each, with the line through them and Vierordt's crossing point |
+| `src/sims/build-a-sound/` | “Build a sound”: eight harmonics with their own sliders, a wave and a spectrum, and the missing fundamental. `model.ts` adds the sines and works out the pitch that is heard |
+| `src/sims/travelling-wave/` | “The cochlea, unrolled”: Greenwood's map of the human cochlea, the asymmetric envelope of the travelling wave, two tones at once and a patch of dead hair cells |
+| `src/sims/which-ear-first/` | “Which ear first?”: Woodworth's formula for the difference in arrival time, a head shadow that grows with frequency, and the cone of confusion |
+| `src/sims/speech-banana/` | “What a hearing loss takes away”: an audiogram you can bend, the sounds of speech plotted on it, and a sentence rendered as it arrives through the loss |
 | `src/data/classes.ts` | What each of the 15 classes is about, what trips people up, and the questions to answer afterwards. The schedule itself stays in `schedule.ts`; the pages are `/course/class-<n>/` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |

@@ -1,0 +1,169 @@
+---
+title: The auditory pathway
+number: 'H.3'
+chapter: hearing
+slug: auditory-pathway
+summary: Two ears, two clues, and a brainstem built to measure a difference of a few millionths of a second.
+objectives: [2]
+minutes: 50
+sims: [which-ear-first]
+updated: 2026-12-24
+---
+import WhichEarFirst from '../../../components/sims/WhichEarFirst.astro';
+
+<Hook title="Twenty microseconds">
+Somebody drops a coin behind you and to the left, and without thinking you turn to the right place. To do it, your brainstem compared the moment the sound reached one ear with the moment it reached the other, and the difference it can use is about twenty microseconds: twenty millionths of a second.
+
+An action potential lasts about a millisecond, fifty times longer than that. Whatever the brain is doing here, it is not counting spikes one at a time.
+</Hook>
+
+## Two clues, and nothing else
+
+A single ear tells you almost nothing about direction, because the cochlea sorts sound by frequency, not by where it came from. Direction has to be worked out, and from only two measurements.
+
+The first is **time**. A sound off to the right reaches the right ear first, because it has a shorter distance to travel. For a head the size of yours the difference runs from zero straight ahead to about 650 microseconds at the side.
+
+The second is **level**. A sound off to the right is also louder at the right ear, because the head sits in the way of the left one. But this only works when the head is actually an obstacle, which depends on the wavelength: a 200 Hz sound has a wavelength of about 1.7 metres and bends round a head as though it were not there, while an 8 kHz sound has a wavelength of four centimetres and is stopped cold.
+
+Lord Rayleigh put the two together in 1907: low frequencies are localised by time, high frequencies by level. It is still called the duplex theory, and the lab below is it.
+
+<Predict
+  question="For which sound will the two ears give almost no difference in level?"
+  options={['A low whistle at 200 Hz', 'A high whistle at 8 kHz', 'Both the same', 'Neither, level always differs']}
+  answer={0}
+  explain="The wavelength at 200 Hz is far longer than a head, so the sound diffracts round it and arrives at both ears at nearly the same level. The timing clue has to do the work."
+  sim="ears-sim"
+/>
+
+<WhichEarFirst id="ears-sim" preset="start" />
+
+<TryIt sim="ears-sim" preset="low" title="1. Low: timing only">
+300 Hz, well off to the side. A large difference in time and almost none in level.
+</TryIt>
+
+<TryIt sim="ears-sim" preset="high" title="2. High: the shadow appears">
+6 kHz from the same direction. The timing has not changed, but now one ear gets the sound nearly twenty decibels louder.
+</TryIt>
+
+<TryIt sim="ears-sim" preset="middle" title="3. The awkward middle">
+1.4 kHz, where the wavelength is about the width of a head. Timing is becoming ambiguous and the shadow is still weak. People genuinely localise worst around here, and that is why.
+</TryIt>
+
+<TryIt sim="ears-sim" preset="behind" title="4. Two answers at once">
+Put the sound behind you. The second, faded circle is the direction in front that gives exactly the same two numbers. Then tick the box and watch the ambiguity go.
+</TryIt>
+
+## The machinery that measures it
+
+The auditory nerve ends in the **cochlear nucleus**, in the medulla, and from there the path splits in a way that matters:
+
+| Nucleus | Where | What it is for |
+| --- | --- | --- |
+| Cochlear nucleus | Medulla | First stop, same side as the ear |
+| Superior olive | Medulla | The first place that hears both ears at once |
+| Inferior colliculus | Midbrain | Everything converges; also turns the head and eyes |
+| Medial geniculate | Thalamus | The thalamic relay, as in every sense but smell |
+| Primary auditory cortex | Temporal lobe | Tonotopic map, and the start of what and where |
+
+The **superior olive** is where the comparison is made, and it is in two parts that match the two clues exactly. The medial part receives from both ears and responds to differences in arrival time; the lateral part responds to differences in level, excited by one ear and inhibited by the other. The first synapse that could possibly compare the ears is about two synapses up from the cochlea, which is as early as the anatomy allows.
+
+Above the cochlear nucleus, both sides carry both ears. That has a clinical consequence worth remembering: a stroke in one auditory cortex does not make you deaf in the opposite ear, the way a stroke in one visual cortex blinds half the visual field. Deafness in one ear means damage at the ear, the nerve, or the cochlear nucleus, and nowhere higher.
+
+<UnderTheHood title="How do you measure twenty microseconds with a neuron?">
+Lloyd Jeffress proposed the classic answer in 1948, and it is beautiful. Suppose axons from the two ears run towards each other, and a row of cells sits between them, each receiving one axon from each side. A cell fires only when both inputs arrive together. Because the axons take time to conduct, each cell in the row is a coincidence detector for a different delay, and the identity of the cell that fires is the direction of the sound. Delay becomes place, and no neuron has to be faster than any other.
+
+The barn owl, which catches mice in total darkness, has exactly this: a delay line in the nucleus laminaris, mapped out in tissue and confirmed with electrodes.
+
+Mammals seem to do something else. Recordings in gerbils and guinea pigs do not find a neat map of delays; instead the useful range of delays sits at the steep part of the tuning curve, and direction seems to be read from the *difference in firing rate* between the whole left and the whole right population. Two hemispheres, each broadly tuned, with the balance between them doing the work. The textbook picture is the owl's; the human one is probably this.
+
+This is a good example of something the course returns to: a mechanism demonstrated in one species is a hypothesis in another, not a finding.
+</UnderTheHood>
+
+## Why rooms do not ruin it
+
+A sound in a room reaches you dozens of times: once directly, then again off the walls, the floor, the ceiling, each copy from a different direction. By the logic above, the direction should be a mess.
+
+It is not, because of the **precedence effect**. When two copies of a sound arrive within about 40 milliseconds of each other, the direction you hear is the direction of the first, and the later copies are not heard as separate sounds at all. The first wavefront wins. Above about 40 milliseconds the second copy breaks free and you hear an echo.
+
+Sound engineers use this directly. In a large hall the loudspeakers are delayed slightly relative to the stage, so that the stage sound always arrives first, and the audience hears the performer rather than the speaker two metres above their head, even though the speaker is far louder.
+
+<Yourself title="Find your own cone of confusion">
+Sit still, close your eyes, and tap a pen once, at arm's length, in each of these places in turn: directly in front at eye level, directly behind your head at the same height, and directly above. Keep your head perfectly still and try to say where each one came from before you open your eyes.
+
+Front and behind are surprisingly hard, and above is worse. Those are exactly the directions where the two ears get identical numbers. Now do it again, but let your head turn a few degrees while the sound is still going. The ambiguity collapses instantly: a small movement changes the two numbers in opposite ways for a sound in front and a sound behind, which is why people turn their heads towards a sound rather than just pointing their eyes.
+</Yourself>
+
+## What and where, again
+
+Past the primary auditory cortex the path splits in a way that should look familiar from lesson 6.4. An anterior stream running forward into the temporal lobe handles what the sound is, and a posterior stream running back and up towards the parietal lobe handles where it is and how to act on it. The same division of labour as in vision, in a completely different sense, which is one reason to think it reflects something general about how cortex organises work.
+
+Damage shows the split. A patient can lose the ability to recognise a sound while still pointing to it accurately, or point hopelessly while naming it correctly. In the rare condition of pure word deafness, hearing is normal by every test, environmental sounds are recognised, and speech is heard as a meaningless noise.
+
+<CheckYourself
+  questions={[
+    {
+      q: 'A patient has a stroke in the right auditory cortex. What is the most likely effect on their hearing?',
+      options: [
+        'Deafness in the left ear',
+        'Deafness in the right ear',
+        'No clear loss of sensitivity in either ear',
+        'Total deafness',
+      ],
+      answer: 2,
+      explain: 'Above the cochlear nucleus both sides carry both ears, so a one-sided cortical lesion does not produce one-sided deafness. Subtler problems with localisation or with recognising sounds are what show up.',
+      objective: 2,
+    },
+    {
+      q: 'Why is sound localisation worst for frequencies around 1,500 Hz?',
+      options: [
+        'The cochlea has a gap there',
+        'The timing clue has become ambiguous and the head shadow is still weak',
+        'The superior olive does not receive those frequencies',
+        'The outer ear filters them out',
+      ],
+      answer: 1,
+      explain: 'At that wavelength the head is about half a wave across, so the same phase difference fits more than one direction, and the head is not yet a good obstacle. Neither clue is at its best.',
+      objective: 2,
+    },
+    {
+      q: 'What makes two different directions give exactly the same difference in time and level?',
+      options: [
+        'They are at the same angle from the midline, one in front and one behind',
+        'They are the same distance away',
+        'They are at the same height',
+        'They have the same frequency',
+      ],
+      answer: 0,
+      explain: 'The pair of clues only fixes the angle from the line through the two ears, which leaves a cone of directions. Front and back is the everyday case of it.',
+      objective: 2,
+    },
+    {
+      q: 'In a hall, a loudspeaker is far louder than the performer but you still hear the voice as coming from the stage. Why?',
+      options: [
+        'The speaker is out of phase',
+        'The brain takes the direction from whichever copy arrives first',
+        'The speaker is above the cone of confusion',
+        'Loud sounds are localised less well',
+      ],
+      answer: 1,
+      explain: 'The precedence effect: within about 40 milliseconds the first wavefront sets the perceived direction and the later copies are folded into it rather than heard separately.',
+      objective: 2,
+    },
+  ]}
+/>
+
+<Faq q="If head movements solve the cone of confusion, why do we need the outer ear at all?">
+Because a movement takes time and a sound may be over before you can make one. The folds of the pinna filter the sound differently depending on the angle it arrives from, especially above about 5 kHz, which gives a one-shot answer to front, back and height. This is also why localisation in the vertical plane collapses for pure low tones, and why people's own ears work better for them than a recording made with somebody else's.
+</Faq>
+
+<Faq q="How do stereo headphones put a sound in a particular place?">
+By doing the arithmetic of this lesson in reverse: delay the signal to one ear by a few hundred microseconds and turn it down a little, and the sound appears off to one side. The trick is imperfect, because the simulation leaves out what the outer ear and head would have done to the spectrum, so the sound tends to sit inside the head rather than out in the world. Recording the filter of a real head and applying it is what binaural audio does, and it is why those recordings sound uncanny.
+</Faq>
+
+<Faq q="Is this what people with one working ear lose?">
+Mostly, yes. With one ear the timing and level clues are gone, and what is left is the filtering by the single outer ear plus head movements and learned assumptions about how loud things should be. People get surprisingly good at it, but a sudden sound in a new room is hard, and so is picking one voice out of several, which depends on the two ears being able to pull the voices apart by direction.
+</Faq>
+
+<FinePrint>
+This chapter goes beyond the course and is not examined. The simulation uses Woodworth's formula for the difference in time and a simple model of the head shadow that rises with frequency; a real head shadow also depends on the shape of the head and on the outer ear, which is what makes recorded binaural audio so personal.
+</FinePrint>

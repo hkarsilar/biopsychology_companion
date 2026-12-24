@@ -1,0 +1,145 @@
+---
+title: Sound
+number: 'H.1'
+chapter: hearing
+slug: sound
+summary: What is actually moving when you hear something, why loudness is counted in decibels, and how eight sine waves can be a vowel, a clarinet or a sawtooth.
+objectives: []
+minutes: 45
+sims: [build-a-sound]
+updated: 2026-12-24
+---
+import BuildASound from '../../../components/sims/BuildASound.astro';
+
+<Hook title="Nothing is coming towards you">
+When somebody across the room speaks, nothing travels from their mouth to your ear. The air that was in their lungs stays where it is. What moves is a pattern: each patch of air pushes the next one and springs back, so a squeeze and a stretch travel outwards at about 343 metres a second while every molecule stays roughly at home. Your eardrum is a small sheet waiting for that pattern to arrive and push it in and out, a few hundred to a few thousand times a second.
+</Hook>
+
+## Two numbers, and what they turn into
+
+A pure tone is a pressure that rises and falls like a sine wave, and two numbers describe it completely.
+
+| In the air | In your head | Measured in |
+| --- | --- | --- |
+| How often the pressure goes up and down | Pitch | Hertz, cycles per second |
+| How far it swings from still air | Loudness | Decibels |
+
+The two are not independent, and neither matches its sensation exactly. A 20 Hz sound and a 20,000 Hz sound are both real, and a young human can hear both ends, while a cat hears to 60,000 Hz and an elephant answers calls below 20 Hz that you would only feel. We are most sensitive between about 2,000 and 5,000 Hz, which is where the information in speech sits.
+
+<Notice title="Why decibels">
+
+Your ears handle a frightening range. The faintest sound you can hear moves the eardrum by less than the width of an atom; a jet engine is around a million million times more powerful. Writing that in ordinary units is hopeless, so sound is counted in **decibels**, on a scale where every ten decibels is ten times the energy.
+
+| Sound | About |
+| --- | --- |
+| Rustling leaves | 20 dB |
+| A conversation | 60 dB |
+| Busy traffic | 80 dB |
+| A loud concert | 105 dB |
+
+Steady exposure above about 85 dB damages the ear, and the damage is to cells that do not grow back. That is the subject of lesson H.4.
+
+</Notice>
+
+## Almost nothing you hear is a pure tone
+
+A tuning fork gives a sine wave. A voice, a violin and a slammed door do not. Joseph Fourier proved something in 1822 that turned out to matter enormously for hearing: any repeating wave, however complicated, is the sum of sine waves whose frequencies are whole multiples of the lowest one. Those multiples are the **harmonics**, and the lowest is the **fundamental**.
+
+That is a mathematical fact about waves, not about ears. The remarkable part is that the ear takes it literally. The cochlea, which lesson H.2 is about, pulls a sound apart into its harmonics before the brain sees any of it.
+
+<Predict
+  question="Two sounds have exactly the same harmonics at exactly the same amplitudes, but the harmonics start at different points in their cycles, so the waves look completely different. How do they sound?"
+  options={['Completely different', 'Slightly different in timbre', 'The same']}
+  answer={2}
+  explain="For a steady sound, the ear reads the amplitudes and is nearly deaf to the phases. Two waves of very different shape can be indistinguishable."
+  sim="sound-sim"
+/>
+
+<BuildASound id="sound-sim" preset="pure" />
+
+<TryIt sim="sound-sim" preset="pure" title="1. One sine, and then more">
+Start with a single sine and raise the second, third and fourth harmonics one at a time. Watch the wave stop looking like a sine and the sound change character while the pitch stays put.
+</TryIt>
+
+<TryIt sim="sound-sim" preset="square" title="2. Why a clarinet sounds hollow">
+Odd harmonics only. A clarinet is a tube closed at one end, and a tube like that can only hold odd multiples of its fundamental. The recipe is audible.
+</TryIt>
+
+<TryIt sim="sound-sim" preset="phase" title="3. The experiment in the question above">
+Scramble the phases. The wave becomes unrecognisable, the loudness reading does not move, and neither does the sound.
+</TryIt>
+
+<TryIt sim="sound-sim" preset="missing" title="4. A pitch with nothing there">
+Switch the fundamental off and leave its harmonics. The pitch does not move, and nothing at all is sounding at that frequency.
+</TryIt>
+
+## The missing fundamental, and why a telephone works
+
+A telephone line carries roughly 300 to 3,400 Hz. A man's voice often has a fundamental near 110 Hz, far below that, and it is thrown away by the line. His voice still sounds like his voice, at the same pitch, because the harmonics that do get through are still spaced 110 Hz apart, and the brain takes the pitch from the spacing.
+
+That is an important hint about what hearing is. A simple frequency meter would report the lowest frequency present, which is wrong here. Pitch is a conclusion drawn from a pattern, not a measurement read off a dial. Hold on to that: it is the same lesson the vision chapter teaches about colour in lesson 6.5, where the three cones answer a question nobody asked about wavelengths.
+
+<Yourself title="Fill a glass and listen">
+Hold a tall glass under a running tap and listen to the sound as it fills. The pitch climbs steadily. What is resonating is the column of air above the water, and a shorter column resonates at a higher frequency. Try it with your eyes closed and see whether you can stop the tap at a pitch you aim for.
+
+Then tap the side of the glass with a spoon at the same two water levels. The pitch climbs too, but for a different reason: now it is the glass and the water moving together, and more water makes a heavier, slower oscillator. Two sounds, two mechanisms, and your ear hears only a number going up.
+</Yourself>
+
+## What is left over: timbre
+
+If pitch is the fundamental and loudness is the overall size, what is left to distinguish a trumpet from a flute at the same note and volume? The recipe: which harmonics, and how strong. That is **timbre**, and it is simply the shape of the spectrum you were adjusting in the simulation.
+
+Two things complicate the tidy picture, and both matter for how real sounds are recognised.
+
+- **Onsets.** The first fifty milliseconds of a note carry the scrape, the breath or the hammer, and they tell you a great deal. A recording of a piano note with its onset cut away is hard to name.
+- **Change.** A steady vowel on its own is ambiguous; speech is recognisable because the spectrum moves. Which is why the ear being deaf to the phase of a *steady* sound does not mean phase never matters: between two ears, tiny differences in timing are what locates a sound, as lesson H.3 covers.
+
+<CheckYourself
+  questions={[
+    {
+      q: 'A sound is made twice as loud in energy terms, ten times over. How much has it gone up in decibels?',
+      options: ['10 dB', '20 dB', '30 dB', '100 dB'],
+      answer: 2,
+      explain: 'Ten times the energy is 10 dB. Doubling is about 3 dB, so ten doublings is about 30 dB, which is a factor of a thousand.',
+    },
+    {
+      q: 'A note at 200 Hz contains harmonics at 400, 600 and 800 Hz but nothing at 200. What pitch do you hear?',
+      options: ['400 Hz', '200 Hz', 'No pitch at all', '1,400 Hz'],
+      answer: 1,
+      explain: 'The harmonics are spaced 200 Hz apart, and the ear takes the pitch from the spacing. This is the missing fundamental.',
+    },
+    {
+      q: 'Why can a telephone throw away everything below 300 Hz without making voices unrecognisable?',
+      options: [
+        'Voices contain no energy below 300 Hz',
+        'The harmonics that remain still point at the fundamental',
+        'The listener fills the gap from memory of the speaker',
+        'Pitch is carried by loudness, which is unaffected',
+      ],
+      answer: 1,
+      explain: 'The spacing of the surviving harmonics is the fundamental frequency, and the pitch follows the spacing.',
+    },
+    {
+      q: 'Two steady sounds have identical spectra but scrambled phases. What differs?',
+      options: ['The pitch', 'The loudness', 'The shape of the wave, and almost nothing you can hear', 'Nothing at all, including the wave'],
+      answer: 2,
+      explain: 'The wave looks quite different. For a steady sound the ear is nearly deaf to phase, though between the two ears phase is exactly what locates a sound.',
+    },
+  ]}
+/>
+
+<Faq q="Is sound slower or faster in water?">
+Faster: about 1,480 metres a second, more than four times its speed in air, because water is far harder to compress. This is a problem for a head that evolved to compare the arrival times at two ears a few centimetres apart, which is why underwater you can hear a motorboat clearly and have very little idea where it is.
+</Faq>
+
+<Faq q="Why do I sound different on a recording?">
+When you speak, part of what you hear arrives through the bones of your skull, which pass low frequencies better than the air route does. Your own voice is therefore bassier to you than to anybody else. A recording gives you the version everyone else has always heard, which is why it sounds thin and unfamiliar.
+</Faq>
+
+<Faq q="Does the simulation sound exactly like a real instrument?">
+No, and the gap is instructive. It gives eight harmonics with constant amplitudes and no onset, no vibrato and no noise, which is enough for the pitch and much of the timbre, and not enough to be mistaken for a clarinet. Most of what is missing is in the first tenth of a second.
+</Faq>
+
+<FinePrint>
+This chapter goes beyond the course and is not examined. The decibel figures are everyday round numbers for sound pressure level, and real exposure limits depend on how long the sound lasts as well as how loud it is.
+</FinePrint>
