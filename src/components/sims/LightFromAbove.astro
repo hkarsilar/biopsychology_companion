@@ -1,0 +1,18 @@
+---
+import { url } from '../../lib/url';
+
+interface Props {
+  id?: string;
+  mode?: string;
+  present?: boolean;
+}
+const { id = 'light-from-above-sim', mode = 'look', present = false } = Astro.props;
+---
+
+<nc-light-from-above id={id} class="bleed" mode={mode} present={present ? '' : undefined} lab-href={url('/lab/light-from-above/')}>
+  <noscript><p class="callout">This simulation needs JavaScript. The lesson text still explains every step.</p></noscript>
+</nc-light-from-above>
+
+<script>
+  import '../../sims/light-from-above/element';
+</script>

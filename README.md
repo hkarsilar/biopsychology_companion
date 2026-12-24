@@ -47,6 +47,8 @@ npm run test:e2e   # browser tests against a built site (Playwright + axe)
 | `src/sims/travelling-wave/` | “The cochlea, unrolled”: Greenwood's map of the human cochlea, the asymmetric envelope of the travelling wave, two tones at once and a patch of dead hair cells |
 | `src/sims/which-ear-first/` | “Which ear first?”: Woodworth's formula for the difference in arrival time, a head shadow that grows with frequency, and the cone of confusion |
 | `src/sims/speech-banana/` | “What a hearing loss takes away”: an audiogram you can bend, the sounds of speech plotted on it, and a sentence rendered as it arrives through the loss |
+| `src/sims/best-guess/` | “The brain's best guess”: a measurement whose width depends on contrast, a prior for standing still, and the posterior the two make. The arithmetic is in `model.ts` |
+| `src/sims/light-from-above/` | “Bumps and dents”: shaded discs as accessible buttons, the whole grid turnable, and Ramachandran's search task timed on the reader |
 | `src/data/classes.ts` | What each of the 15 classes is about, what trips people up, and the questions to answer afterwards. The schedule itself stays in `schedule.ts`; the pages are `/course/class-<n>/` |
 | `src/data/glossary.ts`, `funfacts.ts`, `objectives.ts` | Glossary, home page facts, learning objectives |
 | `src/content/lessons/<chapter>/<lesson>.mdx` | Lessons. A lesson goes live as soon as its file exists |

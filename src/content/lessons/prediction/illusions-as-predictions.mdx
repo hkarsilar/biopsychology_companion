@@ -1,0 +1,157 @@
+---
+title: Illusions as predictions
+number: 'P.2'
+chapter: prediction
+slug: illusions-as-predictions
+summary: An illusion is not a failure of the system. It is the moment one of its assumptions becomes visible.
+objectives: [1]
+minutes: 45
+sims: [light-from-above]
+updated: 2026-12-24
+---
+import LightFromAbove from '../../../components/sims/LightFromAbove.astro';
+
+<Hook title="A coin under a lamp">
+Put a coin on the table under a lamp and look at the raised head on it. Now turn the coin around, so the light falls on it from the other side, and keep watching.
+
+The head sinks. The raised face becomes a hollow mould of a face, as though stamped into the metal. Nothing about the coin changed. What changed is which assumption the shading fits.
+</Hook>
+
+## What an illusion is for
+
+The previous lesson said that perception combines a measurement with an expectation. That has a consequence worth stating plainly: a system built this way *must* be wrong in particular ways. Wherever the expectation is false, the guess will be confidently wrong, and it will be wrong the same way every time, for everybody.
+
+That is what an illusion is. Not a glitch, not a limit of attention, not a failure of intelligence. It is one of the brain's standing assumptions made visible by a situation that breaks it.
+
+This also explains the most annoying thing about illusions: knowing does not help. You can measure the two lines, you can be told the shading is identical, and you still see what you see. The assumption is not a belief you hold, so your beliefs cannot argue with it. It sits inside the machinery that produces the seeing.
+
+<Predict
+  question="A grid of discs is shaded light at the top. One is shaded light at the bottom. How easily will the odd one be found?"
+  options={['Instantly, it pops out', 'Slowly, you have to check each disc', 'Not at all', 'It depends on how many discs there are']}
+  answer={0}
+  explain="Shading that differs up against down is a difference in shape, a bump among dents, and shape pops out. The same difference left against right does not, because left and right shading has no shape to be."
+  sim="bumps-sim"
+/>
+
+<LightFromAbove id="bumps-sim" mode="look" />
+
+<TryIt sim="bumps-sim" title="1. Turn the picture over">
+With the light from above, press the button. Every bump becomes a dent, and it does so instantly, with no sense of effort or choice.
+</TryIt>
+
+<TryIt sim="bumps-sim" title="2. Light from the side">
+Now light the discs from the left. They have no shape at all: they are flat discs with a gradient on them. The assumption that makes a shape is specifically about up and down.
+</TryIt>
+
+<TryIt sim="bumps-sim" title="3. Click one disc">
+Light it the other way, and it leaps out of the grid. You did not search for it; it arrived.
+</TryIt>
+
+<TryIt sim="bumps-sim" mode="find" title="4. Time yourself">
+Switch to the search, and do at least six. The grid alternates between an up-down difference and a left-right one. The two are the same difference in pixels, and they are not the same difference in experience.
+</TryIt>
+
+Ramachandran ran this in 1988 and the pattern is reliable: a difference in shading up against down is found almost instantly, however many discs there are, while the same difference left against right has to be searched for one disc at a time. The visual system is not comparing patches of grey. It has already turned the greys into shapes, and it searches the shapes.
+
+<Notice>
+
+1. **Illusions are evidence, not entertainment.** Each stable one points to an assumption the system is making.
+2. **The assumptions are about this world.** One light source, usually above; surfaces usually lit rather than glowing; faces convex; things usually still.
+3. **Knowing does not undo them.** The assumption lives below the level that your knowledge can reach.
+
+</Notice>
+
+## Three more, and the assumption behind each
+
+**The hollow face.** A mask of a face, seen from behind so that it is concave, looks convex: a normal face, which appears to turn and follow you as you move. The prior that faces are convex is strong enough to overrule stereo depth, which in this situation is telling the truth and losing. Interestingly, people with schizophrenia are often less fooled by it, and that finding is one of the reasons for the idea that psychosis involves sensory evidence being given too much weight relative to prior expectations, or the other way round depending on the symptom. It is a live argument, not a settled one.
+
+**Lightness.** Two patches of identical grey, one in a region the picture says is in shadow and one it says is in light, look very different. They should: the visual system is not trying to report how much light reached the eye, which is a useless number, but how reflective the surface is, which is a property of the object. To get reflectance it must divide out the illumination, and so it does, using whatever cues the scene offers. When the scene lies about the illumination, the answer is confidently wrong. This is also what the photograph of the dress was about in 2015: an image with almost no information about the illuminant, so different observers' priors filled the gap differently and produced two incompatible, equally sincere percepts.
+
+**Size.** The Ponzo figure, the Müller-Lyer arrows, the Ames room and the moon on the horizon are all versions of one thing: the system corrects for distance before it reports size, because the size of the image on the retina is as useless a number as the amount of light. Give it misleading depth cues and the correction is applied where it should not be.
+
+<UnderTheHood title="Does everyone have the same priors?">
+Mostly, but not entirely, and the exceptions are informative.
+
+The light-from-above prior is not exactly straight up: measured carefully, it sits a little to the left of vertical in most people, which nobody has fully explained. It can also be shifted by training within an hour, so it is not fixed.
+
+The Müller-Lyer illusion is weaker in people who grew up in environments without carpentered corners, which was one of the first pieces of evidence that perception is tuned by experience rather than wired identically in everyone. The old studies of this have real methodological problems and the size of the difference is argued about, but the direction has held up.
+
+Both findings fit the predictive account better than they fit the alternatives: a prior is something learned from a world, and if you grew up in a different world, it should differ. It is also a reminder that "the brain assumes X" always means "brains that grew up here assume X".
+</UnderTheHood>
+
+<Yourself title="Find a dent in something real">
+Take a photograph of something with a clear raised or sunken texture, lit from one side: the embossing on a coin, gravel, a stone wall, a footprint in sand, the craters in a photograph of the moon. Now turn the picture upside down, on paper or by rotating the phone.
+
+The bumps become hollows and the hollows become bumps. The famous version of this is in satellite photographs of craters, which flip into domes when the page is turned, and which has caught out more than one geologist.
+
+Then try the same with a photograph of a face in strong side lighting. Nothing happens: the face prior is far stronger than the light prior and does not let go. Two assumptions, one of which wins.
+</Yourself>
+
+<CheckYourself
+  questions={[
+    {
+      q: 'Why does knowing about an illusion not make it go away?',
+      options: [
+        'Because the illusion is too strong',
+        'Because the assumption operates below the level that knowledge can reach',
+        'Because people do not really believe the explanation',
+        'Because attention is limited',
+      ],
+      answer: 1,
+      explain: 'The prior is part of the machinery that produces the percept, not a belief held about it, so a belief cannot overrule it.',
+      objective: 1,
+    },
+    {
+      q: 'Finding the odd disc is quick when the shading differs up against down, and slow when it differs left against right. What does that show?',
+      options: [
+        'Vertical differences are physically larger',
+        'The visual system searches shapes, and only the up-down difference is a difference in shape',
+        'The eyes move more easily vertically',
+        'Left-right shading is harder to see',
+      ],
+      answer: 1,
+      explain: 'Both are the same difference in pixels. Only one of them has been turned into a bump among dents by the time search happens.',
+      objective: 1,
+    },
+    {
+      q: 'Why does the visual system report reflectance rather than the amount of light that reached the eye?',
+      options: [
+        'Because reflectance is easier to compute',
+        'Because the amount of light depends on the illumination and so says little about the object',
+        'Because photoreceptors cannot measure absolute light',
+        'Because reflectance is what the retina measures directly',
+      ],
+      answer: 1,
+      explain: 'The useful thing to know is what the surface is like, which means dividing out the lighting. Where the scene misleads about the lighting, the answer comes out wrong.',
+      objective: 1,
+    },
+    {
+      q: 'The Müller-Lyer illusion is weaker in people raised without rectangular buildings. What does that suggest about priors?',
+      options: [
+        'That they are innate and identical in everyone',
+        'That they are learned from the world a person grew up in',
+        'That the illusion is not real',
+        'That vision differs genetically between populations',
+      ],
+      answer: 1,
+      explain: 'A prior is an expectation learned from a world, so a different world should produce a different expectation. That is what the cross-cultural work found, with the usual cautions about the older studies.',
+      objective: 1,
+    },
+  ]}
+/>
+
+<Faq q="Is an illusion a mistake, then, or not?">
+It is a correct answer to the wrong question. The system was asked what is out there, given these signals and this world; it answered well for that world and the laboratory arranged a situation outside it. Calling that a mistake is like calling a thermometer wrong because you held it over a candle.
+</Faq>
+
+<Faq q="Could you design a creature with no illusions?">
+Only by giving it no expectations, and that creature would see much worse. It would be at the mercy of every bit of noise, it could not fill in what is briefly hidden, and it could not interpret a shadow at all. Illusions are the price of the thing that works, which is why they are so stable across people and so hard to train away.
+</Faq>
+
+<Faq q="Do other senses have illusions like these?">
+Yes, and for the same reasons. Lesson H.3's precedence effect is a prior about echoes. The rubber hand in lesson 5.4 is a prior about which object is you. The size-weight illusion, where the smaller of two equally heavy boxes feels heavier, is a prior about density. Vision has the most studied illusions because it is the most studied sense, not because it is the most credulous one.
+</Faq>
+
+<FinePrint>
+This chapter goes beyond the course and is not examined. The search task in the simulation uses a handful of trials on one person, which is enough to feel the difference and nowhere near enough to measure it; the published experiments use many trials, several set sizes, and the slope of the search time against the number of discs rather than the raw time.
+</FinePrint>
