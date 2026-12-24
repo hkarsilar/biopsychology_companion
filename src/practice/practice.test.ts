@@ -123,6 +123,7 @@ describe('stored progress', () => {
     expect(mergeOpen(mine, file)).toEqual({ exam: { v: 1 }, last: { at: 7 }, essay: [{ id: 'a', at: 2, text: 'new' }, { id: 'b', at: 9 }, { id: 'c', at: 1 }] });
     expect(mergeOpen({}, file)).toEqual({ ...file, essay: file.essay.filter(Boolean) });
     expect(mergeOpen(mine, {})).toEqual(mine);
+    expect(mergeOpen({ found: { v1: 1, pons: 3 } }, { found: { v1: 2, broca: 1 } })).toEqual({ found: { v1: 2, pons: 3, broca: 1 } });
   });
   it('counts days on the clock of the student', () => {
     expect(dayOf(new Date(2027, 3, 12, 23, 59)) + 1).toBe(dayOf(new Date(2027, 3, 13, 0, 1)));

@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { atlasInfo } from '../../atlas/places';
 import { CHOICES } from '../../sims/brain-explorer/groups';
 import { atlasHref, atlasPages, rootsOf, termOf, type AtlasPage } from '../../lib/atlas';
+import { casesWith } from '../../lib/cases';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -18,6 +19,7 @@ interface Props {
 const { page, prev, next } = Astro.props;
 const d = page.entry.data;
 const { Content } = await render(page.entry);
+const cases = await casesWith(page.id);
 const roots = rootsOf(page);
 const term = termOf(page);
 
@@ -80,6 +82,20 @@ const sides = [
             <h2>Do not mix up</h2>
             <p>{d.mixup}</p>
           </aside>
+        )
+      }
+      {
+        cases.length > 0 && (
+          <section aria-labelledby="people">
+            <h2 id="people">People with a story about it</h2>
+            <ul class="lessons">
+              {cases.map((c) => (
+                <li>
+                  <a href={c.href}>{c.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
         )
       }
       <section class="meet" aria-labelledby="meet">

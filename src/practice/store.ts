@@ -68,8 +68,8 @@ export interface Progress {
 }
 
 const KEY = 'nc-practice';
-/** What is not finished yet, the last exam to look at again, and the experiment in the study guide; deleted together with everything else */
-export const DRAFTS = { exam: 'nc-exam-draft', last: 'nc-exam-last', essay: 'nc-essay-draft', memory: 'nc-memory-test' };
+/** What is not finished yet, the last exam to look at again, the experiment in the study guide, and the places found in the detective game; deleted together with everything else */
+export const DRAFTS = { exam: 'nc-exam-draft', last: 'nc-exam-last', essay: 'nc-essay-draft', memory: 'nc-memory-test', found: 'nc-detective' };
 const EXAMS_KEPT = 60;
 export const FILE_NAME = 'neurocapybara-progress.json';
 
@@ -218,6 +218,10 @@ export function mergeOpen(mine: ReturnType<typeof drafts>, file: ReturnType<type
   const essays = new Map<unknown, unknown>();
   for (const e of [mine.essay, file.essay].filter(Array.isArray).flat() as Raw[]) if (e && typeof e === 'object') essays.set(e.id, essays.has(e.id) ? newer(essays.get(e.id), e) : e);
   if (essays.size) out.essay = [...essays.values()];
+  if (mine.found && file.found) {
+    const [a, b] = [mine.found, file.found] as Record<string, number>[];
+    out.found = Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, Math.max(Number(a[k]) || 0, Number(b[k]) || 0)]));
+  }
   return out;
 }
 /** Read a file and put it together with what is here. Null when it is no progress file. */

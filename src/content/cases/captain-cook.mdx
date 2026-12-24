@@ -1,0 +1,64 @@
+---
+title: Captain Cook's supper
+name: Captain Cook
+year: 1774
+when: New Caledonia, 7 September 1774
+chapter: 2
+line: He ate two bites of a strange fish. At three in the morning, a jug of water and a feather weighed the same.
+lessons: ['2.3', '2.4']
+labs: [action-potential, conduction]
+words: ['Still works', 'Fails']
+tests:
+  - ask: He wants to stand up. Do his legs carry him?
+    short: legs and arms
+    works: false
+    say: He speaks of “an extraordinary weakness and numbness” in all his limbs. The orders to the muscles hardly arrive.
+  - ask: Somebody puts a full jug into one hand and a feather into the other. Can he tell which is heavier?
+    short: feeling weight and touch
+    works: false
+    say: They were “the same in my hand”, he wrote. The reports from skin and muscles do not arrive either.
+  - ask: Is he awake, and does he know what is happening?
+    short: thinking clearly
+    works: true
+    say: He observes himself so well that we can use his notes today. The poison hardly gets into the brain.
+  - ask: Does his heart go on beating?
+    short: the heart
+    works: true
+    say: The heart has sodium channels of another kind. This poison does not fit them well.
+  - ask: If he had eaten the whole fish, would he still breathe?
+    short: breathing, after a large dose
+    works: false
+    say: The muscles for breathing get their orders through nerves, too. This is how people die of it, fully awake.
+where:
+  ask: Orders do not get out, and reports do not get in. One small thing explains both. What does the poison block?
+  options: ['The potassium channels of the neuron', 'The sodium channels in the axon', 'The receptors for acetylcholine on the muscle', 'The sodium-potassium pump']
+  answer: 1
+  say: The poison is tetrodotoxin. It sits in the entrance of the voltage-gated sodium channels like a cork. Without them, no action potential can start, neither in the nerves to the muscles nor in those from the skin. The receptors on the muscle are fine, but nobody ever writes to them.
+sources:
+  - { text: 'James Cook (1777), A Voyage Towards the South Pole and Round the World, volume 2', url: 'https://www.gutenberg.org/ebooks/15869' }
+  - { text: 'Narahashi, Moore & Scott (1964), Tetrodotoxin blockage of sodium conductance increase in lobster giant axons, Journal of General Physiology' }
+---
+
+## What happened
+
+James Cook's second voyage had brought him to New Caledonia, an island that no European had seen before. A fisherman sold a fish to the ship. It was of a new kind, with a large, ugly head, and the two scientists on board wanted to draw it before it went into the kitchen. The drawing took so long that only the liver and the roe were cooked that evening. Cook and the scientists tasted a little of them.
+
+At about three o'clock in the morning, all of them woke up. Their arms and legs were weak and had no feeling. They took something to make them vomit, and then something to make them sweat. By morning they felt better.
+
+One of the ship's pigs had eaten the rest of the insides during the night. It was found dead.
+
+<Examine case="captain-cook" />
+
+<Where case="captain-cook" />
+
+## What it teaches
+
+**One channel, two losses.** Cook lost feeling *and* strength at the same time. With damage at one place in the brain, this would be hard to explain. With a poison that stops every <Term id="action-potential">action potential</Term>, it is what you expect: the nerves that go in and the nerves that go out use the same trick.
+
+The fish was a pufferfish, and it does not make the poison itself. Bacteria do. The fish is not harmed, because its own sodium channels have a slightly different shape at the entrance.
+
+In 1964, Toshio Narahashi and his colleagues put the poison on the giant axon of a lobster. The current of <Term id="permeability">sodium</Term> disappeared, and the current of potassium stayed as it was. Since then, <Term id="tetrodotoxin">tetrodotoxin</Term> has been a tool: with it, you can switch off one kind of channel and look at the others. You can do the same in lesson 2.3.
+
+## Be careful
+
+Nobody tested what was in that fish in 1774. We know it was a pufferfish from the drawing and the description, and the symptoms fit. But a sceptic could say: three men, one supper, no control group. The dead pig is the closest thing to one.

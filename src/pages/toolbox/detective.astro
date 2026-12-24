@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PLACES } from '../../detective/model';
+import { LAST_NUMBER } from '../../detective/patient';
+import { TESTS } from '../../detective/tests';
+import { detectiveLinks } from '../../lib/detective';
+import { inScript } from '../../lib/cases';
+import { url } from '../../lib/url';
+---
+
+<Base title="Neuro detective" description={`A game: test a patient at the bedside, cross out the places that do not fit, and find the damage among ${PLACES.length} places in the nervous system.`}>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <h1>Neuro detective</h1>
+    <p class="lede">
+      Long before there were scanners, doctors found a damaged place in the brain with a pin, some cotton and a few good questions. Now it is your turn.
+    </p>
+    <nc-detective>
+      <script type="application/json" is:inline set:html={inScript(await detectiveLinks())} />
+      <noscript><p class="callout">The game needs JavaScript. The <a href={url('/cases/')}>case files</a> work without it.</p></noscript>
+    </nc-detective>
+
+    <div class="cols">
+      <section>
+        <h2>How to play</h2>
+        <ol>
+          <li>Read what the patient says, or what somebody says about the patient. Which places come to your mind?</li>
+          <li>Choose a test that divides these places. {TESTS.length} tests are there, and you should not need more than a few.</li>
+          <li>Cross out what no longer fits. The brain shows what is left.</li>
+          <li>Name the place, and the side.</li>
+        </ol>
+        <p>
+          Every patient has a number, from 0 to {LAST_NUMBER.toLocaleString('en')}. With “Copy link”, your friends or a whole class get the same one, and you can compare your ways. If you know the
+          signs and look for the place, use the tool <a href={url('/toolbox/where/')}>Where is the lesion?</a>
+        </p>
+      </section>
+      <section>
+        <h2>What real patients are like</h2>
+        <p>
+          These patients are invented, and they are tidier than real ones. Here, exactly one place is damaged, and it causes all of its signs. A real
+          stroke often takes only a part of a place, and a part of its neighbour. Signs come in degrees, they change within hours, and people have had other
+          illnesses before.
+        </p>
+        <p>
+          So this is a game for learning the paths of the brain. It is no help with symptoms of your own: with those, go to a doctor. If a face, an arm or
+          speech suddenly fails, call <a href="tel:112">112</a> at once.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../detective/detective';
+</script>
+
+<style>
+  .page {
+    padding-top: 2rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  nc-detective {
+    display: block;
+    min-height: 60rem;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 0 3rem;
+    margin-top: 2.5rem;
+  }
+</style>

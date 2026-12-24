@@ -1,0 +1,208 @@
+---
+import Base from '../../layouts/Base.astro';
+import { coreChapters } from '../../data/chapters';
+import { caseFiles, inScript, profiles } from '../../lib/cases';
+import { url } from '../../lib/url';
+
+const files = await caseFiles();
+const groups = coreChapters.map((c) => ({ c, list: files.filter((f) => f.chapter.slug === c.slug) })).filter((g) => g.list.length > 0);
+const real = files.filter((f) => !f.data.invented).length;
+---
+
+<Base title="Case files" description={`${files.length} people who taught us something about the brain, from Captain Cook to split-brain patients. Examine each one, find the place, and see what the case really shows.`}>
+  <div class="container page">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/toolbox/')}>Toolbox</a></nav>
+    <h1>Case files</h1>
+    <p class="lede">
+      {files.length} files about people who taught us something about the brain. In each of them, you examine somebody: you guess what works and what does
+      not, and then you find the place. At the end stands what the case teaches, and what it does not show.
+    </p>
+    <p class="muted">
+      {real} files tell what really happened, after the reports of doctors or of the people themselves. {files.length - real === 1 ? 'One person is invented, and the file says so.' : `${files.length - real} people are invented, and their files say so.`}
+      You can also <a href="#pairs">put two patients next to each other</a>, or examine somebody all by yourself as a <a href={url('/toolbox/detective/')}>neuro detective</a>.
+    </p>
+
+    <div class="order" role="group" aria-label="Order of the files" hidden>
+      <button type="button" data-order="chapter" aria-pressed="true">By chapter</button>
+      <button type="button" data-order="year" aria-pressed="false">By year</button>
+    </div>
+
+    <div class="files">
+      {
+        groups.map(({ c, list }) => (
+          <section aria-labelledby={`c${c.n}`}>
+            <h2 id={`c${c.n}`}>
+              <span>{c.n}</span> {c.title}
+            </h2>
+            <ul class="cards">
+              {list.map((f) => (
+                <li data-year={f.data.year}>
+                  <p class="y">
+                    {f.data.year}
+                    {f.data.invented && ' · invented'}
+                  </p>
+                  <h3>
+                    <a href={f.href}>{f.data.title}</a>
+                  </h3>
+                  <p class="l">{f.data.line}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <h2 id="pairs">Can one thing be lost without the other?</h2>
+    <p class="wide">
+      One patient who can see and cannot grasp proves little: perhaps grasping is simply harder. But if somebody else is the other way round, the two must be
+      separate in the brain. This is called a <strong>double dissociation</strong>, and you can look for one here among all files.
+    </p>
+    <nc-pairs base={url('/cases/')}>
+      <script type="application/json" is:inline set:html={inScript(await profiles())} />
+      <noscript><p class="callout">This table needs JavaScript. The files work without it.</p></noscript>
+    </nc-pairs>
+  </div>
+</Base>
+
+<script>
+  import '../../cases/pairs-view';
+
+  // The same cards, in chapters or in one long line from the oldest to the newest
+  const box = document.querySelector<HTMLElement>('.files')!;
+  const order = document.querySelector<HTMLElement>('.order')!;
+  const sections = [...box.querySelectorAll<HTMLElement>('section')];
+  const home = sections.map((s) => ({ ul: s.querySelector('ul')!, cards: [...s.querySelectorAll('li')] }));
+  const line = document.createElement('ul');
+  line.className = 'cards line';
+  line.hidden = true;
+  line.setAttribute('aria-label', 'All files by year');
+  box.append(line);
+  order.hidden = false;
+  order.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-order]');
+    if (!b) return;
+    const byYear = b.dataset.order === 'year';
+    order.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (byYear) line.append(...home.flatMap((h) => h.cards).sort((x, y) => Number(x.dataset.year) - Number(y.dataset.year)));
+    else home.forEach((h) => h.ul.append(...h.cards));
+    line.hidden = !byYear;
+    sections.forEach((s) => (s.hidden = byYear));
+  });
+</script>
+
+<style is:global>
+  .files .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 0.9rem 0.8rem;
+  }
+  .files .cards[hidden] {
+    display: none;
+  }
+  .files .cards li {
+    position: relative;
+    margin: 0;
+    padding: 0.8rem 1rem 0.95rem;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+  }
+  .files .cards li:hover {
+    border-color: var(--accent);
+  }
+  .files .cards h3 {
+    margin: 0.1rem 0 0.35rem;
+    font-size: var(--step-1);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .files .cards h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .files .cards h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .files .cards p {
+    margin: 0;
+  }
+  .files .cards .y {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .files .cards .l {
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+</style>
+
+<style>
+  .page {
+    padding-top: 2rem;
+    max-width: 68rem;
+  }
+  .crumbs {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs a {
+    color: var(--text-muted);
+  }
+  .order {
+    display: flex;
+    gap: 0.4rem;
+    margin: 1.4rem 0 0;
+  }
+  .order[hidden] {
+    display: none;
+  }
+  .order button {
+    min-height: 2.4rem;
+    padding: 0.25rem 1.1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .order button[aria-pressed='true'] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .files {
+    margin-top: 1.2rem;
+  }
+  .files h2 {
+    font-size: var(--step-2);
+    margin: 2rem 0 0.7rem;
+  }
+  .files h2 span {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-right: 0.3rem;
+  }
+  #pairs {
+    margin-top: 3.2rem;
+    scroll-margin-top: 5rem;
+  }
+  .wide {
+    max-width: 46rem;
+  }
+  nc-pairs {
+    display: block;
+    margin-top: 1.2rem;
+    min-height: 30rem;
+  }
+</style>

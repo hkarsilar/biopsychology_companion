@@ -1,0 +1,65 @@
+---
+title: The woman who could not hold her shopping bag
+name: Mary Walker's patient
+year: 1934
+when: Greenwich, London, 1934
+chapter: 2
+line: Every movement worked once. Then it faded. To one doctor, it looked like the work of an arrow poison.
+lessons: ['2.5', '2.7']
+labs: [synapse]
+words: ['Works', 'Fails']
+tests:
+  - ask: She squeezes your hand once, after a good rest. Is the grip strong?
+    short: a movement after a rest
+    works: true
+    say: Nearly normal. So the muscle itself is not broken, and neither is the wish to move it.
+  - ask: She squeezes your hand twenty times. Is the last grip as strong as the first?
+    short: the same movement twenty times
+    works: false
+    say: It gets weaker and weaker. A few minutes of rest bring it back. This is the sign that gives the illness away.
+  - ask: She looks up at the ceiling for a minute. Do her eyelids stay open?
+    short: keeping the eyelids up
+    works: false
+    say: They sink. The small muscles around the eyes are often the first to fail.
+  - ask: You touch her hand with cotton. Does she feel it?
+    short: feeling a touch
+    works: true
+    say: As well as you do. Only the way out is in trouble, not the way in.
+  - ask: You tap below her knee with a small hammer. Does the leg kick?
+    short: the knee reflex
+    works: true
+    say: The reflex is there. One single order still gets through.
+where:
+  ask: The nerve fires. The muscle is healthy. The message gets weaker the more often it is sent. Where is it lost?
+  options: ['In the motor cortex', 'In the myelin of the nerve', 'At the synapse between nerve and muscle', 'In the spinal cord']
+  answer: 2
+  say: The nerve releases acetylcholine, but too few receptors on the muscle are left. The first signals still get over the threshold. With every repetition the nerve releases a little less, and soon it is not enough.
+sources:
+  - { text: 'Viets (1965), The miracle at St. Alfege’s, Medical History', url: 'https://doi.org/10.1017/S0025727300030465' }
+  - { text: 'Walker (1934), Treatment of myasthenia gravis with physostigmine, The Lancet' }
+  - { text: 'Lee (2004), The miracle of St Alfege’s, James Lind Library', url: 'https://www.jameslindlibrary.org/articles/the-miracle-of-st-alfeges-discovering-a-treatment-for-myaesthenia-gravis/' }
+---
+
+## What happened
+
+A woman of middle age came to St Alfege's Hospital in Greenwich. She could no longer hold her shopping bag. When she knelt down to clean the fireplace, her head fell forward. Later she could not leave her bed. The illness had a name, <strong>myasthenia gravis</strong>, which means "serious weakness of the muscles". It had no treatment.
+
+Mary Walker was one of the doctors there. She knew curare, the poison on the arrows of hunters in South America, which paralyses the muscles. Her patient looked like somebody with a small dose of curare. And against curare, there was an old antidote: physostigmine, from the bean of an African plant.
+
+She injected it. Half an hour later, an eyelid that had hung down was wide open.
+
+<Examine case="myasthenia-gravis" />
+
+<Where case="myasthenia-gravis" />
+
+## What it teaches
+
+**A drug can answer a question.** Physostigmine blocks the enzyme that removes acetylcholine from the <Term id="synaptic-cleft">synaptic cleft</Term>. If a patient gets strong because acetylcholine stays longer, the trouble must lie at a synapse that uses it. Walker's injection was a treatment and an experiment at the same time.
+
+The effect lasted for some hours and then went away. It treated the shortage and not its cause. The cause was found only in the 1970s: the immune system attacks the receptors for acetylcholine. Today, doctors calm the immune system as well, and most patients live an ordinary life.
+
+You can try the same trick in lesson 2.7. Make the receptors few, and then stop the enzyme.
+
+## Be careful
+
+Some colleagues did not believe Walker at first. She worked in a hospital for the poor and not at a university, and she had one patient. A second one was shown to the Royal Society of Medicine in 1935, and then others tried it themselves. This is how it should be: one patient is an idea, and repetition makes it knowledge.

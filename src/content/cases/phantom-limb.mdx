@@ -1,0 +1,66 @@
+---
+title: The hand in the mirror
+name: The patients with a phantom limb
+year: 1992
+when: San Diego, USA, the 1990s
+chapter: 7
+line: His arm had been gone for years. It was clenched, it hurt, and nobody could open the hand. Then somebody brought a mirror.
+lessons: ['7.6', '7.5']
+labs: [the-missing-hand, a-map-that-learns, rubber-hand]
+words: ['Yes', 'No']
+tests:
+  - ask: Four weeks after he has lost his arm, does he still feel the hand?
+    short: feels the missing hand
+    works: true
+    say: Nearly everybody does in the first weeks. The hand has a position, and it can itch.
+  - ask: You touch his cheek with cotton. Does he also feel it in the missing hand?
+    short: feels the hand when the cheek is touched
+    works: true
+    say: In some patients, one place on the cheek is the thumb, and another one is the little finger. A warm drop of water that ran down the face ran down the missing hand, too.
+  - ask: Does it happen as well when you touch his foot?
+    short: feels the hand when the foot is touched
+    works: false
+    say: The areas for the foot lie far away from the hand in the cortex. The face is its neighbour.
+  - ask: Can he open the clenched missing hand by wanting it?
+    short: can open the missing hand
+    works: false
+    say: Some patients can. Others say that it is frozen, often in the position in which the arm was before.
+  - ask: He puts his healthy hand in front of a mirror and opens it. Does the missing hand open?
+    short: can open it with a mirror
+    works: true
+    say: Six of ten patients felt it move. One of them called out that his arm was plugged in again. When he closed his eyes, it was over.
+where:
+  ask: The hand is gone. The nerves end in the stump. Where is the hand that he feels?
+  options: ['In the skin of the stump only', 'In the maps of the brain', 'In the spinal cord only', 'In his imagination, he is confused']
+  answer: 1
+  say: The area for the hand in the somatosensory cortex gets no reports any more, but it does not disappear, and whatever becomes active there feels like the hand. In the map, the face lies right next to it.
+  parts: [somatosensory]
+sources:
+  - { text: 'Ramachandran, Rogers-Ramachandran & Stewart (1992), Perceptual correlates of massive cortical reorganization, Science', url: 'https://cnl.salk.edu/~marni/science.html' }
+  - { text: 'Ramachandran & Rogers-Ramachandran (2000), Phantom limbs and neural plasticity, Archives of Neurology' }
+  - { text: 'Makin et al. (2013), Phantom pain is associated with preserved structure and function in the former hand area, Nature Communications', url: 'https://doi.org/10.1038/ncomms2571' }
+---
+
+## What happened
+
+Doctors have known it for centuries: a soldier loses an arm, and the arm is still there. Admiral Nelson felt his fingers and took it as a proof that the soul lives on.
+
+In the early 1990s, the neurologist V.S. Ramachandran blindfolded a young man who had lost his arm four weeks earlier, and touched him in different places with a cotton bud. At the cheek, he stopped. "You are touching my thumb", said the young man.
+
+Later, Ramachandran met patients whose missing hand was clenched so hard that the nails seemed to cut into the palm. A hand that is not there cannot be opened. He put a mirror from a shop on the table, for a few dollars.
+
+<Examine case="phantom-limb" />
+
+<Where case="phantom-limb" />
+
+## What it teaches
+
+**You feel your body in the brain.** A <Term id="phantom-limb">phantom limb</Term> is not a mistake of the skin, because there is no skin.
+
+**The eyes can overrule the body.** The brain gives the order "open", and nobody reports that it happened. In the mirror, it finally *sees* the hand open. For some, the cramp was gone in that moment. One patient trained with the mirror for some weeks, and the phantom arm, which had been there for ten years, disappeared.
+
+You can do both experiments in lesson 7.6.
+
+## Be careful
+
+Two things in this famous story have become less certain. First, the neat map of a hand on the cheek was found in some patients only. Newer scans show that the area for the hand often stays a hand area for decades and is not simply taken over by the face. Second, careful studies of the mirror as a treatment are mixed. It has no side effects and costs nothing, so it is often tried. It does not help everybody.
